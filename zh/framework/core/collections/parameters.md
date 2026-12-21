@@ -19,7 +19,7 @@ icon: sliders
 
 字符串键忽略大小写。`null` 名称会被转换为空字符串。
 
-来源：[framework/Zongsoft.Core/test/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs#L18)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/ParametersTest.cs#L16-L44)（节选）。
 
 {% code title="ParametersTest.cs" %}
 ```csharp
@@ -61,7 +61,7 @@ public async Task GetOrAdd_ConcurrentSameName_CreatesSingleValueAsync()
 
 按类型保存参数时，可以直接通过泛型读取。读取时如果没有找到完全匹配的类型键，`Parameters` 会查找可赋值的类型键。
 
-来源：[framework/Zongsoft.Core/test/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs#L49)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/ParametersTest.cs#L47-L56)（节选）。
 
 {% code title="ParametersTest.cs" %}
 ```csharp
@@ -94,7 +94,7 @@ Discussions 的 PostService.OnInsert 读取 options.Parameters 中名为 Thread 
 
 `Parameters.Json` 为 `Parameters` 提供 JSON 转换器。字符串键按属性名输出，类型键会使用 `$` 前缀加类型别名输出。
 
-来源：[framework/Zongsoft.Core/test/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs#L107)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/ParametersTest.cs#L105-L111)（节选）。
 
 {% code title="ParametersTest.cs" %}
 ```csharp
@@ -115,4 +115,4 @@ Assert.NotEmpty(result);
 * [Parameters.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/Parameters.cs)
 * [Parameters.Json.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/Parameters.Json.cs)
 * [ParametersUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/ParametersUtility.cs)
-* [ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs)
+* [ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/ParametersTest.cs)

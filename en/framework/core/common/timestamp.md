@@ -8,7 +8,7 @@ icon: clock
 
 Timestamp calculates a point in time or elapsed time in the specified epoch. Discussions' attachment uploads use the cumulative number of days in the Millennium epoch as part of the filename, combined with a random suffix.
 
-Source: [src/api/Controllers/FileController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/FileController.cs#L79) (excerpt; see source for context).
+Source: [api/Controllers/FileController.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Controllers/FileController.cs#L72-L74) (excerpt).
 
 {% code title="FileController.cs" %}
 ```csharp

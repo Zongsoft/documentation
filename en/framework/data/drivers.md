@@ -26,7 +26,7 @@ When the database has been determined, you can enter it from the corresponding p
 
 The driver is deployed as a plugin. Taking MySQL as an example, the plugin will depend on [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data) and register objects with two extension points:
 
-Source: [framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/8dbe98cde343f70994521be6ffb5b31bcffbc377/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19-L21) (excerpt from earlier revision 8dbe98cd).
 
 {% code title="Zongsoft.Data.MySql.plugin" %}
 ```xml

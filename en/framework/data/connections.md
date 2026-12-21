@@ -29,7 +29,7 @@ Discussions The accessor name passed in comes from Module.NAME. When no name is 
 
 Module.Accessor of Discussions gets the accessor by module name:
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -39,7 +39,7 @@ public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IData
 
 The following db1 configuration is from the framework's XML parsing test, which explains the option structure; it is not a ready-made database connection for Discussions. When deploying Discussions, you should configure the corresponding accessor name or clear the default connection, and check the driver with the actual database environment.
 
-Source: [framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option#L30) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option#L30-L34) (excerpt).
 
 {% code title="OptionConfigurationTest-1.option" %}
 ```xml
@@ -57,7 +57,7 @@ Source: [framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-
 
 `value` is the connection string passed to the corresponding driver, usually consisting of key-value items separated by semicolons. The connection settings object maps these key-value items to driver-defined properties and converts them by property type, such as port, boolean, interval, network endpoint, or collection.
 
-Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L16) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L16-L17) (excerpt from earlier revision 590979a3).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -72,7 +72,7 @@ The above DATE and ConnectionString come from ConnectionSettingsTest, and its My
 
 Driver settings objects can also assemble multiple flat keys into a composite property. The following skeleton test does not require the full cluster value to be present in the connection string, but instead populates the child members of the `Cluster` attribute with the `cluster.` prefix:
 
-Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L178) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L176-L186) (excerpt).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp

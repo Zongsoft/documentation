@@ -21,7 +21,7 @@ Discussions has no business use case that directly calls the Redis cache; the fr
 
 The set command reads the key, value, expiration time and write conditions from user input, and finally calls:
 
-Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L40) (excerpt; see source for context).
+Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L40-L42) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -33,7 +33,7 @@ var succeeded = expiry.HasValue ?
 
 The get command retrieves both the value and the remaining validity period:
 
-Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L65) (excerpt; see source for context).
+Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L65-L65) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp

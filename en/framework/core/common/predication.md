@@ -9,7 +9,7 @@ Predication expresses "whether the condition is true" as an object that can be e
 
 ## Use Delegate for Event Description
 
-Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L63) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L50-L51) (excerpt).
 
 {% code title="Module.Events.cs" %}
 ```csharp
@@ -20,7 +20,7 @@ public static readonly EventDescriptor<Privileges.AuthenticatingEventArgs> Authe
 
 The security module uses Predication.Predicate to wrap methods into assertions corresponding to parameter types. The event descriptor and binding logic are still the responsibility of the module, and the assertion factory does not automatically complete event registration.
 
-Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L114) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L102-L109) (excerpt).
 
 {% code title="Module.Events.cs" %}
 ```csharp

@@ -67,7 +67,7 @@ Discussions 当前没有声明独立的权限定义树。它在主题读取中�
 
 默认安全插件把实现挂载到 `/Workbench/Security/Authentication`：
 
-来源：[framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Zongsoft.Security.plugin#L55)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Zongsoft.Security.plugin#L55-L59)（节选）。
 
 {% code title="Zongsoft.Security.plugin" %}
 ```xml
@@ -83,7 +83,7 @@ Discussions 当前没有声明独立的权限定义树。它在主题读取中�
 
 `IChallenger` 在认证器签发身份之后执行，适合放业务准入规则和 claims 增强。业务系统把站点差异放在各站点的 `UserChallenger` 中，并通过插件挂载到 `Authentication.Challengers`：
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L40)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L40-L48)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -140,7 +140,7 @@ Discussions 未实现独立的角色权限写入范例；默认数据库的写�
 * 同一层级中，`Denied` 会移除同名权限，并阻止同层级的 `Granted` 重新加入。
 * 下一层级如果再次 `Granted`，可以覆盖更远层级的拒绝；这就是“就近优先”。
 
-来源：[framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L67)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L54-L77)（节选）。
 
 {% code title="AuthorizerBase.cs" %}
 ```csharp

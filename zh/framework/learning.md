@@ -28,7 +28,7 @@ icon: graduation-cap
 
 Discussions 没有机器学习用例，Learning 也没有独立的完整训练示例。可先对照框架已有插件清单理解目录注册：下面将 LightGbmRegressionTrainer 挂载为 Regression 分类中的 LightGbm 训练器。
 
-来源：[framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46-L48)（历史版本 590979a3 节选）。
 
 {% code title="Zongsoft.Learning.plugin" %}
 ```xml
@@ -59,4 +59,4 @@ Web 项目中的控制器骨架也不构成完整的训练任务 API。仅部署
 
 需要可直接运行的 ML.NET 训练路径时，应同时参考所用 ML.NET 版本的官方示例，并在应用中验证模型结果，不能把本模块的元数据声明当作训练成功的证据。
 
-源码入口：[机器学习模块](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Learning)、[管线构建](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Pipeline.cs)。
+源码入口：[机器学习模块](https://github.com/Zongsoft/framework/tree/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning)、[管线构建](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Pipeline.cs)。

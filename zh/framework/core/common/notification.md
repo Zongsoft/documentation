@@ -13,7 +13,7 @@ icon: message
 | `GetToken(CancellationToken)` | 将可取消令牌包装为变更令牌。 |
 | `GetToken(CancellationTokenSource)` | 从取消源创建变更令牌；传入 `null` 时返回 `Notified`。 |
 
-来源：[framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessBase.cs#L120)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Data/DataAccessBase.cs#L109-L109)（节选）。
 
 {% code title="DataAccessBase.cs" %}
 ```csharp

@@ -21,7 +21,7 @@ dotnet tool install -g Zongsoft.Tools.Upgrader
 
 Discussions 没有独立升级打包脚本，可参考现有守护宿主 hosting/daemon/upgrade.pack.cmd。以下是它的实际命令，变量由脚本前部设置，使用 cmd 的续行与变量语法；按完整脚本执行，先核对其中源码根路径和输出目录。
 
-来源：[hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/main/daemon/upgrade.pack.cmd#L56)（节选；上下文见源文件）。
+来源：[hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/4f68307f4f1a6a88f6c43f33c8e8e370588260f2/daemon/upgrade.pack.cmd#L56-L67)（节选）。
 
 {% code title="upgrade.pack.cmd" %}
 ```bat
@@ -56,7 +56,7 @@ dotnet-upgrade pack               ^
 
 ## checksum 会修改清单
 
-来源：[framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/main/upgrading/tool/README.zh-Hans.md#L289)（节选；上下文见源文件）。
+来源：[framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/tool/README.zh-Hans.md#L293-L293)（节选）。
 
 {% code title="README.zh-Hans.md" %}
 ```shell

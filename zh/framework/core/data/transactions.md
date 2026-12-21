@@ -34,7 +34,7 @@ Discussions 创建主题时把主记录、主题内容贴和作者统计放入�
 
 异步数据操作可用 `await using` 管理事务，再等待 `CommitAsync`，让调用方观察真实完成或失败：
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L336)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L336-L371)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp

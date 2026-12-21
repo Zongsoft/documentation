@@ -8,7 +8,7 @@ icon: clock
 
 Timestamp 以指定纪元计算时间点或经过时间。Discussions 的附件上传使用 Millennium 纪元的累计天数作为文件名的一部分，与随机后缀组合。
 
-来源：[src/api/Controllers/FileController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/FileController.cs#L79)（节选；上下文见源文件）。
+来源：[api/Controllers/FileController.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Controllers/FileController.cs#L72-L74)（节选）。
 
 {% code title="FileController.cs" %}
 ```csharp

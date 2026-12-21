@@ -23,7 +23,7 @@ icon: hand-pointer
 | `HandlerUtility` | 处理器 URL、名称和元数据辅助方法。 |
 | `Handler` | 静态工厂，可把委托包装成处理器代理。 |
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L12)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L12-L21)（节选）。
 
 {% code title="MetricHandler.cs" %}
 ```csharp
@@ -46,7 +46,7 @@ public class MetricHandler : HandlerBase<IEnumerable<Zongsoft.Diagnostics.Teleme
 
 诊断样例把 MetricHandler 挂到 Metrics 监听器暴露的集合中。这里的路径、对象名和类型都来自同一个样例插件；启动顺序与监听地址见 [OTLP 接收](../../diagnostics/otlp.md)。
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19-L21)（节选）。
 
 {% code title="Zongsoft.Diagnostics.Protocols.Server.Samples.plugin" %}
 ```xml

@@ -39,7 +39,7 @@ Services typically enter an application from four sources.
 
 Hosts or plugins can add services directly to the services collection during the Host build phase. Below is the actual register for the gRPC extension in the framework, configuring protocol services and reflection support. Normal .NET service lifecycle still takes effect according to DI rules, such as singleton, scope and transient.
 
-Source: [framework/Zongsoft.Web/grpc/src/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/grpc/GrpcInitializer.cs#L86-L90) (excerpt from earlier revision 590979a3).
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -68,7 +68,7 @@ There are two registration modes when scanning:
 | Implement `IServiceRegistration` | An assembly needs to centrally register multiple services, complex lifecycles, or conditional registrations. | The framework creates a registrar instance and calls `Register(services, configuration)`; the registrar takes over service registration of this type. |
 | Mark `ServiceAttribute` | The type itself is a service, suitable for simple and conventional registration. | The framework registers the implementation type as a singleton and additionally registers it by contract, name, label, and static member rules. |
 
-Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L41) (excerpt; see source for context).
+Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ForumService.cs#L31-L36) (excerpt).
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -87,7 +87,7 @@ When `ServiceAttribute` specifies a name, the framework will register the name. 
 
 If the service object is inherently a static property or field, the member value can be exposed through `ServiceAttribute.Members`. The framework reads the specified public static members and registers them as singleton instances by member type and explicit contract.
 
-Source: [framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L51) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L38-L42) (excerpt).
 
 {% code title="Listener.Metrics.cs" %}
 ```csharp
@@ -130,10 +130,10 @@ Parsing by type is suitable for ordinary dependencies: the caller knows which co
 
 There are two typical usages in [`ApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs):
 
-* `Exit()` or `Exit(exitCode)` resolves `Microsoft.Extensions.Hosting.IHostApplicationLifetime`, sets the process exit code, and requests shutdown. It returns without waiting for cleanup or forcing the process to exit. An undisposed context throws if the lifetime service is missing. The host entry point awaits shutdown and disposal.
+* `Exit()` or `Exit(exitCode)` resolves [`Microsoft.Extensions.Hosting.IHostApplicationLifetime`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.hosting.ihostapplicationlifetime) _[Source](https://source.dot.net/#Microsoft.Extensions.Hosting.Abstractions/IHostApplicationLifetime.cs)_, sets the process exit code, and requests shutdown. It returns without waiting for cleanup or forcing the process to exit. An undisposed context throws if the lifetime service is missing. The host entry point awaits shutdown and disposal.
 * `Initialize()` collects all application [initializers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) through `ResolveAll<IApplicationInitializer>()` and then executes them one by one.
 
-Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Services/ApplicationContext.cs#L132-L140) (excerpt).
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
@@ -149,7 +149,7 @@ public void Exit(int exitCode)
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Services/ApplicationContext.cs#L153-L174) (excerpt).
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
@@ -190,7 +190,7 @@ Its parsing order is:
 2. If no provider is specified, `ResolveAll<IMessageQueueProvider>()` is traversed to find the first provider containing the queue name.
 3. If all providers are not found, the queue instance is finally resolved by service name using `Resolve(text)`.
 
-Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs#L47) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs#L34-L58) (excerpt).
 
 {% code title="MessageQueueConverter.cs" %}
 ```csharp
@@ -230,7 +230,7 @@ public static IMessageQueue Resolve(IServiceProvider services, string text)
 
 For example, [`ExpressionEvaluatorBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs) represents the expression evaluator name with `Name`, and `IMatchable` supports ignoring case matching. The caller only needs to pass in the name to find the target evaluator among multiple `IExpressionEvaluator` implementations.
 
-Source: [framework/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs#L71) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs#L58-L59) (excerpt).
 
 {% code title="ExpressionEvaluatorBase.cs" %}
 ```csharp
@@ -243,7 +243,7 @@ The actual call to match by name and get the queue is shown in the MessageQueueC
 
 [`TextRegular`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs) treats the matching parameters as text to be verified. In other words, `Find<ITextRegular>(text)` does not find regular rules by name, but finds rules that can match the text in a set of text rule services.
 
-Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L108) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L95-L95) (excerpt).
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -253,7 +253,7 @@ bool Services.IMatchable.Match(object parameter) => parameter != null && this.Ma
 
 Message queue providers are also typical scenarios. [`MessageQueueFactoryBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs) matches the queue factory by name, and `Find<IMessageQueueProvider>(provider)` is called when `MessageQueueConverter` parses `queue@provider`.
 
-Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs#L48) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs#L35-L37) (excerpt).
 
 {% code title="MessageQueueFactoryBase.cs" %}
 ```csharp
@@ -275,7 +275,7 @@ For static members and their Service annotations, see the real source code snipp
 
 When `ServiceCollectionExtension` finds this annotation, it registers the value of `Metrics` as a service and tags its type with `gRPC`. The [initializer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) in [`GrpcInitializer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs) can then read all service types under that tag without knowing each diagnostic or application gRPC service in advance.
 
-Source: [framework/Zongsoft.Web/grpc/src/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/grpc/GrpcInitializer.cs#L57-L68) (excerpt from earlier revision 590979a3).
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -302,7 +302,7 @@ The applicable scenario of this example is clear: the plugin or module is respon
 
 The framework TaggedServiceTest provides real instance parsing testing. ITaggedContractA, ITaggedContractB, TaggedService and ProviderScope are all defined in the same test file; the two contracts should resolve to the same object.
 
-Source: [framework/Zongsoft.Core/test/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Services/TaggedServiceTest.cs#L15) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs#L13-L21) (excerpt).
 
 {% code title="TaggedServiceTest.cs" %}
 ```csharp
@@ -320,7 +320,7 @@ public void Register_SameServiceAndTagAcrossAttributes_MergesAllContracts()
 
 The test scans the test assembly through the following factory and then creates the framework service provider. Registration must be completed before parsing; tags do not rely on the caller to be temporarily attached to the object.
 
-Source: [framework/Zongsoft.Core/test/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Services/TaggedServiceTest.cs#L57) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs#L55-L60) (excerpt).
 
 {% code title="TaggedServiceTest.cs" %}
 ```csharp
@@ -341,7 +341,7 @@ The module service domain is used to solve the problem of "the same contract may
 
 The source of modular services is usually a service type with [`ApplicationModuleAttribute`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationModuleAttribute.cs). When the framework scans the service contract, it will additionally register the packaging service with the module name, so that the module container can obtain the implementation of this module first.
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L31) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L21-L21) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -365,7 +365,7 @@ Constructor injection is still preferred. Property or field injection is mainly 
 | `Provider = "/"` or `Provider = "*"` | Use the application service container directly. |
 | `Provider = "模块名"` | Use the service container of the specified module; fallback to the application service container when it is not found. |
 
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L58) (excerpt; see source for context).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L48-L49) (excerpt).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp

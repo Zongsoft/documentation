@@ -9,7 +9,7 @@ diagnostics logs record what happened, where it happened, and the necessary cont
 
 ## How Does the Business Handler Write Logs?
 
-Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11) (excerpt; see source for context).
+Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25) (excerpt).
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -41,7 +41,7 @@ The log level expresses the severity, the source is used to locate the module, t
 
 ## Real Concurrency Testing with Text Logs
 
-Source: [framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13-L29) (excerpt from earlier revision 590979a3).
 
 {% code title="TextFileLoggerTest.cs" %}
 ```csharp

@@ -22,7 +22,7 @@ icon: shield
 
 ## 计算校验和
 
-来源：[framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L71)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L69-L90)（节选）。
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -55,7 +55,7 @@ public void Compute()
 
 ## 验证数据
 
-来源：[framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L111)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L109-L122)（节选）。
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -82,7 +82,7 @@ public void Verify()
 
 `Checksum.ToString()` 输出 `Name:Hex` 格式，`Parse` 可以还原该格式。
 
-来源：[framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L95)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L93-L106)（节选）。
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -108,4 +108,4 @@ public void Parse()
 ## 相关资源
 
 * [Checksum.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Checksum.cs)
-* [ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs)
+* [ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/ChecksumTest.cs)

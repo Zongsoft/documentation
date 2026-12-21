@@ -39,7 +39,7 @@ Discussions 没有直接调用 Reflector；它通过映射与配置间接使用�
 
 `Reflector` 是最常用的入口。它既可以接收已经解析好的 System.Reflection.MemberInfo，也可以直接按成员名称查找对象的公开字段或属性。
 
-来源：[framework/Zongsoft.Core/test/Reflection/ReflectorTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Reflection/ReflectorTest.cs#L14)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Reflection/ReflectorTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Reflection/ReflectorTest.cs#L14-L37)（历史版本 590979a3 节选）。
 
 {% code title="ReflectorTest.cs" %}
 ```csharp
@@ -74,7 +74,7 @@ Assert.Equal("NewStringProperty", (string)Reflector.GetValue(ref target, nameof(
 
 如果调用方已经持有 System.Reflection.FieldInfo、System.Reflection.PropertyInfo 或 System.Reflection.MemberInfo，可以直接使用扩展方法。GetGetter/GetSetter 会复用缓存。下面的测试则显式调用 GenerateGetter/GenerateSetter，以验证动态访问器生成与读写结果；不要在热循环中反复 Generate。
 
-来源：[framework/Zongsoft.Core/test/Reflection/PropertyInfoTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Reflection/PropertyInfoTest.cs#L13)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Reflection/PropertyInfoTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Reflection/PropertyInfoTest.cs#L11-L33)（节选）。
 
 {% code title="PropertyInfoTest.cs" %}
 ```csharp
@@ -132,7 +132,7 @@ ReflectorTest.TestValueType 已在上面的片段中读取 Item 索引器的 0 �
 
 `Zongsoft.Reflection.Expressions` 子命名空间提供成员路径解析和求值能力。表达式会被解析为一条双向节点链，每个节点代表一次成员、方法或索引器访问。
 
-来源：[framework/Zongsoft.Plugins/src/Configuration/OptionParser.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/Configuration/OptionParser.cs#L40)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Plugins/src/Configuration/OptionParser.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Plugins/src/Configuration/OptionParser.cs#L27-L45)（节选）。
 
 {% code title="OptionParser.cs" %}
 ```csharp

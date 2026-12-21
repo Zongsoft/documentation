@@ -1,0 +1,12 @@
+[
+	{ "zh": "工作器", "en": "worker", "api": "IWorker" },
+	{ "zh": "工作台", "en": "workbench", "api": "IWorkbench" },
+	{ "zh": "应用上下文", "en": "application context", "api": "IApplicationContext" },
+	{ "zh": "初始化器", "en": "initializer", "api": "IApplicationInitializer" },
+	{ "zh": "插件树", "en": "plugin tree", "api": "PluginTree" },
+	{ "zh": "数据服务", "en": "data service", "api": "IDataService" },
+	{ "zh": "数据访问", "en": "data access", "api": "IDataAccess" },
+	{ "zh": "终端", "en": "terminal", "api": "ITerminal" },
+	{ "zh": "命令执行器", "en": "command executor", "api": "ICommandExecutor" },
+	{ "zh": "计时器", "en": "timer", "api": "Zongsoft.Common.Timer" }
+]

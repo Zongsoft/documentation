@@ -42,7 +42,7 @@ icon: code-branch
 
 Discussions 定义了 ThreadStatus，但主题审核、锁定、置顶等操作主要由独立布尔字段与服务方法表达。当前没有实现 StateDiagramBase 派生类，不能把论坛描述成已经接入这套状态机。
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L103)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L103-L109)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -62,7 +62,7 @@ public bool SetLocked(ulong threadId, bool value)
 
 下面来自框架状态机本身，是实现参考，并非另建的业务范例：
 
-来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L87)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L87-L111)（历史版本 590979a3 节选）。
 
 {% code title="StateMachine.cs" %}
 ```csharp
@@ -98,7 +98,7 @@ Run 取得迁移上下文，把参数合入上下文，查找处理器，再调�
 
 ## 完成阶段与事务
 
-来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L115)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L115-L132)（历史版本 590979a3 节选）。
 
 {% code title="StateMachine.cs" %}
 ```csharp

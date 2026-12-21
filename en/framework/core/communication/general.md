@@ -50,7 +50,7 @@ This design allows different communication forms to share the same lifecycle voc
 
 `ListenerBase<T>` implements the template process from bytes to strongly typed packets: `IPacketizer<T>.Unpack` is called after receiving the byte sequence, and handler is called after the unpacking is successful.
 
-Source: [framework/Zongsoft.Core/src/Communication/ListenerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/ListenerBase.cs#L61) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Communication/ListenerBase.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Communication/ListenerBase.cs#L61-L74) (excerpt from earlier revision 590979a3).
 
 {% code title="ListenerBase.cs" %}
 ```csharp
@@ -73,7 +73,7 @@ protected virtual ValueTask OnReceiveAsync(in ReadOnlySequence<byte> data, Cance
 
 `IPacketizer<T>` is suitable for handling sticky packets, half packets, length headers, compression, encryption and custom binary protocols. Its `Unpack` receives `ref ReadOnlySequence<byte>`, and the implementer can advance the sequence after unpacking a packet, letting the upper layer continue processing subsequent packets in the buffer.
 
-Source: [framework/Zongsoft.Core/src/Communication/IPacketizer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/IPacketizer.cs#L39) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Communication/IPacketizer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Communication/IPacketizer.cs#L39-L51) (excerpt from earlier revision 590979a3).
 
 {% code title="IPacketizer.cs" %}
 ```csharp
@@ -102,7 +102,7 @@ public interface IPacketizer<TPackage>
 * `TcpServerChannelManager<T>` maintains the server channel collection and creates channels when the client connects.
 * `Packetizer` provides two basic unpacking implementations: headless packet and length header packet.
 
-Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Net/samples/server/Program.cs#L18) (excerpt; see source for context).
+Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Net/samples/server/Program.cs#L18-L20) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp

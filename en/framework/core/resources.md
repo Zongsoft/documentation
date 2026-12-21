@@ -9,7 +9,7 @@ Resources provides a unified access portal for assembly resources. A resource ke
 
 ## Resource Organization in Discussions
 
-[Properties/Resources.resx](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Properties/Resources.resx) from Discussions has saved the forum field text, eliminating the need to create a hypothetical UserCategory or security module resource set.
+[Properties/Resources.resx](https://github.com/Zongsoft/discussions/blob/main/src/Properties/Resources.resx) from Discussions has saved the forum field text, eliminating the need to create a hypothetical UserCategory or security module resource set.
 
 | real resource key | Chinese text | Purpose |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Resource set location and resource key lookup are two steps: first find the reso
 
 Discussions does not have a standalone resource reading test, so the framework ResourceTest is used. The Gender here comes from the test project, not Discussions.Models.Gender; both projects have their own resource files.
 
-Source: [framework/Zongsoft.Core/test/Resources/ResourceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Resources/ResourceTest.cs#L14) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Resources/ResourceTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Resources/ResourceTest.cs#L14-L34) (excerpt from earlier revision 590979a3).
 
 {% code title="ResourceTest.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ The test first directly reads Gender.Male / Gender.Female, and then obtains the 
 
 ## True Fallback Rules for Locators
 
-Source: [framework/Zongsoft.Core/src/Resources/ResourceLocator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Resources/ResourceLocator.cs#L44) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Resources/ResourceLocator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Resources/ResourceLocator.cs#L31-L49) (excerpt).
 
 {% code title="ResourceLocator.cs" %}
 ```csharp
@@ -101,7 +101,7 @@ The default locator first handles the case where there is no resource set and on
 
 ## How Does a Component Select a Candidate Key?
 
-Source: [framework/Zongsoft.Core/src/Collections/CategoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryBase.cs#L130) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Collections/CategoryBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Collections/CategoryBase.cs#L117-L127) (excerpt).
 
 {% code title="CategoryBase.cs" %}
 ```csharp

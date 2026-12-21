@@ -10,7 +10,7 @@ Discussions adds a forum identity after basic authentication. The user ID establ
 
 ## Mount Identity Extensions Through Plugins
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L41) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L41-L43) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -19,7 +19,7 @@ Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.D
 </extension>
 ```
 {% endcode %}
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L46) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L46-L48) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -33,7 +33,7 @@ The challenger reads or creates the forum user profile and adds an identity for 
 
 ## Turn a User Profile into Claims
 
-Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L126) (excerpt; see source for context).
+Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L116-L132) (excerpt).
 
 {% code title="UserChallenger.cs" %}
 ```csharp
@@ -61,7 +61,7 @@ SiteId, Gender, Avatar, Grade and statistics are all derived from the user profi
 
 ## Current Forum Identity
 
-Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L110) (excerpt; see source for context).
+Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L100-L100) (excerpt).
 
 {% code title="UserIdentity.cs" %}
 ```csharp

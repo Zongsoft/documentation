@@ -9,7 +9,7 @@ icon: chart-line
 
 ## 创建模块计量器
 
-来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Meter.cs#L61)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Meter.cs#L48-L57)（节选）。
 
 {% code title="Module.Meter.cs" %}
 ```csharp
@@ -30,7 +30,7 @@ internal Diagnostor()
 
 ## 定义认证仪表
 
-来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Meter.cs#L74)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Meter.cs#L61-L72)（节选）。
 
 {% code title="Module.Meter.cs" %}
 ```csharp
@@ -53,7 +53,7 @@ Authenticated 与 Authenticating 是两个 Counter，用于不同阶段。仪表
 
 ## 在真实事件中记录测量值
 
-来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L114)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L102-L109)（节选）。
 
 {% code title="Module.Events.cs" %}
 ```csharp

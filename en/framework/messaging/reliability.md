@@ -38,7 +38,7 @@ The preparation sequence is as follows:
 3. Configure a data connection with **exactly the same name** as the broker. The daemon plugin creates a broker named `QueueServer`.
 4. Determine the stable storage identity before the process starts and inject the selected storage factory into the Broker.
 
-Source: [framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/main/messaging/.storages/test/options/SQLite.option#L3) (excerpt; see source for context).
+Source: [framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/.storages/test/options/SQLite.option#L3-L10) (excerpt).
 
 {% code title="SQLite.option" %}
 ```xml

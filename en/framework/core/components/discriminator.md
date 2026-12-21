@@ -19,7 +19,7 @@ It is suitable for solving the assembly problem of "allowing multiple sub-object
 
 `PrivilegeCategory` contains both subcategory collections and permission collections. After it implements `IDiscriminator`, it can return which collection it should be appended to based on the input content.
 
-Source: [framework/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs#L128) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs#L115-L134) (excerpt).
 
 {% code title="PrivilegeCategory.cs" %}
 ```csharp

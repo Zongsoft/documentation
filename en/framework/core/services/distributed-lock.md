@@ -41,7 +41,7 @@ These states are not a real-time, strongly consistent lookup of server-side owne
 
 The Redis slave example competes for the same lock in a loop, selects normal lease or automatic renewal according to configuration, and combines command cancellation with the total timeout. Here is the original snippet of the loop acquiring the lock and waiting for entry:
 
-Source: [framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L24) (excerpt; see source for context).
+Source: [framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L25-L28) (excerpt).
 
 {% code title="RunCommand.cs" %}
 ```csharp
@@ -56,7 +56,7 @@ settings, redis and linked are established by the same OnExecuteAsync method. Th
 
 If you are not ready to wait, you should check whether the handle you just obtained is IsLocked, and then decide whether to start working. Redis' current acquisition failure will return an unheld handle; just checking that it is not empty is not enough to prove that the lock has been grabbed. The framework tests clearly verify this difference:
 
-Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L38) (excerpt; see source for context).
+Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L38-L44) (excerpt).
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -76,7 +76,7 @@ The snippet comes from SuccessfulAcquisitions_ReturnStrictlyIncreasingFencingTok
 
 Redis does not automatically renew by default. When enabled, RenewalInterval must be greater than zero and less than Expiry; a null or zero value indicates off, and negative values are rejected. Actual test demonstrates renewal with 300ms lease, 75ms interval:
 
-Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L109) (excerpt; see source for context).
+Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L109-L113) (excerpt).
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -124,7 +124,7 @@ The example WriteFenceAsync demonstrates token comparison using a read followed 
 
 The plugin registers a named lock manager provider through RedisServiceProvider. The real caller is WeChat CredentialManager, which parses the provider from the application service and obtains the service according to the cache configuration name:
 
-Source: [framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/main/externals/wechat/src/CredentialManager.cs#L76) (excerpt; see source for context).
+Source: [framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/wechat/src/CredentialManager.cs#L76-L80) (excerpt from earlier revision 590979a3).
 
 {% code title="CredentialManager.cs" %}
 ```csharp

@@ -8,7 +8,7 @@ icon: shuffle
 
 Randomizer provides random bytes, integers and strings. Discussions uses a random string as part of the file name to avoid sharing the same file name when new content has not yet obtained a database number.
 
-Source: [src/Services/PostService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/PostService.cs#L222) (excerpt; see source for context).
+Source: [src/Services/PostService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/PostService.cs#L136-L139) (excerpt).
 
 {% code title="PostService.cs" %}
 ```csharp
@@ -31,6 +31,6 @@ PostId provides business clues, and the random suffix reduces the chance of path
 | GenerateSecret | key style string |
 | GenerateString | Ordinary random string, can be limited to numbers |
 
-This business does not directly use GenerateSecret as a credential, so the file naming method cannot be directly promoted as an authentication token scheme. See [RandomizerTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/RandomizerTest.cs) for framework use cases for string length and character range.
+This business does not directly use GenerateSecret as a credential, so the file naming method cannot be directly promoted as an authentication token scheme. See [RandomizerTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/RandomizerTest.cs) for framework use cases for string length and character range.
 
 Related reading: [file system](../io.md), [Write Operations](../../data/writing.md).

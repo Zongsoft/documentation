@@ -39,7 +39,7 @@ icon: server
 
 宿主或插件可以在 Host 构建阶段直接向服务集合添加服务。下面是 framework 中 gRPC 扩展的真实注册器，配置协议服务及反射支持。普通 .NET 服务生命周期仍然按 DI 规则生效，例如单例、作用域和瞬态。
 
-来源：[framework/Zongsoft.Web/grpc/src/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/grpc/GrpcInitializer.cs#L86-L90)（历史版本 590979a3 节选）。
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -68,7 +68,7 @@ public void Register(IServiceCollection services, IConfiguration configuration)
 | 实现 `IServiceRegistration` | 一个程序集需要集中注册多项服务、复杂生命周期或条件注册。 | 框架创建注册器实例，调用 `Register(services, configuration)`；注册器接管该类型的服务注册。 |
 | 标注 `ServiceAttribute` | 类型本身就是服务，适合简单、约定化注册。 | 框架把实现类型注册为单例，并按契约、名称、标签和静态成员规则追加注册。 |
 
-来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L41)（节选；上下文见源文件）。
+来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ForumService.cs#L31-L36)（节选）。
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -87,7 +87,7 @@ public class ForumService : DataServiceBase<Forum>
 
 如果服务对象本来就是静态属性或字段，可以通过 `ServiceAttribute.Members` 暴露成员值。框架会读取指定的公开静态成员，并按成员类型和显式契约注册为单例实例。
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L51)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L38-L42)（节选）。
 
 {% code title="Listener.Metrics.cs" %}
 ```csharp
@@ -133,7 +133,7 @@ Discussions 的插件声明把模块挂到 /Workbench/Modules，再暴露数据�
 * Exit() 或 Exit(exitCode) 取得 Microsoft.Extensions.Hosting.IHostApplicationLifetime，设置进程退出码并请求停止；方法不等待收尾、不强制终止进程。未释放的上下文必须能解析该生命周期服务，缺失时抛出异常。停止和释放由宿主入口等待。
 * `Initialize()` 通过 `ResolveAll<IApplicationInitializer>()` 收集所有应用[初始化器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs)，然后逐个执行。
 
-来源：[framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Services/ApplicationContext.cs#L132-L140)（节选）。
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
@@ -149,7 +149,7 @@ public void Exit(int exitCode)
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Services/ApplicationContext.cs#L153-L174)（节选）。
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
@@ -190,7 +190,7 @@ public virtual bool Initialize()
 2. 如果没有指定提供器，就遍历 `ResolveAll<IMessageQueueProvider>()`，找到第一个包含该队列名的提供器。
 3. 如果所有提供器都找不到，最后才用 `Resolve(text)` 按服务名称解析队列实例。
 
-来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs#L47)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs#L34-L58)（节选）。
 
 {% code title="MessageQueueConverter.cs" %}
 ```csharp
@@ -230,7 +230,7 @@ public static IMessageQueue Resolve(IServiceProvider services, string text)
 
 例如 [`ExpressionEvaluatorBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs) 以 `Name` 表示表达式求值器名称，并用 `IMatchable` 支持忽略大小写匹配。调用方只需要传入名称，就能在多个 `IExpressionEvaluator` 实现中找到目标求值器。
 
-来源：[framework/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs#L71)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs#L58-L59)（节选）。
 
 {% code title="ExpressionEvaluatorBase.cs" %}
 ```csharp
@@ -243,7 +243,7 @@ bool Services.IMatchable<string>.Match(string name) => string.Equals(name, this.
 
 [`TextRegular`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs) 则把匹配参数当作待验证文本。也就是说，`Find<ITextRegular>(text)` 不是按名称找正则，而是在一组文本规则服务中找到能够匹配该文本的规则。
 
-来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L108)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L95-L95)（节选）。
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -253,7 +253,7 @@ bool Services.IMatchable.Match(object parameter) => parameter != null && this.Ma
 
 消息队列提供器也是典型场景。[`MessageQueueFactoryBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs) 通过名称匹配队列工厂，`MessageQueueConverter` 解析 `queue@provider` 时就调用了 `Find<IMessageQueueProvider>(provider)`。
 
-来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs#L48)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs#L35-L37)（节选）。
 
 {% code title="MessageQueueFactoryBase.cs" %}
 ```csharp
@@ -275,7 +275,7 @@ bool IMatchable<string>.Match(string argument) => this.OnMatch(argument);
 
 `ServiceCollectionExtension` 扫描到这个注解时，会把 `Metrics` 成员值注册为服务，并把该服务类型归入 `gRPC` 标签。到了 [`GrpcInitializer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs)，[初始化器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs)不需要知道有哪些诊断或业务 gRPC 服务，只要读取标签下的服务类型即可：
 
-来源：[framework/Zongsoft.Web/grpc/src/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/grpc/GrpcInitializer.cs#L57-L68)（历史版本 590979a3 节选）。
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -302,7 +302,7 @@ public void Initialize(IApplicationBuilder builder)
 
 框架 TaggedServiceTest 提供了真实的实例解析测试。ITaggedContractA、ITaggedContractB、TaggedService 与 ProviderScope 均定义在同一测试文件；两个契约应解析到同一个对象。
 
-来源：[framework/Zongsoft.Core/test/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Services/TaggedServiceTest.cs#L15)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs#L13-L21)（节选）。
 
 {% code title="TaggedServiceTest.cs" %}
 ```csharp
@@ -320,7 +320,7 @@ public void Register_SameServiceAndTagAcrossAttributes_MergesAllContracts()
 
 测试通过下列工厂扫描测试程序集，再创建框架服务提供器。解析前必须完成登记；标签不依靠调用方临时附加到对象上。
 
-来源：[framework/Zongsoft.Core/test/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Services/TaggedServiceTest.cs#L57)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs#L55-L60)（节选）。
 
 {% code title="TaggedServiceTest.cs" %}
 ```csharp
@@ -341,7 +341,7 @@ private static ProviderScope CreateProvider()
 
 模块化服务的来源通常是带 [`ApplicationModuleAttribute`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationModuleAttribute.cs) 的服务类型。框架扫描到服务契约时，会额外登记带模块名的包装服务，使模块容器能优先取到本模块实现。
 
-来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L31)（节选；上下文见源文件）。
+来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L21-L21)（节选）。
 
 {% code title="Module.cs" %}
 ```csharp
@@ -365,7 +365,7 @@ Discussions 在程序集上声明 [ApplicationModule](https://github.com/Zongsof
 | `Provider = "/"` 或 `Provider = "*"` | 直接使用应用服务容器。 |
 | `Provider = "模块名"` | 使用指定模块的服务容器；找不到时回退到应用服务容器。 |
 
-来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L58)（节选；上下文见源文件）。
+来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L48-L49)（节选）。
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp

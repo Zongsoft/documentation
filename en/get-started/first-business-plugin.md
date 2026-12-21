@@ -25,7 +25,7 @@ dotnet build src/api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrame
 
 ## 2. The Module Is the Composition Entry Point
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L31) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L21-L30) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -46,7 +46,7 @@ The assembly declaration places the service into the Discussions module. Module.
 
 ## 3. Services Carry Business Actions
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L41) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ThreadService.cs#L31-L40) (excerpt).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -67,7 +67,7 @@ The data model of ThreadService is Thread, and the query condition model is Thre
 
 ## 4. Connect the Module to the Framework Through Its Manifest
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L20) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L20-L29) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -88,7 +88,7 @@ What is registered here is the existing Module.Current. Accessor.Filters allows 
 
 ## 5. Deliver Assembly and Metadata
 
-Source: [src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.deploy#L1) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Zongsoft.Discussions.deploy#L1-L4) (excerpt from earlier revision 9d61ac85).
 
 {% code title="Zongsoft.Discussions.deploy" %}
 ```ini

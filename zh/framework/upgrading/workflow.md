@@ -17,7 +17,7 @@ icon: stairs
 
 Discussions 没有独立升级客户端配置。下面采用框架升级器随包选项，默认选择 Web 包管理器，并同时声明 File 通道；地址需要按待升级应用实际部署环境调整。
 
-来源：[framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/main/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3)（节选；上下文见源文件）。
+来源：[framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3-L13)（节选）。
 
 {% code title="Zongsoft.Upgrading.Upgrader.option" %}
 ```xml
@@ -47,7 +47,7 @@ Web 模块需要数据引擎、实际数据库驱动、初始化后的升级库�
 
 发现入口的真实控制器方法如下。name 和 edition 来自路由，platform、architecture 及附加参数来自请求；调用时使用实际宿主发布身份，而不是把 Discussions 插件包名当成宿主名：
 
-来源：[framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/main/upgrading/web/Controllers/UpgraderController.cs#L48)（节选；上下文见源文件）。
+来源：[framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/upgrading/web/Controllers/UpgraderController.cs#L48-L64)（历史版本 590979a3 节选）。
 
 {% code title="UpgraderController.cs" %}
 ```csharp

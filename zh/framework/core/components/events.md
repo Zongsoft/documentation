@@ -8,7 +8,7 @@ icon: bolt
 
 模块事件为业务组件提供显式的事件入口。Discussions 的 Module 继承带事件注册表类型参数的 [ApplicationModule](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationModule.cs)，并在插件树中暴露 Events。
 
-来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L56)（节选；上下文见源文件）。
+来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L46-L52)（节选）。
 
 {% code title="Module.cs" %}
 ```csharp
@@ -26,7 +26,7 @@ public sealed class EventRegistry : EventRegistryBase
 
 ## 插件暴露事件入口
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L26)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L26-L27)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml

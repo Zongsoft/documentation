@@ -22,7 +22,7 @@ This page uses an existing test from the framework ChecksumTest; the shared fiel
 
 ## Calculate Checksum
 
-Source: [framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L71) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L69-L90) (excerpt).
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -55,7 +55,7 @@ public void Compute()
 
 ## Validate Data
 
-Source: [framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L111) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L109-L122) (excerpt).
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -82,7 +82,7 @@ Streaming data can use `Verify(Stream)` or `VerifyAsync(Stream)`.
 
 `Checksum.ToString()` outputs `Name:Hex` format, and `Parse` can restore this format.
 
-Source: [framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L95) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L93-L106) (excerpt).
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -108,4 +108,4 @@ public void Parse()
 ## Related Resources
 
 * [Checksum.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Checksum.cs)
-* [ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs)
+* [ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/ChecksumTest.cs)

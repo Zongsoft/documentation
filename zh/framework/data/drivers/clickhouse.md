@@ -29,9 +29,9 @@ nuget:Zongsoft.Data.ClickHouse
 
 ## 可追溯的接入范例
 
-Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
+Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
 
-来源：[framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23-L24)（历史版本 590979a3 节选）。
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -42,7 +42,7 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 
 CONNECTION_STRING 来自测试环境；此处只摘录设置解析与访问器创建，不复制测试服务器地址和凭据。运行测试前检查同目录夹具、映射和初始化条件。下列离线测试说明扩展设置保留在 Properties 中，保留文本不等于底层驱动一定使用这些设置。
 
-来源：[framework/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs#L8)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs#L21-L28)（节选）。
 
 {% code title="ConnectionSettingsPropertiesTest.cs" %}
 ```csharp

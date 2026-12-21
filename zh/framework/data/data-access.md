@@ -10,7 +10,7 @@ IDataAccess 是数据引擎公共契约。Discussions 在模块中取得具名�
 
 ## 从模块取得访问器
 
-来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52)（节选；上下文见源文件）。
+来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L43)（节选）。
 
 {% code title="Module.cs" %}
 ```csharp
@@ -23,7 +23,7 @@ public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IData
 
 ## 在服务内使用访问器
 
-来源：[src/Services/UserService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/UserService.cs#L83)（节选；上下文见源文件）。
+来源：[src/Services/UserService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/UserService.cs#L83-L89)（历史版本 9d61ac85 节选）。
 
 {% code title="UserService.cs" %}
 ```csharp
@@ -43,7 +43,7 @@ UserMessage 保存收件人与已读状态。当前用户编号为默认参数�
 
 Select 通常返回可枚举结果，真正读取可能发生在枚举阶段。SelectAsync 返回异步序列，调用方应传播取消令牌，并按序消费或提前释放。不要把查询方法返回当作数据库读取已经全部完成。
 
-来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L87)（节选；上下文见源文件）。
+来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L77-L81)（节选）。
 
 {% code title="UserChallenger.cs" %}
 ```csharp

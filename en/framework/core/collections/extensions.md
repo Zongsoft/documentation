@@ -23,7 +23,7 @@ Collection extension types provide a set of low-level utility methods for handli
 
 `Enumerable` mainly handles the scenario where "the object may be a value, a synchronous enumeration, or an asynchronous enumeration".
 
-Source: [framework/Zongsoft.Core/test/Collections/EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/EnumerableTest.cs#L241) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs#L239-L255) (excerpt).
 
 {% code title="EnumerableTest.cs" %}
 ```csharp
@@ -67,7 +67,7 @@ When the source sequence implements `IPageable`, the adaptation results of `Asyn
 
 `CollectionUtility` is used in scenarios where the target object type is undefined, but may implement [`ICollection<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1) _[Source](https://source.dot.net/#System.Private.CoreLib/ICollection.cs)_ or the non-generic [`IList`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ilist) _[Source](https://source.dot.net/#System.Private.CoreLib/IList.cs)_.
 
-Source: [framework/Zongsoft.Core/test/Collections/CollectionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CollectionTest.cs#L12) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/CollectionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CollectionTest.cs#L10-L27) (excerpt).
 
 {% code title="CollectionTest.cs" %}
 ```csharp
@@ -98,7 +98,7 @@ It will try to convert the incoming value to the collection element type, and th
 
 `DictionaryUtility` is used in scenarios where the target object type is undefined, but may implement [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) _[Source](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_ or the non-generic [`IDictionary`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.idictionary) _[Source](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_.
 
-Source: [framework/Zongsoft.Core/test/Collections/DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/DictionaryTest.cs#L12) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs#L10-L27) (excerpt).
 
 {% code title="DictionaryTest.cs" %}
 ```csharp
@@ -150,5 +150,5 @@ When a key-value pair needs to be constructed, the key array and value array mus
 * [DictionaryExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/DictionaryExtension.cs)
 * [HashSetExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/HashSetExtension.cs)
 * [ListUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/ListUtility.cs)
-* [EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/EnumerableTest.cs)
-* [DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/DictionaryTest.cs)
+* [EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs)
+* [DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs)

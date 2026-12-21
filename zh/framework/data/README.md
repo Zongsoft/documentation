@@ -111,7 +111,7 @@ icon: database
 
 ## 典型调用
 
-来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52)（节选；上下文见源文件）。
+来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42)（节选）。
 
 {% code title="Module.cs" %}
 ```csharp

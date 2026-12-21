@@ -9,7 +9,7 @@ Superviser manages monitored objects, searches and cancels monitoring by pressin
 
 ## The Meaning of Registration and Keys
 
-Source: [framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L17) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L15-L23) (excerpt).
 
 {% code title="SuperviserTest.cs" %}
 ```csharp
@@ -29,7 +29,7 @@ The test class holds Superviser<string>, MySupervisable is the monitored object 
 
 ## Cancel Monitoring and Object Notification
 
-Source: [framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L43) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L41-L60) (excerpt).
 
 {% code title="SuperviserTest.cs" %}
 ```csharp

@@ -42,4 +42,4 @@ nuget:Zongsoft.Security.Captcha
 
 验证码用于防滥用，不证明用户身份。需要提供适合无法完成图片挑战用户的替代流程，也不要把答案或令牌写入日志。
 
-实现依据：[AuthencodeCaptcha](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/captcha/AuthencodeCaptcha.cs)、[验证码控制器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/api/Controllers/CaptchaController.cs)。
+实现依据：[AuthencodeCaptcha](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Security/captcha/AuthencodeCaptcha.cs)、[验证码控制器](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Security/api/Controllers/CaptchaController.cs)。

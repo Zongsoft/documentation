@@ -24,7 +24,7 @@ nuget:Zongsoft.Messaging.RabbitMQ
 ```
 {% endcode %}
 
-来源：[framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/rabbit/samples/Program.cs#L17)（节选；上下文见源文件）。
+来源：[framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/rabbit/samples/Program.cs#L17-L18)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ Discussions 当前没有接入此队列的业务流程，因此采用该项目�
 
 ## 示例中的订阅入口
 
-来源：[framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/rabbit/samples/Program.cs#L38)（节选；上下文见源文件）。
+来源：[framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/rabbit/samples/Program.cs#L38-L52)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp

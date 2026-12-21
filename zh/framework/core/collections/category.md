@@ -20,7 +20,7 @@ icon: list-tree
 
 ## 创建分类树
 
-来源：[framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L119)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L117-L135)（节选）。
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -52,7 +52,7 @@ private static Category Initialize()
 
 `Category` 支持按层级路径查找节点。路径可以包含空白、相对路径、根路径和父级跳转。
 
-来源：[framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L36)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L34-L92)（节选）。
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -124,7 +124,7 @@ public void TestFind()
 
 `CategoryBase<TSelf>.Ordinal` 表示分类的排列顺序。向 `CategoryCollectionBase<TCategory>` 添加节点时，集合会按 `Ordinal` 插入到合适位置。
 
-来源：[framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L97)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L95-L113)（节选）。
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -182,4 +182,4 @@ public void TestOrdinal()
 * [CategoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryBase.cs)
 * [CategoryCollection.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryCollection.cs)
 * [CategoryCollectionBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryCollectionBase.cs)
-* [CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs)
+* [CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/CategoryTest.cs)

@@ -39,7 +39,7 @@ Discussions does not call Reflector directly; it uses these mechanisms indirectl
 
 `Reflector` is the most commonly used entry. It can either receive the already parsed System.Reflection.MemberInfo, or it can directly find the public fields or properties of the object by member name.
 
-Source: [framework/Zongsoft.Core/test/Reflection/ReflectorTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Reflection/ReflectorTest.cs#L14) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Reflection/ReflectorTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Reflection/ReflectorTest.cs#L14-L37) (excerpt from earlier revision 590979a3).
 
 {% code title="ReflectorTest.cs" %}
 ```csharp
@@ -74,7 +74,7 @@ Assert.Equal("NewStringProperty", (string)Reflector.GetValue(ref target, nameof(
 
 If the caller already holds System.Reflection.FieldInfo, System.Reflection.PropertyInfo, or System.Reflection.MemberInfo, the extension method can be used directly. GetGetter/GetSetter will reuse the cache. The following test explicitly calls GenerateGetter/GenerateSetter to verify the dynamic accessor generation and read and write results; do not generate repeatedly in a hot loop.
 
-Source: [framework/Zongsoft.Core/test/Reflection/PropertyInfoTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Reflection/PropertyInfoTest.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Reflection/PropertyInfoTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Reflection/PropertyInfoTest.cs#L11-L33) (excerpt).
 
 {% code title="PropertyInfoTest.cs" %}
 ```csharp
@@ -132,7 +132,7 @@ This type of writing is suitable for dealing with collections, dictionaries, dyn
 
 The `Zongsoft.Reflection.Expressions` subnamespace provides member path resolution and evaluation capabilities. The expression is parsed as a bidirectional chain of nodes, each node representing a member, method, or indexer access.
 
-Source: [framework/Zongsoft.Plugins/src/Configuration/OptionParser.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/Configuration/OptionParser.cs#L40) (excerpt; see source for context).
+Source: [framework/Zongsoft.Plugins/src/Configuration/OptionParser.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Plugins/src/Configuration/OptionParser.cs#L27-L45) (excerpt).
 
 {% code title="OptionParser.cs" %}
 ```csharp

@@ -59,7 +59,7 @@ icon: scale-balanced
 * 同一个功能有多个处理器时，按优先级或权重选择执行者。
 * 在本地进程内做轻量负载均衡，不需要引入外部负载均衡器。
 
-来源：[framework/Zongsoft.Core/test/Components/WeighterTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/WeighterTest.cs#L13)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Components/WeighterTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Components/WeighterTest.cs#L13-L26)（历史版本 590979a3 节选）。
 
 {% code title="WeighterTest.cs" %}
 ```csharp

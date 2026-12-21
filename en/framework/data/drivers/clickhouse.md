@@ -29,9 +29,9 @@ nuget:Zongsoft.Data.ClickHouse
 
 ## Traceable Integration Example
 
-Discussions provides the corresponding [database script](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql). Follow the real Feedback, Forum, Thread, Post and other models and [Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping). For query and writing, see [Data Services](../services.md). The existence of the script does not mean that end-to-end verification has been completed for all tables and all driver combinations; in particular, model members, column lengths, default values, relationships, and tables used by the current business must be checked.
+Discussions provides the corresponding [database script](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql). Follow the real Feedback, Forum, Thread, Post and other models and [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping). For query and writing, see [Data Services](../services.md). The existence of the script does not mean that end-to-end verification has been completed for all tables and all driver combinations; in particular, model members, column lengths, default values, relationships, and tables used by the current business must be checked.
 
-Source: [framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23-L24) (excerpt from earlier revision 590979a3).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -42,7 +42,7 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 
 CONNECTION_STRING comes from the test environment; only settings parsing and accessor creation are excerpted here, and the test server address and credentials are not copied. Check the same directory fixtures, mappings and initialization conditions before running the test. The following offline test shows that extended settings are retained in Properties. Retaining text does not mean that the underlying driver must use these settings.
 
-Source: [framework/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs#L8) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs#L21-L28) (excerpt).
 
 {% code title="ConnectionSettingsPropertiesTest.cs" %}
 ```csharp

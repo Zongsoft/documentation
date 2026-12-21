@@ -9,7 +9,7 @@ Zongsoft.Diagnostics connects [Core](https://github.com/Zongsoft/framework/tree/
 
 ## Indicator Export Configuration
 
-Source: [framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6-L16) (excerpt from earlier revision 590979a3).
 
 {% code title="Zongsoft.Diagnostics.option" %}
 ```xml

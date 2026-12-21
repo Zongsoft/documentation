@@ -10,7 +10,7 @@ icon: book-open
 
 ## 条件组合：只有版主能审核
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L70)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L70-L85)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ public bool Approve(ulong threadId)
 
 ## 存在性条件：论坛中的版主记录
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L239)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L239-L244)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -54,7 +54,7 @@ Exists 以 Forum.Users 关系为范围，内部同时匹配用户编号和版主
 
 ## 操作元：浏览次数在数据库端递增
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L183)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L183-L188)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ Operand.Field 表示数据库当前字段值。加一运算属于写入表达式
 
 ## 租户条件不能由调用方替换
 
-来源：[src/Data/DataValidator.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/DataValidator.cs#L81)（节选；上下文见源文件）。
+来源：[src/Data/DataValidator.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Data/DataValidator.cs#L81-L91)（历史版本 9d61ac85 节选）。
 
 {% code title="DataValidator.cs" %}
 ```csharp

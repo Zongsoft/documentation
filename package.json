@@ -1,0 +1,12 @@
+{
+  "name": "zongsoft-documentation",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/verify-translations.mjs && node scripts/verify-examples.mjs",
+    "validate": "node scripts/verify-translations.mjs",
+    "examples": "node scripts/verify-examples.mjs"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}

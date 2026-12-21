@@ -9,7 +9,7 @@ Predication 将“条件是否成立”表达为可同步或异步执行的对�
 
 ## 将委托用于事件描述
 
-来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L63)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L50-L51)（节选）。
 
 {% code title="Module.Events.cs" %}
 ```csharp
@@ -20,7 +20,7 @@ public static readonly EventDescriptor<Privileges.AuthenticatingEventArgs> Authe
 
 安全模块用 Predication.Predicate 将方法包装成对应参数类型的断言。事件描述器和绑定逻辑仍由模块负责，断言工厂不自动完成事件注册。
 
-来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L114)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L102-L109)（节选）。
 
 {% code title="Module.Events.cs" %}
 ```csharp

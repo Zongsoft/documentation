@@ -8,7 +8,7 @@ icon: fingerprint
 
 Identifier puts the identification class together with the identification value, so that the general security component does not have to rely on a specific forum user class. Discussions' UserIdentity implements the user contract, converting a UserId into a universal identity.
 
-Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L102) (excerpt; see source for context).
+Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Security/UserIdentity.cs#L102-L107) (excerpt from earlier revision 9d61ac85).
 
 {% code title="UserIdentity.cs" %}
 ```csharp

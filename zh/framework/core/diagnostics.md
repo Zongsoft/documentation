@@ -9,7 +9,7 @@ icon: stethoscope
 
 ## 业务处理器怎样写日志
 
-来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11)（节选；上下文见源文件）。
+来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25)（节选）。
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -41,7 +41,7 @@ Logging.GetLogging(this) 根据当前对象取得日志入口，异步记录消�
 
 ## 文本日志的真实并发测试
 
-来源：[framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13-L29)（历史版本 590979a3 节选）。
 
 {% code title="TextFileLoggerTest.cs" %}
 ```csharp

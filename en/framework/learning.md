@@ -28,7 +28,7 @@ Capabilities such as text file loading, column merging, one-hot encoding and has
 
 Discussions does not have machine learning use cases, and Learning does not have independent complete training examples. You can first understand the directory registration by referring to the existing plugin list of the framework: Next, mount the LightGbmRegressionTrainer as the LightGbm trainer in the Regression category.
 
-Source: [framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46) (excerpt; see source for context).
+Source: [framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46-L48) (excerpt from earlier revision 590979a3).
 
 {% code title="Zongsoft.Learning.plugin" %}
 ```xml
@@ -59,4 +59,4 @@ The controller skeleton in the web project also does not constitute a complete t
 
 When you need a directly runnable ML .NET training path, you should also refer to the official examples of the ML .NET version used, and verify the model results in the application. The metadata declaration of this module cannot be regarded as evidence of successful training.
 
-Source references: [Machine learning module](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Learning), [Pipeline construction](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Pipeline.cs).
+Source references: [Machine learning module](https://github.com/Zongsoft/framework/tree/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning), [Pipeline construction](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Pipeline.cs).

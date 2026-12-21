@@ -10,7 +10,7 @@ Before resolving a service, establish which container provides it, which contrac
 
 ## Resolve Related Business Services
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L54) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ThreadService.cs#L44-L54) (excerpt).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -32,7 +32,7 @@ ThreadService caches the PostService reference returned by the container. It nei
 
 ## Template Providers Use the Same Business Services
 
-Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L61) (excerpt; see source for context).
+Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L61-L66) (excerpt from earlier revision 9d61ac85).
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp

@@ -37,7 +37,7 @@ This model is suitable for scenarios where cross-cutting strategies need to be p
 
 `Executor.Build(...)` can wrap delegate, handler or context processing logic into `IExecutor`. If Feature is specified, the feature pipeline will be built through `Executor.Pipelines`, and the original execution logic will be wrapped in the pipeline for execution.
 
-Source: [framework/externals/polly/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/polly/samples/Program.cs#L207) (excerpt; see source for context).
+Source: [framework/externals/polly/samples/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/polly/samples/Program.cs#L207-L207) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp

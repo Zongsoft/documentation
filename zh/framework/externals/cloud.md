@@ -25,7 +25,7 @@ Amazon 插件注册 `zfs.s3`，Discussions.option 的 basePath 为 zfs.s3:/zongs
 
 Discussions 的长正文按 ContentType 保存为外部文件，Utility.WriteTextFile 通过统一文件系统写入。path 由模块路径规则生成，不是任意外部输入；该方法会创建或覆盖目标，运行前必须准备应用自己的测试 Bucket 和凭据。
 
-来源：[src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L241)（节选；上下文见源文件）。
+来源：[src/Utility.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Utility.cs#L241-L258)（历史版本 9d61ac85 节选）。
 
 {% code title="Utility.cs" %}
 ```csharp

@@ -55,7 +55,7 @@ The more mutable objects an extension point exposes, the more easily external pl
 
 ## Review Plugin Dependencies and Project References Together
 
-The forum's [Web manifest](https://github.com/Zongsoft/discussions/blob/main/src/api/Zongsoft.Discussions.Web.plugin) depends on the domain plugin. Assembly references make types compilable, manifest dependencies describe runtime composition order, and deployment carries the files to the target environment. All three should match the actual call relationships; declaring a name in a manifest does not download a NuGet package.
+The forum's [Web manifest](https://github.com/Zongsoft/discussions/blob/main/api/Zongsoft.Discussions.Web.plugin) depends on the domain plugin. Assembly references make types compilable, manifest dependencies describe runtime composition order, and deployment carries the files to the target environment. All three should match the actual call relationships; declaring a name in a manifest does not download a NuGet package.
 
 If two business plugins must reference each other's internal services and wait for each other's objects at startup, first ask whether the collaboration responsibility can be reassigned: extract a stable public contract, or let one higher-level component own the complete flow. Dependencies that need an immediate result should stay explicit; replacing them with string service names does not make the dependency disappear. For module service fallback, see the [Plugin Application Model](../../framework/plugins/application-model.md).
 

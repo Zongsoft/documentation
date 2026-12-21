@@ -19,7 +19,7 @@ Discussions 没有直接操作此版本类型；下面采用 [核心类库](http
 
 `Version` 是引用类型，构造时必须提供非负的 `Major`、`Minor` 和 `Patch`。`Label` 和 `Extra` 会去掉首尾空白；空白值会视为没有标签或额外信息。
 
-来源：[framework/Zongsoft.Core/test/Versioning/VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionTest.cs#L94)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Versioning/VersionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Versioning/VersionTest.cs#L92-L103)（节选）。
 
 {% code title="VersionTest.cs" %}
 ```csharp
@@ -74,7 +74,7 @@ public void TestFormat()
 
 `Version.Number` 是值类型，保留旧四段式版本值的使用场景。它可以从 `1.2`、`1.2.3`、`1.2.3.4` 解析；缺失的 `Patch` 或 `Revision` 会补为 `0`，但不支持单段版本和超过 `ushort` 范围的版本段。
 
-来源：[framework/Zongsoft.Core/test/Versioning/VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionNumberTest.cs#L172)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Versioning/VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Versioning/VersionNumberTest.cs#L172-L186)（历史版本 590979a3 节选）。
 
 {% code title="VersionNumberTest.cs" %}
 ```csharp
@@ -123,5 +123,5 @@ public void TestNumericConversion()
 
 * [Version.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Versioning/Version.cs)
 * [Version.Number.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Versioning/Version.Number.cs)
-* [VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionTest.cs)
-* [VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionNumberTest.cs)
+* [VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Versioning/VersionTest.cs)
+* [VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Versioning/VersionNumberTest.cs)

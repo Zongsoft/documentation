@@ -18,7 +18,7 @@ icon: code
 
 位向量可以把多个布尔状态压缩到一个整数中。索引器中的 `bit` 参数表示位掩码，不是从零开始的序号。
 
-来源：[framework/Zongsoft.Core/test/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ConvertTest.cs#L94)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ConvertTest.cs#L92-L110)（节选）。
 
 {% code title="ConvertTest.cs" %}
 ```csharp

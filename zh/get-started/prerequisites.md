@@ -51,7 +51,9 @@ Zongsoft/
 	discussions/
 	hosting/
 	tools/
-	documentation.zh/
+	documentation/
+		zh/
+		en/
 ```
 {% endcode %}
 

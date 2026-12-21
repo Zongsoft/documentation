@@ -19,7 +19,7 @@ Discussions does not directly operate this version type; the following uses [Cor
 
 `Version` is a reference type and must be constructed with the nonnegative `Major`, `Minor`, and `Patch`. `Label` and `Extra` will remove leading and trailing blanks; blank values will be treated as having no labels or additional information.
 
-Source: [framework/Zongsoft.Core/test/Versioning/VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionTest.cs#L94) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Versioning/VersionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Versioning/VersionTest.cs#L92-L103) (excerpt).
 
 {% code title="VersionTest.cs" %}
 ```csharp
@@ -74,7 +74,7 @@ The JSON converter for `Version` will write out `ToString("F")`, so `Extra` will
 
 `Version.Number` is a value type, retaining the usage scenarios of the old four-segment version value. It can be parsed from `1.2`, `1.2.3`, `1.2.3.4`; the missing `Patch` or `Revision` will be replaced by `0`, but single-segment versions and version segments exceeding the `ushort` range are not supported.
 
-Source: [framework/Zongsoft.Core/test/Versioning/VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionNumberTest.cs#L172) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Versioning/VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Versioning/VersionNumberTest.cs#L172-L186) (excerpt from earlier revision 590979a3).
 
 {% code title="VersionNumberTest.cs" %}
 ```csharp
@@ -123,5 +123,5 @@ If the old field originally saved a user-oriented release version and needs to e
 
 * [Version.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Versioning/Version.cs)
 * [Version.Number.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Versioning/Version.Number.cs)
-* [VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionTest.cs)
-* [VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionNumberTest.cs)
+* [VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Versioning/VersionTest.cs)
+* [VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Versioning/VersionNumberTest.cs)

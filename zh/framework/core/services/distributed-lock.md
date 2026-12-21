@@ -41,7 +41,7 @@ Zongsoft.Services.Distributing 用来协调多个进程对同一资源的短时�
 
 Redis 的 slaver 范例循环竞争同一锁，按配置选择普通租约或自动续期，并把命令取消与总超时合并。下面是循环内取得锁和等待进入的原始片段：
 
-来源：[framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L24)（节选；上下文见源文件）。
+来源：[framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L25-L28)（节选）。
 
 {% code title="RunCommand.cs" %}
 ```csharp
@@ -56,7 +56,7 @@ settings、redis 和 linked 由同一 OnExecuteAsync 方法建立。await using 
 
 如果不准备等待，应检查刚取得的句柄是否 IsLocked，再决定是否开始工作。Redis 当前获取失败会返回未持有句柄；只检查非空不足以证明抢到锁。框架测试明确验证了这个区别：
 
-来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L38)（节选；上下文见源文件）。
+来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L38-L44)（节选）。
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -76,7 +76,7 @@ settings、redis 和 linked 由同一 OnExecuteAsync 方法建立。await using 
 
 Redis 默认不自动续期。启用时，RenewalInterval 必须大于零且小于 Expiry；空值或零表示关闭，负值会被拒绝。实际测试以 300 毫秒租约、75 毫秒间隔演示续期：
 
-来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L109)（节选；上下文见源文件）。
+来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L109-L113)（节选）。
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -124,7 +124,7 @@ Redis 默认不自动续期。启用时，RenewalInterval 必须大于零且小�
 
 插件通过 RedisServiceProvider 注册具名的锁管理器提供器。真实调用方是微信 CredentialManager，它从应用服务中解析提供器，再按缓存配置名取得服务：
 
-来源：[framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/main/externals/wechat/src/CredentialManager.cs#L76)（节选；上下文见源文件）。
+来源：[framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/wechat/src/CredentialManager.cs#L76-L80)（历史版本 590979a3 节选）。
 
 {% code title="CredentialManager.cs" %}
 ```csharp

@@ -51,7 +51,7 @@ icon: code
 | 5 | `IdentifierTokenizer` | 以字母或 `_` 开头，后续为字母、数字或 `_` 的标识符。 |
 | 6 | `SymbolTokenizer` | 内置符号 token。 |
 
-来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L15)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L15-L34)（历史版本 590979a3 节选）。
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -113,7 +113,7 @@ Discussions 没有自行构造词法器；上面的 [核心类库](https://githu
 
 默认词法器没有启用业务关键字，因此 `in`、`between` 这类文本会先被识别为标识符。需要领域关键字时，可以创建新的 `Lexer` 实例，并把 `KeywordTokenizer` 放在 `IdentifierTokenizer` 之前。
 
-来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L139)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L139-L150)（历史版本 590979a3 节选）。
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -146,7 +146,7 @@ Assert.Equal("Field1", token.Value);
 
 `IExpressionEvaluator` 定义了表达式求值的公共形状。调用方传入表达式文本、可选变量集合和可选运行选项，求值器返回一个对象结果。
 
-来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L14)（节选；上下文见源文件）。
+来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L12-L30)（节选）。
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -182,7 +182,7 @@ public void TestEvaluate1()
 
 `ExpressionEvaluatorOptions` 默认使用 `Console.In`、`Console.Out` 和 `Console.Error`，也可以通过静态方法或扩展方法替换输入输出。
 
-来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L98)（节选；上下文见源文件）。
+来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L96-L114)（节选）。
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -236,6 +236,6 @@ public void TestEvaluateOutputDoesNotLeakAcrossCallsOrEvaluators()
 
 * [Expressions 源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions)
 * [Tokenization 源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions/Tokenization)
-* [Lexer 测试](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs)
+* [Lexer 测试](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Expressions/LexerTest.cs)
 * [服务发现](services.md#根据参数查找)
 * [数据引擎条件与操作元](../data/conditions-and-operands.md)

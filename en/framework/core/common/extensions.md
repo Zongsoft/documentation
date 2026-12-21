@@ -20,7 +20,7 @@ icon: wrench
 
 ## String Expansion
 
-Source: [framework/Zongsoft.Core/test/Common/StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/StringExtensionTest.cs#L44) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/StringExtensionTest.cs#L42-L60) (excerpt).
 
 {% code title="StringExtensionTest.cs" %}
 ```csharp
@@ -52,7 +52,7 @@ The above directly quotes [Core](https://github.com/Zongsoft/framework/tree/main
 
 `TimeSpanUtility` supports `ms`, `s`, `m`, `h`, `d` and other abbreviated formats, and also supports standard time formats.
 
-Source: [framework/Zongsoft.Core/test/Common/TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TimeSpanTest.cs#L10) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TimeSpanTest.cs#L8-L27) (excerpt).
 
 {% code title="TimeSpanTest.cs" %}
 ```csharp
@@ -81,7 +81,7 @@ public void Clamp()
 
 `DateTimeExtension.GetElapsed` can calculate the elapsed time from a certain point in time to the present. Discussions' file upload controller generates a file name based on the number of days since the millennium era plus a random string; the following is a snippet of the UploadAsync callback parameter, and the complete method can be found in the source code link. Use a wall clock for this date difference, and a specialized timing tool should be used to measure code execution time.
 
-Source: [src/api/Controllers/FileController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/FileController.cs#L81) (excerpt; see source for context).
+Source: [api/Controllers/FileController.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Controllers/FileController.cs#L74-L74) (excerpt).
 
 {% code title="FileController.cs" %}
 ```csharp
@@ -93,7 +93,7 @@ Source: [src/api/Controllers/FileController.cs](https://github.com/Zongsoft/Zong
 
 `TypeExtension` provides more flexible generic judgment capabilities than `Type.IsAssignableFrom`.
 
-Source: [framework/Zongsoft.Core/test/Common/TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeExtensionTest.cs#L14) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeExtensionTest.cs#L12-L37) (excerpt).
 
 {% code title="TypeExtensionTest.cs" %}
 ```csharp
@@ -140,6 +140,6 @@ No call case for this extension has been found in Discussions and the framework 
 * [TimeSpanUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TimeSpanUtility.cs)
 * [TypeExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeExtension.cs)
 * [UriExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/UriExtension.cs)
-* [StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/StringExtensionTest.cs)
-* [TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TimeSpanTest.cs)
-* [TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeExtensionTest.cs)
+* [StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/StringExtensionTest.cs)
+* [TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TimeSpanTest.cs)
+* [TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TypeExtensionTest.cs)

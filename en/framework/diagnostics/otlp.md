@@ -35,7 +35,7 @@ Listener's Logs, Metrics, and Traces services are mapped through the `gRPC` labe
 
 The receiving service converts the protocol message into a skeleton model and dispatches it to the handler collection. The following is the actual plugin registration used in the framework samples:
 
-Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19-L21) (excerpt).
 
 {% code title="Zongsoft.Diagnostics.Protocols.Server.Samples.plugin" %}
 ```xml
@@ -45,7 +45,7 @@ Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagno
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L14) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L14-L20) (excerpt).
 
 {% code title="MetricHandler.cs" %}
 ```csharp

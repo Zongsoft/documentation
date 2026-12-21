@@ -27,7 +27,7 @@ hosting 根目录的 `Directory.Build.props` 当前设置 `net10.0`，并启用 
 
 以 hosting/web/default 的实际部署清单为例，Main.plugin 放入 plugins，其他配置由 scheme、site、environment 等变量选择；Discussions 的部署位置见[部署第一个插件](../get-started/deploy-first-plugin.md)。
 
-来源：[hosting/web/default/.deploy](https://github.com/Zongsoft/hosting/blob/main/web/default/.deploy#L7)（节选；上下文见源文件）。
+来源：[hosting/web/default/.deploy](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/default/.deploy#L7-L10)（历史版本 064f7cb4 节选）。
 
 {% code title=".deploy" %}
 ```ini

@@ -10,7 +10,7 @@ Discussions 在基础认证后补充论坛身份。用户编号回答“是谁�
 
 ## 插件挂载身份扩展
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L41)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L41-L43)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -19,7 +19,7 @@ Discussions 在基础认证后补充论坛身份。用户编号回答“是谁�
 </extension>
 ```
 {% endcode %}
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L46)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L46-L48)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -33,7 +33,7 @@ Discussions 在基础认证后补充论坛身份。用户编号回答“是谁�
 
 ## 用户资料成为声明
 
-来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L126)（节选；上下文见源文件）。
+来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L116-L132)（节选）。
 
 {% code title="UserChallenger.cs" %}
 ```csharp
@@ -61,7 +61,7 @@ SiteId、Gender、Avatar、Grade 与统计信息都来自用户资料。身份�
 
 ## 当前论坛身份
 
-来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L110)（节选；上下文见源文件）。
+来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L100-L100)（节选）。
 
 {% code title="UserIdentity.cs" %}
 ```csharp

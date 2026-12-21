@@ -50,7 +50,7 @@ flowchart LR
 
 `ListenerBase<T>` 实现了从字节到强类型包的模板流程：收到字节序列后调用 `IPacketizer<T>.Unpack`，拆包成功后再调用处理器。
 
-来源：[framework/Zongsoft.Core/src/Communication/ListenerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/ListenerBase.cs#L61)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Communication/ListenerBase.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Communication/ListenerBase.cs#L61-L74)（历史版本 590979a3 节选）。
 
 {% code title="ListenerBase.cs" %}
 ```csharp
@@ -73,7 +73,7 @@ protected virtual ValueTask OnReceiveAsync(in ReadOnlySequence<byte> data, Cance
 
 `IPacketizer<T>` 适合处理粘包、半包、长度头、压缩、加密和自定义二进制协议。它的 `Unpack` 接收 `ref ReadOnlySequence<byte>`，实现者可以在拆出一个包后推进序列，让上层继续处理缓冲区中的后续包。
 
-来源：[framework/Zongsoft.Core/src/Communication/IPacketizer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/IPacketizer.cs#L39)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Communication/IPacketizer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Communication/IPacketizer.cs#L39-L51)（历史版本 590979a3 节选）。
 
 {% code title="IPacketizer.cs" %}
 ```csharp
@@ -102,7 +102,7 @@ public interface IPacketizer<TPackage>
 * `TcpServerChannelManager<T>` 维护服务端通道集合，并在客户端连接时创建通道。
 * `Packetizer` 提供无头包和长度头包两种基础拆包实现。
 
-来源：[framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Net/samples/server/Program.cs#L18)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Net/samples/server/Program.cs#L18-L20)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp

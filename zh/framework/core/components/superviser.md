@@ -9,7 +9,7 @@ Superviser 管理被监测对象，按键查找和取消监测，并通过事件
 
 ## 注册与键的含义
 
-来源：[framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L17)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L15-L23)（节选）。
 
 {% code title="SuperviserTest.cs" %}
 ```csharp
@@ -29,7 +29,7 @@ private void Initialize(int count = 2)
 
 ## 取消监测与对象通知
 
-来源：[framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L43)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L41-L60)（节选）。
 
 {% code title="SuperviserTest.cs" %}
 ```csharp

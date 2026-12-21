@@ -42,7 +42,7 @@ This layering allows state rules to be kept in the state diagram, side effects t
 
 Discussions defines ThreadStatus, but operations such as topic review, locking, and pinning are mainly expressed by independent Boolean fields and service methods. There is currently no StateDiagramBase derived class implemented, and the forum cannot be described as having integrated this set of state machines.
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L103) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L103-L109) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -62,7 +62,7 @@ This action depends on the topic number and moderator qualifications. For such s
 
 The following comes from the framework state machine itself and is an implementation reference, not a newly created business example:
 
-Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L87) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L87-L111) (excerpt from earlier revision 590979a3).
 
 {% code title="StateMachine.cs" %}
 ```csharp
@@ -98,7 +98,7 @@ Run obtains the migration context, combines the parameters into the context, fin
 
 ## Completion Stages and Transactions
 
-Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L115) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L115-L132) (excerpt from earlier revision 590979a3).
 
 {% code title="StateMachine.cs" %}
 ```csharp

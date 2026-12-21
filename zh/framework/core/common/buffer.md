@@ -9,7 +9,7 @@ icon: code
 
 ## 内存租赁
 
-来源：[framework/Zongsoft.Core/test/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/BufferTest.cs#L10)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/BufferTest.cs#L8-L18)（节选）。
 
 {% code title="BufferTest.cs" %}
 ```csharp
@@ -31,7 +31,7 @@ public void Lease_Array_CopiesValidPrefixAndDoesNotObserveCallerMutation()
 
 ## 释放与所有权
 
-来源：[framework/Zongsoft.Core/test/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/BufferTest.cs#L35)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/BufferTest.cs#L33-L43)（节选）。
 
 {% code title="BufferTest.cs" %}
 ```csharp

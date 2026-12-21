@@ -10,7 +10,7 @@ icon: file-code
 
 ## 领域包的根布局
 
-来源：[src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.deploy#L1)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Zongsoft.Discussions.deploy#L1-L4)（历史版本 9d61ac85 节选）。
 
 {% code title="Zongsoft.Discussions.deploy" %}
 ```ini
@@ -25,7 +25,7 @@ artifacts 中是清单、选项和映射；lib 下根据 Framework 变量选择�
 
 ## Web 包与模板目录
 
-来源：[src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy#L1)（节选；上下文见源文件）。
+来源：[src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/api/Zongsoft.Discussions.Web.deploy#L1-L5)（历史版本 9d61ac85 节选）。
 
 {% code title="Zongsoft.Discussions.Web.deploy" %}
 ```ini

@@ -10,7 +10,7 @@ Discussions 提供真实的用户列表模板 docs/templates/user-list.xlsx，�
 
 ## 模板模型提供者
 
-来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L41)（节选；上下文见源文件）。
+来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Features/Archiving/UserDataTemplateModelProvider.cs#L33-L37)（节选）。
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -26,7 +26,7 @@ public class UserDataTemplateModelProvider : DataTemplateModelProviderBase
 
 ## 从筛选条件到 Users
 
-来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54)（节选；上下文见源文件）。
+来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54-L69)（历史版本 9d61ac85 节选）。
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -53,7 +53,7 @@ public override IDataTemplateModel GetModel(IDataTemplate template, object argum
 
 ## 模板跟随 Web 包交付
 
-来源：[src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy#L4)（节选；上下文见源文件）。
+来源：[api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Zongsoft.Discussions.Web.deploy#L4-L5)（节选）。
 
 {% code title="Zongsoft.Discussions.Web.deploy" %}
 ```ini

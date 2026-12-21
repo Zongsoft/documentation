@@ -1,6 +1,6 @@
 # Zongsoft 中文文档协作规则
 
-本仓库是 Zongsoft 开发框架、宿主程序与工具链的中文 GitBook 文档库。编辑者必须把本文档当作项目级规则，并同时遵守 GitBook 官方 `skill.md` 规范：
+本目录是 Zongsoft 开发框架、宿主程序与工具链的中文 GitBook 文档库。编辑者必须把本文档当作项目级规则，并同时遵守 GitBook 官方 `skill.md` 规范：
 
 https://gitbook.com/docs/skill.md
 
@@ -9,7 +9,7 @@ https://gitbook.com/docs/skill.md
 - 文本文件使用 CRLF 换行符；`.cmd` 文件必须使用 CRLF，`.sh` 文件遵循 `.gitattributes` 使用 LF。
 - 代码文件使用 Tab 字符缩进，代码中不允许连续两个及以上空行。`SUMMARY.md` 使用空格缩进导航层级。
 - 不要修改与当前任务无关的文件，不要重排整篇文档，不要批量替换风格差异。
-- 本仓库是独立的中文文档库，不适用其他项目的双语 README 约定。根目录及专题目录均只保留中文内容的 `README.md`，不创建其他语言版本的 README，也不添加语言切换栏；其他正文使用简体中文。术语、包名、类型名、命令名和文件名保持原文。
+- 本目录是统一文档仓库的中文空间，不适用其他项目的双语 README 约定。中文空间根目录及专题目录均只保留中文内容的 `README.md`，不创建其他语言版本的 README，也不添加语言切换栏；其他正文使用简体中文。术语、包名、类型名、命令名和文件名保持原文。
 - `SUMMARY.md` 和库内链接指向对应的 `README.md`；引用其他仓库的双语文档时，仍保留目标仓库实际使用的文件名，不因本库约定而修改外部链接。
 - 文档面向 Zongsoft 使用者，解释应落在“如何用、何时用、注意事项”，避免写成源码逐行注释。
 
@@ -74,3 +74,4 @@ builder.Services.AddHostedService<Worker>();
 - 代码块有语言标识；主要代码块有 GitBook code title 标题。
 - inline .NET 类型链接符合本规则，尤其是非 `System.` 打头的 Microsoft 扩展类型。
 - 没有把用户未要求的现有改动回退或混入本次改动。
+- 摘录源代码时同步维护 `../scripts/excerpts.json`，遵守[仓库协作规则](../AGENTS.md)。

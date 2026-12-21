@@ -1,6 +1,6 @@
 # Zongsoft English Documentation Collaboration Rules
 
-This repository contains the English GitBook documentation for the Zongsoft framework, hosts, and toolchain. Follow these project rules together with the official GitBook skill:
+This directory contains the English GitBook documentation for the Zongsoft framework, hosts, and toolchain. Follow these project rules together with the official GitBook skill:
 
 https://gitbook.com/docs/skill.md
 
@@ -9,7 +9,7 @@ https://gitbook.com/docs/skill.md
 - Use CRLF line endings for text files. `.cmd` files must use CRLF; `.sh` files use LF as specified by `.gitattributes`.
 - Indent code with tabs. Do not use two or more consecutive blank lines in code. Indent navigation levels in `SUMMARY.md` with spaces.
 - Do not modify unrelated files, reorganize entire existing documents, or make unrelated bulk style changes.
-- This is an independent English documentation repository. Other projects' bilingual README conventions do not apply. Keep only an English `README.md` at the root and in topic directories. Do not create README files in other languages or add language selectors. Write prose in English; preserve terminology, package names, type names, commands, and filenames.
+- This directory maps to the English space. Follow the [repository rules](../AGENTS.md). Other projects' bilingual README conventions do not apply. Keep only an English `README.md` at the root and in topic directories. Do not create README files in other languages or add language selectors. Write prose in English; preserve terminology, package names, type names, commands, and filenames.
 - `SUMMARY.md` and internal links must point to the corresponding `README.md`. When linking to bilingual documentation in other repositories, preserve the filenames actually used there.
 - Write for Zongsoft users: explain how and when to use a feature and what to watch for. Avoid turning documentation into line-by-line source commentary.
 
@@ -74,4 +74,4 @@ When prose uses an inline-code .NET class, namespace, interface, struct, enum, o
 - Code fences have language identifiers, and major examples have code titles.
 - Inline .NET type links follow these rules, especially Microsoft extension types whose names do not start with `System.`.
 - Preserve existing user changes outside the authorized task.
-- Keep verbatim source excerpts consistent with `.gitbook/discussions-examples.json`; their original comments and literals may remain in Chinese.
+- Keep verbatim source excerpts consistent with `../scripts/excerpts.json`; their original comments and literals may remain in Chinese.

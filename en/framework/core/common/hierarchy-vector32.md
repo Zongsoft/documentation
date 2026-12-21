@@ -7,7 +7,7 @@ icon: code-branch
 
 `HierarchyVector32` uses a 32-bit unsigned integer to express up to four levels of hierarchical encoding, each level occupying one byte.
 
-Source: [framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10-L27) (excerpt from earlier revision 590979a3).
 
 {% code title="AddressConditionConverter.cs" %}
 ```csharp

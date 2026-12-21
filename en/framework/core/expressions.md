@@ -51,7 +51,7 @@ The default tokenizer order of `Lexer` is as follows:
 | 5 | `IdentifierTokenizer` | An identifier that begins with a letter or `_` and is followed by letters, numbers, or `_`. |
 | 6 | `SymbolTokenizer` | Built-in symbol token. |
 
-Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L15) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L15-L34) (excerpt from earlier revision 590979a3).
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -113,7 +113,7 @@ The numeric minus sign is not part of a numeric literal. The expression `-30L` i
 
 The default lexicalizer does not enable business keywords, so texts such as `in` and `between` will first be recognized as identifiers. When you need the domain keyword, you can create a new `Lexer` instance and put `KeywordTokenizer` before `IdentifierTokenizer`.
 
-Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L139) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L139-L150) (excerpt from earlier revision 590979a3).
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -146,7 +146,7 @@ One principle should be followed when implementing a custom tokenizer: only retu
 
 `IExpressionEvaluator` defines the common shape for expression evaluation. The caller passes in an expression text, a collection of optional variables, and optional run options, and the evaluator returns an object result.
 
-Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L14) (excerpt; see source for context).
+Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L12-L30) (excerpt).
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -182,7 +182,7 @@ The above is the actual test of the Python plugin. Subtract is a static method i
 
 `ExpressionEvaluatorOptions` uses `Console.In`, `Console.Out` and `Console.Error` by default, and the input and output can also be replaced by static methods or extension methods.
 
-Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L98) (excerpt; see source for context).
+Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L96-L114) (excerpt).
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -236,6 +236,6 @@ Do not concatenate tokenization results directly into SQL, scripts, or command t
 
 * [Expressions source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions)
 * [Tokenization source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions/Tokenization)
-* [Lexer test](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs)
+* [Lexer test](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Expressions/LexerTest.cs)
 * [Service Discovery](services.md#search-by-parameters)
 * [data engine conditions and operand](../data/conditions-and-operands.md)

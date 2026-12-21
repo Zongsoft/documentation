@@ -33,7 +33,7 @@ nuget:Zongsoft.Intelligences
 
 Merge settings into the application's own `.option` file; do not rely on overwriting in-package files to save environment configuration.
 
-Source: [framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3) (excerpt; see source for context).
+Source: [framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3-L11) (excerpt).
 
 {% code title="Zongsoft.Intelligences.option" %}
 ```xml

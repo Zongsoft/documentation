@@ -92,4 +92,4 @@ Verbatim source excerpts retain their original comments and literal values, incl
 
 ## License
 
-This project is licensed under the [MIT](https://github.com/Zongsoft/documentation.en/blob/main/LICENSE) license. Third-party content retains its own copyright and license notices.
+This project is licensed under the [MIT](https://github.com/Zongsoft/documentation/blob/main/LICENSE) license. Third-party content retains its own copyright and license notices.

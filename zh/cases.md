@@ -27,7 +27,7 @@ Discussions 将站点、论坛、主题、帖子、私信、用户资料和附�
 
 站点是业务隔离范围；论坛编号在站点内分配，因此论坛关系不能只使用 ForumId。主题通过 PostId 指向正文帖，回复和评论也由 Post 模型承载。私信正文由 Message 保存，收件人及已读状态由 UserMessage 保存；这里的“消息”是站内业务数据，不能据此认定项目使用了消息队列。
 
-阅读字段时同时核对 [模型](https://github.com/Zongsoft/Zongsoft.Discussions/tree/main/src/Models)、[映射](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping) 和 [数据库脚本](https://github.com/Zongsoft/Zongsoft.Discussions/tree/main/database)。四种 SQL 脚本的存在不等于每种数据库组合都已通过运行验收。
+阅读字段时同时核对 [模型](https://github.com/Zongsoft/discussions/tree/main/src/Models)、[映射](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping) 和 [数据库脚本](https://github.com/Zongsoft/discussions/tree/main/database)。四种 SQL 脚本的存在不等于每种数据库组合都已通过运行验收。
 
 ## 范例的边界
 

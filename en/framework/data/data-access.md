@@ -10,7 +10,7 @@ IDataAccess is a data engine public contract. Discussions Obtain named accessors
 
 ## Get Accessor from Module
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L43) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -23,7 +23,7 @@ The name here is Discussions. The provider manages the accessor, and the busines
 
 ## Using Accessors Within Services
 
-Source: [src/Services/UserService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/UserService.cs#L83) (excerpt; see source for context).
+Source: [src/Services/UserService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/UserService.cs#L83-L89) (excerpt from earlier revision 9d61ac85).
 
 {% code title="UserService.cs" %}
 ```csharp
@@ -43,7 +43,7 @@ UserMessage saves recipients and read status. The current user number provides b
 
 Select usually returns enumerable results, and the actual reading may occur during the enumeration phase. SelectAsync returns an asynchronous sequence, the caller should propagate cancellation tokens and consume them in sequence or release them early. Do not treat the query method return as if the database read has been completely completed.
 
-Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L87) (excerpt; see source for context).
+Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L77-L81) (excerpt).
 
 {% code title="UserChallenger.cs" %}
 ```csharp

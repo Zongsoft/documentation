@@ -23,7 +23,7 @@ The handler model focuses on "who can handle this." The caller can get a handler
 | `HandlerUtility` | handler URL, name, and metadata helper methods. |
 | `Handler` | Static factory, which can wrap delegate into handler proxy. |
 
-Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L12) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L12-L21) (excerpt).
 
 {% code title="MetricHandler.cs" %}
 ```csharp
@@ -46,7 +46,7 @@ This handler comes from the diagnostics protocol server example: the input is a 
 
 The diagnostics example hooks the MetricHandler into the collection exposed by the Metrics listener. The path, object name and type here are all from the same sample plugin; see [OTLP receive](../../diagnostics/otlp.md) for the startup sequence and listening address.
 
-Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19-L21) (excerpt).
 
 {% code title="Zongsoft.Diagnostics.Protocols.Server.Samples.plugin" %}
 ```xml

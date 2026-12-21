@@ -17,7 +17,7 @@ Therefore, after deployment, you should enter the runtime directory and then sta
 
 **Assemblies** contain executable .NET types. A **plugin** is described by a `.plugin` manifest that declares dependencies, assemblies, and extension points. A plugin can include multiple assemblies or contribute composition configuration alone.
 
-Project references let the compiler see types; plugin manifests let the runtime know what to load; and deployment files let the necessary files appear in the correct location. These three links are not substitutes for each other. For example, the [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/src/api) project can be compiled, but the [Zongsoft.Discussions.Web.plugin](https://github.com/Zongsoft/discussions/blob/main/src/api/Zongsoft.Discussions.Web.plugin) is not deployed, and its controller is still not loaded according to the manifest during runtime.
+Project references let the compiler see types; plugin manifests let the runtime know what to load; and deployment files let the necessary files appear in the correct location. These three links are not substitutes for each other. For example, the [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/api) project can be compiled, but the [Zongsoft.Discussions.Web.plugin](https://github.com/Zongsoft/discussions/blob/main/api/Zongsoft.Discussions.Web.plugin) is not deployed, and its controller is still not loaded according to the manifest during runtime.
 
 ## Plugin Tree and Builtin <a id="plugin-tree"></a>
 
@@ -25,7 +25,7 @@ Project references let the compiler see types; plugin manifests let the runtime 
 
 **builtin** is a buildable definition on the plugin tree. The builder determines how to create the object, and the resolver interprets expressions in properties. The following real-life listing creates the Discussions data validator and hooks it to the data extension point.
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L31) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L31-L33) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml

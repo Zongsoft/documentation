@@ -60,4 +60,4 @@ static async Task RunAsync(Func<CancellationToken, ValueTask> save, Task finishe
 
 计时器拥有每次运行的底层时钟和取消源，不释放传入的状态、时钟提供者或回调对象。自定义 `System.TimeProvider.CreateTimer` 必须成功返回支持同步释放的有效计时器；底层 `System.Threading.PeriodicTimer` 的构造失败限制见[完整计时器契约](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/docs/timers.zh-Hans.md)。
 
-实现见 [Timer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Timer.cs)，时序与故障用例见 [TimerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TimerTest.cs)。
+实现见 [Timer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Timer.cs)，时序与故障用例见 [TimerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TimerTest.cs)。

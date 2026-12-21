@@ -42,7 +42,7 @@ icon: shield
 
 `ClaimUtility` 负责 Claim 值与 .NET 类型之间的转换。它根据 Claim 的 `ValueType` 识别 `bool`、[`DateTime`](https://learn.microsoft.com/zh-cn/dotnet/api/system.datetime) _[源码](https://source.dot.net/#System.Private.CoreLib/DateTime.cs)_、[`DateOnly`](https://learn.microsoft.com/zh-cn/dotnet/api/system.dateonly) _[源码](https://source.dot.net/#System.Private.CoreLib/DateOnly.cs)_、[`TimeOnly`](https://learn.microsoft.com/zh-cn/dotnet/api/system.timeonly) _[源码](https://source.dot.net/#System.Private.CoreLib/TimeOnly.cs)_、整数、浮点数、[`TimeSpan`](https://learn.microsoft.com/zh-cn/dotnet/api/system.timespan) _[源码](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs)_ 或 Zongsoft 类型别名。设置 Claim 时，`ClaimsIdentityExtension.SetClaim(...)` 会反向生成合适的 `ValueType`。
 
-来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L126)（节选；上下文见源文件）。
+来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L116-L132)（节选）。
 
 {% code title="UserChallenger.cs" %}
 ```csharp
@@ -105,7 +105,7 @@ Claims 应保存“认证后需要频繁读取的小事实”，例如用户编�
 
 转换结果会以 `CredentialId` 和 _scheme_ 为键缓存；凭证主体释放时缓存随之失效。Discussions 的 UserIdentity.Current 按 [Zongsoft.Discussions](https://github.com/Zongsoft/discussions/tree/main/src) 方案读取模型：
 
-来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L110)（节选；上下文见源文件）。
+来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L100-L100)（节选）。
 
 {% code title="UserIdentity.cs" %}
 ```csharp
@@ -115,7 +115,7 @@ public static UserIdentity Current => ClaimsIdentityModeling.GetModel<UserIdenti
 
 业务 _转换器_ 通常只处理自己认识的认证方案，把 _Claim_ 转成业务身份属性：
 
-来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L130)（节选；上下文见源文件）。
+来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L120-L145)（节选）。
 
 {% code title="UserIdentity.cs" %}
 ```csharp

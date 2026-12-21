@@ -10,7 +10,7 @@ Serializer.Json supports Zongsoft model and data dictionary and other framework 
 
 ## The Real Input Is Not an Arbitrary Object Graph
 
-Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54) (excerpt; see source for context).
+Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54-L69) (excerpt from earlier revision 9d61ac85).
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ The stream input explicitly specifies UserProfileCriteria, which is then convert
 
 ## Model Fields and Output Ranges
 
-Source: [src/Models/Post.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Models/Post.cs#L110) (excerpt; see source for context).
+Source: [src/Models/Post.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Models/Post.cs#L98-L104) (excerpt).
 
 {% code title="Post.cs" %}
 ```csharp
@@ -64,7 +64,7 @@ The ignored member attribute controls serialization visibility and does not mean
 | MaximumDepth | object graph depth limit |
 | Typified | Preserve type information for loose values |
 
-Discussions does not currently use Typified or a custom JSON converter as an archive entry point. Related real tests can be found at [JsonSerializerTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Serialization/JsonSerializerTest.cs) and [TextSerializationOptionsTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Serialization/TextSerializationOptionsTest.cs).
+Discussions does not currently use Typified or a custom JSON converter as an archive entry point. Related real tests can be found at [JsonSerializerTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Serialization/JsonSerializerTest.cs) and [TextSerializationOptionsTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Serialization/TextSerializationOptionsTest.cs).
 
 ## Security and Lifecycle
 

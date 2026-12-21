@@ -10,7 +10,7 @@ Discussions Declare how the module integrates with the host via the.plugin manif
 
 ## Load Assembly and Dependencies First
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L9) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L9-L18) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -31,7 +31,7 @@ The assembly contains models, services and module entries; dependencies require 
 
 ## Expose Shared Module Instances
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L20) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L20-L29) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -52,7 +52,7 @@ The static expression refers to Module.Current. expose integrates the members of
 
 ## Mount Query Filter to Accessor
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L35) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L35-L38) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -67,7 +67,7 @@ The filter runtime is also controlled by the model matching feature; a successfu
 
 ## Validators and Security Extensions
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L31) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L31-L33) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml

@@ -43,9 +43,9 @@ externals/velopack 与 externals/grapecity 按维护者要求不再收录。对�
 
 ## 范例来源与后续维护
 
-[discussions-examples.json](.gitbook/discussions-examples.json) 记录 121 篇页面中的 297 段摘录、源文件及行范围。C#、XML、HTTP 等摘录与本地对应源码逐段核对；安装、构建、部署命令是围绕真实项目编写的操作指引，协议示意图解释公共契约，不冒充 Discussions 的现有集成。
+[摘录清单](../scripts/excerpts.json) 记录源文件、版本和行范围。教学示例与操作命令由维护者另行审阅。
 
-在相邻源码工作树均存在时，从本文档仓库执行 node .gitbook/verify-examples.mjs，可以重新核对来源记录、当前源码及正文中的代码是否一致。工具源码见 [verify-examples.mjs](.gitbook/verify-examples.mjs)。源码变化后应先理解行为，再修改正文和摘录记录；不要仅为通过检查而更新行号。
+在仓库根目录按 [README](../README.md) 运行[示例校验](../scripts/verify-examples.mjs)。升级引用版本时，先核对行为，再修改正文与摘录。
 
 ## 配图与阅读样式
 

@@ -30,7 +30,7 @@ icon: repeat
 * 命令行选项绑定，例如 `--timeout:5s`。
 * JSON、类型描述器或配置绑定需要文本与对象互转的地方。
 
-来源：[framework/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs#L42)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs#L30-L34)（节选）。
 
 {% code title="ShellCommand.cs" %}
 ```csharp
@@ -50,7 +50,7 @@ public class ShellCommand : CommandBase<CommandContext>
 
 如果目标类型是数组，转换器会创建对应元素类型的数组；如果目标类型是抽象集合类型，则会创建 `System.Collections.Generic.List<T>`；如果目标类型是具体集合类型，则会创建该集合并逐项添加元素。
 
-来源：[framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L462)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L460-L465)（节选）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -63,7 +63,7 @@ public MappingEntry[] Mapping
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L485)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L483-L498)（节选）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -86,7 +86,7 @@ public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo c
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L130)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L128-L136)（节选）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp

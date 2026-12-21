@@ -10,7 +10,7 @@ icon: book-open
 
 ## 复用已有对象
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L20)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L20-L29)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -31,7 +31,7 @@ icon: book-open
 
 ## 服务从程序集发现
 
-来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L41)（节选；上下文见源文件）。
+来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ForumService.cs#L31-L36)（节选）。
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -48,7 +48,7 @@ public class ForumService : DataServiceBase<Forum>
 
 ## 命令依赖业务服务
 
-来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L58)（节选；上下文见源文件）。
+来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L48-L49)（节选）。
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp

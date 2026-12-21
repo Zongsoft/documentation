@@ -8,7 +8,7 @@ icon: route
 
 The Discussions Web plugin adapts the controller to HTTP and lets business services handle forum rules. ThreadController inherits the generic ServiceController, and the model and service are explicitly specified by type parameters.
 
-Source: [src/api/Controllers/ThreadController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/ThreadController.cs#L40) (excerpt; see source for context).
+Source: [src/api/Controllers/ThreadController.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/api/Controllers/ThreadController.cs#L40-L121) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadController.cs" %}
 ```csharp

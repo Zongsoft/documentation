@@ -27,7 +27,7 @@ Discussions organizes sites, forums, topics, posts, private messages, user profi
 
 Sites are business isolation scopes; forum numbers are assigned within sites, so forum relationships cannot use just ForumId. The topic points to the main post through PostId, and replies and comments are also carried by the Post model. The text of the private message is saved by Message, and the recipient and read status are saved by UserMessage; the "message" here is the business data in the site, and it cannot be judged that the project uses the message queue.
 
-Check also [model](https://github.com/Zongsoft/Zongsoft.Discussions/tree/main/src/Models), [mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping) and [database script](https://github.com/Zongsoft/Zongsoft.Discussions/tree/main/database) when reading the fields. The presence of four SQL scripts does not mean that each database combination has passed operational acceptance.
+Check also [model](https://github.com/Zongsoft/discussions/tree/main/src/Models), [mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping) and [database script](https://github.com/Zongsoft/discussions/tree/main/database) when reading the fields. The presence of four SQL scripts does not mean that each database combination has passed operational acceptance.
 
 ## Paradigm Boundaries
 

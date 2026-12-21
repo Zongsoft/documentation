@@ -21,7 +21,7 @@ Discussions 没有直接调用 Redis 缓存的业务用例；framework 的 distr
 
 set 命令从用户输入读取键、值、过期时间和写入条件，最终调用：
 
-来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L40)（节选；上下文见源文件）。
+来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L40-L42)（节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -33,7 +33,7 @@ var succeeded = expiry.HasValue ?
 
 get 命令同时取回值和剩余有效期：
 
-来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L65)（节选；上下文见源文件）。
+来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L65-L65)（节选）。
 
 {% code title="Program.cs" %}
 ```csharp

@@ -23,7 +23,7 @@ icon: list-check
 
 ## 读取枚举项
 
-来源：[framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L12)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L12-L29)（历史版本 590979a3 节选）。
 
 {% code title="EnumUtilityTest.cs" %}
 ```csharp
@@ -50,7 +50,7 @@ public void TestGetEnumEntry()
 
 `GetEnumEntries` 可以读取整个枚举类型，也可以为可空枚举追加空值项。
 
-来源：[framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L32)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs#L26-L43)（节选）。
 
 {% code title="EnumUtilityTest.cs" %}
 ```csharp
@@ -79,4 +79,4 @@ public void TestGetEnumEntries()
 
 * [EnumUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/EnumUtility.cs)
 * [EnumEntry.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/EnumEntry.cs)
-* [EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs)
+* [EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs)

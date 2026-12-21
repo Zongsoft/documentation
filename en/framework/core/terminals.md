@@ -40,7 +40,7 @@ icon: terminal
 
 The actual command of Discussions is MessageSendCommand: it builds the in-site message from the command options, parses the recipient and hands it to the MessageService. It does not create its own console loop, the host provides execution entry through the command tree and plugin assembly.
 
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L63) (excerpt; see source for context).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/Commands/MessageSendCommand.cs#L63-L87) (excerpt from earlier revision 9d61ac85).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -82,7 +82,7 @@ The terminal executor comes with the `Exit`, `Clear`, and `Shell` commands by de
 
 In the plugin host, the terminal plugin will point `/Workbench/Executor` to `Terminal.Console.Executor` and set it to `CommandExecutor.Default`. In this way, commands mounted to the command tree by other plugins can be directly entered and executed in the terminal host.
 
-Source: [framework/Zongsoft.Plugins/plugins/Terminal.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/plugins/Terminal.plugin#L15) (excerpt; see source for context).
+Source: [framework/Zongsoft.Plugins/plugins/Terminal.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Plugins/plugins/Terminal.plugin#L15-L20) (excerpt).
 
 {% code title="Terminal.plugin" %}
 ```xml

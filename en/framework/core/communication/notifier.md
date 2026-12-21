@@ -14,7 +14,7 @@ icon: bell
 | `Notify` | Fire notifications synchronously. |
 | `NotifyAsync` | Fire notifications asynchronously. |
 
-Source: [framework/Zongsoft.Core/src/Communication/INotifier.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/INotifier.cs#L38) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Communication/INotifier.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Communication/INotifier.cs#L23-L40) (excerpt).
 
 {% code title="INotifier.cs" %}
 ```csharp
@@ -52,7 +52,7 @@ Both `INotifier` and `ITransmitter` can be used for "notifications", but the foc
 
 There is currently no complete implementation of INotifier available for reuse in Discussions and frameworks. Discussions uses MessageService to save the relationship between messages and receivers in the site; it is not an implementation of INotifier and is not responsible for pushing messages to online sessions in real time.
 
-Source: [src/Services/MessageService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/MessageService.cs#L49) (excerpt; see source for context).
+Source: [src/Services/MessageService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/MessageService.cs#L49-L71) (excerpt from earlier revision 9d61ac85).
 
 {% code title="MessageService.cs" %}
 ```csharp

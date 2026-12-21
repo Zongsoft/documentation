@@ -9,7 +9,7 @@ icon: calendar
 
 ## 从处理器开始
 
-来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11)（节选；上下文见源文件）。
+来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25)（节选）。
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -35,7 +35,7 @@ public class MyHandler : HandlerBase<object>
 
 ## 挂到调度器可发现的位置
 
-来源：[framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19)（节选；上下文见源文件）。
+来源：[framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19-L21)（节选）。
 
 {% code title="Zongsoft.Externals.Hangfire.Samples.plugin" %}
 ```xml

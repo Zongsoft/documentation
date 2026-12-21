@@ -38,7 +38,7 @@ icon: shield-check
 3. 配置与 Broker **严格同名**的数据连接。守护插件创建的 Broker 名为 `QueueServer`。
 4. 在进程启动前确定稳定存储身份，并把所选存储工厂注入 Broker。
 
-来源：[framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/main/messaging/.storages/test/options/SQLite.option#L3)（节选；上下文见源文件）。
+来源：[framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/.storages/test/options/SQLite.option#L3-L10)（节选）。
 
 {% code title="SQLite.option" %}
 ```xml

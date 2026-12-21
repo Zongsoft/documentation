@@ -17,7 +17,7 @@ The deployer is a standalone Native AOT program and simply copying the in-app up
 
 Discussions has no separate upgrade-client configuration. The following example uses the options shipped with the framework upgrader. They select the Web package manager by default and also declare a File channel. Adjust the addresses for the deployment environment of the application being upgraded.
 
-Source: [framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/main/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3) (excerpt; see source for context).
+Source: [framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3-L13) (excerpt).
 
 {% code title="Zongsoft.Upgrading.Upgrader.option" %}
 ```xml
@@ -47,7 +47,7 @@ The Web module requires the data engine, a database driver, an initialized upgra
 
 The real controller method to discover the entry is as follows. name and edition come from the route, platform, architecture and additional parameters come from the request; use the actual host publishing identity when calling, instead of treating the Discussions plugin package name as the host name:
 
-Source: [framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/main/upgrading/web/Controllers/UpgraderController.cs#L48) (excerpt; see source for context).
+Source: [framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/upgrading/web/Controllers/UpgraderController.cs#L48-L64) (excerpt from earlier revision 590979a3).
 
 {% code title="UpgraderController.cs" %}
 ```csharp

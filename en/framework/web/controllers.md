@@ -22,7 +22,7 @@ This also builds the domain library. Local references do not build framework aut
 
 ## Web Manifest Dependency Domain Plugin
 
-Source: [src/api/Zongsoft.Discussions.Web.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Zongsoft.Discussions.Web.plugin#L9) (excerpt; see source for context).
+Source: [api/Zongsoft.Discussions.Web.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Zongsoft.Discussions.Web.plugin#L9-L17) (excerpt).
 
 {% code title="Zongsoft.Discussions.Web.plugin" %}
 ```xml
@@ -42,7 +42,7 @@ Dependencies ensure that domain modules are assembled first, and the assembly de
 
 ## Resources Delivered with the Package
 
-Source: [src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy#L1) (excerpt; see source for context).
+Source: [src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/api/Zongsoft.Discussions.Web.deploy#L1-L5) (excerpt from earlier revision 9d61ac85).
 
 {% code title="Zongsoft.Discussions.Web.deploy" %}
 ```ini
@@ -58,6 +58,6 @@ User archive templates are in templates. The project also enters the docs/http r
 
 ## Verify Path
 
-First confirm that the Discussions and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/src/api) lists are loaded, and then confirm that Threads, Forums, Users and other controllers enter the application model. Then check the authentication, site, connection, mapping and external file configuration, and finally verify the query and business action.
+First confirm that the Discussions and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/api) lists are loaded, and then confirm that Threads, Forums, Users and other controllers enter the application model. Then check the authentication, site, connection, mapping and external file configuration, and finally verify the query and business action.
 
 Public actions are based on the current routing of the controller. repository The early docs/api.md is a historical interface draft; singular paths therein should not be considered current executable examples without checking. See [Requests and Data Service APIs](data-services.md) for the specific code of subject review.

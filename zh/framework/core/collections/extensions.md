@@ -23,7 +23,7 @@ icon: wrench
 
 `Enumerable` 主要处理“对象可能是一个值，也可能是同步枚举，也可能是异步枚举”的场景。
 
-来源：[framework/Zongsoft.Core/test/Collections/EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/EnumerableTest.cs#L241)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs#L239-L255)（节选）。
 
 {% code title="EnumerableTest.cs" %}
 ```csharp
@@ -67,7 +67,7 @@ public async Task EnumerateAdapters_PrioritizeCollectionsAndConvertScalarValues(
 
 `CollectionUtility` 用于目标对象类型不确定，但可能实现了 [`ICollection<T>`](https://learn.microsoft.com/zh-cn/dotnet/api/system.collections.generic.icollection-1) _[源码](https://source.dot.net/#System.Private.CoreLib/ICollection.cs)_ 或非泛型 [`IList`](https://learn.microsoft.com/zh-cn/dotnet/api/system.collections.ilist) _[源码](https://source.dot.net/#System.Private.CoreLib/IList.cs)_ 的场景。
 
-来源：[framework/Zongsoft.Core/test/Collections/CollectionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CollectionTest.cs#L12)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/CollectionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CollectionTest.cs#L10-L27)（节选）。
 
 {% code title="CollectionTest.cs" %}
 ```csharp
@@ -98,7 +98,7 @@ public void TestGenericCollection()
 
 `DictionaryUtility` 用于目标对象类型不确定，但可能实现了 [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/zh-cn/dotnet/api/system.collections.generic.idictionary-2) _[源码](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_ 或非泛型 [`IDictionary`](https://learn.microsoft.com/zh-cn/dotnet/api/system.collections.idictionary) _[源码](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_ 的场景。
 
-来源：[framework/Zongsoft.Core/test/Collections/DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/DictionaryTest.cs#L12)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs#L10-L27)（节选）。
 
 {% code title="DictionaryTest.cs" %}
 ```csharp
@@ -150,5 +150,5 @@ public void TestGenericDictionary()
 * [DictionaryExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/DictionaryExtension.cs)
 * [HashSetExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/HashSetExtension.cs)
 * [ListUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/ListUtility.cs)
-* [EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/EnumerableTest.cs)
-* [DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/DictionaryTest.cs)
+* [EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs)
+* [DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs)

@@ -24,7 +24,7 @@ nuget:Zongsoft.Messaging.Mqtt
 ```
 {% endcode %}
 
-Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/mqtt/samples/client/Program.cs#L17) (excerpt; see source for context).
+Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/mqtt/samples/client/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ Discussions currently does not have a business process that integrates this queu
 
 ## Subscription Entry in the Example
 
-Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/mqtt/samples/client/Program.cs#L38) (excerpt; see source for context).
+Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/mqtt/samples/client/Program.cs#L38-L52) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp

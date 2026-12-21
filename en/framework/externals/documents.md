@@ -10,7 +10,7 @@ Discussions provides the real user list template docs/templates/user-list.xlsx, 
 
 ## Template Model Provider
 
-Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L41) (excerpt; see source for context).
+Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Features/Archiving/UserDataTemplateModelProvider.cs#L33-L37) (excerpt).
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -26,7 +26,7 @@ The provider name is User-List. It participates in template model matching throu
 
 ## From Filters to Users
 
-Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54) (excerpt; see source for context).
+Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54-L69) (excerpt from earlier revision 9d61ac85).
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -53,7 +53,7 @@ When the input is a stream, it is first deserialized into UserProfileCriteria; t
 
 ## Templates Are Delivered with the Web Package
 
-Source: [src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy#L4) (excerpt; see source for context).
+Source: [api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Zongsoft.Discussions.Web.deploy#L4-L5) (excerpt).
 
 {% code title="Zongsoft.Discussions.Web.deploy" %}
 ```ini

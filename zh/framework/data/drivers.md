@@ -26,7 +26,7 @@ icon: hard-drive
 
 驱动以插件方式部署。以 MySQL 为例，插件会依赖 [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data)，并向两个扩展点注册对象：
 
-来源：[framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/8dbe98cde343f70994521be6ffb5b31bcffbc377/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19-L21)（历史版本 8dbe98cd 节选）。
 
 {% code title="Zongsoft.Data.MySql.plugin" %}
 ```xml

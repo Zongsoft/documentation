@@ -10,7 +10,7 @@ icon: magnifying-glass
 
 ## 解析关联业务服务
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L54)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ThreadService.cs#L44-L54)（节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -32,7 +32,7 @@ ThreadService 缓存容器返回的 PostService 引用。这里没有创建新�
 
 ## 模板提供者使用同一业务入口
 
-来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L61)（节选；上下文见源文件）。
+来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L61-L66)（历史版本 9d61ac85 节选）。
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp

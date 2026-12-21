@@ -16,7 +16,7 @@ icon: circle-info
 | `Unprocessed` | The operation was not processed. |
 | `Unsupported` | This operation is not supported. |
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69) (excerpt from earlier revision 590979a3).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp

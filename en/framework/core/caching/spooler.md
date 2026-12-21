@@ -9,7 +9,7 @@ Spooler temporarily stores continuously arriving entries and then hands them ove
 
 ## Actual Usage Location: File Log
 
-Source: [framework/Zongsoft.Core/src/Diagnostics/FileLogger.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Diagnostics/FileLogger.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Core/src/Diagnostics/FileLogger.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Diagnostics/FileLogger.cs#L59-L67) (excerpt).
 
 {% code title="FileLogger.cs" %}
 ```csharp
@@ -31,7 +31,7 @@ The constructor determines whether to enable logging buffering based on period a
 
 Discussions does not use Spooler directly, so the framework is used for testing below. Flusher is a test receiver in the same file that consumes received entries and accumulates the count; TestContext provides the test cancellation token.
 
-Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs#L30-L55) (excerpt).
 
 {% code title="SpoolerTest.cs" %}
 ```csharp
@@ -68,7 +68,7 @@ When `PutAsync` completes, the spooler has accepted the item. If the buffer is f
 
 ## How to Trigger Capacity and Cycle Respectively?
 
-Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs#L58-L77) (excerpt).
 
 {% code title="SpoolerTest.cs" %}
 ```csharp
@@ -97,11 +97,11 @@ public async Task TestLimitAsync()
 
 This test sets the capacity to 3. The first three items enter the buffer, and when the fourth item is put in, the refresh of the first three items is triggered, and then the fourth item remains in the buffer. Don’t understand capacity as “all orders are placed immediately after item 3 is added”. Unbounded buffering is used when the capacity is zero, and memory growth should be observed in conjunction with consumption speed.
 
-Scheduled, capacity-triggered, and explicit flushes run one at a time. You can change `Period` at runtime. Both constructors accept an optional `System.TimeProvider`. [TestPeriodAsync](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) sets the period to one second, advances a test clock, and waits for the callback without sleeping.
+Scheduled, capacity-triggered, and explicit flushes run one at a time. You can change `Period` at runtime. Both constructors accept an optional `System.TimeProvider`. [TestPeriodAsync](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs) sets the period to one second, advances a test clock, and waits for the callback without sleeping.
 
 ## Concurrent Refresh and Callback Responsibilities
 
-Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) (excerpt, see the source file for context).
+Source: [framework/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs#L107-L126) (excerpt).
 
 {% code title="SpoolerTest.cs" %}
 ```csharp

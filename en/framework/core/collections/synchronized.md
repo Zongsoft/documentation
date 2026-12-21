@@ -20,7 +20,7 @@ A synchronized collection is used to wrap a regular list or dictionary and prote
 
 `SynchronizedList<T>` uses read-write locks to protect reads and writes. Read operations enter the read lock, write operations enter the write lock, and the read lock is also maintained during enumeration.
 
-Source: [framework/Zongsoft.Core/test/Collections/SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedListTest.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/SynchronizedListTest.cs#L11-L38) (excerpt).
 
 {% code title="SynchronizedListTest.cs" %}
 ```csharp
@@ -67,7 +67,7 @@ A read lock is held when enumerating `SynchronizedList<T>`. Do not perform opera
 
 In addition to regular dictionary operations, `SynchronizedDictionary<TKey, TValue>` also provides `TryAdd`, `GetOrAdd`, `AddOrUpdate`, and `TryUpdate` methods similar to concurrent dictionaries.
 
-Source: [framework/Zongsoft.Core/test/Collections/SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedDictionaryTest.cs#L139) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/SynchronizedDictionaryTest.cs#L137-L174) (excerpt).
 
 {% code title="SynchronizedDictionaryTest.cs" %}
 ```csharp
@@ -126,5 +126,5 @@ public void GetOrAdd()
 
 * [SynchronizedList.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/SynchronizedList.cs)
 * [SynchronizedDictionary.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/SynchronizedDictionary.cs)
-* [SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedListTest.cs)
-* [SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedDictionaryTest.cs)
+* [SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/SynchronizedListTest.cs)
+* [SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/SynchronizedDictionaryTest.cs)

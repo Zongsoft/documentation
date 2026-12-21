@@ -31,7 +31,7 @@ nuget:Zongsoft.Data.TDengine
 
 Discussions There is currently no database script for this driver. The integration example uses the test project of the framework driver. Test models, mapping and initialization scripts should be used as a set, and Discussions table building scripts in other dialects cannot be directly considered compatible.
 
-Source: [framework/Zongsoft.Data/drivers/tdengine/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/test/DatabaseFixture.cs#L23) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/tdengine/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/tdengine/test/DatabaseFixture.cs#L23-L25) (excerpt from earlier revision 590979a3).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -43,7 +43,7 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Zongsoft.Data.TDengine.
 
 CONNECTION_STRING comes from the test environment; only settings parsing and accessor creation are excerpted here, and the test server address and credentials are not copied. Check the same directory fixtures, mappings and initialization conditions before running the test. The following offline test shows that extended settings are retained in Properties. Retaining text does not mean that the underlying driver must use these settings.
 
-Source: [framework/Zongsoft.Data/drivers/tdengine/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/test/ConnectionSettingsPropertiesTest.cs#L8) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/tdengine/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/tdengine/test/ConnectionSettingsPropertiesTest.cs#L19-L26) (excerpt).
 
 {% code title="ConnectionSettingsPropertiesTest.cs" %}
 ```csharp

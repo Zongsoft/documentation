@@ -21,7 +21,7 @@ Build, publish, and deploy the complete application to a standalone directory be
 
 Discussions There is no independent upgrade packaging script. Please refer to the existing daemon host hosting/daemon/upgrade.pack.cmd. The following is its actual command. The variables are set at the front of the script, using cmd's line continuation and variable syntax. To execute the complete script, first check the source code root path and output directory.
 
-Source: [hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/main/daemon/upgrade.pack.cmd#L56) (excerpt; see source for context).
+Source: [hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/4f68307f4f1a6a88f6c43f33c8e8e370588260f2/daemon/upgrade.pack.cmd#L56-L67) (excerpt).
 
 {% code title="upgrade.pack.cmd" %}
 ```bat
@@ -56,7 +56,7 @@ Exclusion rules are separated by semicolons and support for `**` globstar should
 
 ## Checksum Will Modify the List
 
-Source: [framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/main/upgrading/tool/README.zh-Hans.md#L289) (excerpt; see source for context).
+Source: [framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/tool/README.zh-Hans.md#L293-L293) (excerpt).
 
 {% code title="README.zh-Hans.md" %}
 ```shell

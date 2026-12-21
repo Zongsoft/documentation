@@ -20,7 +20,7 @@ icon: list-tree
 
 ## Create a Classification Tree
 
-Source: [framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L119) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L117-L135) (excerpt).
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -52,7 +52,7 @@ private static Category Initialize()
 
 `Category` supports finding nodes by hierarchical path. Paths can contain whitespace, relative paths, root paths, and parent jumps.
 
-Source: [framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L36) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L34-L92) (excerpt).
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -124,7 +124,7 @@ public void TestFind()
 
 `CategoryBase<TSelf>.Ordinal` represents the sorting order of categories. When you add a node to `CategoryCollectionBase<TCategory>`, the collection is inserted into place as `Ordinal`.
 
-Source: [framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L97) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L95-L113) (excerpt).
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -182,4 +182,4 @@ Property change notifications are triggered when `Title`, `Description`, `Icon`,
 * [CategoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryBase.cs)
 * [CategoryCollection.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryCollection.cs)
 * [CategoryCollectionBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryCollectionBase.cs)
-* [CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs)
+* [CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/CategoryTest.cs)

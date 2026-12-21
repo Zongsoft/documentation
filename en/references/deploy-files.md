@@ -10,7 +10,7 @@ icon: file-code
 
 ## The Root Layout of the Domain Package
 
-Source: [src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.deploy#L1) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Zongsoft.Discussions.deploy#L1-L4) (excerpt from earlier revision 9d61ac85).
 
 {% code title="Zongsoft.Discussions.deploy" %}
 ```ini
@@ -25,7 +25,7 @@ In artifacts are manifests, options and mappings; under lib select the target fr
 
 ## Web Packages and Template Directory
 
-Source: [src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy#L1) (excerpt; see source for context).
+Source: [src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/api/Zongsoft.Discussions.Web.deploy#L1-L5) (excerpt from earlier revision 9d61ac85).
 
 {% code title="Zongsoft.Discussions.Web.deploy" %}
 ```ini

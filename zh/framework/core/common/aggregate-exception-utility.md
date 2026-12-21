@@ -7,7 +7,7 @@ icon: circle-info
 
 `AggregateExceptionUtility` 提供 `Handle<TException>` 扩展方法，用于从 [`AggregateException`](https://learn.microsoft.com/zh-cn/dotnet/api/system.aggregateexception) _[源码](https://source.dot.net/#System.Private.CoreLib/AggregateException.cs)_ 中查找指定异常类型并调用处理函数。
 
-来源：[framework/externals/wechat/gateway/Controllers/FallbackController.cs](https://github.com/Zongsoft/framework/blob/main/externals/wechat/gateway/Controllers/FallbackController.cs#L72)（节选；上下文见源文件）。
+来源：[framework/externals/wechat/gateway/Controllers/FallbackController.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/wechat/gateway/Controllers/FallbackController.cs#L72-L79)（历史版本 590979a3 节选）。
 
 {% code title="FallbackController.cs" %}
 ```csharp

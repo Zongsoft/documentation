@@ -72,7 +72,7 @@ flowchart LR
 
 Discussions 的站内信保存在数据库中，没有直接使用中间件队列。本节使用框架现有的能力边界测试；其中 TestQueue 是同一测试文件里的内存夹具，不会连接 Broker。发送消息的完整客户端见 [Kafka 项目](../messaging/projects/kafka.md)。
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -111,7 +111,7 @@ public async Task UnsupportedDelayFailsBeforeDriverOperation()
 * 指定主题：订阅一个明确主题或模式。
 * 指定主题和标签：传入标签过滤意图，是否生效取决于实现。
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283-L296)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -136,7 +136,7 @@ public async Task ConflictingSubscriptionDoesNotReplaceExistingConsumer()
 
 `IMessageConsumer` 是一次订阅的句柄。下面的测试释放首个消费者后重新订阅，确认旧项被移除，并产生新的订阅者：
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260-L280)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -186,7 +186,7 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 消息队列连接配置位于 `/Messaging/ConnectionSettings`。每个连接项通过 `driver` 选择具体实现，通过 `connectionSetting.name` 作为队列名称。
 
-来源：[framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3)（节选；上下文见源文件）。
+来源：[framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3-L10)（节选）。
 
 {% code title="Zongsoft.Messaging.Kafka.option" %}
 ```xml
@@ -203,7 +203,7 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 上面的配置是 Kafka 插件附带的本地范例，xxxxxx 是占位密码，运行前应按测试 Broker 修改。`IMessageQueueProvider` 负责读取该路径。提供器按驱动名称匹配连接项，创建出的队列以弱引用缓存；当队列已释放或被回收后，下次访问会重新创建。
 
-来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L40)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L27-L39)（节选）。
 
 {% code title="MessageQueueUtility.cs" %}
 ```csharp

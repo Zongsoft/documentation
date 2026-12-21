@@ -111,7 +111,7 @@ See [Package and Module Index](../../references/packages.md) for the complete pa
 
 ## Typical Usage
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp

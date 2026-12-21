@@ -35,7 +35,7 @@ Listener 的 Logs、Metrics、Traces 服务通过 `gRPC` 标签映射。随包�
 
 接收服务把协议消息转换为框架模型，然后分派给处理器集合。下面是框架 samples 中实际使用的插件注册：
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19-L21)（节选）。
 
 {% code title="Zongsoft.Diagnostics.Protocols.Server.Samples.plugin" %}
 ```xml
@@ -45,7 +45,7 @@ Listener 的 Logs、Metrics、Traces 服务通过 `gRPC` 标签映射。随包�
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L14)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L14-L20)（节选）。
 
 {% code title="MetricHandler.cs" %}
 ```csharp

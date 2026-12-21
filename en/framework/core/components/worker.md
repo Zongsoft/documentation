@@ -61,7 +61,7 @@ Worker commands await the corresponding asynchronous methods. `--timeout` limits
 
 `Server` in `Zongsoft.Externals.Hangfire` inherits from [`WorkerBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/WorkerBase.cs), creates `BackgroundJobServer` when started, and releases the server instance when stopped. It also exposes the `Handlers` collection, allowing plugins to mount the scheduling handler to `/Workbench/Scheduler/Handlers`.
 
-Source: [framework/externals/hangfire/src/Zongsoft.Externals.Hangfire-daemon.plugin](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/src/Zongsoft.Externals.Hangfire-daemon.plugin#L19) (excerpt; see source for context).
+Source: [framework/externals/hangfire/src/Zongsoft.Externals.Hangfire-daemon.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/src/Zongsoft.Externals.Hangfire-daemon.plugin#L19-L31) (excerpt).
 
 {% code title="Zongsoft.Externals.Hangfire-daemon.plugin" %}
 ```xml

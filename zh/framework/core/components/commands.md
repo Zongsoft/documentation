@@ -10,7 +10,7 @@ icon: terminal
 
 ## 选项与服务依赖
 
-来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L37)（节选；上下文见源文件）。
+来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L27-L32)（节选）。
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -22,7 +22,7 @@ icon: terminal
 public class MessageSendCommand : CommandBase<CommandContext>
 ```
 {% endcode %}
-来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L58)（节选；上下文见源文件）。
+来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L48-L49)（节选）。
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -35,7 +35,7 @@ public MessageService Service { get; set; }
 
 ## 执行时构造业务模型
 
-来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L63)（节选；上下文见源文件）。
+来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/Commands/MessageSendCommand.cs#L63-L87)（历史版本 9d61ac85 节选）。
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ protected override ValueTask<object> OnExecuteAsync(CommandContext context, Canc
 
 ## 文件正文参数
 
-来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L91)（节选；上下文见源文件）。
+来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/Commands/MessageSendCommand.cs#L91-L113)（历史版本 9d61ac85 节选）。
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp

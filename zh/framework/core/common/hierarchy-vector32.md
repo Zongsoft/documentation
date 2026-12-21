@@ -7,7 +7,7 @@ icon: code-branch
 
 `HierarchyVector32` 使用一个 32 位无符号整数表达最多四级层级编码，每级占用一个字节。
 
-来源：[framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10-L27)（历史版本 590979a3 节选）。
 
 {% code title="AddressConditionConverter.cs" %}
 ```csharp

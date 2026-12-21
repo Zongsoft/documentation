@@ -8,7 +8,7 @@ icon: bolt
 
 Module events provide explicit event entry for business components. The Discussions Module inherits the [ApplicationModule](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationModule.cs) with event registry type parameters and exposes Events in the plugin tree.
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L56) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L46-L52) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -26,7 +26,7 @@ The EventRegistry currently does not declare a forum business event, so posting,
 
 ## Plugin Exposure Event Entry
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L26) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L26-L27) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml

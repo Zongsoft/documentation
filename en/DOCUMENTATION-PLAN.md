@@ -45,9 +45,9 @@ externals/velopack and externals/grapecity are no longer included according to t
 
 ## Example Sources and Subsequent Maintenance
 
-[discussions-examples.json](.gitbook/discussions-examples.json) records 297 excerpts, source files and line ranges in 121 pages. Excerpts from C#, XML, HTTP, etc. are checked piece by piece against the local corresponding source code; the installation, build, and deployment commands are operational guidelines written around real projects, and the protocol diagram explains the public contract and does not pretend to be an existing integration of Discussions.
+The [excerpt manifest](../scripts/excerpts.json) records source files, revisions and line ranges. Review teaching examples and operational commands separately.
 
-When adjacent source code working trees exist, execute node.gitbook/verify-examples.mjs from this document repository to recheck whether the source record, current source code, and the code in the text are consistent. See [verify-examples.mjs](.gitbook/verify-examples.mjs) for tool source code. After the source code changes, you should first understand the behavior before modifying the text and excerpt records; do not update the line number just to pass the check.
+Follow the [repository instructions](../README.md) to run the [example checks](../scripts/verify-examples.mjs). Review behavior before updating a revision, the prose and its excerpts.
 
 ## Illustrations and Reading Styles
 

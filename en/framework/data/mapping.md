@@ -14,7 +14,7 @@ The following is the definition of the key and number attributes within the Foru
 
 The following is the definition of the key and number attributes within the Forum entity. See the source file for peripheral entity declarations and other attributes.
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L197) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L197-L203) (excerpt).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -32,7 +32,7 @@ The Forum key consists of SiteId and ForumId. ForumId uses an external serial nu
 
 ## How to Cite the Forum and Text in a Topic
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L278) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L278-L281) (excerpt).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -45,7 +45,7 @@ Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.
 
 The link.port of the relationship points to the target attribute, and the anchor refers to the current entity attribute. The above relationship is located in the ForumUser entity, see the source file for the complete context; the Forum navigation with the same name also exists in the topic. The composite key relationship should connect both site and forum numbers.
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L330) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L330-L332) (excerpt).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -59,7 +59,7 @@ The topic's Post is a required body post. ThreadService.OnInsert will include th
 
 ## Scalars, Default Values, and Immutable Fields
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L293) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L293-L300) (excerpt).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml

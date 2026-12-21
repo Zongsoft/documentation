@@ -37,7 +37,7 @@ icon: bolt-lightning
 
 `Executor.Build(...)` 可以把委托、处理器或上下文处理逻辑包装成 `IExecutor`。如果指定了 Feature，则会通过 `Executor.Pipelines` 构建特性管线，再把原始执行逻辑包在管线中执行。
 
-来源：[framework/externals/polly/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/polly/samples/Program.cs#L207)（节选；上下文见源文件）。
+来源：[framework/externals/polly/samples/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/polly/samples/Program.cs#L207-L207)（节选）。
 
 {% code title="Program.cs" %}
 ```csharp

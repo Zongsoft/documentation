@@ -31,7 +31,7 @@ nuget:Zongsoft.Data.DuckDB
 
 Discussions There is currently no database script for this driver. The integration example uses the test project of the framework driver. Test models, mapping and initialization scripts should be used as a set, and Discussions table building scripts in other dialects cannot be directly considered compatible.
 
-Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L12-L13) (excerpt).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -40,7 +40,7 @@ private static readonly string CONNECTION_STRING = $"DataSource={DATABASE_FILE}"
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L34) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L33-L34) (excerpt).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp

@@ -9,7 +9,7 @@ IValidator<T> returns whether it passed and allows the reason to be reported via
 
 ## Real Password Validator
 
-Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L42) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L27-L28) (excerpt).
 
 {% code title="PasswordValidator.cs" %}
 ```csharp
@@ -20,7 +20,7 @@ public class PasswordValidator : IValidator<string>, IMatchable
 
 The security module registers PasswordValidator for service discovery. The policy is not hard-coded as "at least eight bits" but is provided by the IdentityOptions parameter.
 
-Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L58) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L43-L56) (excerpt).
 
 {% code title="PasswordValidator.cs" %}
 ```csharp

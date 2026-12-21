@@ -46,7 +46,7 @@ icon: shield-halved
 {% endstep %}
 {% endstepper %}
 
-来源：[framework/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs#L86)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs#L73-L110)（节选）。
 
 {% code title="Authenticators.Identity.cs" %}
 ```csharp

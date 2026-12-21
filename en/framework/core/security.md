@@ -42,7 +42,7 @@ A claim is the smallest unit of identity information passed within a process aft
 
 `ClaimUtility` is responsible for converting between Claim values and .NET types. It identifies `bool`, [`DateTime`](https://learn.microsoft.com/en-us/dotnet/api/system.datetime) _[Source](https://source.dot.net/#System.Private.CoreLib/DateTime.cs)_, [`DateOnly`](https://learn.microsoft.com/en-us/dotnet/api/system.dateonly) _[Source](https://source.dot.net/#System.Private.CoreLib/DateOnly.cs)_, [`TimeOnly`](https://learn.microsoft.com/en-us/dotnet/api/system.timeonly) based on Claim's `ValueType` _[Source](https://source.dot.net/#System.Private.CoreLib/TimeOnly.cs)_, integer, float, [`TimeSpan`](https://learn.microsoft.com/en-us/dotnet/api/system.timespan) _[Source](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs)_ or Zongsoft type alias. When setting Claim, `ClaimsIdentityExtension.SetClaim(...)` will generate the appropriate `ValueType` in reverse.
 
-Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L126) (excerpt; see source for context).
+Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L116-L132) (excerpt).
 
 {% code title="UserChallenger.cs" %}
 ```csharp
@@ -105,7 +105,7 @@ Converters come from two sources:
 
 The conversion result will be cached with `CredentialId` and _scheme_ as keys; the cache will be invalidated when the credential body is released. UserIdentity.Current of Discussions reads the model by [Zongsoft.Discussions](https://github.com/Zongsoft/discussions/tree/main/src) scheme:
 
-Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L110) (excerpt; see source for context).
+Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L100-L100) (excerpt).
 
 {% code title="UserIdentity.cs" %}
 ```csharp
@@ -115,7 +115,7 @@ public static UserIdentity Current => ClaimsIdentityModeling.GetModel<UserIdenti
 
 The business _converter_ usually only handles the authentication schemes it knows, and converts _Claim_ into business identity attributes:
 
-Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L130) (excerpt; see source for context).
+Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L120-L145) (excerpt).
 
 {% code title="UserIdentity.cs" %}
 ```csharp

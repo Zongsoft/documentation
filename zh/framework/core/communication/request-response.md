@@ -44,7 +44,7 @@ Discussions 的 HTTP 控制器不使用这组请求应答抽象。下面采用 Z
 
 请求方调用 `RequestAsync` 后会得到 `IRequestToken`。这个 token 不是响应本身，而是响应收集器；调用方可以立即枚举已到达的响应，也可以给一个等待时长。
 
-来源：[framework/messaging/zero/test/ZeroRequesterTest.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/test/ZeroRequesterTest.cs#L14)（节选；上下文见源文件）。
+来源：[framework/messaging/zero/test/ZeroRequesterTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/zero/test/ZeroRequesterTest.cs#L14-L47)（节选）。
 
 {% code title="ZeroRequesterTest.cs" %}
 ```csharp
@@ -91,7 +91,7 @@ public async Task RequesterReceivesImmediateResponses()
 
 响应方通常把 `IResponder` 注入到请求处理器的参数中，处理器拿到请求后调用 `request.Response(...)` 创建关联响应，再调用 `RespondAsync` 发回。
 
-来源：[framework/messaging/zero/test/ZeroTestUtility.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/test/ZeroTestUtility.cs#L357)（节选；上下文见源文件）。
+来源：[framework/messaging/zero/test/ZeroTestUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/zero/test/ZeroTestUtility.cs#L397-L406)（节选）。
 
 {% code title="ZeroTestUtility.cs" %}
 ```csharp
@@ -120,7 +120,7 @@ EchoHandler 的路由声明是 rpc/echo，回应由 request.Response(request.Dat
 * `ZeroResponder` 根据处理器 URL 订阅请求主题，收到请求后调用处理器。
 * `ZeroRequester.Adapter` 收到响应后解包标识，找到对应 token，并把响应放入 token。
 
-来源：[framework/messaging/zero/src/ZeroRequester.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/src/ZeroRequester.cs#L97)（节选；上下文见源文件）。
+来源：[framework/messaging/zero/src/ZeroRequester.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/src/ZeroRequester.cs#L97-L123)（历史版本 590979a3 节选）。
 
 {% code title="ZeroRequester.cs" %}
 ```csharp

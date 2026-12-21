@@ -9,7 +9,7 @@ IValidator&lt;T&gt; 返回是否通过，并允许通过 failure 回调报告原
 
 ## 真实密码验证器
 
-来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L42)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L27-L28)（节选）。
 
 {% code title="PasswordValidator.cs" %}
 ```csharp
@@ -20,7 +20,7 @@ public class PasswordValidator : IValidator<string>, IMatchable
 
 安全模块注册 PasswordValidator 供服务发现。策略并未写死成“至少八位”，而是由 IdentityOptions 参数提供。
 
-来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L58)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L43-L56)（节选）。
 
 {% code title="PasswordValidator.cs" %}
 ```csharp

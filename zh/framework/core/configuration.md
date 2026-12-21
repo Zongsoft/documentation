@@ -25,7 +25,7 @@ Zongsoft.Configuration 在标准 .NET 配置系统上增加插件选项、对象
 
 ## Discussions 的实际读取
 
-来源：[src/Zongsoft.Discussions.option](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.option#L3)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.option](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.option#L3-L7)（节选）。
 
 {% code title="Zongsoft.Discussions.option" %}
 ```xml
@@ -41,7 +41,7 @@ General 保存默认站点号和文件基路径。这里的 zfs.s3 是 Discussio
 
 Utility.GetFilePath 直接读取路径值：
 
-来源：[src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L283)（节选；上下文见源文件）。
+来源：[src/Utility.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Utility.cs#L283-L286)（历史版本 9d61ac85 节选）。
 
 {% code title="Utility.cs" %}
 ```csharp
@@ -58,7 +58,7 @@ if(string.IsNullOrWhiteSpace(basePath))
 
 读取单个值适合少量独立设置；配置项较多且一起使用时，GetOption 或 Bind 可把一段配置绑定为模型。Zongsoft 绑定器支持属性别名、集合、未识别属性容器和动态模型，具体转换仍受目标类型约束。
 
-来源：[src/Configuration/IConfiguration.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Configuration/IConfiguration.cs#L35)（节选；上下文见源文件）。
+来源：[src/Configuration/IConfiguration.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Configuration/IConfiguration.cs#L23-L30)（节选）。
 
 {% code title="IConfiguration.cs" %}
 ```csharp
@@ -77,7 +77,7 @@ public interface IConfiguration
 
 框架测试中的 QueueOptions 展示未识别属性与集合命名：
 
-来源：[framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs#L186)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs#L184-L213)（节选）。
 
 {% code title="OptionConfigurationTest.cs" %}
 ```csharp
@@ -123,7 +123,7 @@ ConfigurationBinderOptions 的 BindNonPublicProperties 控制非公共成员绑�
 
 连接设置把连接名、驱动名和参数值分开。连接名用于应用查找，驱动名决定参数模型，Value 再由该模型解析为端口、超时、端点、集合等类型。
 
-来源：[framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option#L30)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option#L30-L34)（节选）。
 
 {% code title="OptionConfigurationTest-1.option" %}
 ```xml
@@ -139,7 +139,7 @@ ConfigurationBinderOptions 的 BindNonPublicProperties 控制非公共成员绑�
 
 ### 复合属性
 
-来源：[framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L178)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L176-L186)（节选）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -161,7 +161,7 @@ MyDriver、ClusterSettings 和 MyConnectionSettings 都是同一测试文件中�
 
 ## XML 选项文件
 
-来源：[framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs#L14)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs#L12-L17)（节选）。
 
 {% code title="OptionConfigurationTest.cs" %}
 ```csharp
@@ -182,11 +182,11 @@ option 的 path 指定挂载位置；元素形成子节点，属性形成配置�
 
 Profile 保留 INI 的条目、节和注释，同时支持以空格或 Tab 分隔的层级节。下面是框架现有 Profile 测试输入：
 
-来源：[framework/Zongsoft.Core/test/Configuration/Profiles/Profile-1.ini](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Profiles/Profile-1.ini#L1)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Configuration/Profiles/Profile-1.ini](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Profiles/Profile-1.ini#L1-L2)（节选）。
 
 {% code title="Profile-1.ini" %}
 ```ini
-﻿[plugins zongsoft data]
+[plugins zongsoft data]
 nuget:Zongsoft.Data
 ```
 {% endcode %}
@@ -195,7 +195,7 @@ nuget:Zongsoft.Data
 
 Discussions 的包内清单使用相对产物路径和 Framework 变量：
 
-来源：[src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.deploy#L1)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Zongsoft.Discussions.deploy#L1-L4)（历史版本 9d61ac85 节选）。
 
 {% code title="Zongsoft.Discussions.deploy" %}
 ```ini
@@ -214,7 +214,7 @@ lib/$(Framework)/Zongsoft.Discussions.*
 
 Models 把一组带键值的模型记录提供为配置树。Discussions 没有完整的模型配置持久化流程，因此这里采用 ModelConfigurationTest：
 
-来源：[framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L163)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L163-L181)（历史版本 590979a3 节选）。
 
 {% code title="ModelConfigurationTest.cs" %}
 ```csharp
@@ -240,7 +240,7 @@ public static class ConfigurationEntityExtension
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L71)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L71-L81)（历史版本 590979a3 节选）。
 
 {% code title="ModelConfigurationTest.cs" %}
 ```csharp
@@ -266,7 +266,7 @@ GetModels 在同一测试里用内存字典构造 ConfigurationEntity，并填�
 
 OptionsConfigurationExtension 把 Zongsoft 绑定器接入服务集合，并提供命名选项和配置变更令牌。安全凭证提供者中已有实际的 Options 属性注入：
 
-来源：[framework/Zongsoft.Security/src/CredentialProvider.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/CredentialProvider.cs#L65)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/CredentialProvider.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/CredentialProvider.cs#L52-L53)（节选）。
 
 {% code title="CredentialProvider.cs" %}
 ```csharp
@@ -289,4 +289,4 @@ public Configuration.AuthenticationOptions Options { get; set; }
 
 从 Discussions 开始时，先确认选项文件进入宿主，再核对最终键和值、驱动与服务注册，最后执行受影响业务。独立解析测试只能说明格式和绑定正确；数据库连接、文件写入、消息订阅仍需各自验证。
 
-保持配置键稳定，把敏感连接值放在环境配置中。无法识别的键应显式报错或进入明确的扩展容器，不能因为解析器没有抛异常就认为设置已经生效。框架测试入口见 [Configuration 测试目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/test/Configuration)。
+保持配置键稳定，把敏感连接值放在环境配置中。无法识别的键应显式报错或进入明确的扩展容器，不能因为解析器没有抛异常就认为设置已经生效。框架测试入口见 [Configuration 测试目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/test/unit/Configuration)。

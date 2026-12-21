@@ -31,7 +31,7 @@ nuget:Zongsoft.Data.SQLite
 
 Discussions 当前没有此驱动的数据库脚本，接入范例采用框架本驱动的测试项目。测试模型、映射和初始化脚本应作为一组使用，不能直接把其它方言的 Discussions 建表脚本视为兼容。
 
-来源：[framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L13)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L12-L13)（节选）。
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -40,7 +40,7 @@ private static readonly string CONNECTION_STRING = $"DataSource={DATABASE_FILE};
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L35)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L34-L35)（节选）。
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp

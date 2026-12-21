@@ -9,7 +9,7 @@ Zongsoft.Diagnostics 将 [核心类库](https://github.com/Zongsoft/framework/tr
 
 ## 指标导出配置
 
-来源：[framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6-L16)（历史版本 590979a3 节选）。
 
 {% code title="Zongsoft.Diagnostics.option" %}
 ```xml

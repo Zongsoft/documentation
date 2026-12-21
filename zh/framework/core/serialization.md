@@ -10,7 +10,7 @@ Serializer.Json 在 System.Text.Json 基础上支持 Zongsoft 模型与数据字
 
 ## 真实输入不是任意对象图
 
-来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54)（节选；上下文见源文件）。
+来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54-L69)（历史版本 9d61ac85 节选）。
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ public override IDataTemplateModel GetModel(IDataTemplate template, object argum
 
 ## 模型字段与输出范围
 
-来源：[src/Models/Post.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Models/Post.cs#L110)（节选；上下文见源文件）。
+来源：[src/Models/Post.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Models/Post.cs#L98-L104)（节选）。
 
 {% code title="Post.cs" %}
 ```csharp
@@ -64,7 +64,7 @@ public IEnumerable<PostVoting> Downvotes => this.Votes == null ? Array.Empty<Pos
 | MaximumDepth | 对象图深度限制 |
 | Typified | 为松散值保留类型信息 |
 
-Discussions 当前未使用 Typified 或自定义 JSON 转换器作为归档入口。相关真实测试可查阅 [JsonSerializerTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Serialization/JsonSerializerTest.cs) 和 [TextSerializationOptionsTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Serialization/TextSerializationOptionsTest.cs)。
+Discussions 当前未使用 Typified 或自定义 JSON 转换器作为归档入口。相关真实测试可查阅 [JsonSerializerTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Serialization/JsonSerializerTest.cs) 和 [TextSerializationOptionsTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Serialization/TextSerializationOptionsTest.cs)。
 
 ## 安全与生命周期
 

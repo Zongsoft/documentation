@@ -22,7 +22,7 @@ icon: code-branch
 
 Hierarchical nodes use `/` as the path separator. The root node name is `/`, `Path` of the root node is an empty string, and `FullPath` is `/`.
 
-Source: [framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L11) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L9-L31) (excerpt).
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -74,7 +74,7 @@ Whitespace at both ends of path segments is ignored. Returns `null` when the nod
 
 `HierarchicalExpression` is used to parse "node path + member accessor". The expression consists of two parts: path and optional member access.
 
-Source: [framework/Zongsoft.Core/test/Collections/HierarchicalExpressionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/HierarchicalExpressionTest.cs#L16) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Collections/HierarchicalExpressionTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Collections/HierarchicalExpressionTest.cs#L16-L23) (excerpt from earlier revision 590979a3).
 
 {% code title="HierarchicalExpressionTest.cs" %}
 ```csharp
@@ -106,4 +106,4 @@ Member access is partially parsed by `Zongsoft.Reflection.Expressions`, so prope
 * [HierarchicalNode&lt;T&gt;.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/HierarchicalNode%601.cs)
 * [HierarchicalNodeCollection.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/HierarchicalNodeCollection.cs)
 * [HierarchicalNodeUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/HierarchicalNodeUtility.cs)
-* [HierarchicalExpressionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/HierarchicalExpressionTest.cs)
+* [HierarchicalExpressionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/HierarchicalExpressionTest.cs)

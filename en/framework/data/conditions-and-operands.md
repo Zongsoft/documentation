@@ -10,7 +10,7 @@ Conditions determine which records are operable, and operand determines how fiel
 
 ## Condition Combination: Only Moderators Can Review
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L70) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L70-L85) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ The update runs only when all three conditions hold: the thread ID matches, the 
 
 ## Existence Condition: Moderator Record in the Forum
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L239) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L239-L244) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -54,7 +54,7 @@ Exists takes the Forum.Users relationship as the scope, and internally matches b
 
 ## Operand: the Number of Views Is Incremented on the Database Side
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L183) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L183-L188) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ Operand.Field represents the current field value of the database. The addition o
 
 ## Tenant Conditions Cannot Be Replaced by the Caller
 
-Source: [src/Data/DataValidator.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/DataValidator.cs#L81) (excerpt; see source for context).
+Source: [src/Data/DataValidator.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Data/DataValidator.cs#L81-L91) (excerpt from earlier revision 9d61ac85).
 
 {% code title="DataValidator.cs" %}
 ```csharp

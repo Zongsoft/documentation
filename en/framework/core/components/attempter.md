@@ -46,7 +46,7 @@ After success, call `DoneAsync(key)` to clear the cache key to avoid the number 
 {% endstep %}
 {% endstepper %}
 
-Source: [framework/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs#L86) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs#L73-L110) (excerpt).
 
 {% code title="Authenticators.Identity.cs" %}
 ```csharp

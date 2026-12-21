@@ -10,7 +10,7 @@ Data schema is the schema text passed to data access or data service, describing
 
 ## User Archive Requires Site Information
 
-Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L56) (excerpt; see source for context).
+Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Features/Archiving/UserDataTemplateModelProvider.cs#L48-L48) (excerpt).
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -22,7 +22,7 @@ This true pattern selects the User's simple fields and expands the Site's simple
 
 ## Browsing Historyexpand Topic
 
-Source: [src/Services/UserService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/UserService.cs#L67) (excerpt; see source for context).
+Source: [src/Services/UserService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/UserService.cs#L67-L73) (excerpt from earlier revision 9d61ac85).
 
 {% code title="UserService.cs" %}
 ```csharp
@@ -40,7 +40,7 @@ History.Thread relationships are connected by maps. Expand only if the list trul
 
 ## Write Mode Contains Associated Members
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L205) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ThreadService.cs#L227-L228) (excerpt).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -62,7 +62,7 @@ When ThreadService inserts a topic, it first confirms that the text exists, and 
 | colon plus quantity | Collection navigation limit, not page number |
 | Order members within parentheses | Specify the sorting of navigation results. A negative sign or tilde indicates reverse order. |
 
-Discussions There is no business fragment using navigation limits, and the relevant boundaries use the frames [SchemaTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Data/SchemaTest.cs) and [SchemaParserTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/SchemaParserTest.cs) as a reference. The root result set is paginated using Paging, see [Query](querying.md).
+Discussions There is no business fragment using navigation limits, and the relevant boundaries use the frames [SchemaTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Data/SchemaTest.cs) and [SchemaParserTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/SchemaParserTest.cs) as a reference. The root result set is paginated using Paging, see [Query](querying.md).
 
 ## Permissions and Calculated Fields
 

@@ -16,7 +16,7 @@ icon: circle-info
 | `Unprocessed` | 操作未处理。 |
 | `Unsupported` | 不支持该操作。 |
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp

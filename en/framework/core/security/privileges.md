@@ -67,7 +67,7 @@ The core library provides two authenticator base classes:
 
 The default security plugin mounts the implementation to `/Workbench/Security/Authentication`:
 
-Source: [framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Zongsoft.Security.plugin#L55) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Zongsoft.Security.plugin#L55-L59) (excerpt).
 
 {% code title="Zongsoft.Security.plugin" %}
 ```xml
@@ -83,7 +83,7 @@ Source: [framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://githu
 
 `IChallenger` is executed after the authenticator issues the identity, and is suitable for business access rules and claims enhancement. The business system places site differences in `UserChallenger` of each site and mounts them to `Authentication.Challengers` through plugins:
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L40) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L40-L48) (excerpt).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -140,7 +140,7 @@ The folding rule is "nearest priority, peer rejection priority":
 * In the same level, `Denied` will remove the permission with the same name and prevent `Granted` at the same level from rejoining.
 * If the next level `Granted` again, it can override the rejection of the further level; this is "nearest priority".
 
-Source: [framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L67) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L54-L77) (excerpt).
 
 {% code title="AuthorizerBase.cs" %}
 ```csharp

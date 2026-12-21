@@ -59,7 +59,7 @@ The constructor ignores `null` candidates in the initial collection. When the we
 * When there are multiple handlers for the same function, the executor is selected according to priority or weight.
 * Perform lightweight load balancing within the local process without introducing external load weighted selector.
 
-Source: [framework/Zongsoft.Core/test/Components/WeighterTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/WeighterTest.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Components/WeighterTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Components/WeighterTest.cs#L13-L26) (excerpt from earlier revision 590979a3).
 
 {% code title="WeighterTest.cs" %}
 ```csharp

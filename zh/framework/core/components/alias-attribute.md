@@ -17,7 +17,7 @@ icon: tag
 | 继承读取 | 默认支持继承读取。 |
 | 静态读取方法 | `GetAliases(...)` 可从 [`MemberInfo`](https://learn.microsoft.com/zh-cn/dotnet/api/system.reflection.memberinfo) _[源码](https://source.dot.net/#System.Private.CoreLib/MemberInfo.cs)_、[`Assembly`](https://learn.microsoft.com/zh-cn/dotnet/api/system.reflection.assembly) _[源码](https://source.dot.net/#System.Private.CoreLib/Assembly.cs)_、[`Module`](https://learn.microsoft.com/zh-cn/dotnet/api/system.reflection.module) _[源码](https://source.dot.net/#System.Private.CoreLib/Module.cs)_、[`ParameterInfo`](https://learn.microsoft.com/zh-cn/dotnet/api/system.reflection.parameterinfo) _[源码](https://source.dot.net/#System.Private.CoreLib/ParameterInfo.cs)_ 或对象读取别名。 |
 
-来源：[framework/Zongsoft.Core/test/Models.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Models.cs#L247)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Models.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Models.cs#L247-L256)（节选）。
 
 {% code title="Models.cs" %}
 ```csharp

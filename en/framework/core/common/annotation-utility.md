@@ -13,7 +13,7 @@ icon: book
 | `GetDisplayName` | Read [`DisplayNameAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.displaynameattribute) _[Source](https://source.dot.net/#System.ComponentModel.Primitives/DisplayNameAttribute.cs)_ or `DisplayAttribute.Name`. |
 | `GetDescription` | Read [`DescriptionAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.descriptionattribute) _[Source](https://source.dot.net/#System.ComponentModel.Primitives/DescriptionAttribute.cs)_ or `DisplayAttribute.Description`. |
 
-Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L71) (excerpt; see source for context).
+Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L58-L58) (excerpt).
 
 {% code title="PhoneTransmitter.cs" %}
 ```csharp

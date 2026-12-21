@@ -31,7 +31,7 @@ Grouping by names alone is unreliable. Two types that both contain “user” do
 | Layer | Question it answers | Where the forum shows it |
 | --- | --- | --- |
 | Application module | What business identity does this capability have; how are module services resolved and where do events belong | [Module](https://github.com/Zongsoft/discussions/blob/main/src/Module.cs) defines Discussions and its accessor |
-| Assembly | Which types compile together and which dependencies may be referenced | The domain library and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/src/api) compile separately |
+| Assembly | Which types compile together and which dependencies may be referenced | The domain library and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/api) compile separately |
 | Plugin manifest | Which assemblies load at runtime and where their objects attach | The domain manifest declares the module and filters; the Web manifest declares its domain dependency and delivers the controller assembly |
 | Deployment | Which versions, settings, mappings, and resources are delivered | Domain and Web each describe artifact layout in a `.deploy` file |
 
@@ -45,7 +45,7 @@ The four layers can change independently: split assemblies before splitting depl
 
 For a business module to work on its own, its responsibility should cover the models, services, mappings, options, and resources needed to implement its rules. Adding a field only in C# while omitting the [mapping file](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping) and database scripts leaves a module that compiles but cannot run.
 
-Completeness does not mean putting every file into one assembly. The forum's [domain deployment file](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.deploy) delivers the manifest, options, mapping, and assemblies; the [Web deployment file](https://github.com/Zongsoft/discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy) additionally delivers the Web manifest and spreadsheet templates. Both artifacts must reach the runtime directory together for the Discussions module to work. Separately published files still need compatibility; maintainers must know how the two artifacts form one usable capability.
+Completeness does not mean putting every file into one assembly. The forum's [domain deployment file](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.deploy) delivers the manifest, options, mapping, and assemblies; the [Web deployment file](https://github.com/Zongsoft/discussions/blob/main/api/Zongsoft.Discussions.Web.deploy) additionally delivers the Web manifest and spreadsheet templates. Both artifacts must reach the runtime directory together for the Discussions module to work. Separately published files still need compatibility; maintainers must know how the two artifacts form one usable capability.
 
 Layering remains useful inside a boundary: services own rules, controllers adapt HTTP, and data filters shape results. With clear responsibilities, a moderation change can stay mostly in the service and its validation instead of spreading across controllers. For reuse across entry points, see [Reusing Business Capabilities Across Hosts](host-independent-business.md).
 

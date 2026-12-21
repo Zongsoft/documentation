@@ -8,7 +8,7 @@ icon: fingerprint
 
 Identifier 将标识类别与标识值放在一起，使通用安全组件不必依赖具体的论坛用户类。Discussions 的 UserIdentity 实现用户契约，将 UserId 转换为通用标识。
 
-来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L102)（节选；上下文见源文件）。
+来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Security/UserIdentity.cs#L102-L107)（历史版本 9d61ac85 节选）。
 
 {% code title="UserIdentity.cs" %}
 ```csharp

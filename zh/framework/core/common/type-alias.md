@@ -23,7 +23,7 @@ icon: book
 
 ## 解析类型
 
-来源：[framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L15)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L13-L29)（节选）。
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -49,7 +49,7 @@ Assert.Same(typeof(int?[]), TypeAlias.Parse(" int?[]"));
 
 复杂类型支持泛型和程序集简写。
 
-来源：[framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L107)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L105-L115)（节选）。
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ public void TestParseNested()
 
 ## 生成别名
 
-来源：[framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L120)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L118-L189)（节选）。
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -166,4 +166,4 @@ public void TestGetAlias()
 
 * [TypeAlias.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeAlias.cs)
 * [TypeAlias.Parser.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeAlias.Parser.cs)
-* [TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs)
+* [TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs)

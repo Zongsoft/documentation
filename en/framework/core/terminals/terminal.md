@@ -25,7 +25,7 @@ icon: terminal
 
 When running, the terminal executer prints a splash screen, enters a command loop, and waits for user input. You can pass in a plain text splash screen or a `CommandOutletContent` combined multi-color output.
 
-Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Net/samples/server/Program.cs#L46) (excerpt; see source for context).
+Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Net/samples/server/Program.cs#L46-L51) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -80,7 +80,7 @@ The creator disposes injected text readers. Each reader defines its cancellation
 
 `Terminal.ReactiveAsync(...)` lets a command wait for an interrupt. It subscribes to `Aborting` and returns to the command loop after a handled interrupt. Run cancellation also ends the wait. Whether entry fails, the wait is canceled, or the command finishes normally, the method awaits the exit callback. Cleanup uses a noncancelable token and preserves both execution and cleanup failures.
 
-Source: [framework/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs#L52) (excerpt; see source for context).
+Source: [framework/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs#L39-L40) (excerpt).
 
 {% code title="QueueSubscribeCommand.cs" %}
 ```csharp
@@ -99,7 +99,7 @@ The message queue subscription command in `Zongsoft.Commands` has this structure
 
 `ITerminal` inherits `ICommandOutlet`, so commands can use `CommandOutletContent` to combine colors, styles, and text fragments. The console terminal converts these patterns into ANSI escape sequence output.
 
-Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/samples/memorycache/Program.cs#L78) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/samples/memorycache/Program.cs#L78-L94) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp

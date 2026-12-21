@@ -33,7 +33,7 @@ nuget:Zongsoft.Intelligences
 
 将设置合并到应用自己的 `.option` 文件；不要依赖覆盖包内文件来保存环境配置。
 
-来源：[framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3-L11)（节选）。
 
 {% code title="Zongsoft.Intelligences.option" %}
 ```xml

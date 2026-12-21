@@ -3,7 +3,7 @@ description: ".storages Deployment products of the database message storage proj
 icon: database
 ---
 
-#.storages: message storage
+# Message storage with .storages
 
 `messaging/.storages` provides a database storage implementation for reliable messages. It saves the record of waiting for delivery and confirmation after being accepted by the Broker; it is not responsible for establishing the network connection of Kafka, RabbitMQ, MQTT or ZeroMQ.
 

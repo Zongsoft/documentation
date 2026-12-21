@@ -13,7 +13,7 @@ Both examples are taken from LockerTest; COUNT is the number of cycles of 500 de
 
 The synchronization code uses `Lock()` to obtain a releasable lock handle, which is automatically released when leaving the scope of `using`.
 
-Source: [framework/Zongsoft.Core/test/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/LockerTest.cs#L135) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/LockerTest.cs#L133-L147) (excerpt).
 
 {% code title="LockerTest.cs" %}
 ```csharp
@@ -39,7 +39,7 @@ public void Lock()
 
 Asynchronous code uses `LockAsync()` and releases the lock with `await using`.
 
-Source: [framework/Zongsoft.Core/test/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/LockerTest.cs#L189) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/LockerTest.cs#L187-L206) (excerpt).
 
 {% code title="LockerTest.cs" %}
 ```csharp
@@ -75,4 +75,4 @@ If you need to create a change token, see [Notification](notification.md); if yo
 ## Related Resources
 
 * [Locker.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Locker.cs)
-* [LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/LockerTest.cs)
+* [LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/LockerTest.cs)

@@ -88,4 +88,4 @@ Zongsoft 是一组面向 .NET 的开源框架、宿主程序和开发工具，�
 
 ## 许可
 
-本项目采用 [MIT](https://github.com/Zongsoft/documentation.zh/blob/main/LICENSE) 许可协议。第三方内容保留各自的版权和许可声明。
+本项目采用 [MIT](https://github.com/Zongsoft/documentation/blob/main/LICENSE) 许可协议。第三方内容保留各自的版权和许可声明。

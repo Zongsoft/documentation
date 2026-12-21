@@ -60,4 +60,4 @@ Keep handlers brief. To restart, notify the owner and have a task outside the ev
 
 The timer owns the underlying timer and cancellation source for each run. The caller retains ownership of the state, time provider, and callback. A custom `System.TimeProvider.CreateTimer` must return a valid timer that supports synchronous disposal. See the [full timer contract](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/docs/timers.zh-Hans.md) for limitations when constructing `System.Threading.PeriodicTimer` fails.
 
-See [Timer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Timer.cs) for the implementation and [TimerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TimerTest.cs) for timing and failure tests.
+See [Timer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Timer.cs) for the implementation and [TimerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TimerTest.cs) for timing and failure tests.

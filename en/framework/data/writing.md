@@ -10,7 +10,7 @@ Data writing changes records and may affect statistics, audit status, and file s
 
 ## Create a New Model and Write a Vote
 
-Source: [src/Services/PostService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/PostService.cs#L50) (excerpt; see source for context).
+Source: [src/Services/PostService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/PostService.cs#L50-L83) (excerpt from earlier revision 9d61ac85).
 
 {% code title="PostService.cs" %}
 ```csharp
@@ -59,7 +59,7 @@ The above Delete specifies both PostId and UserId: what is deleted is the curren
 
 ## Update Topic Status
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L103) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L103-L109) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -77,7 +77,7 @@ Locking is an explicit business action, and moderator conditions along with topi
 
 ## Add or Update Browsing History
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L283) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L283-L293) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp

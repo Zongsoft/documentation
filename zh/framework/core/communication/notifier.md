@@ -14,7 +14,7 @@ icon: bell
 | `Notify` | 同步激发通知。 |
 | `NotifyAsync` | 异步激发通知。 |
 
-来源：[framework/Zongsoft.Core/src/Communication/INotifier.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/INotifier.cs#L38)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Communication/INotifier.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Communication/INotifier.cs#L23-L40)（节选）。
 
 {% code title="INotifier.cs" %}
 ```csharp
@@ -52,7 +52,7 @@ public interface INotifier
 
 当前 Discussions 和 framework 中没有可供复用的 INotifier 完整实现。Discussions 使用 MessageService 保存站内消息与接收者关系；它不是 INotifier 的实现，也不负责把消息实时推送到在线会话。
 
-来源：[src/Services/MessageService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/MessageService.cs#L49)（节选；上下文见源文件）。
+来源：[src/Services/MessageService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/MessageService.cs#L49-L71)（历史版本 9d61ac85 节选）。
 
 {% code title="MessageService.cs" %}
 ```csharp

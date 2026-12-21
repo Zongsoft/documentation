@@ -72,7 +72,7 @@ The production interface provides two sets of overloads for bytes and text. The 
 
 Discussions' site messages are stored in the database and do not use middleware queues directly. This section uses the framework's existing capability boundary testing; TestQueue is a memory fixture in the same test file and will not connect to the Broker. See [Kafka project](../messaging/projects/kafka.md) for the complete client for sending messages.
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69) (excerpt from earlier revision 590979a3).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -111,7 +111,7 @@ The test requests a one-second delay, but the queue does not declare a Delay cap
 * Specified topic: Subscribe to an explicit topic or schema.
 * Specify topic and tag: Input tag filtering intent, whether it takes effect depends on the implementation.
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283-L296) (excerpt from earlier revision 590979a3).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -136,7 +136,7 @@ The above test fixes the topic tests/conflict, and then changes the handler, lab
 
 `IMessageConsumer` is the handle of a subscription. The following test releases the first consumer and then resubscribes, confirms that the old item is removed, and creates a new subscriber:
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260-L280) (excerpt from earlier revision 590979a3).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -186,7 +186,7 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 The Message Queuing connection configuration is located at `/Messaging/ConnectionSettings`. Each connection item selects the implementation via `driver` and `connectionSetting.name` as the queue name.
 
-Source: [framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3) (excerpt; see source for context).
+Source: [framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3-L10) (excerpt).
 
 {% code title="Zongsoft.Messaging.Kafka.option" %}
 ```xml
@@ -203,7 +203,7 @@ Source: [framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://
 
 The above configuration is a local example provided with the Kafka plugin. xxxxxx is a placeholder password, which should be modified according to the test Broker before running. `IMessageQueueProvider` is responsible for reading this path. The provider matches connection items by driver name, and the created queue is cached with weak references; when the queue is released or recycled, it will be re-created next time it is accessed.
 
-Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L40) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L27-L39) (excerpt).
 
 {% code title="MessageQueueUtility.cs" %}
 ```csharp

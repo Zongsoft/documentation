@@ -13,7 +13,7 @@ icon: book
 | `GetDisplayName` | 读取 [`DisplayNameAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.displaynameattribute) _[源码](https://source.dot.net/#System.ComponentModel.Primitives/DisplayNameAttribute.cs)_ 或 `DisplayAttribute.Name`。 |
 | `GetDescription` | 读取 [`DescriptionAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.descriptionattribute) _[源码](https://source.dot.net/#System.ComponentModel.Primitives/DescriptionAttribute.cs)_ 或 `DisplayAttribute.Description`。 |
 
-来源：[framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L71)（节选；上下文见源文件）。
+来源：[framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L58-L58)（节选）。
 
 {% code title="PhoneTransmitter.cs" %}
 ```csharp
