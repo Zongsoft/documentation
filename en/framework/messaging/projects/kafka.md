@@ -1,19 +1,17 @@
 ---
-description: >-
-  Deployment, connections, protocol mapping and reliability boundaries of Kafka
-  messaging project.
+description: "Deployment, connections, protocol mapping and reliability boundaries of Kafka messaging project."
 icon: message
 ---
 
-# Kafka (kafka)
+# Kafka
 
-Integrate framework message contracts with Kafka via Confluent.Kafka. Ideal for applications that organize event streams around topics, partitions, and consumer groups. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../) for cross-project comparison and complete calling examples.
+Integrate framework message contracts with Kafka via Confluent.Kafka. Ideal for applications that organize event streams around topics, partitions, and consumer groups. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../README.md) for cross-project comparison and complete calling examples.
 
-| Item                                | value                      |
-| ----------------------------------- | -------------------------- |
-| source code directory               | `messaging/kafka`          |
-| NuGet package                       | `Zongsoft.Messaging.Kafka` |
-| provider and connection driver name | `Kafka`                    |
+| Item | value |
+| --- | --- |
+| source code directory | `messaging/kafka` |
+| NuGet package | `Zongsoft.Messaging.Kafka` |
+| provider and connection driver name | `Kafka` |
 
 ## Deployment and Connection
 
@@ -26,7 +24,7 @@ nuget:Zongsoft.Messaging.Kafka
 ```
 {% endcode %}
 
-Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L17) (excerpt; see source for context).
+Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -39,7 +37,7 @@ Discussions currently does not have a business process that integrates this queu
 
 ## Subscription Entry in the Example
 
-Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L38) (excerpt; see source for context).
+Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L38-L52) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -73,7 +71,7 @@ Topic corresponds to the Kafka topic, Group corresponds to the consumer group, a
 2. Obtain the Kafka queue according to the public message example and use an asynchronous handler to subscribe.
 3. Send messages with business identifiers, observe partitions, consumer offsets, and processing results, and then verify repetition and restart.
 
-Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../) for a complete example.
+Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../README.md) for a complete example.
 
 ## Reliability Boundary
 
@@ -85,4 +83,4 @@ The fault experiment needs to distinguish between publishing results, Broker acc
 
 ## Project Resources
 
-[Message item index](./) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/kafka)
+[Message item index](README.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/kafka)

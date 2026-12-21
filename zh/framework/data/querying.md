@@ -5,11 +5,12 @@ icon: book-open
 
 # 查询与导航
 
+
 Discussions 的查询同时表达四件事：读取哪个模型、筛选哪些记录、返回哪些字段或关系，以及按什么方式排序和分页。可以从 ForumService 读取置顶主题这一条真实路径入手。
 
 ## 查询可见的置顶主题
 
-来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L83)（节选；上下文见源文件）。
+来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ForumService.cs#L83-L90)（历史版本 9d61ac85 节选）。
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -28,7 +29,7 @@ ForumId、IsPinned 和 Visible 使用 AND 组合；schema 由调用方提供，p
 
 ## 首屏的全局与置顶主题
 
-来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L92)（节选；上下文见源文件）。
+来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ForumService.cs#L92-L100)（历史版本 9d61ac85 节选）。
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -48,7 +49,7 @@ public Models.Thread[] GetTopmosts(ushort forumId, string schema, int count = 10
 
 ## 用模式展开导航
 
-来源：[src/Services/UserService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/UserService.cs#L67)（节选；上下文见源文件）。
+来源：[src/Services/UserService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/UserService.cs#L67-L73)（历史版本 9d61ac85 节选）。
 
 {% code title="UserService.cs" %}
 ```csharp
@@ -66,7 +67,7 @@ History 的 Thread 导航来自映射；模式中的星号读取简单字段，T
 
 ## 只取身份初始化所需的一条记录
 
-来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L87)（节选；上下文见源文件）。
+来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L77-L81)（节选）。
 
 {% code title="UserChallenger.cs" %}
 ```csharp
@@ -82,7 +83,7 @@ protected virtual ValueTask<UserProfile> GetUserAsync(uint userId, CancellationT
 
 ## 用计数还原投票统计
 
-来源：[src/Services/PostService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/PostService.cs#L229)（节选；上下文见源文件）。
+来源：[src/Services/PostService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/PostService.cs#L229-L244)（历史版本 9d61ac85 节选）。
 
 {% code title="PostService.cs" %}
 ```csharp
@@ -109,4 +110,4 @@ private bool SetPostVotes(ulong postId)
 
 ## 返回集合之前还要考虑什么
 
-稳定排序、分页、字段范围和身份约束一起决定查询是否适合业务页面。集合通常是延迟枚举，调用方应在有效生命周期内消费，提前结束也应释放枚举器。Discussions 的过滤器使用 [FilteredResult](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/FilteredResult.cs) 保留分页通知并处理正文。Discussions 当前没有原生数据命令调用，命名命令的格式与驱动边界请参见[映射文件](mapping.md)。
+稳定排序、分页、字段范围和身份约束一起决定查询是否适合业务页面。集合通常是延迟枚举，调用方应在有效生命周期内消费，提前结束也应释放枚举器。Discussions 的过滤器使用 [FilteredResult](https://github.com/Zongsoft/discussions/blob/main/src/Data/FilteredResult.cs) 保留分页通知并处理正文。Discussions 当前没有原生数据命令调用，命名命令的格式与驱动边界请参见[映射文件](mapping.md)。

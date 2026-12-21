@@ -93,6 +93,18 @@ function checkPage(lang, page) {
 	return { samples, icon: metadata.icon, prose };
 }
 
+// The existing site's keys identify its spaces across Git Sync imports.
+const { site } = parse(read('gitbook-docs.yaml'));
+const [section] = site.structure;
+assert(site.structure.length === 1 && section.type === 'section' && section.key === 'section-1' &&
+	section.path === 'documentation' && section.default && section.children.length === 2, 'Check GitBook site structure');
+for (const [language, key] of [['zh', 'space-1'], ['en', 'space-2']]) {
+	const space = section.children.find(child => child.key === key);
+	assert(space?.type === 'space' && space.path === language && space.content.language === language &&
+		space.content.directory === './' + language && Boolean(space.default) === (language === 'zh'),
+		'Check GitBook mapping for ' + language);
+}
+
 for (const key of ['zh', 'en', 'api']) {
 	const values = terms.map(term => term[key]?.trim());
 	assert(terms.length && values.every(Boolean) && new Set(values).size === values.length, 'Invalid glossary ' + key);

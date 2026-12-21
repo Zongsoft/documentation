@@ -1,17 +1,16 @@
 ---
-description: >-
-  Upload the description of the virtual file system and path in the Discussions
-  long text and attachments.
+description: "Upload the description of the virtual file system and path in the Discussions long text and attachments."
 icon: folder-tree
 ---
 
 # Zongsoft.IO
 
+
 Discussions places short text in the database, saves longer text as a file, and saves the file path back to the data model. Zongsoft.IO provides a unified file interface, the actual local disk or object storage implementation is determined by the deployment.
 
 ## The Base Path Comes from Configuration
 
-Source: [src/Zongsoft.Discussions.option](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.option#L1) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.option](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.option#L1-L7) (excerpt).
 
 {% code title="Zongsoft.Discussions.option" %}
 ```xml
@@ -29,7 +28,7 @@ The real configuration uses the zfs.s3 scheme. Operation requires a correspondin
 
 ## Write Text Using the Same Entry
 
-Source: [src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L241) (excerpt; see source for context).
+Source: [src/Utility.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Utility.cs#L241-L258) (excerpt from earlier revision 9d61ac85).
 
 {% code title="Utility.cs" %}
 ```csharp
@@ -58,7 +57,7 @@ FileSystem.File implementation is selected based on path; stream and text writer
 
 ## The Difference Between Content and Path
 
-Source: [src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L48) (excerpt; see source for context).
+Source: [src/Utility.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Utility.cs#L41-L47) (excerpt).
 
 {% code title="Utility.cs" %}
 ```csharp
@@ -76,7 +75,7 @@ Empty type or +embedded suffix indicates that the content field saves the text; 
 
 ## HTTP Attachment Upload
 
-Source: [src/api/Controllers/FileController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/FileController.cs#L79) (excerpt; see source for context).
+Source: [api/Controllers/FileController.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Controllers/FileController.cs#L72-L74) (excerpt).
 
 {% code title="FileController.cs" %}
 ```csharp

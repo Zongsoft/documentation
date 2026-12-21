@@ -29,7 +29,57 @@ icon: database
 
 ## 核心概念
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">页面</th></tr></thead><tbody><tr><td><strong>数据模式</strong></td><td>描述查询或写入的数据形状。</td><td><a href="schema.md">schema.md</a></td></tr><tr><td><strong>映射文件</strong></td><td>描述实体、表、字段和关系。</td><td><a href="mapping.md">mapping.md</a></td></tr><tr><td><strong>连接配置</strong></td><td>配置数据源、读写分离和驱动。</td><td><a href="connections.md">connections.md</a></td></tr><tr><td><strong>数据访问接口</strong></td><td>执行查询、写入、聚合和命令。</td><td><a href="data-access.md">data-access.md</a></td></tr><tr><td><strong>条件与操作元</strong></td><td>表达过滤条件和字段运算。</td><td><a href="conditions-and-operands.md">conditions-and-operands.md</a></td></tr><tr><td><strong>查询与导航</strong></td><td>使用 `schema`、分页和排序读取对象图。</td><td><a href="querying.md">querying.md</a></td></tr><tr><td><strong>写入操作</strong></td><td>新增、更新、删除和增改。</td><td><a href="writing.md">writing.md</a></td></tr><tr><td><strong>驱动</strong></td><td>选择、部署和扩展数据库驱动。</td><td><a href="drivers/">drivers</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">页面</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>数据模式</strong></td>
+			<td>描述查询或写入的数据形状。</td>
+			<td><a href="schema.md">schema.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>映射文件</strong></td>
+			<td>描述实体、表、字段和关系。</td>
+			<td><a href="mapping.md">mapping.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>连接配置</strong></td>
+			<td>配置数据源、读写分离和驱动。</td>
+			<td><a href="connections.md">connections.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>数据访问接口</strong></td>
+			<td>执行查询、写入、聚合和命令。</td>
+			<td><a href="data-access.md">data-access.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>条件与操作元</strong></td>
+			<td>表达过滤条件和字段运算。</td>
+			<td><a href="conditions-and-operands.md">conditions-and-operands.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>查询与导航</strong></td>
+			<td>使用 `schema`、分页和排序读取对象图。</td>
+			<td><a href="querying.md">querying.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>写入操作</strong></td>
+			<td>新增、更新、删除和增改。</td>
+			<td><a href="writing.md">writing.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>驱动</strong></td>
+			<td>选择、部署和扩展数据库驱动。</td>
+			<td><a href="drivers/README.md">drivers/README.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## 选择入口
 
@@ -43,7 +93,7 @@ icon: database
 {% endtab %}
 
 {% tab title="我要接数据库" %}
-先看 [连接配置](connections.md) 和 [驱动](drivers/)。这两页解释连接名、读写分离、驱动插件和部署检查。
+先看 [连接配置](connections.md) 和 [驱动](drivers/README.md)。这两页解释连接名、读写分离、驱动插件和部署检查。
 {% endtab %}
 {% endtabs %}
 
@@ -55,13 +105,13 @@ icon: database
 
 完整包名见 [包与模块索引](../../references/packages.md)，部署方式见 [插件文件与加载](../plugins/plugin-file.md)。
 
-{% content-ref url="drivers/" %}
-[drivers](drivers/)
+{% content-ref url="drivers/README.md" %}
+[drivers.md](drivers/README.md)
 {% endcontent-ref %}
 
 ## 典型调用
 
-来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52)（节选；上下文见源文件）。
+来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42)（节选）。
 
 {% code title="Module.cs" %}
 ```csharp

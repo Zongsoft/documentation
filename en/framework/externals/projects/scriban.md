@@ -1,19 +1,17 @@
 ---
-description: >-
-  The Scriban project's capability scope, deployment products, integration
-  portals and usage boundaries.
+description: "The Scriban project's capability scope, deployment products, integration portals and usage boundaries."
 icon: plug
 ---
 
-# Scriban (scriban)
+# Scriban
 
 Provides Scriban pure script expression evaluation, suitable for integrating small-scale rules by name and configuring business plugins. A complete getting started example demonstrates service matching using this project.
 
-| Item                  | value                                      |
-| --------------------- | ------------------------------------------ |
-| source code directory | `externals/scriban`                        |
-| main bag              | `Zongsoft.Externals.Scriban`               |
-| Companion theme       | [Scripts and Expressions](../scripting.md) |
+| Item | value |
+| --- | --- |
+| source code directory | `externals/scriban` |
+| main bag | `Zongsoft.Externals.Scriban` |
+| Companion theme | [Scripts and Expressions](../scripting.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +42,4 @@ For specific configuration, calling examples and related basic concepts, see [Sc
 
 ## Further Reading
 
-[Browse extensions by project](./) · [Scripts and Expressions](../scripting.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/scriban)
+[Browse extensions by project](README.md) · [Scripts and Expressions](../scripting.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/scriban)

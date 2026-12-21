@@ -1,7 +1,5 @@
 ---
-description: >-
-  Design goals, capabilities, and starting points for the Zongsoft.Data data
-  engine.
+description: "Design goals, capabilities, and starting points for the Zongsoft.Data data engine."
 icon: database
 ---
 
@@ -31,7 +29,57 @@ Start with [Object Relationships and Data Access](concepts.md), then follow [You
 
 ## Core Concepts
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">Page</th></tr></thead><tbody><tr><td><strong>Data Schemas</strong></td><td>Describes the shape of the data queried or written.</td><td><a href="schema.md">schema.md</a></td></tr><tr><td><strong>Mapping Files</strong></td><td>Describe entities, tables, fields, and relationships.</td><td><a href="mapping.md">mapping.md</a></td></tr><tr><td><strong>Connection Configuration</strong></td><td>Configure data sources, read/write separation and drivers.</td><td><a href="connections.md">connections.md</a></td></tr><tr><td><strong>Data Access Interfaces</strong></td><td>Execute queries, writes, aggregations and commands.</td><td><a href="data-access.md">data-access.md</a></td></tr><tr><td><strong>Conditions and Operands</strong></td><td>Express filter conditions and field operations.</td><td><a href="conditions-and-operands.md">conditions-and-operands.md</a></td></tr><tr><td><strong>Queries and Navigation</strong></td><td>Read the object graph using `schema`, paging and sorting.</td><td><a href="querying.md">querying.md</a></td></tr><tr><td><strong>Write Operations</strong></td><td>Add, update, delete and upsert.</td><td><a href="writing.md">writing.md</a></td></tr><tr><td><strong>Drivers</strong></td><td>Select, deploy and extend database drivers.</td><td><a href="drivers/">drivers</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">Page</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Data Schemas</strong></td>
+			<td>Describes the shape of the data queried or written.</td>
+			<td><a href="schema.md">schema.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Mapping Files</strong></td>
+			<td>Describe entities, tables, fields, and relationships.</td>
+			<td><a href="mapping.md">mapping.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Connection Configuration</strong></td>
+			<td>Configure data sources, read/write separation and drivers.</td>
+			<td><a href="connections.md">connections.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Data Access Interfaces</strong></td>
+			<td>Execute queries, writes, aggregations and commands.</td>
+			<td><a href="data-access.md">data-access.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Conditions and Operands</strong></td>
+			<td>Express filter conditions and field operations.</td>
+			<td><a href="conditions-and-operands.md">conditions-and-operands.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Queries and Navigation</strong></td>
+			<td>Read the object graph using `schema`, paging and sorting.</td>
+			<td><a href="querying.md">querying.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Write Operations</strong></td>
+			<td>Add, update, delete and upsert.</td>
+			<td><a href="writing.md">writing.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Drivers</strong></td>
+			<td>Select, deploy and extend database drivers.</td>
+			<td><a href="drivers/README.md">drivers/README.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## Choose a Starting Point
 
@@ -45,7 +93,7 @@ Let’s look at [Write Operations](writing.md) and [Conditions and Operands](con
 {% endtab %}
 
 {% tab title="I want to access the database" %}
-Let’s look at [Connection Configuration](connections.md) and [Drivers](drivers/) first. These two pages explain connection names, read/write separation, driver plugins, and deployment checks.
+Let’s look at [Connection Configuration](connections.md) and [Drivers](drivers/README.md) first. These two pages explain connection names, read/write separation, driver plugins, and deployment checks.
 {% endtab %}
 {% endtabs %}
 
@@ -57,13 +105,13 @@ When a database has been selected, you can directly enter the [MySQL](drivers/my
 
 See [Package and Module Index](../../references/packages.md) for the complete package name and [Plugin Manifests and Loading](../plugins/plugin-file.md) for the deployment method.
 
-{% content-ref url="drivers/" %}
-[drivers](drivers/)
+{% content-ref url="drivers/README.md" %}
+[drivers.md](drivers/README.md)
 {% endcontent-ref %}
 
 ## Typical Usage
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp

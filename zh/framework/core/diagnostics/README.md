@@ -9,7 +9,7 @@ icon: stethoscope
 
 ## 业务处理器怎样写日志
 
-来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11)（节选；上下文见源文件）。
+来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25)（节选）。
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -41,7 +41,7 @@ Logging.GetLogging(this) 根据当前对象取得日志入口，异步记录消�
 
 ## 文本日志的真实并发测试
 
-来源：[framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13-L29)（历史版本 590979a3 节选）。
 
 {% code title="TextFileLoggerTest.cs" %}
 ```csharp
@@ -73,4 +73,4 @@ LoggerContext、GetMessage 与 AssertMessages 都来自同一测试文件。测�
 
 文件路径、滚动、资源文本和异常序列化也要与实际输出器一起检查。不要为了演示扩展接口凭空定义一个数据库日志类；现有实现可从[诊断源码](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Diagnostics)与[日志断言](../common/predication.md)继续阅读。
 
-相关页面：[缓冲器](../caching/spooler.md)、[诊断配置](../../diagnostics/)、[运行排障](../../../get-started/run-and-debug.md)。
+相关页面：[缓冲器](../caching/spooler.md)、[诊断配置](../../diagnostics/README.md)、[运行排障](../../../get-started/run-and-debug.md)。

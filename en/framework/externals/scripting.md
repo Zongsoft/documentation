@@ -1,7 +1,5 @@
 ---
-description: >-
-  Choose Lua, Python, or Scriban with expression contracts and manage syntax,
-  variables, and runtime isolation.
+description: "Choose Lua, Python, or Scriban with expression contracts and manage syntax, variables, and runtime isolation."
 icon: code
 ---
 
@@ -13,11 +11,11 @@ Expressions are good for abstracting small-scale, audited calculation rules out 
 
 All three plugins register `IExpressionEvaluator`, which matches by name, but does not automatically translate the language syntax.
 
-| Name      | realize                        | How to write the same calculation | Deployment concerns                                                      |
-| --------- | ------------------------------ | --------------------------------- | ------------------------------------------------------------------------ |
-| `Lua`     | NLua / KeraLua                 | `return x + y`                    | Native libraries matching platform and architecture                      |
-| `Python`  | IronPython                     | `x + y`                           | Deploy the `lib` standard library; not the system CPython environment    |
-| `Scriban` | Scriban pure script evaluation | `x + y`                           | Do not treat text with template delimiters directly as a pure expression |
+| Name | realize | How to write the same calculation | Deployment concerns |
+| --- | --- | --- | --- |
+| `Lua` | NLua / KeraLua | `return x + y` | Native libraries matching platform and architecture |
+| `Python` | IronPython | `x + y` | Deploy the `lib` standard library; not the system CPython environment |
+| `Scriban` | Scriban pure script evaluation | `x + y` | Do not treat text with template delimiters directly as a pure expression |
 
 Whether a library can be imported into Python depends on IronPython compatibility and deployment content. Installing the system Python package does not mean that the runtime is available.
 
@@ -25,7 +23,7 @@ Whether a library can be imported into Python depends on IronPython compatibilit
 
 Discussions There is currently no script evaluation business. The Lua plugin's JSON round-trip test is used here: first serialize the script object, then pass it back to the script through the variable text, modify the id and check the result. This allows you to see the boundaries between scripting languages, host variables, and return types.
 
-Source: [framework/externals/lua/test/LuaExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/lua/test/LuaExpressionEvaluatorTest.cs#L121) (excerpt; see source for context).
+Source: [framework/externals/lua/test/LuaExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/lua/test/LuaExpressionEvaluatorTest.cs#L119-L137) (excerpt).
 
 {% code title="LuaExpressionEvaluatorTest.cs" %}
 ```csharp

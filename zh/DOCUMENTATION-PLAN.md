@@ -19,12 +19,12 @@
 | 3 | 插件框架 | [插件文件](framework/plugins/plugin-file.md)、[构件与服务](framework/plugins/builtins-and-services.md)、[宿主集成](framework/plugins/hosting.md)：源码中的挂载与解析流程 |
 | 4 | 数据引擎 | [首次查询](framework/data/quickstart.md)、[映射](framework/data/mapping.md)、[数据服务](framework/data/services.md)、[事务](framework/data/transactions.md)：论坛复合键、正文导航、租户及审核 |
 | 5 | Web | [控制器](framework/web/controllers.md)、[数据服务接口](framework/web/data-services.md)、[协议](framework/web/protocols.md)：实际路由、请求上下文和异步服务入口 |
-| 6 | 安全 | [认证](framework/security/authentication.md)、[身份与凭证](framework/core/security.md)、[权限](framework/core/security/privileges.md)：真实声明、身份转换和业务权限边界 |
-| 7 | 诊断 | [诊断](framework/diagnostics.md)、[OTLP](framework/diagnostics/otlp.md)：指标、日志、链路、导出和接收服务 |
-| 8 | 其他模块 | [智能化](framework/intelligences.md)、[机器学习](framework/learning.md)、[硬件](framework/hardwares.md)、[报表](framework/reporting.md)：现有调用、依赖及未完成实现 |
-| 9 | 消息 | [消息队列](framework/messaging.md)、[可靠投递](framework/messaging/reliability.md)：生产、订阅、确认、存储及协议差异 |
+| 6 | 安全 | [认证](framework/security/authentication.md)、[身份与凭证](framework/core/security/README.md)、[权限](framework/core/security/privileges.md)：真实声明、身份转换和业务权限边界 |
+| 7 | 诊断 | [诊断](framework/diagnostics/README.md)、[OTLP](framework/diagnostics/otlp.md)：指标、日志、链路、导出和接收服务 |
+| 8 | 其他模块 | [智能化](framework/intelligences/README.md)、[机器学习](framework/learning.md)、[硬件](framework/hardwares.md)、[报表](framework/reporting.md)：现有调用、依赖及未完成实现 |
+| 9 | 消息 | [消息队列](framework/messaging/README.md)、[可靠投递](framework/messaging/reliability.md)：生产、订阅、确认、存储及协议差异 |
 | 10 | 自动升级 | [升级流程](framework/upgrading/workflow.md)：配置、包发现、部署、失败恢复与清理范围 |
-| 11 | 外部扩展 | [按能力阅读](framework/externals.md)：缓存、锁、执行、脚本、表格、云存储与 OPC UA |
+| 11 | 外部扩展 | [按能力阅读](framework/externals/README.md)：缓存、锁、执行、脚本、表格、云存储与 OPC UA |
 | 12 | 宿主与工具 | [宿主](hosting/hosting.md)、[部署器](tools/deployer.md)、[打包器](tools/packager.md)、[升级器](tools/upgrader.md)、[正则工具](tools/regular.md) |
 | 13 | [核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) 与参考 | 集合、配置、IO、序列化、命令、事件、过滤、服务、通讯等真实源码范例；同步 [包索引](references/packages.md)、[选项格式](references/option-files.md)、[术语](references/glossary.md)及 FAQ |
 | 14 | 校验 | 导航、相对路径、锚点、代码来源、类型链接、GitBook 区块、XML、换行、图片及代表性页面预览 |
@@ -35,7 +35,7 @@
 
 保留原有能力分类，通过独立项目入口交叉链接，SUMMARY.md 不重复挂载同一个文件。
 
-- [数据驱动](framework/data/drivers.md)：MySQL、SQL Server、PostgreSQL、SQLite、DuckDB、ClickHouse、TDengine、InfluxDB，共 8 项。
+- [数据驱动](framework/data/drivers/README.md)：MySQL、SQL Server、PostgreSQL、SQLite、DuckDB、ClickHouse、TDengine、InfluxDB，共 8 项。
 - [消息项目](framework/messaging/projects/README.md)：kafka、rabbit、mqtt、zero、.storages，共 5 项。
 - [外部项目](framework/externals/projects/README.md)：aliyun、amazon、closedxml、etcd、garnet、hangfire、lua、opc、openxml、polly、python、redis、scriban、wechat，共 14 项。
 

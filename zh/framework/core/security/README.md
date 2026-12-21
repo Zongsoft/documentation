@@ -9,11 +9,11 @@ icon: shield
 
 核心库把安全能力拆成三类：
 
-| 领域   | 主要类型                                                                                                                                                                                                                                                                                                                                                                                                                      | 用途                                      |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 声明身份 | [`CredentialIdentity`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/CredentialIdentity.cs)、[`CredentialPrincipal`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/CredentialPrincipal.cs)、[`ClaimsIdentityModeling`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimsIdentityModeling.cs)                                      | 表示登录后的身份、凭证编号、续约令牌、场景和身份模型转换。           |
-| 声明工具 | [`ClaimNames`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimNames.cs)、[`ClaimUtility`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimUtility.cs)、[`ClaimsIdentityExtension`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimsIdentityExtension.cs)                                                                  | 为标准 claims 增加命名空间、描述、授权、类型转换、角色和模型映射能力。 |
-| 安全辅助 | [`Password`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Password.cs)、[`Secretor`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Secretor.cs)、[`Certificate`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Certificate.cs)、[`ICaptcha`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ICaptcha.cs) | 处理密码摘要、一次性秘密、证书、签名、人机识别和挑战扩展。           |
+| 领域 | 主要类型 | 用途 |
+| --- | --- | --- |
+| 声明身份 | [`CredentialIdentity`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/CredentialIdentity.cs)、[`CredentialPrincipal`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/CredentialPrincipal.cs)、[`ClaimsIdentityModeling`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimsIdentityModeling.cs) | 表示登录后的身份、凭证编号、续约令牌、场景和身份模型转换。 |
+| 声明工具 | [`ClaimNames`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimNames.cs)、[`ClaimUtility`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimUtility.cs)、[`ClaimsIdentityExtension`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ClaimsIdentityExtension.cs) | 为标准 claims 增加命名空间、描述、授权、类型转换、角色和模型映射能力。 |
+| 安全辅助 | [`Password`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Password.cs)、[`Secretor`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Secretor.cs)、[`Certificate`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Certificate.cs)、[`ICaptcha`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/ICaptcha.cs) | 处理密码摘要、一次性秘密、证书、签名、人机识别和挑战扩展。 |
 
 权限、认证器、授权器、用户、角色和成员模型位于 [`Zongsoft.Security.Privileges`](privileges.md)。如果只想了解权限树、角色继承和授权计算，请直接阅读该页。
 
@@ -23,26 +23,26 @@ icon: shield
 
 这种分层的好处是：
 
-* 身份载体基于标准 [`ClaimsIdentity`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsidentity) [_(源码)_](https://source.dot.net/#System.Security.Claims/ClaimsIdentity.cs) 和 [`ClaimsPrincipal`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsprincipal) [_(源码)_](https://source.dot.net/#System.Security.Claims/ClaimsPrincipal.cs)，可以接入 ASP.NET Core、令牌认证和宿主上下文。
+* 身份载体基于标准 [`ClaimsIdentity`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsidentity) _[(源码)](https://source.dot.net/#System.Security.Claims/ClaimsIdentity.cs)_ 和 [`ClaimsPrincipal`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsprincipal) _[(源码)](https://source.dot.net/#System.Security.Claims/ClaimsPrincipal.cs)_，可以接入 ASP.NET Core、令牌认证和宿主上下文。
 * 业务身份可以通过 _转换器_ 从 Claims 还原成强类型模型，调用方不必到处解析字符串。
 * 凭证、验证码、密码、证书等安全材料以接口暴露，默认实现可替换，业务模块只依赖稳定契约。
 
 ## 声明模型
 
-声明是登录后在进程内传递身份信息的最小单元。一个 [`Claim`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claim) [_源码_](https://source.dot.net/#System.Security.Claims/Claim.cs) 保存一项事实，例如用户编号、用户名、角色、租户编号、语言或授权信息。
+声明是登录后在进程内传递身份信息的最小单元。一个 [`Claim`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claim) _[源码](https://source.dot.net/#System.Security.Claims/Claim.cs)_ 保存一项事实，例如用户编号、用户名、角色、租户编号、语言或授权信息。
 
 `ClaimNames` 定义了 Zongsoft 额外约定的声明名：
 
-| 名称                        | 含义                        |
-| ------------------------- | ------------------------- |
-| `Namespace`               | 身份所属命名空间，常用于多租户、组织或业务域隔离。 |
-| `Description`             | 身份或声明对象的说明文本。             |
-| `Creation`、`Modification` | 创建和修改时间。                  |
-| `Authorization`           | 授权相关声明，通常作为可重复声明处理。       |
+| 名称 | 含义 |
+| --- | --- |
+| `Namespace` | 身份所属命名空间，常用于多租户、组织或业务域隔离。 |
+| `Description` | 身份或声明对象的说明文本。 |
+| `Creation`、`Modification` | 创建和修改时间。 |
+| `Authorization` | 授权相关声明，通常作为可重复声明处理。 |
 
-`ClaimUtility` 负责 Claim 值与 .NET 类型之间的转换。它根据 Claim 的 `ValueType` 识别 `bool`、[`DateTime`](https://learn.microsoft.com/zh-cn/dotnet/api/system.datetime) [_源码_](https://source.dot.net/#System.Private.CoreLib/DateTime.cs)、[`DateOnly`](https://learn.microsoft.com/zh-cn/dotnet/api/system.dateonly) [_源码_](https://source.dot.net/#System.Private.CoreLib/DateOnly.cs)、[`TimeOnly`](https://learn.microsoft.com/zh-cn/dotnet/api/system.timeonly) [_源码_](https://source.dot.net/#System.Private.CoreLib/TimeOnly.cs)、整数、浮点数、[`TimeSpan`](https://learn.microsoft.com/zh-cn/dotnet/api/system.timespan) [_源码_](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs) 或 Zongsoft 类型别名。设置 Claim 时，`ClaimsIdentityExtension.SetClaim(...)` 会反向生成合适的 `ValueType`。
+`ClaimUtility` 负责 Claim 值与 .NET 类型之间的转换。它根据 Claim 的 `ValueType` 识别 `bool`、[`DateTime`](https://learn.microsoft.com/zh-cn/dotnet/api/system.datetime) _[源码](https://source.dot.net/#System.Private.CoreLib/DateTime.cs)_、[`DateOnly`](https://learn.microsoft.com/zh-cn/dotnet/api/system.dateonly) _[源码](https://source.dot.net/#System.Private.CoreLib/DateOnly.cs)_、[`TimeOnly`](https://learn.microsoft.com/zh-cn/dotnet/api/system.timeonly) _[源码](https://source.dot.net/#System.Private.CoreLib/TimeOnly.cs)_、整数、浮点数、[`TimeSpan`](https://learn.microsoft.com/zh-cn/dotnet/api/system.timespan) _[源码](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs)_ 或 Zongsoft 类型别名。设置 Claim 时，`ClaimsIdentityExtension.SetClaim(...)` 会反向生成合适的 `ValueType`。
 
-来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L126)（节选；上下文见源文件）。
+来源：[src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L116-L132)（节选）。
 
 {% code title="UserChallenger.cs" %}
 ```csharp
@@ -80,17 +80,17 @@ Claims 应保存“认证后需要频繁读取的小事实”，例如用户编�
 
 ## 凭证主体
 
-`CredentialIdentity` 是登录身份，构造时会写入名称声明和签发者声明。签发者使用 `ClaimTypes.System` 保存，因此同一个 [`ClaimsPrincipal`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsprincipal) [_源码_](https://source.dot.net/#System.Security.Claims/ClaimsPrincipal.cs) 可以按认证方案或模块查找对应身份。
+`CredentialIdentity` 是登录身份，构造时会写入名称声明和签发者声明。签发者使用 `ClaimTypes.System` 保存，因此同一个 [`ClaimsPrincipal`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsprincipal) _[源码](https://source.dot.net/#System.Security.Claims/ClaimsPrincipal.cs)_ 可以按认证方案或模块查找对应身份。
 
-`CredentialPrincipal` 是登录后的凭证主体，扩展了标准 [`ClaimsPrincipal`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsprincipal) [_源码_](https://source.dot.net/#System.Security.Claims/ClaimsPrincipal.cs)：
+`CredentialPrincipal` 是登录后的凭证主体，扩展了标准 [`ClaimsPrincipal`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsprincipal) _[源码](https://source.dot.net/#System.Security.Claims/ClaimsPrincipal.cs)_：
 
-| 属性             | 说明                            |
-| -------------- | ----------------------------- |
-| `CredentialId` | 凭证编号，用于注册、查找、注销和模型缓存键。        |
-| `RenewalToken` | 续约令牌，用于刷新凭证或延长会话。             |
-| `Scenario`     | 登录场景，例如 `web`、`api`、`mobile`。 |
-| `Validity`     | 凭证有效时长。                       |
-| `Disposed`     | 凭证失效通知，身份模型缓存会随之失效。           |
+| 属性 | 说明 |
+| --- | --- |
+| `CredentialId` | 凭证编号，用于注册、查找、注销和模型缓存键。 |
+| `RenewalToken` | 续约令牌，用于刷新凭证或延长会话。 |
+| `Scenario` | 登录场景，例如 `web`、`api`、`mobile`。 |
+| `Validity` | 凭证有效时长。 |
+| `Disposed` | 凭证失效通知，身份模型缓存会随之失效。 |
 
 `CredentialPrincipal` 可以序列化和反序列化，因此默认凭证提供器可以把它写入缓存、Cookie 或其他存储。认证成功后，`Authentication.AuthenticateAsync(...)` 会创建凭证主体，执行 _质询器(**C**hallengers)_，最后通过 `ICredentialProvider.RegisterAsync(...)` 注册。
 
@@ -105,7 +105,7 @@ Claims 应保存“认证后需要频繁读取的小事实”，例如用户编�
 
 转换结果会以 `CredentialId` 和 _scheme_ 为键缓存；凭证主体释放时缓存随之失效。Discussions 的 UserIdentity.Current 按 [Zongsoft.Discussions](https://github.com/Zongsoft/discussions/tree/main/src) 方案读取模型：
 
-来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L110)（节选；上下文见源文件）。
+来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L100-L100)（节选）。
 
 {% code title="UserIdentity.cs" %}
 ```csharp
@@ -115,7 +115,7 @@ public static UserIdentity Current => ClaimsIdentityModeling.GetModel<UserIdenti
 
 业务 _转换器_ 通常只处理自己认识的认证方案，把 _Claim_ 转成业务身份属性：
 
-来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L130)（节选；上下文见源文件）。
+来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserIdentity.cs#L120-L145)（节选）。
 
 {% code title="UserIdentity.cs" %}
 ```csharp
@@ -158,13 +158,13 @@ private bool OnTransform(UserIdentity user, Claim claim)
 
 `ISecretor` 和 `Secretor` 用于一次性秘密，例如短信验证码、邮箱验证码、找回密码令牌或敏感操作二次确认。默认实现把秘密保存到分布式缓存，支持：
 
-| 能力                   | 说明                       |
-| -------------------- | ------------------------ |
-| `GenerateAsync(...)` | 按名称生成秘密，并保存附加文本。         |
-| `VerifyAsync(...)`   | 校验秘密但不删除，适合有效期内可重复确认的场景。 |
-| `RemoveAsync(...)`   | 校验成功后删除，适合一次性消费。         |
-| `Period`             | 限制同一名称重复生成的最小间隔。         |
-| `Transmitter`        | 发送秘密，可接入短信、邮件、站内信和验证码校验。 |
+| 能力 | 说明 |
+| --- | --- |
+| `GenerateAsync(...)` | 按名称生成秘密，并保存附加文本。 |
+| `VerifyAsync(...)` | 校验秘密但不删除，适合有效期内可重复确认的场景。 |
+| `RemoveAsync(...)` | 校验成功后删除，适合一次性消费。 |
+| `Period` | 限制同一名称重复生成的最小间隔。 |
+| `Transmitter` | 发送秘密，可接入短信、邮件、站内信和验证码校验。 |
 
 {% hint style="warning" %}
 验证码名称应包含业务场景和目标标识，可参照 Secretor.Transmitter.GetKey 对方案、目的地、模板、场景和通道的组合，并确保全局唯一。过宽的名称会导致不同用户或不同场景互相覆盖。
@@ -189,19 +189,19 @@ private bool OnTransform(UserIdentity user, Claim claim)
 
 所有安全相关异常都继承自 `SecurityException`。`SecurityReasons` 提供稳定原因码，例如：
 
-| 原因                                   | 常见场景               |
-| ------------------------------------ | ------------------ |
-| `InvalidIdentity`                    | 身份不存在、编号无效或无法签发身份。 |
-| `InvalidPassword`                    | 密码错误。              |
-| `AccountDisabled`、`AccountSuspended` | 账号不可用或尝试次数过多。      |
-| `Forbidden`                          | 认证通过后不满足业务准入条件。    |
-| `VerifyFaild`                        | 验证码或秘密校验失败。        |
+| 原因 | 常见场景 |
+| --- | --- |
+| `InvalidIdentity` | 身份不存在、编号无效或无法签发身份。 |
+| `InvalidPassword` | 密码错误。 |
+| `AccountDisabled`、`AccountSuspended` | 账号不可用或尝试次数过多。 |
+| `Forbidden` | 认证通过后不满足业务准入条件。 |
+| `VerifyFaild` | 验证码或秘密校验失败。 |
 
 业务代码应优先抛出带原因码的 `AuthenticationException` 或 `AuthorizationException`，便于 Web 层、日志、监控和前端统一处理。
 
 ## 相关页面
 
 * [Zongsoft.Security.Privileges](privileges.md)
-* [安全模块概览](../../security/)
-* [插件框架](../../plugins/)
+* [安全模块概览](../../security/README.md)
+* [插件框架](../../plugins/README.md)
 * [数据访问接口](../../data/data-access.md)

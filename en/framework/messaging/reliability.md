@@ -1,7 +1,5 @@
 ---
-description: >-
-  Check the boundaries of message acceptance and confirmation, configure
-  database storage and design business idempotent for ZeroMQ.
+description: "Check the boundaries of message acceptance and confirmation, configure database storage and design business idempotent for ZeroMQ."
 icon: shield-check
 ---
 
@@ -17,13 +15,13 @@ Sending a message and writing to the business database can also succeed independ
 
 ## Key Differences Between Implementations
 
-| realize            | Boundaries that currently require special checking                                                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Kafka              | Acknowledgment commits the consumer offset, but the current configuration leaves SDK auto-commit and automatic offset storage enabled. Withholding acknowledgment does not guarantee redelivery. |
-| RabbitMQ           | Consumers use manual ACKs. Durable queues, persistent messages, publisher confirms, and broker availability must each be verified separately.                                                    |
-| MQTT               | Publishing waits for the client’s publication result. QoS provides protocol-level reliability, not exactly-once business side effects.                                                           |
-| ZeroMQ `MostOnce`  | Immediate routing visibility and one local send, without persistent acceptance or redelivery.                                                                                                    |
-| ZeroMQ `LeastOnce` | Accepts a message only when an online matching subscriber exists. Persists Pending first, then delivers competitively and waits for an explicit ACK.                                             |
+| realize | Boundaries that currently require special checking |
+| --- | --- |
+| Kafka | Acknowledgment commits the consumer offset, but the current configuration leaves SDK auto-commit and automatic offset storage enabled. Withholding acknowledgment does not guarantee redelivery. |
+| RabbitMQ | Consumers use manual ACKs. Durable queues, persistent messages, publisher confirms, and broker availability must each be verified separately. |
+| MQTT | Publishing waits for the client’s publication result. QoS provides protocol-level reliability, not exactly-once business side effects. |
+| ZeroMQ `MostOnce` | Immediate routing visibility and one local send, without persistent acceptance or redelivery. |
+| ZeroMQ `LeastOnce` | Accepts a message only when an online matching subscriber exists. Persists Pending first, then delivers competitively and waits for an explicit ACK. |
 
 {% hint style="warning" %}
 🚨 Timeout or cancellation may occur after the remote end has accepted the message. At this time, "unknown result" should be recorded and restored through the business identifier. All exceptions cannot be interpreted as "the message must not have been sent."
@@ -40,7 +38,7 @@ The preparation sequence is as follows:
 3. Configure a data connection with **exactly the same name** as the broker. The daemon plugin creates a broker named `QueueServer`.
 4. Determine the stable storage identity before the process starts and inject the selected storage factory into the Broker.
 
-Source: [framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/main/messaging/.storages/test/options/SQLite.option#L3) (excerpt; see source for context).
+Source: [framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/.storages/test/options/SQLite.option#L3-L10) (excerpt).
 
 {% code title="SQLite.option" %}
 ```xml
@@ -92,4 +90,4 @@ Source references: [ZeroMQ reliable protocol](https://github.com/Zongsoft/framew
 
 ## Continue Reading by Project
 
-[ZeroMQ](projects/zero.md) · [.storages database storage](projects/storages.md) · [Redis storage](../externals/projects/redis.md) · [All Messaging Projects](projects/)
+[ZeroMQ](projects/zero.md) · [.storages database storage](projects/storages.md) · [Redis storage](../externals/projects/redis.md) · [All Messaging Projects](projects/README.md)

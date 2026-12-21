@@ -1,9 +1,9 @@
 ---
-description: Zongsoft.Components Weighter Smooth weighted polling selector.
+description: "Zongsoft.Components Weighter Smooth weighted polling selector."
 icon: scale-balanced
 ---
 
-# Weighted Selection
+# Weighter
 
 `Weighter<T>` is an in-process smooth weighted polling selector. It is suitable for distributing requests by weight among multiple equal candidates, such as multiple data sources, suppliers, gateways, connections or handler instances; the higher the weight, the more times it will be selected, but the selection results will be spread as much as possible throughout the scheduling sequence.
 
@@ -26,28 +26,28 @@ Smooth weighted polling maintains the current weight for each candidate. Each ti
 Assume that the weights of `A`, `B`, and `C` are `4`, `2`, and `1` respectively, and the total weight is `7`. The calculation of a complete cycle is as follows:
 
 | rounds | Current weight after accumulation | Selected items | Current weight after selection |
-| ------ | --------------------------------- | -------------- | ------------------------------ |
-| 1      | `{ 4, 2, 1 }`                     | `A`            | `{ -3, 2, 1 }`                 |
-| 2      | `{ 1, 4, 2 }`                     | `B`            | `{ 1, -3, 2 }`                 |
-| 3      | `{ 5, -1, 3 }`                    | `A`            | `{ -2, -1, 3 }`                |
-| 4      | `{ 2, 1, 4 }`                     | `C`            | `{ 2, 1, -3 }`                 |
-| 5      | `{ 6, 3, -2 }`                    | `A`            | `{ -1, 3, -2 }`                |
-| 6      | `{ 3, 5, -1 }`                    | `B`            | `{ 3, -2, -1 }`                |
-| 7      | `{ 7, 0, 0 }`                     | `A`            | `{ 0, 0, 0 }`                  |
+| --- | --- | --- | --- |
+| 1 | `{ 4, 2, 1 }` | `A` | `{ -3, 2, 1 }` |
+| 2 | `{ 1, 4, 2 }` | `B` | `{ 1, -3, 2 }` |
+| 3 | `{ 5, -1, 3 }` | `A` | `{ -2, -1, 3 }` |
+| 4 | `{ 2, 1, 4 }` | `C` | `{ 2, 1, -3 }` |
+| 5 | `{ 6, 3, -2 }` | `A` | `{ -1, 3, -2 }` |
+| 6 | `{ 3, 5, -1 }` | `B` | `{ 3, -2, -1 }` |
+| 7 | `{ 7, 0, 0 }` | `A` | `{ 0, 0, 0 }` |
 
 Therefore, the number of hits in a cycle corresponds to `4:2:1`, the sequence is `A,B,A,C,A,B,A`, and returns to the initial state after the cycle ends.
 
 ## Common Members
 
-| member                           | Description                                                                         |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
+| member | Description |
+| --- | --- |
 | `Weighter(entries, weightThunk)` | Create a selector using a candidate set and an optional weight resolution function. |
-| `Add(value, weight)`             | Add a candidate and its fixed weight.                                               |
-| `Add(value, weighter)`           | Add a candidate and calculate the candidate's weight via a function.                |
-| `Remove(value)`                  | Remove candidates.                                                                  |
-| `Get()`                          | Select the next candidate.                                                          |
-| `Clear()`                        | Clear all candidates.                                                               |
-| `Count`                          | Get the current number of candidates.                                               |
+| `Add(value, weight)` | Add a candidate and its fixed weight. |
+| `Add(value, weighter)` | Add a candidate and calculate the candidate's weight via a function. |
+| `Remove(value)` | Remove candidates. |
+| `Get()` | Select the next candidate. |
+| `Clear()` | Clear all candidates. |
+| `Count` | Get the current number of candidates. |
 
 The constructor ignores `null` candidates in the initial collection. When the weight parsing function is not provided, the default weight is `100`; the final effective weight will not be less than `1`. If you add a candidate via `Add(value, weight)` and pass in a non-positive weight, it will fallback to the default weight.
 
@@ -59,7 +59,7 @@ The constructor ignores `null` candidates in the initial collection. When the we
 * When there are multiple handlers for the same function, the executor is selected according to priority or weight.
 * Perform lightweight load balancing within the local process without introducing external load weighted selector.
 
-Source: [framework/Zongsoft.Core/test/Components/WeighterTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/WeighterTest.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Components/WeighterTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Components/WeighterTest.cs#L13-L26) (excerpt from earlier revision 590979a3).
 
 {% code title="WeighterTest.cs" %}
 ```csharp

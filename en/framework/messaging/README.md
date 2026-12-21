@@ -1,7 +1,5 @@
 ---
-description: >-
-  Selection, configuration, implementation differences and usage examples of
-  Zongsoft message queue plugin.
+description: "Selection, configuration, implementation differences and usage examples of Zongsoft message queue plugin."
 icon: message
 ---
 
@@ -15,16 +13,16 @@ Please read [Publish/Subscribe and Delivery Concepts](concepts.md) first when us
 
 ## Browse by Project
 
-When a message implementation has been selected, [Kafka](projects/kafka.md), [RabbitMQ](projects/rabbit.md), [MQTT](projects/mqtt.md), [ZeroMQ](projects/zero.md) or [.storages message storage](projects/storages.md) can be entered directly. [Project index](projects/) is organized by source code directory, and is read in conjunction with the common usage and protocols below.
+When a message implementation has been selected, [Kafka](projects/kafka.md), [RabbitMQ](projects/rabbit.md), [MQTT](projects/mqtt.md), [ZeroMQ](projects/zero.md) or [.storages message storage](projects/storages.md) can be entered directly. [Project index](projects/README.md) is organized by source code directory, and is read in conjunction with the common usage and protocols below.
 
 ## List of Plugins
 
-| plugin                        | underlying library | Suitable for the scene                                                                      | Main features                                                                                                                        |
-| ----------------------------- | ------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `Zongsoft.Messaging.Kafka`    | `Confluent.Kafka`  | High-throughput log streaming, event streaming, and consumer group processing.              | Publish to Kafka topic, poll for consumption after subscription, and submit offset when confirming.                                  |
-| `Zongsoft.Messaging.RabbitMQ` | `RabbitMQ.Client`  | Traditional message queues, routing, work queues and reliable delivery.                     | Using topic exchange, message expiration, priority, headers and manual ACK are supported.                                            |
-| `Zongsoft.Messaging.Mqtt`     | `MQTTnet`          | Device messages, lightweight publish/subscribe, and unstable network environments.          | Publish directly through the connection manager, supporting reconnection, resubscription and QoS mapping.                            |
-| `Zongsoft.Messaging.ZeroMQ`   | `NetMQ`            | Lightweight message forwarding and internal event channels between processes or within LAN. | Comes with a Broker that supports at-most-once broadcast, at-least-once persistent admission, and event/request response adaptation. |
+| plugin | underlying library | Suitable for the scene | Main features |
+| --- | --- | --- | --- |
+| `Zongsoft.Messaging.Kafka` | `Confluent.Kafka` | High-throughput log streaming, event streaming, and consumer group processing. | Publish to Kafka topic, poll for consumption after subscription, and submit offset when confirming. |
+| `Zongsoft.Messaging.RabbitMQ` | `RabbitMQ.Client` | Traditional message queues, routing, work queues and reliable delivery. | Using topic exchange, message expiration, priority, headers and manual ACK are supported. |
+| `Zongsoft.Messaging.Mqtt` | `MQTTnet` | Device messages, lightweight publish/subscribe, and unstable network environments. | Publish directly through the connection manager, supporting reconnection, resubscription and QoS mapping. |
+| `Zongsoft.Messaging.ZeroMQ` | `NetMQ` | Lightweight message forwarding and internal event channels between processes or within LAN. | Comes with a Broker that supports at-most-once broadcast, at-least-once persistent admission, and event/request response adaptation. |
 
 {% hint style="info" %}
 These plugins share the `IMessageQueue` interface, but the underlying protocols are not equivalent. Topics, tags, confirmations, retries, transactions, sequentiality, and persistence are all understood on an implementation-specific basis.
@@ -46,7 +44,7 @@ Discussions does not use these queues directly, so the following uses the constr
 
 {% tabs %}
 {% tab title="Kafka" %}
-Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L17) (excerpt; see source for context).
+Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -57,7 +55,7 @@ using var queue = new KafkaQueue("Kafka",
 {% endtab %}
 
 {% tab title="RabbitMQ" %}
-Source: [framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/rabbit/samples/Program.cs#L17) (excerpt; see source for context).
+Source: [framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/rabbit/samples/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -68,7 +66,7 @@ using var queue = new RabbitQueue("RabbitMQ",
 {% endtab %}
 
 {% tab title="MQTT" %}
-Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/mqtt/samples/client/Program.cs#L17) (excerpt; see source for context).
+Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/mqtt/samples/client/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -79,7 +77,7 @@ using var queue = new MqttQueue("MQTT",
 {% endtab %}
 
 {% tab title="ZeroMQ" %}
-Source: [framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/samples/client/Program.cs#L17) (excerpt; see source for context).
+Source: [framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/samples/client/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -96,7 +94,7 @@ using var queue = new ZeroQueue("ZeroMQ",
 
 When resolving the queue through the core provider, the framework looks for a connection entry with a matching name from `/Messaging/ConnectionSettings`:
 
-Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L40) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L27-L39) (excerpt).
 
 {% code title="MessageQueueUtility.cs" %}
 ```csharp
@@ -124,7 +122,7 @@ The above four tabs have given the construction statements of the actual clients
 
 All four implementations follow the same core usage: create or parse a queue, subscribe to a topic, send a message, and confirm after successful processing. The following snippet is from the Kafka sample that keeps an interactive loop; executor is the terminal executor of the program and context.Arguments is the subject of user input. MQTT and ZeroMQ filter self-publish by default and use two clients when authenticating or self-receive as configured by the implementation.
 
-Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L38) (excerpt; see source for context).
+Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L38-L52) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -150,9 +148,9 @@ executor.Command("subscribe", async (context, cancellation) =>
 `AcknowledgeAsync()` in the example is intentionally placed after the processing logic. The production environment should first complete business processing, drop-in or idempotent recording, and then confirm the message.
 {% endhint %}
 
-The following is the processing method of Handler inside the same Kafka Program.cs. \_count and Handler.Instance have been defined in this nested class. Asynchronous processing cannot be passed directly to the synchronous `System.Action<Message>` overload, otherwise it will form `async void`, and the framework cannot wait for it to complete or correctly observe the exception.
+The following is the processing method of Handler inside the same Kafka Program.cs. _count and Handler.Instance have been defined in this nested class. Asynchronous processing cannot be passed directly to the synchronous `System.Action<Message>` overload, otherwise it will form `async void`, and the framework cannot wait for it to complete or correctly observe the exception.
 
-Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L121) (excerpt; see source for context).
+Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/kafka/samples/Program.cs#L121-L136) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -189,7 +187,7 @@ Key behaviors:
 * Connection properties such as `heartbeat`, `timeout`, `transactionId`, `transactionTimeout`, etc. are mapped to the Kafka configuration.
 * The current implementation does not map `tags`, `Delay`, `Expiration`, `Priority` to Kafka messages.
 
-Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L66) (excerpt; see source for context).
+Source: [framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L66-L92) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -261,11 +259,11 @@ The client and server are from [MQTT samples](https://github.com/Zongsoft/framew
 
 `ZeroQueueServer` now contains two delivery channels: `MostOnce` broadcasts through XPUB/XSUB, and `LeastOnce` registers consumers, persistently accepts messages, competes for delivery, and handles confirmation through the Control channel. The reliable channel is only started after the Broker configures message storage, and the publisher does not save messages to be delivered.
 
-| mode          | What does `ProduceAsync` completion mean?                                                    | When there is no online matching subscription                        |
-| ------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `MostOnce`    | The matching subscription is visible to the current publisher and a local send is completed. | Return `null` and will not wait for future subscriptions or reissues |
-| `LeastOnce`   | The Broker has written the Pending message to the storage                                    | Return `null`, do not write to storage                               |
-| `ExactlyOnce` | Not supported                                                                                | Request denied before transfer status is established                 |
+| mode | What does `ProduceAsync` completion mean? | When there is no online matching subscription |
+| --- | --- | --- |
+| `MostOnce` | The matching subscription is visible to the current publisher and a local send is completed. | Return `null` and will not wait for future subscriptions or reissues |
+| `LeastOnce` | The Broker has written the Pending message to the storage | Return `null`, do not write to storage |
+| `ExactlyOnce` | Not supported | Request denied before transfer status is established |
 
 A non-null return value in both modes is not a handler completion notification. In at-least-once mode, the handler must explicitly call `AcknowledgeAsync()`; if it is not confirmed, the same message ID will be used for re-delivery, or it may be given to another online consumer.
 
@@ -273,7 +271,7 @@ A non-null return value in both modes is not a handler completion notification. 
 
 The discovered port defaults to `7969`. The running port is obtained through the discovery protocol. When three values are configured, it is `Control,Incoming,Outgoing`; when two values are configured, it is `Incoming,Outgoing`. Control is randomly bound after storage is enabled. Running ports of unspecified or specified `*` can be randomly assigned.
 
-Source: [framework/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option](https://github.com/Zongsoft/framework/blob/main/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option#L11) (excerpt; see source for context).
+Source: [framework/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option#L11-L15) (excerpt from earlier revision 590979a3).
 
 {% code title="Zongsoft.Messaging.ZeroMQ.option" %}
 ```xml
@@ -307,12 +305,12 @@ When independent verification is required, use the server and client interaction
 
 There are samples for each implementation under the source code directory `framework/messaging`:
 
-| realize  | Example                                                                               | Description                                                                                                            |
-| -------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Kafka    | `messaging/kafka/samples/Program.cs`                                                  | Interactive commands receive topic, message content and round, explicit subscription and confirmation.                 |
-| RabbitMQ | `messaging/rabbit/samples/Program.cs`                                                 | Interactive clients subscribe, publish, unsubscribe, and close by command parameters.                                  |
-| MQTT     | `messaging/mqtt/samples/server/Program.cs`、`messaging/mqtt/samples/client/Program.cs` | Interactive broker and client that can verify publications, subscriptions, reconnections and confirmations.            |
-| ZeroMQ   | `messaging/zero/samples/server/Program.cs`、`messaging/zero/samples/client/Program.cs` | The server starts the forwarder; the client subscribes, unsubscribes and publishes messages through terminal commands. |
+| realize | Example | Description |
+| --- | --- | --- |
+| Kafka | `messaging/kafka/samples/Program.cs` | Interactive commands receive topic, message content and round, explicit subscription and confirmation. |
+| RabbitMQ | `messaging/rabbit/samples/Program.cs` | Interactive clients subscribe, publish, unsubscribe, and close by command parameters. |
+| MQTT | `messaging/mqtt/samples/server/Program.cs`、`messaging/mqtt/samples/client/Program.cs` | Interactive broker and client that can verify publications, subscriptions, reconnections and confirmations. |
+| ZeroMQ | `messaging/zero/samples/server/Program.cs`、`messaging/zero/samples/client/Program.cs` | The server starts the forwarder; the client subscribes, unsubscribes and publishes messages through terminal commands. |
 
 ## Usage Suggestions
 

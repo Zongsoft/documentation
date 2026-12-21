@@ -1,17 +1,16 @@
 ---
-description: >-
-  Describes configuration keys, file matching, and overwriting with real options
-  and consumption codes from Discussions.
+description: "Describes configuration keys, file matching, and overwriting with real options and consumption codes from Discussions."
 icon: sliders
 ---
 
 # Option Configuration Files
 
+
 .option provides run parameters; plugin manifest, assembly deployment, and configuration reading are different steps. Discussions' configuration currently only has the General section, which defines the site number and file storage base path.
 
 ## From File to Configuration Key
 
-Source: [src/Zongsoft.Discussions.option](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.option#L1) (excerpt; see source for context).
+Source: [src/Zongsoft.Discussions.option](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.option#L1-L7) (excerpt).
 
 {% code title="Zongsoft.Discussions.option" %}
 ```xml
@@ -27,7 +26,7 @@ Source: [src/Zongsoft.Discussions.option](https://github.com/Zongsoft/Zongsoft.D
 
 path specifies the configuration section, and the properties of general generate Discussions:General:SiteId and Discussions:General:BasePath. Attribute values are first loaded as text and then converted by the consumer; key name comparison ignores case.
 
-Source: [src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L283) (excerpt; see source for context).
+Source: [src/Utility.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Utility.cs#L283-L283) (excerpt from earlier revision 9d61ac85).
 
 {% code title="Utility.cs" %}
 ```csharp
@@ -43,7 +42,7 @@ What Utility actually reads is BasePath. The presence of SiteId in the configura
 
 ## XML Scalars and Collections
 
-Scalars use attributes; XML text nodes are processed as collection items, and attribute values should not be rewritten into sub-elements with the same name and assumed to have the same semantics. Named collections use the element name plus.name or.key to specify member names. For specific use cases, see the framework [Option parsing test](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs).
+Scalars use attributes; XML text nodes are processed as collection items, and attribute values should not be rewritten into sub-elements with the same name and assumed to have the same semantics. Named collections use the element name plus.name or.key to specify member names. For specific use cases, see the framework [Option parsing test](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs).
 
 ## Primary Names for Lists and Options
 

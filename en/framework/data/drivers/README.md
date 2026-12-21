@@ -1,5 +1,5 @@
 ---
-description: Select, deploy and extend Zongsoft.Data database driver.
+description: "Select, deploy and extend Zongsoft.Data database driver."
 icon: hard-drive
 ---
 
@@ -11,22 +11,22 @@ The driver is responsible for converting unified data expressions into specific 
 
 When the database has been determined, you can enter it from the corresponding project page. Each page focuses on explaining the package name, driver key, deployment connection and special verification; topics such as [Query](../querying.md), [write](../writing.md), [mapping](../mapping.md) continue to explain the usage of each driver sharing.
 
-| drive                       | source code directory | NuGet package              |
-| --------------------------- | --------------------- | -------------------------- |
-| [MySQL](mysql.md)           | `mysql`               | `Zongsoft.Data.MySql`      |
-| [SQL Server](mssql.md)      | `mssql`               | `Zongsoft.Data.MsSql`      |
-| [PostgreSQL](postgres.md)   | `postgres`            | `Zongsoft.Data.PostgreSql` |
-| [SQLite](sqlite.md)         | `sqlite`              | `Zongsoft.Data.SQLite`     |
-| [DuckDB](duckdb.md)         | `duckdb`              | `Zongsoft.Data.DuckDB`     |
-| [ClickHouse](clickhouse.md) | `clickhouse`          | `Zongsoft.Data.ClickHouse` |
-| [TDengine](tdengine.md)     | `tdengine`            | `Zongsoft.Data.TDengine`   |
-| [InfluxDB](influx.md)       | `influx`              | `Zongsoft.Data.Influx`     |
+| drive | source code directory | NuGet package |
+| --- | --- | --- |
+| [MySQL](mysql.md) | `mysql` | `Zongsoft.Data.MySql` |
+| [SQL Server](mssql.md) | `mssql` | `Zongsoft.Data.MsSql` |
+| [PostgreSQL](postgres.md) | `postgres` | `Zongsoft.Data.PostgreSql` |
+| [SQLite](sqlite.md) | `sqlite` | `Zongsoft.Data.SQLite` |
+| [DuckDB](duckdb.md) | `duckdb` | `Zongsoft.Data.DuckDB` |
+| [ClickHouse](clickhouse.md) | `clickhouse` | `Zongsoft.Data.ClickHouse` |
+| [TDengine](tdengine.md) | `tdengine` | `Zongsoft.Data.TDengine` |
+| [InfluxDB](influx.md) | `influx` | `Zongsoft.Data.Influx` |
 
 ## Plugin Registration
 
 The driver is deployed as a plugin. Taking MySQL as an example, the plugin will depend on [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data) and register objects with two extension points:
 
-Source: [framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/8dbe98cde343f70994521be6ffb5b31bcffbc377/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19-L21) (excerpt from earlier revision 8dbe98cd).
 
 {% code title="Zongsoft.Data.MySql.plugin" %}
 ```xml
@@ -42,9 +42,9 @@ Source: [framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](h
 
 Before using a database, check three things:
 
-* There are corresponding drivers `.plugin` and `.dll` in the plugin directory.
-* The driver plugin declares dependence on [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data).
-* The `driver` name of the connection configuration is consistent with the plugin registration name.
+- There are corresponding drivers `.plugin` and `.dll` in the plugin directory.
+- The driver plugin declares dependence on [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data).
+- The `driver` name of the connection configuration is consistent with the plugin registration name.
 
 If the accessor cannot be created, first check whether the connection configuration path, default connection name and driver plugin are loaded.
 
@@ -52,12 +52,12 @@ If the accessor cannot be created, first check whether the connection configurat
 
 Drivers usually need to implement:
 
-* Connection string parsing.
-* Data source created.
-* SQL or SQL-like expression generation.
-* Query, insert, update, delete, upsert and aggregation execution.
-* Data import.
-* Functions, paging, return values, and parameter handling in the database dialect.
+- Connection string parsing.
+- Data source created.
+- SQL or SQL-like expression generation.
+- Query, insert, update, delete, upsert and aggregation execution.
+- Data import.
+- Functions, paging, return values, and parameter handling in the database dialect.
 
 Business code should not directly rely on specific driver types. Keep modules replaceable by selecting drivers through connection configuration and data access interfaces.
 
@@ -67,14 +67,14 @@ What drives the unification is the application call and mapping process; the que
 
 It is recommended to use a minimal model that can represent the business to verify the following items:
 
-| Check items                                           | Why it affects business                                                                          |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| String, identifier case and null value comparison     | The same conditions may match different records on different databases                           |
-| Amount accuracy, time accuracy and time zone          | May affect settlement, sorting and time range filtering                                          |
-| Auto-increment, return value and upsert operations    | Affects whether the model obtains the correct identification and final value after writing       |
-| Navigation queries and pagination                     | To check actual SQL, number of results, and execution cost                                       |
+| Check items | Why it affects business |
+| --- | --- |
+| String, identifier case and null value comparison | The same conditions may match different records on different databases |
+| Amount accuracy, time accuracy and time zone | May affect settlement, sorting and time range filtering |
+| Auto-increment, return value and upsert operations | Affects whether the model obtains the correct identification and final value after writing |
+| Navigation queries and pagination | To check actual SQL, number of results, and execution cost |
 | Transactions, concurrent updates and failure rollback | The unified transaction entry cannot create transactions that are not supported by the database. |
-| Bulk import, default values and constraints           | The behavior of skipping fields, ignoring conflicts and failed batches must be clear             |
+| Bulk import, default values and constraints | The behavior of skipping fields, ignoring conflicts and failed batches must be clear |
 
 You can start by using [First query](../quickstart.md) to verify the host link; then verify these business semantics in an independent test library. The connection can be opened and the constant query is successful, which only shows the basic connectivity.
 
@@ -98,13 +98,13 @@ Currently [Influx driver](https://github.com/Zongsoft/framework/blob/main/Zongso
 
 ## Related Resources
 
-| drive      | Source                                                                                         | README                                                                                               | NuGet                                                                               |
-| ---------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| SQL Server | [mssql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mssql)           | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/README.md)      | [Zongsoft.Data.MsSql](https://www.nuget.org/packages/Zongsoft.Data.MsSql)           |
-| MySQL      | [mysql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mysql)           | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/README.md)      | [Zongsoft.Data.MySql](https://www.nuget.org/packages/Zongsoft.Data.MySql)           |
-| PostgreSQL | [postgres](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/postgres)     | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/postgres/README.md)   | [Zongsoft.Data.PostgreSql](https://www.nuget.org/packages/Zongsoft.Data.PostgreSql) |
-| SQLite     | [sqlite](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/sqlite)         | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/sqlite/README.md)     | [Zongsoft.Data.SQLite](https://www.nuget.org/packages/Zongsoft.Data.SQLite)         |
-| DuckDB     | [duckdb](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/duckdb)         | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/README.md)     | [Zongsoft.Data.DuckDB](https://www.nuget.org/packages/Zongsoft.Data.DuckDB)         |
+| drive | Source | README | NuGet |
+| --- | --- | --- | --- |
+| SQL Server | [mssql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mssql) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/README.md) | [Zongsoft.Data.MsSql](https://www.nuget.org/packages/Zongsoft.Data.MsSql) |
+| MySQL | [mysql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mysql) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/README.md) | [Zongsoft.Data.MySql](https://www.nuget.org/packages/Zongsoft.Data.MySql) |
+| PostgreSQL | [postgres](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/postgres) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/postgres/README.md) | [Zongsoft.Data.PostgreSql](https://www.nuget.org/packages/Zongsoft.Data.PostgreSql) |
+| SQLite | [sqlite](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/sqlite) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/sqlite/README.md) | [Zongsoft.Data.SQLite](https://www.nuget.org/packages/Zongsoft.Data.SQLite) |
+| DuckDB | [duckdb](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/duckdb) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/README.md) | [Zongsoft.Data.DuckDB](https://www.nuget.org/packages/Zongsoft.Data.DuckDB) |
 | ClickHouse | [clickhouse](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/clickhouse) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/README.md) | [Zongsoft.Data.ClickHouse](https://www.nuget.org/packages/Zongsoft.Data.ClickHouse) |
-| TDengine   | [tdengine](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/tdengine)     | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/README.md)   | [Zongsoft.Data.TDengine](https://www.nuget.org/packages/Zongsoft.Data.TDengine)     |
-| InfluxDB   | [influx](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/influx)         | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/README.md)     | [Zongsoft.Data.Influx](https://www.nuget.org/packages/Zongsoft.Data.Influx)         |
+| TDengine | [tdengine](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/tdengine) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/README.md) | [Zongsoft.Data.TDengine](https://www.nuget.org/packages/Zongsoft.Data.TDengine) |
+| InfluxDB | [influx](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/influx) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/README.md) | [Zongsoft.Data.Influx](https://www.nuget.org/packages/Zongsoft.Data.Influx) |

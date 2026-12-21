@@ -5,11 +5,12 @@ icon: brackets-curly
 
 # 数据模式
 
+
 数据模式是传给数据访问或数据服务的 schema 文本，描述本次操作包含哪些成员。关系定义来自[映射](mapping.md)，模式只选择这次使用的形状；它不是另一份数据库结构。
 
 ## 用户归档需要站点信息
 
-来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L56)（节选；上下文见源文件）。
+来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Features/Archiving/UserDataTemplateModelProvider.cs#L48-L48)（节选）。
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -21,7 +22,7 @@ var schema = $"*, {nameof(UserProfile.Site)}" + "{*}";
 
 ## 浏览记录展开主题
 
-来源：[src/Services/UserService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/UserService.cs#L67)（节选；上下文见源文件）。
+来源：[src/Services/UserService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/UserService.cs#L67-L73)（历史版本 9d61ac85 节选）。
 
 {% code title="UserService.cs" %}
 ```csharp
@@ -39,7 +40,7 @@ History.Thread 关系由映射连接。只在列表确实需要主题详情时�
 
 ## 写入模式包含关联成员
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L205)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ThreadService.cs#L227-L228)（节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -52,16 +53,16 @@ ThreadService 插入主题时，先确认正文存在，再把 Post 加入写入
 
 ## 语法参考与框架用例
 
-| 语法      | 含义                  |
-| ------- | ------------------- |
-| 逗号分隔成员  | 选择多个字段或导航           |
-| 星号      | 当前层可匹配的简单成员         |
-| 感叹号加成员  | 从当前选择中排除成员          |
-| 点路径或花括号 | 沿映射关系选择成员           |
-| 冒号加数量   | 集合导航限量，不是页码         |
+| 语法 | 含义 |
+| --- | --- |
+| 逗号分隔成员 | 选择多个字段或导航 |
+| 星号 | 当前层可匹配的简单成员 |
+| 感叹号加成员 | 从当前选择中排除成员 |
+| 点路径或花括号 | 沿映射关系选择成员 |
+| 冒号加数量 | 集合导航限量，不是页码 |
 | 括号内排序成员 | 指定导航结果排序，负号或波浪号表示倒序 |
 
-Discussions 没有使用导航限量的业务片段，相关边界采用框架 [SchemaTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Data/SchemaTest.cs) 和 [SchemaParserTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/SchemaParserTest.cs) 作为参考。根结果集分页使用 Paging，见[查询](querying.md)。
+Discussions 没有使用导航限量的业务片段，相关边界采用框架 [SchemaTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Data/SchemaTest.cs) 和 [SchemaParserTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/SchemaParserTest.cs) 作为参考。根结果集分页使用 Paging，见[查询](querying.md)。
 
 ## 权限与计算字段
 

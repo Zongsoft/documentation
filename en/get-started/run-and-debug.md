@@ -1,7 +1,5 @@
 ---
-description: >-
-  Locate operational problems layer by layer by process, plugin, configuration,
-  service and business call.
+description: "Locate operational problems layer by layer by process, plugin, configuration, service and business call."
 icon: bug
 ---
 
@@ -17,14 +15,14 @@ The web scenario first checks the listening address and `/Application`, and then
 
 ## Layered Troubleshooting
 
-| level            | Check content                                  | Common causes                                              |
-| ---------------- | ---------------------------------------------- | ---------------------------------------------------------- |
-| process          | Entry path, runtime, exit log                  | Wrong DLL started, runtime missing                         |
-| plugin           | Scan directories, manifests and dependencies   | Only copy DLL, dependency names are inconsistent           |
-| Configuration    | File base name, environment, host/site         | Modified unmatched options file                            |
-| service          | Register contracts, aliases, modules/providers | Resolve/Find/Locate usage confusion                        |
-| first call       | External address, permissions, dependent DLL   | Delayed connection failure, transitive dependency override |
-| business results | Data, transactions, confirmations and status   | Query shape, idempotent or permission scope does not match |
+| level | Check content | Common causes |
+| --- | --- | --- |
+| process | Entry path, runtime, exit log | Wrong DLL started, runtime missing |
+| plugin | Scan directories, manifests and dependencies | Only copy DLL, dependency names are inconsistent |
+| Configuration | File base name, environment, host/site | Modified unmatched options file |
+| service | Register contracts, aliases, modules/providers | Resolve/Find/Locate usage confusion |
+| first call | External address, permissions, dependent DLL | Delayed connection failure, transitive dependency override |
+| business results | Data, transactions, confirmations and status | Query shape, idempotent or permission scope does not match |
 
 ## Breakpoints and Symbols
 

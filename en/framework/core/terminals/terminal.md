@@ -1,7 +1,5 @@
 ---
-description: >-
-  Zongsoft.Terminals terminal abstraction, console terminal and interactive
-  command mode.
+description: "Zongsoft.Terminals terminal abstraction, console terminal and interactive command mode."
 icon: terminal
 ---
 
@@ -13,21 +11,21 @@ icon: terminal
 
 ## Key Types
 
-| Type                     | Description                                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| `ITerminal`              | Terminal interface, inherited from `ICommandOutlet`, provides input, output, error output, style, clear screen and reset. |
-| `ITerminalExecutor`      | Terminal command executor interface, inherits `ICommandExecutor`, provides `Run`/`RunAsync` and exit events.              |
-| `Terminal`               | Static entry, providing `Default`, `Console`, output and style shortcut methods.                                          |
-| `ConsoleTerminal`        | Console terminal implementation, encapsulating `System.Console`, ANSI style and Ctrl+C interrupts.                        |
-| `ConsoleExecutor`        | Console command executor, reads terminal input and executes commands.                                                     |
-| `TerminalStyles`         | Terminal style reset options.                                                                                             |
-| `Terminal.ExitException` | Special exception used by terminal commands to exit the command loop.                                                     |
+| Type | Description |
+| --- | --- |
+| `ITerminal` | Terminal interface, inherited from `ICommandOutlet`, provides input, output, error output, style, clear screen and reset. |
+| `ITerminalExecutor` | Extends `ICommandExecutor`, provides three `RunAsync` overloads, raises an exit event, and returns an exit code. |
+| `Terminal` | Static entry, providing `Default`, `Console`, output and style shortcut methods. |
+| `ConsoleTerminal` | Wraps `System.Console`, shared standard input, ANSI styles, and interrupt notifications. |
+| `ConsoleExecutor` | Console command executor, reads terminal input and executes commands. |
+| `TerminalStyles` | Terminal style reset options. |
+| `Terminal.ExitException` | Special exception used by terminal commands to exit the command loop. |
 
 ## Start Terminal
 
 When running, the terminal executer prints a splash screen, enters a command loop, and waits for user input. You can pass in a plain text splash screen or a `CommandOutletContent` combined multi-color output.
 
-Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Net/samples/server/Program.cs#L46) (excerpt; see source for context).
+Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Net/samples/server/Program.cs#L46-L51) (excerpt from earlier revision 590979a3).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -56,7 +54,7 @@ The command loop will set the output encoding to UTF-8. The terminal style will 
 {% step %}
 ## Read Input
 
-After the terminal is reset, the current command node prompt is displayed, and the command text is read from `Input.ReadLine()`.
+After resetting the terminal, the executor displays the prompt for the current command node and awaits `Input.ReadLineAsync(cancellation)`. It skips blank lines and exits the loop at EOF. Command execution receives the same cancellation token.
 {% endstep %}
 
 {% step %}
@@ -72,11 +70,17 @@ After the terminal is reset, the current command node prompt is displayed, and t
 {% endstep %}
 {% endstepper %}
 
+## Input and ownership
+
+`ITerminal.Input` uses `System.IO.TextReader`. Default standard input lives for the lifetime of the process and allows one waiter at a time. Cancellation ends the current wait. The pending read and its result remain available for the next call. The executor stops without closing standard input or waiting for the underlying console read. EOF and read failures persist. Once reading begins, keep `Console.In` unchanged and avoid other ways of reading standard input.
+
+The creator disposes injected text readers. Each reader defines its cancellation behavior. `Abort` raises `Aborting` synchronously and returns whether a handler handled the interrupt. The executor and process keep running. The host manages process signals. See [Terminal host](../../../hosting/terminal.md).
+
 ## Interactive Response Mode
 
-`Terminal.ReactiveAsync(...)` puts the command into "running and waiting for interrupt" mode. It will check whether the current executor is a terminal executor, mount the `Aborting` event of the terminal, then wait for Ctrl+C to release the semaphore, and finally execute the exit callback.
+`Terminal.ReactiveAsync(...)` lets a command wait for an interrupt. It subscribes to `Aborting` and returns to the command loop after a handled interrupt. Run cancellation also ends the wait. Whether entry fails, the wait is canceled, or the command finishes normally, the method awaits the exit callback. Cleanup uses a noncancelable token and preserves both execution and cleanup failures.
 
-Source: [framework/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs#L52) (excerpt; see source for context).
+Source: [framework/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs#L39-L40) (excerpt).
 
 {% code title="QueueSubscribeCommand.cs" %}
 ```csharp
@@ -95,7 +99,7 @@ The message queue subscription command in `Zongsoft.Commands` has this structure
 
 `ITerminal` inherits `ICommandOutlet`, so commands can use `CommandOutletContent` to combine colors, styles, and text fragments. The console terminal converts these patterns into ANSI escape sequence output.
 
-Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/samples/memorycache/Program.cs#L78) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/samples/memorycache/Program.cs#L78-L94) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -125,12 +129,12 @@ This output comes from [Core](https://github.com/Zongsoft/framework/tree/main/Zo
 
 `Terminal.Utility` provides extension methods to get the terminal from the command executor or command context:
 
-| method                                         | Description                                                                                             |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `GetTerminal(this ICommandExecutor executor)`  | If the executor is a terminal executor, return the corresponding terminal.                              |
-| `GetTerminal(this CommandContextBase context)` | Get the owning terminal from the command context.                                                       |
-| `TryGetTerminal(...)`                          | Try to get a terminal, which is suitable for command-compatible terminal and non-terminal environments. |
-| `ReactiveAsync(...)`                           | Puts the command into reactive mode exited by Ctrl+C.                                                   |
+| method | Description |
+| --- | --- |
+| `GetTerminal(this ICommandExecutor executor)` | If the executor is a terminal executor, return the corresponding terminal. |
+| `GetTerminal(this CommandContextBase context)` | Get the owning terminal from the command context. |
+| `TryGetTerminal(...)` | Try to get a terminal, which is suitable for command-compatible terminal and non-terminal environments. |
+| `ReactiveAsync(...)` | Puts the command into reactive mode exited by Ctrl+C. |
 
 ## Usage Suggestions
 

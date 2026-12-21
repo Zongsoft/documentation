@@ -1,7 +1,5 @@
 ---
-description: >-
-  Understand Zongsoft's design trade-offs for public contracts, plugin assembly,
-  explicit metadata, and deployment composition.
+description: "Understand Zongsoft's design trade-offs for public contracts, plugin assembly, explicit metadata, and deployment composition."
 icon: lightbulb
 ---
 

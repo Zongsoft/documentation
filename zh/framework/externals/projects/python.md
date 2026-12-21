@@ -3,15 +3,15 @@ description: Python 项目的能力范围、部署产物、接入入口与使用
 icon: plug
 ---
 
-# Python (python)
+# Python
 
 通过 IronPython 提供 Python 求值能力，适合在受控规则中使用与该运行时兼容的语言及库。
 
-| 项目项  | 值                           |
-| ---- | --------------------------- |
-| 源码目录 | `externals/python`          |
-| 主包   | `Zongsoft.Externals.Python` |
-| 配套主题 | [脚本与表达式](../scripting.md)   |
+| 项目项 | 值 |
+| --- | --- |
+| 源码目录 | `externals/python` |
+| 主包 | `Zongsoft.Externals.Python` |
+| 配套主题 | [脚本与表达式](../scripting.md) |
 
 ## 部署与使用入口
 
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Python
 
 ## 继续阅读
 
-[按项目浏览扩展](./) · [脚本与表达式](../scripting.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/python)
+[按项目浏览扩展](README.md) · [脚本与表达式](../scripting.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/python)

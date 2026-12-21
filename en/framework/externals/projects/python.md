@@ -1,19 +1,17 @@
 ---
-description: >-
-  The capability scope, deployment products, integration entry points and usage
-  boundaries of the Python project.
+description: "The capability scope, deployment products, integration entry points and usage boundaries of the Python project."
 icon: plug
 ---
 
-# Python (python)
+# Python
 
 Python evaluation capabilities are provided through IronPython, suitable for using languages and libraries compatible with this runtime in controlled rules.
 
-| Item                  | value                                      |
-| --------------------- | ------------------------------------------ |
-| source code directory | `externals/python`                         |
-| main bag              | `Zongsoft.Externals.Python`                |
-| Companion theme       | [Scripts and Expressions](../scripting.md) |
+| Item | value |
+| --- | --- |
+| source code directory | `externals/python` |
+| main bag | `Zongsoft.Externals.Python` |
+| Companion theme | [Scripts and Expressions](../scripting.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +42,4 @@ For specific configuration, calling examples and related basic concepts, see [Sc
 
 ## Further Reading
 
-[Browse extensions by project](./) · [Scripts and Expressions](../scripting.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/python)
+[Browse extensions by project](README.md) · [Scripts and Expressions](../scripting.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/python)

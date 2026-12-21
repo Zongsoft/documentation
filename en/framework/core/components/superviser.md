@@ -1,7 +1,5 @@
 ---
-description: >-
-  Monitor the lifecycle using the framework's SuperviserTest real-world objects
-  and concurrent testing instructions.
+description: "Monitor the lifecycle using the framework's SuperviserTest real-world objects and concurrent testing instructions."
 icon: eye
 ---
 
@@ -11,7 +9,7 @@ Superviser manages monitored objects, searches and cancels monitoring by pressin
 
 ## The Meaning of Registration and Keys
 
-Source: [framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L17) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L15-L23) (excerpt).
 
 {% code title="SuperviserTest.cs" %}
 ```csharp
@@ -27,11 +25,11 @@ private void Initialize(int count = 2)
 ```
 {% endcode %}
 
-The test class holds Superviser, MySupervisable is the monitored object in the same test file. The same key is registered repeatedly here to verify that the monitor does not count repeatedly by the number of calls. The test object is not the device protocol client, and network reconnection behavior cannot be inferred based on this.
+The test class holds Superviser<string>, MySupervisable is the monitored object in the same test file. The same key is registered repeatedly here to verify that the monitor does not count repeatedly by the number of calls. The test object is not the device protocol client, and network reconnection behavior cannot be inferred based on this.
 
 ## Cancel Monitoring and Object Notification
 
-Source: [framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L43) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L41-L60) (excerpt).
 
 {% code title="SuperviserTest.cs" %}
 ```csharp

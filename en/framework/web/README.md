@@ -1,7 +1,5 @@
 ---
-description: >-
-  Organize ASP .NET Core applications with plugins to connect controllers, data
-  services, request pipelines, and protocol extensions.
+description: "Organize ASP .NET Core applications with plugins to connect controllers, data services, request pipelines, and protocol extensions."
 icon: globe
 ---
 
@@ -23,19 +21,19 @@ The plugin web portal will initialize the application context and application [i
 
 Reference [Zongsoft.Web](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Web) when you only need the MVC auxiliary capabilities of the framework; use the Plugins.Web host when you need to discover the business controller through the manifest. Ready-made launcher see [Web Host](../../hosting/web.md).
 
-Source: [hosting/web/default/Program.cs](https://github.com/Zongsoft/hosting/blob/main/web/default/Program.cs#L12) (excerpt; see source for context).
+Import `System.Threading.Tasks`, `Microsoft.AspNetCore.Builder`, and `Microsoft.AspNetCore.Http` for this `Main` method. Await `WebAsync` for initialization, then await `RunAsync` through execution and disposal. See [Application.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins.Web/src/Application.cs) for the API.
 
 {% code title="Program.cs" %}
 ```csharp
-static void Main(string[] args)
+static async Task Main(string[] args)
 {
-	var app = Zongsoft.Web.Application.Web([..args, "host=web", "site=default", "daemon=zongsoft.web"]);
+	var app = await Zongsoft.Web.Application.WebAsync([..args, "host=web", "site=default", "daemon=zongsoft.web"]);
 
 	//如果要启用私有部署模式则打开下行代码注释
 	//app.Configuration["Deployment"] = "private";
 
 	app.Map("/", ctx => { ctx.Response.Redirect("/Application"); return Task.CompletedTask; });
-	app.Run();
+	await app.RunAsync();
 }
 ```
 {% endcode %}
@@ -44,10 +42,10 @@ The project needs to reference [`Zongsoft.Plugins.Web`](https://github.com/Zongs
 
 ## Learning Path
 
-* [Deploy Controller Plugins](controllers.md): From class library, manifest to one HTTP request.
-* [Requests and Data Service APIs](data-services.md): Connect the data service to the CRUD interface and understand binding, paging and capability switching.
-* [OpenAPI and gRPC](protocols.md): View interface documentation, register protocol services and check endpoints.
-* [Security](../security/): Configure credentials, authorization and verification codes.
+- [Deploy Controller Plugins](controllers.md): From class library, manifest to one HTTP request.
+- [Requests and Data Service APIs](data-services.md): Connect the data service to the CRUD interface and understand binding, paging and capability switching.
+- [OpenAPI and gRPC](protocols.md): View interface documentation, register protocol services and check endpoints.
+- [Security](../security/README.md): Configure credentials, authorization and verification codes.
 
 ## Request Status and Shared Services
 

@@ -3,7 +3,7 @@ description: Zongsoft.Terminals.Commands 终端内置命令。
 icon: keyboard
 ---
 
-# 命令
+# Commands
 
 `Zongsoft.Terminals.Commands` 提供控制台终端默认装载的内置命令。`ConsoleExecutor` 构造时会把这些命令加入根命令节点，因此终端程序启动后即可使用。
 
@@ -11,10 +11,10 @@ icon: keyboard
 
 ## 命令列表
 
-| 命令      | 类型             | 说明                                            |
-| ------- | -------------- | --------------------------------------------- |
-| `Clear` | `ClearCommand` | 调用当前终端的 `Clear()` 清屏。                         |
-| `Exit`  | `ExitCommand`  | 退出终端命令循环，支持 `--yes` 或 `-y` 跳过确认。              |
+| 命令 | 类型 | 说明 |
+| --- | --- | --- |
+| `Clear` | `ClearCommand` | 调用当前终端的 `Clear()` 清屏。 |
+| `Exit` | `ExitCommand` | 退出终端命令循环，支持 `--yes` 或 `-y` 跳过确认。 |
 | `Shell` | `ShellCommand` | 在 Windows 上通过 `cmd.exe /C` 执行外部命令，并把标准输出写回终端。 |
 
 ## ClearCommand

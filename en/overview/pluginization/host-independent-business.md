@@ -1,7 +1,5 @@
 ---
-description: >-
-  Keep business operations in services so controllers, commands, and background
-  entry points share the same rules.
+description: "Keep business operations in services so controllers, commands, and background entry points share the same rules."
 icon: arrows-split-up-and-left
 ---
 
@@ -17,13 +15,13 @@ _Each entry point supplies identity, business scope, and configuration before ca
 
 ## Read Responsibilities from a Real Call
 
-[ThreadController](https://github.com/Zongsoft/discussions/blob/main/src/api/Controllers/ThreadController.cs) calls [ThreadService.Approve](https://github.com/Zongsoft/discussions/blob/main/src/Services/ThreadService.cs) and maps the Boolean result to HTTP 204 or 404. The controller is thin: it does not re-implement “only moderators may approve” or “only unapproved threads may be approved”; it only decides that a successful approval returns 204 and anything else returns 404. See [Requests and Data Service APIs](../../framework/web/data-services.md).
+[ThreadController](https://github.com/Zongsoft/discussions/blob/main/api/Controllers/ThreadController.cs) calls [ThreadService.Approve](https://github.com/Zongsoft/discussions/blob/main/src/Services/ThreadService.cs) and maps the Boolean result to HTTP 204 or 404. The controller is thin: it does not re-implement “only moderators may approve” or “only unapproved threads may be approved”; it only decides that a successful approval returns 204 and anything else returns 404. See [Requests and Data Service APIs](../../framework/web/data-services.md).
 
 The separation leaves a result contract worth noticing: `Approve` returning `false` means no update matched the condition. It does not distinguish a missing thread, an already approved thread, or a caller who is not a moderator. If a new command entry needs finer feedback for its operator, consider extending the business result contract — and mind how much permission-related information it exposes. A command should not guess the failure reason.
 
 ## The Dependency Direction Makes Reuse Possible
 
-Entry points and services can be separated only when dependencies point the right way: the business library does not reference the Web library; the Web library references the business library. Discussions' domain assembly keeps its own dependency boundary, and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/src/api) only adapts. Business services return domain results and never produce HTTP responses; a terminal command should not simulate an HTTP request just to make a service run.
+Entry points and services can be separated only when dependencies point the right way: the business library does not reference the Web library; the Web library references the business library. Discussions' domain assembly keeps its own dependency boundary, and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/api) only adapts. Business services return domain results and never produce HTTP responses; a terminal command should not simulate an HTTP request just to make a service run.
 
 The same direction constrains metadata: services, mappings, and options needed by domain capabilities ship with the domain plugin, while controller and middleware capabilities rely on the Web host. Writing HTTP semantics into a domain service forces every reusing entry point to provide an HTTP environment.
 
@@ -35,13 +33,13 @@ Layering does not require adding an interface for every method. Today's controll
 
 A Web entry point already has an authenticated principal, a request environment, and composed plugins. A command or background entry does not inherit these conditions — especially the question of who the current caller is.
 
-| What must be clear         | Where a Web entry point gets it            | What a new entry point must arrange                                                                   |
-| -------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Caller identity            | Authentication and authorization           | Establish a trusted execution identity with matching permissions; a background job is not a moderator |
-| Business scope             | Request parameters and service constraints | State the site, target resources, and allowed scope                                                   |
-| Configuration and services | Host plugin composition                    | Deploy domain dependencies, configure connections, and verify service resolution                      |
-| Completion and failure     | HTTP response                              | Define command results, task records, and failure handling                                            |
-| Cancellation and retry     | Request lifecycle                          | Use the cancellation the entry point supports and verify repeated-execution semantics                 |
+| What must be clear | Where a Web entry point gets it | What a new entry point must arrange |
+| --- | --- | --- |
+| Caller identity | Authentication and authorization | Establish a trusted execution identity with matching permissions; a background job is not a moderator |
+| Business scope | Request parameters and service constraints | State the site, target resources, and allowed scope |
+| Configuration and services | Host plugin composition | Deploy domain dependencies, configure connections, and verify service resolution |
+| Completion and failure | HTTP response | Define command results, task records, and failure handling |
+| Cancellation and retry | Request lifecycle | Use the cancellation the entry point supports and verify repeated-execution semantics |
 
 The rows are design responsibilities, not a claim that every current service method accepts a unified context object. When implementing a new entry point, pass parameters explicitly through the existing API or establish an execution context; if the contract must be extended, treat compatibility as part of the change.
 
@@ -63,7 +61,7 @@ HTTP entry points follow the [REST API Design Guidelines](https://github.com/Zon
 
 ## Further Reading
 
-* Choose the host that carries the capability: terminal, background service, and Web differences in [Host Overview](../../hosting/hosting.md).
-* How module services resolve and fall back: [Plugin Application Model](../../framework/plugins/application-model.md).
-* Service ownership and scopes: [Service Resolution and Ownership](../../framework/core/services/locating.md).
-* Capabilities shared by multiple entry points should first find their boundary: [Finding Module Boundaries Through Business Changes](business-boundaries.md).
+- Choose the host that carries the capability: terminal, background service, and Web differences in [Host Overview](../../hosting/hosting.md).
+- How module services resolve and fall back: [Plugin Application Model](../../framework/plugins/application-model.md).
+- Service ownership and scopes: [Service Resolution and Ownership](../../framework/core/services/locating.md).
+- Capabilities shared by multiple entry points should first find their boundary: [Finding Module Boundaries Through Business Changes](business-boundaries.md).

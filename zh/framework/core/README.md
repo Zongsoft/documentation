@@ -9,23 +9,63 @@ icon: cube
 
 ## 主要能力
 
-* 集合、转换、随机、枚举和常用扩展。
-* 通讯、执行管线和组件模型。
-* 配置、选项、INI Profile 和资源处理。
-* 缓存、序列化、事务和轻量状态机。
-* 安全、凭证、授权基础抽象。
-* 服务容器、命令模型、后台工作者。
-* 终端应用支持。
+- 集合、转换、随机、枚举和常用扩展。
+- 通讯、执行管线和组件模型。
+- 配置、选项、INI Profile 和资源处理。
+- 缓存、序列化、事务和轻量状态机。
+- 安全、凭证、授权基础抽象。
+- 服务容器、命令模型、后台工作者。
+- 终端应用支持。
 
 ## 代码位置
 
-```
+```text
 framework/Zongsoft.Core
 ```
 
 ## 命名空间
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">页面</th></tr></thead><tbody><tr><td><strong>通用基础</strong></td><td>集合、常用工具、反射、资源和文本处理。</td><td><a href="common/">common</a></td></tr><tr><td><strong>组件与服务</strong></td><td>组件模型、命令、应用上下文、服务访问和分布式协作。</td><td><a href="components/">components</a></td></tr><tr><td><strong>版本表达</strong></td><td>语义化版本、四段式数值版本号和版本比较。</td><td><a href="version.md">version.md</a></td></tr><tr><td><strong>配置与数据抽象</strong></td><td>配置绑定、选项文件、数据访问抽象和数据元数据。</td><td><a href="configuration.md">configuration.md</a></td></tr><tr><td><strong>运行时能力</strong></td><td>缓存、通讯、消息、调度、序列化、事务和状态流转。</td><td><a href="caching/">caching</a></td></tr><tr><td><strong>应用支撑</strong></td><td>诊断、安全、终端、IO 和表达式处理。</td><td><a href="diagnostics/">diagnostics</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">页面</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>通用基础</strong></td>
+			<td>集合、常用工具、反射、资源和文本处理。</td>
+			<td><a href="common/README.md">common/README.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>组件与服务</strong></td>
+			<td>组件模型、命令、应用上下文、服务访问和分布式协作。</td>
+			<td><a href="components/README.md">components/README.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>版本表达</strong></td>
+			<td>语义化版本、四段式数值版本号和版本比较。</td>
+			<td><a href="version.md">version.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>配置与数据抽象</strong></td>
+			<td>配置绑定、选项文件、数据访问抽象和数据元数据。</td>
+			<td><a href="configuration.md">configuration.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>运行时能力</strong></td>
+			<td>缓存、通讯、消息、调度、序列化、事务和状态流转。</td>
+			<td><a href="caching/README.md">caching/README.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>应用支撑</strong></td>
+			<td>诊断、安全、终端、IO 和表达式处理。</td>
+			<td><a href="diagnostics/README.md">diagnostics/README.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## 何时阅读本节
 

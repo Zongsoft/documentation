@@ -1,17 +1,16 @@
 ---
-description: >-
-  Understand parameters, options, service dependencies and execution with
-  Discussions' MessageSendCommand.
+description: "Understand parameters, options, service dependencies and execution with Discussions' MessageSendCommand."
 icon: terminal
 ---
 
 # Commands
 
+
 Commands organize text entry, parameter parsing and business calls. Discussions already has a MessageSendCommand, which is used to construct site messages and call MessageService; it is a real use case for the command class, but the current plugin manifest does not yet mount it to the terminal command tree.
 
 ## Options and Service Dependencies
 
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L37) (excerpt; see source for context).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L27-L32) (excerpt).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -23,8 +22,7 @@ Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsof
 public class MessageSendCommand : CommandBase<CommandContext>
 ```
 {% endcode %}
-
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L58) (excerpt; see source for context).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L48-L49) (excerpt).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -37,7 +35,7 @@ Subject and body are required, content type, message type and source are optiona
 
 ## Construct Business Model at Execution Time
 
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L63) (excerpt; see source for context).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/Commands/MessageSendCommand.cs#L63-L87) (excerpt from earlier revision 9d61ac85).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -73,7 +71,7 @@ Positional parameters resolve to recipient numbers, and options form the Message
 
 ## File Body Parameters
 
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L91) (excerpt; see source for context).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/Commands/MessageSendCommand.cs#L91-L113) (excerpt from earlier revision 9d61ac85).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp

@@ -11,15 +11,15 @@ icon: truck
 
 hosting 的部署脚本组合宿主 `.deploy` 与 `.deploy/{scheme}` 下的公共方案文件。
 
-| 变量                      | 意义                                | 容易混淆之处                     |
-| ----------------------- | --------------------------------- | -------------------------- |
-| `scheme`                | 部署方案                              | 不是运行环境                     |
-| `environment`           | development/test/production 等配置环境 | 不等于 Debug/Release          |
-| `edition`               | 此部署工具调用中的编译输出配置                   | 升级工具中的同名选项表示版本分发名          |
-| `framework`             | 目标框架，例如 net10.0                   | 需与已有编译输出匹配                 |
-| `platform/architecture` | 原生资源及运行时选择                        | 不是当前执行脚本机器的必然值             |
-| `host/site`             | 宿主与站点的组合选择                        | 终端使用 terminal/daemon 是有意安排 |
-| `debug`                 | 方案中定义的调试开关                        | 可能选择附加配置，不只是生成 PDB         |
+| 变量 | 意义 | 容易混淆之处 |
+| --- | --- | --- |
+| `scheme` | 部署方案 | 不是运行环境 |
+| `environment` | development/test/production 等配置环境 | 不等于 Debug/Release |
+| `edition` | 此部署工具调用中的编译输出配置 | 升级工具中的同名选项表示版本分发名 |
+| `framework` | 目标框架，例如 net10.0 | 需与已有编译输出匹配 |
+| `platform/architecture` | 原生资源及运行时选择 | 不是当前执行脚本机器的必然值 |
+| `host/site` | 宿主与站点的组合选择 | 终端使用 terminal/daemon 是有意安排 |
+| `debug` | 方案中定义的调试开关 | 可能选择附加配置，不只是生成 PDB |
 
 变量由脚本、命令行及部署定义共同使用，详见[部署文件格式](../references/deploy-files.md)。复制命令前应确认目标目录，避免误覆盖另一个宿主。
 
@@ -49,4 +49,4 @@ hosting 的部署脚本组合宿主 `.deploy` 与 `.deploy/{scheme}` 下的公�
 
 环境秘密、持久数据和可替换程序文件应有明确所有权。完整程序目录不一定适合原样打包：运行日志、缓存数据库及临时文件可能被锁定或包含环境数据。
 
-使用[自动升级](../framework/upgrading/)时，额外核对 `.deployer`、升级器插件、实际应用名和持久数据位置。重新执行部署脚本后，再确认手工补充的运行产物是否仍在目录中。
+使用[自动升级](../framework/upgrading/README.md)时，额外核对 `.deployer`、升级器插件、实际应用名和持久数据位置。重新执行部署脚本后，再确认手工补充的运行产物是否仍在目录中。

@@ -3,13 +3,13 @@ description: 从框架安全模块的密码策略验证器理解结果、失败�
 icon: clipboard-check
 ---
 
-# 验证器
+# Validator
 
-IValidator\<T> 返回是否通过，并允许通过 failure 回调报告原因。Discussions 的 DataValidator 实现的是数据访问验证契约，负责站点和审计字段；两者不能仅因名称相近就混为一谈。
+IValidator&lt;T&gt; 返回是否通过，并允许通过 failure 回调报告原因。Discussions 的 DataValidator 实现的是数据访问验证契约，负责站点和审计字段；两者不能仅因名称相近就混为一谈。
 
 ## 真实密码验证器
 
-来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L42)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L27-L28)（节选）。
 
 {% code title="PasswordValidator.cs" %}
 ```csharp
@@ -20,7 +20,7 @@ public class PasswordValidator : IValidator<string>, IMatchable
 
 安全模块注册 PasswordValidator 供服务发现。策略并未写死成“至少八位”，而是由 IdentityOptions 参数提供。
 
-来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L58)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L43-L56)（节选）。
 
 {% code title="PasswordValidator.cs" %}
 ```csharp
@@ -51,11 +51,11 @@ bool isValidate;
 
 验证接口有同步和异步形式，并可以传递自定义参数。当前密码检查是本地计算；需要调用外部依赖的验证器应传播取消令牌并控制调用成本。同步成功不代表持久化或认证已经成功，这些属于后续业务步骤。
 
-| 需求             | 应使用的机制                                              |
-| -------------- | --------------------------------------------------- |
-| 输入值是否符合规则并返回原因 | IValidator                                          |
-| 是否满足条件         | [Predication](predication.md)                       |
-| 数据查询站点约束与审计字段  | [Discussions DataValidator](../../data/services.md) |
-| 用户能否执行资源动作     | [认证与授权](../../security/authentication.md)           |
+| 需求 | 应使用的机制 |
+| --- | --- |
+| 输入值是否符合规则并返回原因 | IValidator |
+| 是否满足条件 | [Predication](predication.md) |
+| 数据查询站点约束与审计字段 | [Discussions DataValidator](../../data/services.md) |
+| 用户能否执行资源动作 | [认证与授权](../../security/authentication.md) |
 
 调用位置可核对框架 [UserServiceBase.Password](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/UserServiceBase.Password.cs)。

@@ -1,5 +1,5 @@
 ---
-description: Basic concepts and operation methods of Zongsoft plugin-based applications.
+description: "Basic concepts and operation methods of Zongsoft plugin-based applications."
 icon: puzzle-piece
 ---
 
@@ -11,12 +11,12 @@ Plugin architecture is a core feature of Zongsoft. A plugin-based application co
 
 In Zongsoft, a plugin is not an alias of a single assembly, but a combination of a set of files and metadata. The most common plugin content includes:
 
-* Plugin description file `*.plugin`.
-* Plugin assembly `*.dll`.
-* Option configuration `*.option`.
-* Data map `*.mapping`.
-* Localized resource directory, such as `zh-Hans`, `zh-CN`.
-* Certificates, templates, static resources and other ancillary files.
+- Plugin description file `*.plugin`.
+- Plugin assembly `*.dll`.
+- Option configuration `*.option`.
+- Data map `*.mapping`.
+- Localized resource directory, such as `zh-Hans`, `zh-CN`.
+- Certificates, templates, static resources and other ancillary files.
 
 ## How to Load Plugins
 
@@ -26,11 +26,11 @@ After the host is started, the plugin framework will scan the `plugins/` directo
 
 Plugin architecture solves the organizational problems of large business systems:
 
-* Business modules can be released independently.
-* Running the host can remain lightweight and stable.
-* Different environments can combine different plugins through deployment files.
-* Business plugins that do not depend on a particular interaction model or protocol can be reused across host types. Controllers and ASP.NET middleware, however, must run within a Web host.
-* Configurations, mappings, and resources can be deployed with the plugin.
+- Business modules can be released independently.
+- Running the host can remain lightweight and stable.
+- Different environments can combine different plugins through deployment files.
+- Business plugins that do not depend on a particular interaction model or protocol can be reused across host types. Controllers and ASP.NET middleware, however, must run within a Web host.
+- Configurations, mappings, and resources can be deployed with the plugin.
 
 ## Plugin Design Essays
 
@@ -44,7 +44,7 @@ These articles examine design choices and their costs through the existing forum
 
 ## Document Reading Suggestions
 
-Read [Plugin Framework](../../framework/plugins/) first to understand the application model, and then read [Deploy Your First Plugin](../../get-started/deploy-first-plugin.md) to understand how the plugin enters the host. When you need to delve into data access, enter [Data Engine](../../framework/data/).
+Read [Plugin Framework](../../framework/plugins/README.md) first to understand the application model, and then read [Deploy Your First Plugin](../../get-started/deploy-first-plugin.md) to understand how the plugin enters the host. When you need to delve into data access, enter [Data Engine](../../framework/data/README.md).
 
 ## Extension Point Is Also a Contract
 

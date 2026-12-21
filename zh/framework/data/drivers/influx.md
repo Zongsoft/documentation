@@ -3,15 +3,15 @@ description: InfluxDB 数据驱动的部署、连接配置与专项验证。
 icon: database
 ---
 
-# InfluxDB (influx)
+# InfluxDB
 
 当前通过 InfluxDB3.Client 接入 InfluxDB 3，提供时序数据的连接及方言适配。应用通过[数据访问接口](../data-access.md)或[数据服务](../services.md)使用它，公共的映射、条件和数据模式仍沿用数据引擎的组织方式。
 
-| 项目项      | 值                              |
-| -------- | ------------------------------ |
-| 源码目录     | `Zongsoft.Data/drivers/influx` |
-| NuGet 包  | `Zongsoft.Data.Influx`         |
-| 连接及脚本驱动键 | `Influx`                       |
+| 项目项 | 值 |
+| --- | --- |
+| 源码目录 | `Zongsoft.Data/drivers/influx` |
+| NuGet 包 | `Zongsoft.Data.Influx` |
+| 连接及脚本驱动键 | `Influx` |
 
 ## 部署与连接
 
@@ -31,7 +31,7 @@ nuget:Zongsoft.Data.Influx
 
 Discussions 当前没有此驱动的数据库脚本，接入范例采用框架本驱动的测试项目。测试模型、映射和初始化脚本应作为一组使用，不能直接把其它方言的 Discussions 建表脚本视为兼容。
 
-来源：[framework/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs#L23)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs#L23-L24)（历史版本 590979a3 节选）。
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -40,9 +40,9 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 ```
 {% endcode %}
 
-CONNECTION\_STRING 来自测试环境；此处只摘录设置解析与访问器创建，不复制测试服务器地址和凭据。运行测试前检查同目录夹具、映射和初始化条件。下列离线测试说明扩展设置保留在 Properties 中，保留文本不等于底层驱动一定使用这些设置。
+CONNECTION_STRING 来自测试环境；此处只摘录设置解析与访问器创建，不复制测试服务器地址和凭据。运行测试前检查同目录夹具、映射和初始化条件。下列离线测试说明扩展设置保留在 Properties 中，保留文本不等于底层驱动一定使用这些设置。
 
-来源：[framework/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs#L8)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs#L26-L33)（节选）。
 
 {% code title="ConnectionSettingsPropertiesTest.cs" %}
 ```csharp
@@ -69,7 +69,7 @@ public void UnknownPropertiesArePreserved()
 
 先核对服务端版本、数据库和令牌权限，再验证时间精度、标签与字段类型。多次写入的失败恢复应由应用设计；统一事务入口不会为本驱动补齐原子回滚。
 
-验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](./)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
+验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](README.md)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
 
 ## 项目资源
 

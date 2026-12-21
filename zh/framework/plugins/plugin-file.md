@@ -5,11 +5,12 @@ icon: puzzle-piece
 
 # 插件文件与加载
 
+
 Discussions 通过 .plugin 清单声明模块如何接入宿主。清单负责装配，NuGet 或 .deploy 负责交付，二者不能互相替代。
 
 ## 先加载程序集和依赖
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L9)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L9-L18)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -30,7 +31,7 @@ Discussions 通过 .plugin 清单声明模块如何接入宿主。清单负责�
 
 ## 暴露共享模块实例
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L20)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L20-L29)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -51,7 +52,7 @@ static 表达式引用 Module.Current。expose 把已有对象的成员接入插
 
 ## 向访问器挂载查询过滤器
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L35)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L35-L38)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -66,7 +67,7 @@ static 表达式引用 Module.Current。expose 把已有对象的成员接入插
 
 ## 验证器与安全扩展
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L31)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L31-L33)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml

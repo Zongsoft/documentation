@@ -1,19 +1,17 @@
 ---
-description: >-
-  InfluxDB data driver deployment, connection configuration and ad hoc
-  verification.
+description: "InfluxDB data driver deployment, connection configuration and ad hoc verification."
 icon: database
 ---
 
-# InfluxDB (influx)
+# InfluxDB
 
 Currently, InfluxDB3.Client integration InfluxDB 3 is used to provide time series data connection and dialect adaptation. The application uses it through [Data Access Interfaces](../data-access.md) or [Data Services](../services.md), and the public mapping, conditions and data schema still follow the organization of the data engine.
 
-| Item                             | value                          |
-| -------------------------------- | ------------------------------ |
-| source code directory            | `Zongsoft.Data/drivers/influx` |
-| NuGet package                    | `Zongsoft.Data.Influx`         |
-| Connection and Script Driver Key | `Influx`                       |
+| Item | value |
+| --- | --- |
+| source code directory | `Zongsoft.Data/drivers/influx` |
+| NuGet package | `Zongsoft.Data.Influx` |
+| Connection and Script Driver Key | `Influx` |
 
 ## Deployment and Connection
 
@@ -33,7 +31,7 @@ nuget:Zongsoft.Data.Influx
 
 Discussions There is currently no database script for this driver. The integration example uses the test project of the framework driver. Test models, mapping and initialization scripts should be used as a set, and Discussions table building scripts in other dialects cannot be directly considered compatible.
 
-Source: [framework/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs#L23) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/influx/test/DatabaseFixture.cs#L23-L24) (excerpt from earlier revision 590979a3).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -42,9 +40,9 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 ```
 {% endcode %}
 
-CONNECTION\_STRING comes from the test environment; only settings parsing and accessor creation are excerpted here, and the test server address and credentials are not copied. Check the same directory fixtures, mappings and initialization conditions before running the test. The following offline test shows that extended settings are retained in Properties. Retaining text does not mean that the underlying driver must use these settings.
+CONNECTION_STRING comes from the test environment; only settings parsing and accessor creation are excerpted here, and the test server address and credentials are not copied. Check the same directory fixtures, mappings and initialization conditions before running the test. The following offline test shows that extended settings are retained in Properties. Retaining text does not mean that the underlying driver must use these settings.
 
-Source: [framework/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs#L8) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/influx/test/ConnectionSettingsPropertiesTest.cs#L26-L33) (excerpt).
 
 {% code title="ConnectionSettingsPropertiesTest.cs" %}
 ```csharp
@@ -71,7 +69,7 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 First check the server version, database and token permissions, and then verify the time accuracy, labels and field types. Failure recovery from multiple writes should be designed by the application; the unified transaction entry will not complete atomic rollback for this driver.
 
-Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](./), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
+Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](README.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 
 ## Project Resources
 

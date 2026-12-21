@@ -3,24 +3,24 @@ description: Category 分类树及 CategoryBase、CategoryCollection、CategoryC
 icon: list-tree
 ---
 
-# 分层类
+# Category
 
 `Category` 表示一个可嵌套的分类节点。它继承自 `CategoryBase<Category>`，通过 `Categories` 属性持有子分类集合，常用于菜单、功能分组、导航分类、模块能力分组等树状结构。
 
 ## 类型关系
 
-| 类型                                  | 说明                                         |
-| ----------------------------------- | ------------------------------------------ |
-| `Category`                          | 具体分类节点，内置 `CategoryCollection` 子集合。        |
-| `CategoryBase<TSelf>`               | 分类节点基类，提供标题、描述、图标、排序、标签和资源本地化。             |
-| `CategoryCollection`                | `Category` 的默认子分类集合，提供按名称快速新增分类的 `Add` 方法。 |
-| `CategoryCollectionBase<TCategory>` | 分类集合基类，负责父节点维护和按 `Ordinal` 自动排序。           |
+| 类型 | 说明 |
+| --- | --- |
+| `Category` | 具体分类节点，内置 `CategoryCollection` 子集合。 |
+| `CategoryBase<TSelf>` | 分类节点基类，提供标题、描述、图标、排序、标签和资源本地化。 |
+| `CategoryCollection` | `Category` 的默认子分类集合，提供按名称快速新增分类的 `Add` 方法。 |
+| `CategoryCollectionBase<TCategory>` | 分类集合基类，负责父节点维护和按 `Ordinal` 自动排序。 |
 
 `Category` 同时也是层级节点，因此它继承了路径、完整路径、根节点判断和路径查找等能力。
 
 ## 创建分类树
 
-来源：[framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L119)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L117-L135)（节选）。
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -52,7 +52,7 @@ private static Category Initialize()
 
 `Category` 支持按层级路径查找节点。路径可以包含空白、相对路径、根路径和父级跳转。
 
-来源：[framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L36)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L34-L92)（节选）。
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -124,7 +124,7 @@ public void TestFind()
 
 `CategoryBase<TSelf>.Ordinal` 表示分类的排列顺序。向 `CategoryCollectionBase<TCategory>` 添加节点时，集合会按 `Ordinal` 插入到合适位置。
 
-来源：[framework/Zongsoft.Core/test/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs#L97)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Collections/CategoryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CategoryTest.cs#L95-L113)（节选）。
 
 {% code title="CategoryTest.cs" %}
 ```csharp
@@ -182,4 +182,4 @@ public void TestOrdinal()
 * [CategoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryBase.cs)
 * [CategoryCollection.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryCollection.cs)
 * [CategoryCollectionBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryCollectionBase.cs)
-* [CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CategoryTest.cs)
+* [CategoryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/CategoryTest.cs)

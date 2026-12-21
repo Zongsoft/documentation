@@ -3,13 +3,13 @@ description: 从框架日志实现和现有测试理解批量缓冲、触发条�
 icon: layer-group
 ---
 
-# 缓冲器
+# Spooler
 
 Spooler 把连续到达的条目暂存起来，再交给批量回调处理。框架的文件日志器使用它减少逐条写文件的开销。它是进程内缓冲，条目尚未交给持久化系统时，进程退出仍可能造成丢失。
 
 ## 真实使用位置：文件日志
 
-来源：[framework/Zongsoft.Core/src/Diagnostics/FileLogger.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Diagnostics/FileLogger.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Diagnostics/FileLogger.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Diagnostics/FileLogger.cs#L59-L67)（节选）。
 
 {% code title="FileLogger.cs" %}
 ```csharp
@@ -25,13 +25,13 @@ protected FileLogger(TimeSpan period, int capacity, string filePath, int fileLim
 ```
 {% endcode %}
 
-构造函数根据 period 和 capacity 决定是否启用 Logging 缓冲。真正的写入和文件大小管理由日志器的 OnFlushAsync 实现；Spooler 本身只组织条目的暂存和交付。日志业务范例见[诊断日志](../diagnostics/)。
+构造函数根据 period 和 capacity 决定是否启用 Logging 缓冲。真正的写入和文件大小管理由日志器的 OnFlushAsync 实现；Spooler 本身只组织条目的暂存和交付。日志业务范例见[诊断日志](../diagnostics/README.md)。
 
 ## 从放入到显式刷新
 
 Discussions 没有直接使用 Spooler，下面采用框架测试。Flusher 是同一文件中的测试接收器，它消费收到的条目并累加数量；TestContext 提供测试取消令牌。
 
-来源：[framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs#L30-L55)（节选）。
 
 {% code title="SpoolerTest.cs" %}
 ```csharp
@@ -68,7 +68,7 @@ PutAsync 完成表示条目已被接收；满载时，投递方会参与刷新�
 
 ## 容量与周期分别怎样触发
 
-来源：[framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs#L58-L77)（节选）。
 
 {% code title="SpoolerTest.cs" %}
 ```csharp
@@ -97,11 +97,11 @@ public async Task TestLimitAsync()
 
 这个测试把容量设为 3。前三条进入缓冲，第 4 条放入时触发前三条的刷新，随后第 4 条留在缓冲中。不要把容量理解为“第 3 条加入后立即全部落盘”。容量为零时使用无界缓冲，应结合消费速度观察内存增长。
 
-周期刷新与满载、显式刷新共用串行执行边界。Period 支持运行时修改；两个构造函数均接受可选的 System.TimeProvider。现有 [TestPeriodAsync](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) 将周期设为一秒，通过受控时钟推进时间并等待回调完成，不依赖实际睡眠。
+周期刷新与满载、显式刷新共用串行执行边界。Period 支持运行时修改；两个构造函数均接受可选的 System.TimeProvider。现有 [TestPeriodAsync](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs) 将周期设为一秒，通过受控时钟推进时间并等待回调完成，不依赖实际睡眠。
 
 ## 并发刷新与回调责任
 
-来源：[framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/SpoolerTest.cs#L107-L126)（节选）。
 
 {% code title="SpoolerTest.cs" %}
 ```csharp

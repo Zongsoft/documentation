@@ -1,13 +1,13 @@
 ---
-description: HierarchyVector32 four-level hierarchical encoding structure.
+description: "HierarchyVector32 four-level hierarchical encoding structure."
 icon: code-branch
 ---
 
-# Hierarchy Vector
+# HierarchyVector32
 
 `HierarchyVector32` uses a 32-bit unsigned integer to express up to four levels of hierarchical encoding, each level occupying one byte.
 
-Source: [framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10-L27) (excerpt from earlier revision 590979a3).
 
 {% code title="AddressConditionConverter.cs" %}
 ```csharp
@@ -34,15 +34,15 @@ public override ICondition Convert(ConditionConverterContext context)
 
 ## Common Members
 
-| member                | Description                                                |
-| --------------------- | ---------------------------------------------------------- |
-| `Depth`               | Current encoding depth.                                    |
-| `Value`               | Raw 32-bit value.                                          |
-| `Minimum` / `Maximum` | The range of values covered by the current level.          |
-| `Contains`            | Determines whether one encoding contains another encoding. |
-| `IsChild`             | Determine whether it is a direct or indirect child.        |
-| `GetParent`           | Get the parent encoding.                                   |
-| `GetAncestors`        | Get a list of ancestor encodings.                          |
+| member | Description |
+| --- | --- |
+| `Depth` | Current encoding depth. |
+| `Value` | Raw 32-bit value. |
+| `Minimum` / `Maximum` | The range of values covered by the current level. |
+| `Contains` | Determines whether one encoding contains another encoding. |
+| `IsChild` | Determine whether it is a direct or indirect child. |
+| `GetParent` | Get the parent encoding. |
+| `GetAncestors` | Get a list of ancestor encodings. |
 
 ## Practical Use: Hierarchical Range Query
 

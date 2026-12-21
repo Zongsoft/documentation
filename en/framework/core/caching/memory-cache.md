@@ -1,13 +1,11 @@
 ---
-description: >-
-  MemoryCache in-process cache, expiration policy, dependency tokens, and
-  eviction events.
+description: "MemoryCache in-process cache, expiration policy, dependency tokens, and eviction events."
 icon: database
 ---
 
-# Cache
+# MemoryCache
 
-`MemoryCache` is an in-process cache implementation in the `Zongsoft.Caching` namespace. It wraps [`Microsoft.Extensions.Caching.Memory.MemoryCache`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache) [_Source_](https://source.dot.net/#Microsoft.Extensions.Caching.Memory/MemoryCache.cs) and adds Zongsoft-style expiration descriptions, dependency tokens, priorities, obsolescence events, and quantity limit reminders.
+`MemoryCache` is an in-process cache implementation in the `Zongsoft.Caching` namespace. It wraps [`Microsoft.Extensions.Caching.Memory.MemoryCache`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.caching.memory.memorycache) _[Source](https://source.dot.net/#Microsoft.Extensions.Caching.Memory/MemoryCache.cs)_ and adds Zongsoft-style expiration descriptions, dependency tokens, priorities, obsolescence events, and quantity limit reminders.
 
 {% hint style="info" %}
 `MemoryCache` is suitable for caching in-process reconstructable data, such as metadata, descriptors, parsing results, or lightweight objects. Cross-process sharing, distributed consistency, and inter-service cache synchronization should use the concrete implementation of `IDistributedCache`.
@@ -15,21 +13,21 @@ icon: database
 
 ## Type Relationship
 
-| Type                     | Description                                                                                              |
-| ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `MemoryCache`            | In-process cache container providing read, write, delete, get or create, cleanup and event notification. |
-| `MemoryCacheOptions`     | Configure scan frequency and quantity limits; `MemoryCache.Shared` uses immutable options.               |
-| `MemoryCacheScanner`     | Periodically call `Compact(0)` to trigger expired item scanning.                                         |
-| `MemoryCache.Expiration` | Describes sliding expiration, absolute expiration, or a combination of both.                             |
-| `CachePriority`          | Maps to underlying cache item priorities: `Low`, `Normal`, `High`, `NeverRemove`.                        |
-| `CacheEvictedEventArgs`  | `Evicted` event parameters, including key, value, elimination reason and status object.                  |
-| `CacheLimitedEventArgs`  | `Limited` event parameters, including the exceeded quantity and current quantity.                        |
+| Type | Description |
+| --- | --- |
+| `MemoryCache` | In-process cache container providing read, write, delete, get or create, cleanup and event notification. |
+| `MemoryCacheOptions` | Configure scan frequency and quantity limits; `MemoryCache.Shared` uses immutable options. |
+| `MemoryCacheScanner` | Periodically call `Compact(0)` to trigger expired item scanning. |
+| `MemoryCache.Expiration` | Describes sliding expiration, absolute expiration, or a combination of both. |
+| `CachePriority` | Maps to underlying cache item priorities: `Low`, `Normal`, `High`, `NeverRemove`. |
+| `CacheEvictedEventArgs` | `Evicted` event parameters, including key, value, elimination reason and status object. |
+| `CacheLimitedEventArgs` | `Limited` event parameters, including the exceeded quantity and current quantity. |
 
 ## Create Cache
 
 Discussions Indirectly use the framework's cache reuse mechanism through data accessors. The independent demonstration of the cache itself comes from [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)'s memorycache interactive program: frequency of one second, sliding expiration of thirty seconds, and quantity reminder threshold. You can create independent cache instances directly or use shared instances.
 
-Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/samples/memorycache/Program.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/samples/memorycache/Program.cs#L13-L21) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -51,7 +49,7 @@ cache.Evicted += Cache_Evicted;
 
 `SetValue` is used to write cache entries directly, `GetValue` and `TryGetValue` are used to read cache entries, and `Remove` is used to delete cache entries.
 
-Source: [framework/Zongsoft.Core/test/Caching/MemoryCacheTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/MemoryCacheTest.cs#L14) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Caching/MemoryCacheTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/MemoryCacheTest.cs#L12-L33) (excerpt).
 
 {% code title="MemoryCacheTest.cs" %}
 ```csharp
@@ -82,7 +80,7 @@ public void Test()
 
 Use `GetOrCreate` or `GetOrCreateAsync` when "create without" semantics are required. These methods call the factory when a read misses; a concurrent miss does not mean that the factory must be executed only once, and it should not be relied upon to complete the only write in the business. Here is the real purpose of the data accessor provider: cache the created accessor and use its Disposed notification as a cache invalidation dependency.
 
-Source: [framework/Zongsoft.Core/src/Data/DataAccessProviderBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessProviderBase.cs#L52) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Data/DataAccessProviderBase.cs](https://github.com/Zongsoft/framework/blob/8dbe98cde343f70994521be6ffb5b31bcffbc377/Zongsoft.Core/src/Data/DataAccessProviderBase.cs#L39-L49) (excerpt from earlier revision 8dbe98cd).
 
 {% code title="DataAccessProviderBase.cs" %}
 ```csharp
@@ -104,13 +102,13 @@ public TDataAccess GetAccessor(string name, IDataAccessOptions options = null)
 
 `MemoryCache.Expiration` can express sliding expiration, absolute expiration, or both at the same time. The following table is a parameter form reference; the following actual example writes the terminal input text into the Key# sequence number, and uses the EXPIRATION constant and the Now attribute of the same type to record the status.
 
-| Writing method                                                  | Description                                                                                                            |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `TimeSpan.FromMinutes(10)`                                      | Sliding expiration means that cache items will expire only if they are not accessed within a specified period of time. |
-| `DateTimeOffset.UtcNow.AddHours(1)`                             | Absolute expiration means that the cached item expires after the specified time point.                                 |
-| `(TimeSpan.FromMinutes(10), DateTimeOffset.UtcNow.AddHours(1))` | Set sliding expiration and absolute expiration at the same time.                                                       |
+| Writing method | Description |
+| --- | --- |
+| `TimeSpan.FromMinutes(10)` | Sliding expiration means that cache items will expire only if they are not accessed within a specified period of time. |
+| `DateTimeOffset.UtcNow.AddHours(1)` | Absolute expiration means that the cached item expires after the specified time point. |
+| `(TimeSpan.FromMinutes(10), DateTimeOffset.UtcNow.AddHours(1))` | Set sliding expiration and absolute expiration at the same time. |
 
-Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/samples/memorycache/Program.cs#L72) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/samples/memorycache/Program.cs#L72-L72) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -122,7 +120,7 @@ cache.SetValue($"Key#{++count}", text, TimeSpan.FromSeconds(EXPIRATION), Now);
 
 Cache entries can depend on [`IChangeToken`](https://source.dot.net/#Microsoft.Extensions.Primitives/IChangeToken.cs). When the token changes, the cache item is marked as invalid and the eviction callback is triggered.
 
-Source: [framework/Zongsoft.Core/test/Caching/MemoryCacheTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/MemoryCacheTest.cs#L38) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Caching/MemoryCacheTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Caching/MemoryCacheTest.cs#L36-L86) (excerpt).
 
 {% code title="MemoryCacheTest.cs" %}
 ```csharp
@@ -186,16 +184,16 @@ The elimination reason corresponding to dependency failure is `CacheEvictedReaso
 
 ## Events
 
-`MemoryCache` provides two events. The TestDependency above relies on the Cache\_Evicted callback of the same test class to log the cause and wait for asynchronous notification; the entire fixture should be retained when reusing tests. Interactive examples actively clear in the Limited callback: this is the cleanup strategy selected by the example and is not automatically executed within the cache.
+`MemoryCache` provides two events. The TestDependency above relies on the Cache_Evicted callback of the same test class to log the cause and wait for asynchronous notification; the entire fixture should be retained when reusing tests. Interactive examples actively clear in the Limited callback: this is the cleanup strategy selected by the example and is not automatically executed within the cache.
 
 The meaning of the event is as follows:
 
-| Events    | Trigger time                                                                                                |
-| --------- | ----------------------------------------------------------------------------------------------------------- |
+| Events | Trigger time |
+| --- | --- |
 | `Evicted` | Cache items are evicted due to expiration, dependency failure, deletion, replacement, or capacity pressure. |
-| `Limited` | After setting or creating a cache entry, the current number exceeds `MemoryCacheOptions.CountLimit`.        |
+| `Limited` | After setting or creating a cache entry, the current number exceeds `MemoryCacheOptions.CountLimit`. |
 
-Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/samples/memorycache/Program.cs#L96) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/samples/memorycache/Program.cs#L96-L107) (excerpt).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -224,7 +222,7 @@ private static void Cache_Limited(object sender, CacheLimitedEventArgs e)
 
 `MemoryCacheScanner` encapsulates a timer and calls `Compact(0)` according to the `MemoryCacheOptions.ScanFrequency` cycle.
 
-Source: [framework/Zongsoft.Core/src/Caching/MemoryCacheScanner.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Caching/MemoryCacheScanner.cs#L52) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Caching/MemoryCacheScanner.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Caching/MemoryCacheScanner.cs#L52-L53) (excerpt from earlier revision 590979a3).
 
 {% code title="MemoryCacheScanner.cs" %}
 ```csharp
@@ -238,4 +236,4 @@ public void Stop() => _timer.Change(Timeout.Infinite, Timeout.Infinite);
 * [MemoryCache.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Caching/MemoryCache.cs)
 * [MemoryCacheOptions.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Caching/MemoryCacheOptions.cs)
 * [MemoryCacheScanner.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Caching/MemoryCacheScanner.cs)
-* [MemoryCacheTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/MemoryCacheTest.cs)
+* [MemoryCacheTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Caching/MemoryCacheTest.cs)

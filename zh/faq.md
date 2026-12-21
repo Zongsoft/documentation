@@ -39,7 +39,7 @@ icon: circle-question
 
 ## 为什么异步消息处理器没有被等待？
 
-当前同步委托订阅重载接收 `System.Action<Message>`。把异步 lambda 传进去会形成 `async void`，应改为实现 `IHandler<Message>` 或继承异步处理器基类，参考[消息示例](framework/messaging/)。
+当前同步委托订阅重载接收 `System.Action<Message>`。把异步 lambda 传进去会形成 `async void`，应改为实现 `IHandler<Message>` 或继承异步处理器基类，参考[消息示例](framework/messaging/README.md)。
 
 ## Excel 工作表存在，为什么导入找不到表？
 
@@ -51,8 +51,8 @@ ClosedXml 提取器按真正的 Excel Table 及模型限定名查找，例如 `_
 
 ## `.deployment` 存在就代表升级成功吗？
 
-它表示已经有待部署交接。还需确认旧进程退出、文件替换、新进程启动及业务健康。全量部署可能清理应用目录中的数据和日志，部署前必须安排数据保存与恢复。见[自动升级](framework/upgrading/)。
+它表示已经有待部署交接。还需确认旧进程退出、文件替换、新进程启动及业务健康。全量部署可能清理应用目录中的数据和日志，部署前必须安排数据保存与恢复。见[自动升级](framework/upgrading/README.md)。
 
 ## 应该先读哪条路径？
 
-第一次接触从[架构](overview/architecture.md)和[基础概念](overview/concepts.md)开始，再完成[业务插件](get-started/first-business-plugin.md)。已有业务需求则从首页的[阅读导航](./)进入对应数据、消息、Web 或外部扩展专题。
+第一次接触从[架构](overview/architecture.md)和[基础概念](overview/concepts.md)开始，再完成[业务插件](get-started/first-business-plugin.md)。已有业务需求则从首页的[阅读导航](README.md)进入对应数据、消息、Web 或外部扩展专题。

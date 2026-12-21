@@ -1,17 +1,16 @@
 ---
-description: >-
-  Understand filter timing, lifecycle and permissions from Discussions query
-  post-text processing.
+description: "Understand filter timing, lifecycle and permissions from Discussions query post-text processing."
 icon: filter
 ---
 
 # Filters
 
+
 filter adds cross-cutting logic before and after existing operations. Discussions' PostFilter is a data access filter that uses query context to process text; it is different from the general executor filter interface, but exhibits the same important timing and lifecycle constraints.
 
 ## Before and After Inquiry
 
-Source: [src/Data/PostFilter.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/PostFilter.cs#L43) (excerpt; see source for context).
+Source: [src/Data/PostFilter.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Data/PostFilter.cs#L43-L52) (excerpt from earlier revision 9d61ac85).
 
 {% code title="PostFilter.cs" %}
 ```csharp
@@ -28,7 +27,7 @@ public void OnFiltered(DataSelectContextBase context)
 ```
 {% endcode %}
 
-The results are not wrapped before querying because the underlying operations have not yet produced the final collection. After the query is wrapped in [FilteredResult](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/FilteredResult.cs), processing still occurs during the enumeration phase. This thin adaptation layer satisfies both the non-generic collection requirements of the query context and the caller's generic asynchronous enumeration requirements, and forwards paging notifications; the actual enumeration, filtering, cancellation and release are handed over to [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)'s [Collection Extensions](../collections/extensions.md) and [Pageable](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/Pageable.cs).
+The results are not wrapped before querying because the underlying operations have not yet produced the final collection. After the query is wrapped in [FilteredResult](https://github.com/Zongsoft/discussions/blob/main/src/Data/FilteredResult.cs), processing still occurs during the enumeration phase. This thin adaptation layer satisfies both the non-generic collection requirements of the query context and the caller's generic asynchronous enumeration requirements, and forwards paging notifications; the actual enumeration, filtering, cancellation and release are handed over to [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)'s [Collection Extensions](../collections/extensions.md) and [Pageable](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/Pageable.cs).
 
 {% hint style="warning" %}
 🚨 This implementation of Discussions requires the paging filtering fix in [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) 7.59.0. Before this version is released, you need to use the local framework reference according to [Prerequisites](../../../get-started/prerequisites.md); the paging filtering of Core 7.58.0 will pass in the wrong current element, and compatibility cannot be determined by compilation alone.
@@ -36,7 +35,7 @@ The results are not wrapped before querying because the underlying operations ha
 
 ## Process the Body Without Changing the Number of Records
 
-Source: [src/Data/PostFilter.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/PostFilter.cs#L55) (excerpt; see source for context).
+Source: [src/Data/PostFilter.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Data/PostFilter.cs#L55-L75) (excerpt from earlier revision 9d61ac85).
 
 {% code title="PostFilter.cs" %}
 ```csharp
@@ -66,7 +65,7 @@ private static bool Filter(object item, System.Security.Principal.IIdentity iden
 
 Texts that have not been reviewed and are not by the author are left blank and the record is retained. If the judgment field is missing, it cannot be regarded as approved. After the external file is read, the content type is adjusted synchronously to prevent subsequent services from reading the text as a file path again.
 
-There is also a reading order issue for topic details: ThreadFilter is desensitized first, and ThreadService then checks whether the current user is a moderator. Now filter associates the original text with the current model instance and saves it in the internal weak reference table; synchronous and asynchronous detail reading only restores the text after the moderator's authorization is successful. It does not modify Approved, nor does it allow normal list queries to bypass desensitization. The external text is also read after authorization is completed. For related implementation, see [ThreadFilter](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/ThreadFilter.cs) and [ThreadService](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs).
+There is also a reading order issue for topic details: ThreadFilter is desensitized first, and ThreadService then checks whether the current user is a moderator. Now filter associates the original text with the current model instance and saves it in the internal weak reference table; synchronous and asynchronous detail reading only restores the text after the moderator's authorization is successful. It does not modify Approved, nor does it allow normal list queries to bypass desensitization. The external text is also read after authorization is completed. For related implementation, see [ThreadFilter](https://github.com/Zongsoft/discussions/blob/main/src/Data/ThreadFilter.cs) and [ThreadService](https://github.com/Zongsoft/discussions/blob/main/src/Services/ThreadService.cs).
 
 ## Do Not Treat Filter as Full Authorization
 

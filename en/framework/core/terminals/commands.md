@@ -1,5 +1,5 @@
 ---
-description: Zongsoft.Terminals.Commands Terminal built-in commands.
+description: "Zongsoft.Terminals.Commands Terminal built-in commands."
 icon: keyboard
 ---
 
@@ -11,11 +11,11 @@ These commands are designed around the terminal environment. `Exit` and `Shell` 
 
 ## Command List
 
-| Commands | Type           | Description                                                                                             |
-| -------- | -------------- | ------------------------------------------------------------------------------------------------------- |
-| `Clear`  | `ClearCommand` | Call `Clear()` of the current terminal to clear the screen.                                             |
-| `Exit`   | `ExitCommand`  | Exit the terminal command loop and support `--yes` or `-y` to skip confirmation.                        |
-| `Shell`  | `ShellCommand` | Execute an external command via `cmd.exe /C` on Windows and write standard output back to the terminal. |
+| Commands | Type | Description |
+| --- | --- | --- |
+| `Clear` | `ClearCommand` | Call `Clear()` of the current terminal to clear the screen. |
+| `Exit` | `ExitCommand` | Exit the terminal command loop and support `--yes` or `-y` to skip confirmation. |
+| `Shell` | `ShellCommand` | Execute an external command via `cmd.exe /C` on Windows and write standard output back to the terminal. |
 
 ## ClearCommand
 

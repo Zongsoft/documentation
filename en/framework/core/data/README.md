@@ -1,7 +1,5 @@
 ---
-description: >-
-  Responsibilities of the Zongsoft.Data namespace and its subnamespaces in the
-  core class library.
+description: "Responsibilities of the Zongsoft.Data namespace and its subnamespaces in the core class library."
 icon: database
 ---
 
@@ -19,14 +17,14 @@ icon: database
 
 ## Sub Namespace
 
-| namespace                                       | Description                                                                                                 |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `Zongsoft.Data.Archiving`                       | Data archiving related abstractions.                                                                        |
-| `Zongsoft.Data.Metadata`                        | Data metadata models such as entities, attributes, associations, commands and parameters.                   |
+| namespace | Description |
+| --- | --- |
+| `Zongsoft.Data.Archiving` | Data archiving related abstractions. |
+| `Zongsoft.Data.Metadata` | Data metadata models such as entities, attributes, associations, commands and parameters. |
 | [`Zongsoft.Data.Transactions`](transactions.md) | Transaction state, transaction information, registration context, and transaction participant abstractions. |
 
 ## Related Resources
 
 * [Data source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Data)
-* [Data Engine](../../data/)
+* [Data Engine](../../data/README.md)
 * [Zongsoft.Data NuGet package](https://www.nuget.org/packages/Zongsoft.Data)

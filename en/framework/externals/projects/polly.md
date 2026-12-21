@@ -1,19 +1,17 @@
 ---
-description: >-
-  Polly project's capability scope, deployment products, integration entry
-  points and usage boundaries.
+description: "Polly project's capability scope, deployment products, integration entry points and usage boundaries."
 icon: plug
 ---
 
-# Polly (polly)
+# Polly
 
 Use retries, timeouts, circuit breaking, rate limiting and fallback integration [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) execution pipeline to handle temporary failures encountered in an operation.
 
-| Item                  | value                                                      |
-| --------------------- | ---------------------------------------------------------- |
-| source code directory | `externals/polly`                                          |
-| main bag              | `Zongsoft.Externals.Polly`                                 |
-| Companion theme       | [Task Scheduling and Resilient Execution](../execution.md) |
+| Item | value |
+| --- | --- |
+| source code directory | `externals/polly` |
+| main bag | `Zongsoft.Externals.Polly` |
+| Companion theme | [Task Scheduling and Resilient Execution](../execution.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +42,4 @@ For specific configuration, calling examples and related basic concepts, see [Ta
 
 ## Further Reading
 
-[Browse extensions by project](./) · [Task Scheduling and Resilient Execution](../execution.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/polly)
+[Browse extensions by project](README.md) · [Task Scheduling and Resilient Execution](../execution.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/polly)

@@ -1,7 +1,5 @@
 ---
-description: >-
-  Configure the AI assistant, connect to model services, and use chat
-  capabilities through the terminal or the web.
+description: "Configure the AI assistant, connect to model services, and use chat capabilities through the terminal or the web."
 icon: brain
 ---
 
@@ -11,12 +9,12 @@ icon: brain
 
 ## First Understand the Four Concepts
 
-| concept   | Responsibilities                                           | Choices when configuring or using                                                            |
-| --------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| provider  | Adaptation model service agreement                         | For example `ollama` driver                                                                  |
-| Assistant | Name a set of connection settings and service capabilities | For example, an assistant named `ollama`                                                     |
-| model     | The model that actually performs inference                 | `model` in connection, must be available on the server                                       |
-| session   | Save the status and history of ongoing conversations       | Contextual multi-round chat; see [Sessions and Streaming Responses](sessions.md) for details |
+| concept | Responsibilities | Choices when configuring or using |
+| --- | --- | --- |
+| provider | Adaptation model service agreement | For example `ollama` driver |
+| Assistant | Name a set of connection settings and service capabilities | For example, an assistant named `ollama` |
+| model | The model that actually performs inference | `model` in connection, must be available on the server |
+| session | Save the status and history of ongoing conversations | Contextual multi-round chat; see [Sessions and Streaming Responses](sessions.md) for details |
 
 The assistant name and driver name can be the same, but they are not the same concept. The same driver can be configured with multiple helpers for different servers or models. `AssistantManager` is the entrance to the search assistant; the specific assistant provides capabilities through chat services and model services. Callers should not treat server-specific model management operations as functionality supported by all providers.
 
@@ -35,7 +33,7 @@ nuget:Zongsoft.Intelligences
 
 Merge settings into the application's own `.option` file; do not rely on overwriting in-package files to save environment configuration.
 
-Source: [framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3) (excerpt; see source for context).
+Source: [framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3-L11) (excerpt).
 
 {% code title="Zongsoft.Intelligences.option" %}
 ```xml
@@ -58,7 +56,7 @@ Replace the file name with the host's actual application name according to [Opti
 The following command chain framework has terminal commands as steps; it is not a statement that Discussions has deployed the AI assistant. First confirm that the assistant is found, then confirm that the model service is available, and finally initiate a short conversation. This distinguishes between configuration loading failures and remote inference failures.
 
 {% code title="Assistant.commands" %}
-```
+```text
 ai.assistant
 ai.assistant ollama
 ai.assistant.model.list

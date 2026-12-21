@@ -1,19 +1,17 @@
 ---
-description: >-
-  The Lua project's capability scope, deployment products, integration entry
-  points, and usage boundaries.
+description: "The Lua project's capability scope, deployment products, integration entry points, and usage boundaries."
 icon: plug
 ---
 
-# Lua (lua)
+# Lua
 
 Provides Lua expression evaluation through NLua and KeraLua. The business chooses Lua through the common evaluator contract, and script syntax and return values are still determined by Lua.
 
-| Item                  | value                                      |
-| --------------------- | ------------------------------------------ |
-| source code directory | `externals/lua`                            |
-| main bag              | `Zongsoft.Externals.Lua`                   |
-| Companion theme       | [Scripts and Expressions](../scripting.md) |
+| Item | value |
+| --- | --- |
+| source code directory | `externals/lua` |
+| main bag | `Zongsoft.Externals.Lua` |
+| Companion theme | [Scripts and Expressions](../scripting.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +42,4 @@ For specific configuration, calling examples and related basic concepts, see [Sc
 
 ## Further Reading
 
-[Browse extensions by project](./) · [Scripts and Expressions](../scripting.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/lua)
+[Browse extensions by project](README.md) · [Scripts and Expressions](../scripting.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/lua)

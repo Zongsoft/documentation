@@ -1,17 +1,15 @@
 ---
-description: >-
-  Understanding the results, failure information, and calling context of the
-  password policy validator from the framework security module.
+description: "Understanding the results, failure information, and calling context of the password policy validator from the framework security module."
 icon: clipboard-check
 ---
 
 # Validators
 
-IValidator returns whether it passed and allows the reason to be reported via the failure callback. Discussions' DataValidator implements the data access validation contract and is responsible for site and audit fields; the two cannot be confused just because of similar names.
+IValidator<T> returns whether it passed and allows the reason to be reported via the failure callback. Discussions' DataValidator implements the data access validation contract and is responsible for site and audit fields; the two cannot be confused just because of similar names.
 
 ## Real Password Validator
 
-Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L42) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L27-L28) (excerpt).
 
 {% code title="PasswordValidator.cs" %}
 ```csharp
@@ -22,7 +20,7 @@ public class PasswordValidator : IValidator<string>, IMatchable
 
 The security module registers PasswordValidator for service discovery. The policy is not hard-coded as "at least eight bits" but is provided by the IdentityOptions parameter.
 
-Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Validators/PasswordValidator.cs#L58) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Validators/PasswordValidator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Validators/PasswordValidator.cs#L43-L56) (excerpt).
 
 {% code title="PasswordValidator.cs" %}
 ```csharp
@@ -53,11 +51,11 @@ The subsequent logic determines pure numbers, lowest, normal and highest intensi
 
 The verification interface has synchronous and asynchronous forms, and custom parameters can be passed. Currently password checks are computed locally; validators that need to call external dependencies should propagate the cancellation token and control the cost of the call. Successful synchronization does not mean that persistence or authentication has been successful, these are subsequent business steps.
 
-| demand                                                                      | The mechanism that should be used                                    |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Check whether the input value complies with the rules and return the reason | IValidator                                                           |
-| Whether the conditions are met                                              | [Predication](predication.md)                                        |
-| Data query site constraints and audit fields                                | [Discussions DataValidator](../../data/services.md)                  |
-| Can the user perform resource actions?                                      | [Authentication and Authorization](../../security/authentication.md) |
+| demand | The mechanism that should be used |
+| --- | --- |
+| Check whether the input value complies with the rules and return the reason | IValidator |
+| Whether the conditions are met | [Predication](predication.md) |
+| Data query site constraints and audit fields | [Discussions DataValidator](../../data/services.md) |
+| Can the user perform resource actions? | [Authentication and Authorization](../../security/authentication.md) |
 
 The calling location can be checked against frame [UserServiceBase.Password](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/UserServiceBase.Password.cs).

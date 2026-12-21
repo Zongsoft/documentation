@@ -3,17 +3,17 @@ description: AnnotationUtility 成员注解读取工具。
 icon: book
 ---
 
-# 注解工具
+# AnnotationUtility
 
 `AnnotationUtility` 用于从类型成员读取显示相关注解，包括分类、显示名称和描述。
 
-| 方法               | 说明                                                                                                                                                                                                                                              |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GetCategory`    | 读取 [`CategoryAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.categoryattribute) [_源码_](https://source.dot.net/#System.ComponentModel.Primitives/CategoryAttribute.cs)。                                           |
-| `GetDisplayName` | 读取 [`DisplayNameAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.displaynameattribute) [_源码_](https://source.dot.net/#System.ComponentModel.Primitives/DisplayNameAttribute.cs) 或 `DisplayAttribute.Name`。        |
-| `GetDescription` | 读取 [`DescriptionAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.descriptionattribute) [_源码_](https://source.dot.net/#System.ComponentModel.Primitives/DescriptionAttribute.cs) 或 `DisplayAttribute.Description`。 |
+| 方法 | 说明 |
+| --- | --- |
+| `GetCategory` | 读取 [`CategoryAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.categoryattribute) _[源码](https://source.dot.net/#System.ComponentModel.Primitives/CategoryAttribute.cs)_。 |
+| `GetDisplayName` | 读取 [`DisplayNameAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.displaynameattribute) _[源码](https://source.dot.net/#System.ComponentModel.Primitives/DisplayNameAttribute.cs)_ 或 `DisplayAttribute.Name`。 |
+| `GetDescription` | 读取 [`DescriptionAttribute`](https://learn.microsoft.com/zh-cn/dotnet/api/system.componentmodel.descriptionattribute) _[源码](https://source.dot.net/#System.ComponentModel.Primitives/DescriptionAttribute.cs)_ 或 `DisplayAttribute.Description`。 |
 
-来源：[framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L71)（节选；上下文见源文件）。
+来源：[framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L58-L58)（节选）。
 
 {% code title="PhoneTransmitter.cs" %}
 ```csharp

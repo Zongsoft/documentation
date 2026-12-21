@@ -5,6 +5,7 @@ icon: table
 
 # 映射文件
 
+
 .mapping 把领域模型映射到数据库结构。它声明表、键、字段与导航关系，可以随业务插件交付；它本身不创建数据库，也不执行迁移。Discussions 的映射放在单个 [Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping) 中，容器名是 Discussions。
 
 ## 论坛编号属于站点
@@ -13,7 +14,7 @@ icon: table
 
 下面是 Forum 实体内部的键与编号属性定义，外围 entity 声明及其他属性见源文件。
 
-来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L197)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L197-L203)（节选）。
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -27,11 +28,11 @@ icon: table
 ```
 {% endcode %}
 
-Forum 的键由 SiteId 与 ForumId 组成。ForumId 使用按 SiteId 分域的外部序号，不能把另一个站点相同 ForumId 的论坛视为同一个对象。实体限定名是 Discussions.Forum，物理表名为 Discussions\_Forum。
+Forum 的键由 SiteId 与 ForumId 组成。ForumId 使用按 SiteId 分域的外部序号，不能把另一个站点相同 ForumId 的论坛视为同一个对象。实体限定名是 Discussions.Forum，物理表名为 Discussions_Forum。
 
 ## 主题怎样引用论坛和正文
 
-来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L278)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L278-L281)（节选）。
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -44,7 +45,7 @@ Forum 的键由 SiteId 与 ForumId 组成。ForumId 使用按 SiteId 分域的�
 
 关系的 link.port 指向目标属性，anchor 指当前实体属性。上述关系位于 ForumUser 实体中，完整上下文见源文件；相同名字的 Forum 导航也存在于主题中。复合键关系应同时连接站点与论坛编号。
 
-来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L330)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L330-L332)（节选）。
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -58,7 +59,7 @@ Forum 的键由 SiteId 与 ForumId 组成。ForumId 使用按 SiteId 分域的�
 
 ## 标量、默认值与不可变字段
 
-来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L293)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L293-L300)（节选）。
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml

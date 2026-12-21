@@ -7,7 +7,7 @@ icon: message
 
 `Zongsoft.Messaging` 是核心库中的消息队列抽象层。它不绑定 Kafka、RabbitMQ、MQTT 或 ZeroMQ 的某一种协议，而是把应用侧真正需要稳定依赖的概念抽出来：生产消息、订阅主题、处理消息、确认消费、根据配置创建队列，以及在宿主中守护一组订阅。
 
-具体消息队列由 [消息队列插件](../messaging/) 提供。业务模块应优先依赖核心抽象，只有在需要配置驱动专属参数、直接构造驱动队列或使用 ZeroMQ 附加通信能力时，才引用具体实现包。
+具体消息队列由 [消息队列插件](../messaging/README.md) 提供。业务模块应优先依赖核心抽象，只有在需要配置驱动专属参数、直接构造驱动队列或使用 ZeroMQ 附加通信能力时，才引用具体实现包。
 
 ## 设计定位
 
@@ -32,17 +32,17 @@ flowchart LR
 
 ## 主要类型
 
-| 类型                              | 说明                                                                                                                     |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `Message`                       | 消息结构，承载主题、标签、数据、标识符、身份、时间戳和确认回调。                                                                                       |
-| `IMessageProducer`              | 生产者接口，提供按默认主题、指定主题和指定标签发送字节或文本消息的方法。                                                                                   |
-| `IMessageQueue`                 | 队列接口，继承 `IMessageProducer`，增加队列名称、释放状态和订阅能力。                                                                           |
-| `IMessageConsumer`              | 消费者接口，表示一次订阅；继承 [通讯通道](communication/general.md) 的关闭模型，可取消订阅。                                                          |
-| `IMessageQueueFactory`          | 队列工厂，根据连接设置或连接字符串创建队列实例。                                                                                               |
-| `IMessageQueueProvider`         | 队列提供器，按名称从应用配置中发现并复用队列实例。                                                                                              |
-| `MessageQueueBase<TSubscriber>` | 队列基类，实现发送和订阅重载、默认主题解析、订阅集合和释放流程。                                                                                       |
-| `MessageConsumerBase<TQueue>`   | 消费者基类，把订阅生命周期纳入 [Channel](communication/general.md) 关闭模型。                                                              |
-| `MessageQueueGuarder`           | 宿主[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)，根据配置启动一组订阅，并在停止时取消订阅。 |
+| 类型 | 说明 |
+| --- | --- |
+| `Message` | 消息结构，承载主题、标签、数据、标识符、身份、时间戳和确认回调。 |
+| `IMessageProducer` | 生产者接口，提供按默认主题、指定主题和指定标签发送字节或文本消息的方法。 |
+| `IMessageQueue` | 队列接口，继承 `IMessageProducer`，增加队列名称、释放状态和订阅能力。 |
+| `IMessageConsumer` | 消费者接口，表示一次订阅；继承 [通讯通道](communication/general.md) 的关闭模型，可取消订阅。 |
+| `IMessageQueueFactory` | 队列工厂，根据连接设置或连接字符串创建队列实例。 |
+| `IMessageQueueProvider` | 队列提供器，按名称从应用配置中发现并复用队列实例。 |
+| `MessageQueueBase<TSubscriber>` | 队列基类，实现发送和订阅重载、默认主题解析、订阅集合和释放流程。 |
+| `MessageConsumerBase<TQueue>` | 消费者基类，把订阅生命周期纳入 [Channel](communication/general.md) 关闭模型。 |
+| `MessageQueueGuarder` | 宿主[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)，根据配置启动一组订阅，并在停止时取消订阅。 |
 
 处理器使用 [`IHandler<T>`](components/handler.md) 承接消息处理逻辑。这样订阅回调可以是简单委托，也可以是可复用、可注入、可组合的处理器对象。
 
@@ -50,15 +50,15 @@ flowchart LR
 
 `Message` 是一个轻量结构，重点不是描述所有中间件字段，而是提供跨实现都能表达的最小消息单元：
 
-| 属性           | 说明                                                           |
-| ------------ | ------------------------------------------------------------ |
-| `Topic`      | 主题名。实现可能会对主题做转换，例如 RabbitMQ 把 `/` 转成 `.`，ZeroMQ 会把分组前缀拼到主题前。 |
-| `Tags`       | 标签文本。核心层支持传递标签，但具体实现是否用于过滤取决于驱动。                             |
-| `Data`       | 消息体字节数组。文本发送重载会使用指定编码，默认使用 UTF-8。                            |
-| `Identifier` | 消息标识符，通常由底层实现返回或填充。                                          |
-| `Identity`   | 消息发送者或客户端身份，只有部分实现会设置。                                       |
-| `Timestamp`  | 消息时间戳；新建消息默认使用 UTC 时间，部分实现会使用底层消息时间。                         |
-| `IsEmpty`    | 数据为空时为真；轮询器用它表示未取到有效消息。                                      |
+| 属性 | 说明 |
+| --- | --- |
+| `Topic` | 主题名。实现可能会对主题做转换，例如 RabbitMQ 把 `/` 转成 `.`，ZeroMQ 会把分组前缀拼到主题前。 |
+| `Tags` | 标签文本。核心层支持传递标签，但具体实现是否用于过滤取决于驱动。 |
+| `Data` | 消息体字节数组。文本发送重载会使用指定编码，默认使用 UTF-8。 |
+| `Identifier` | 消息标识符，通常由底层实现返回或填充。 |
+| `Identity` | 消息发送者或客户端身份，只有部分实现会设置。 |
+| `Timestamp` | 消息时间戳；新建消息默认使用 UTC 时间，部分实现会使用底层消息时间。 |
+| `IsEmpty` | 数据为空时为真；轮询器用它表示未取到有效消息。 |
 
 `Message.Acknowledge()` 和 `Message.AcknowledgeAsync()` 调用消息内携带的确认回调。确认的具体效果由实现决定：Kafka 提交 offset，RabbitMQ 发送 `BasicAck`，MQTT 调用 MQTTnet 的确认方法，ZeroMQ 的 `LeastOnce` 通过 Control 通道确认，`MostOnce` 没有可靠确认。Kafka 当前配置未关闭客户端自动提交，显式 Commit 不保证未确认消息必然重投。
 
@@ -72,7 +72,7 @@ flowchart LR
 
 Discussions 的站内信保存在数据库中，没有直接使用中间件队列。本节使用框架现有的能力边界测试；其中 TestQueue 是同一测试文件里的内存夹具，不会连接 Broker。发送消息的完整客户端见 [Kafka 项目](../messaging/projects/kafka.md)。
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -94,14 +94,14 @@ public async Task UnsupportedDelayFailsBeforeDriverOperation()
 
 `MessageEnqueueOptions` 表达发布意图：
 
-| 选项            | 说明                                                  |
-| ------------- | --------------------------------------------------- |
-| `Delay`       | 延迟投递。正值要求队列声明 Delay 能力，否则在进入驱动前拒绝。                  |
-| `Expiration`  | 消息有效期。RabbitMQ、MQTT 5、ZeroMQ 可靠通道等分别实现自己的过期语义。      |
-| `Priority`    | 优先级。RabbitMQ 会写入消息优先级。                              |
-| `Reliability` | 不得超过驱动声明的上限；MQTT 映射为 QoS，ZeroMQ 区分广播与可靠通道。          |
-| Properties    | 扩展属性。RabbitMQ 写入 headers，MQTT 5 写入 user properties。 |
-| Compression   | 算法与字节阈值；非空设置要求队列声明 Compression 能力。                  |
+| 选项 | 说明 |
+| --- | --- |
+| `Delay` | 延迟投递。正值要求队列声明 Delay 能力，否则在进入驱动前拒绝。 |
+| `Expiration` | 消息有效期。RabbitMQ、MQTT 5、ZeroMQ 可靠通道等分别实现自己的过期语义。 |
+| `Priority` | 优先级。RabbitMQ 会写入消息优先级。 |
+| `Reliability` | 不得超过驱动声明的上限；MQTT 映射为 QoS，ZeroMQ 区分广播与可靠通道。 |
+| Properties | 扩展属性。RabbitMQ 写入 headers，MQTT 5 写入 user properties。 |
+| Compression | 算法与字节阈值；非空设置要求队列声明 Compression 能力。 |
 
 ## 订阅消息
 
@@ -111,7 +111,7 @@ public async Task UnsupportedDelayFailsBeforeDriverOperation()
 * 指定主题：订阅一个明确主题或模式。
 * 指定主题和标签：传入标签过滤意图，是否生效取决于实现。
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283-L296)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -132,11 +132,11 @@ public async Task ConflictingSubscriptionDoesNotReplaceExistingConsumer()
 ```
 {% endcode %}
 
-上面的测试固定主题 tests/conflict，然后分别改变处理器、标签与可靠性；这些变化都会被视为不兼容订阅。实际异步处理器见[消息处理器示例](../messaging/)。异步处理必须使用 `IHandler<Message>`，不要把异步 lambda 传给同步委托重载。
+上面的测试固定主题 tests/conflict，然后分别改变处理器、标签与可靠性；这些变化都会被视为不兼容订阅。实际异步处理器见[消息处理器示例](../messaging/README.md)。异步处理必须使用 `IHandler<Message>`，不要把异步 lambda 传给同步委托重载。
 
 `IMessageConsumer` 是一次订阅的句柄。下面的测试释放首个消费者后重新订阅，确认旧项被移除，并产生新的订阅者：
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260-L280)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -170,10 +170,10 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 `MessageReliability` 有三个值：
 
-| 值             | 含义                                  |
-| ------------- | ----------------------------------- |
-| `MostOnce`    | 最多一次。倾向于减少重复，允许消息丢失。                |
-| `LeastOnce`   | 至少一次。倾向于不丢消息，但可能重复投递。               |
+| 值 | 含义 |
+| --- | --- |
+| `MostOnce` | 最多一次。倾向于减少重复，允许消息丢失。 |
+| `LeastOnce` | 至少一次。倾向于不丢消息，但可能重复投递。 |
 | `ExactlyOnce` | 精确一次。表达最强语义，但是否可达取决于底层产品、配置和业务幂等设计。 |
 
 `MessageFallbackBehavior` 用于描述订阅回调失败后的退避策略，目前核心层只是把该意图保存在 `MessageSubscribeOptions` 中，具体实现尚未统一执行重试流程。编写处理器时仍应把幂等、异常记录、死信或补偿逻辑放在业务侧或底层中间件配置中。
@@ -186,7 +186,7 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 消息队列连接配置位于 `/Messaging/ConnectionSettings`。每个连接项通过 `driver` 选择具体实现，通过 `connectionSetting.name` 作为队列名称。
 
-来源：[framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3)（节选；上下文见源文件）。
+来源：[framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3-L10)（节选）。
 
 {% code title="Zongsoft.Messaging.Kafka.option" %}
 ```xml
@@ -203,7 +203,7 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 上面的配置是 Kafka 插件附带的本地范例，xxxxxx 是占位密码，运行前应按测试 Broker 修改。`IMessageQueueProvider` 负责读取该路径。提供器按驱动名称匹配连接项，创建出的队列以弱引用缓存；当队列已释放或被回收后，下次访问会重新创建。
 
-来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L40)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L27-L39)（节选）。
 
 {% code title="MessageQueueUtility.cs" %}
 ```csharp
@@ -231,10 +231,10 @@ public static IMessageQueue Queue(IServiceProvider services, string name, IEnume
 
 `MessageQueueGuarder` 是一个 [工作器](components/worker.md)，适合在宿主启动时自动订阅一组主题。它有三个关键属性：
 
-| 属性        | 说明                                 |
-| --------- | ---------------------------------- |
-| `Queue`   | 要守护的消息队列，可通过字符串转换器按队列名和提供器名解析。     |
-| `Handler` | 消息处理器。                             |
+| 属性 | 说明 |
+| --- | --- |
+| `Queue` | 要守护的消息队列，可通过字符串转换器按队列名和提供器名解析。 |
+| `Handler` | 消息处理器。 |
 | `Options` | 队列订阅配置；为空时从 `Messaging/Queues` 读取。 |
 
 订阅配置位于 `Messaging/Queues`，用于声明队列名称、订阅可靠性、失败退避和主题过滤器：
@@ -259,7 +259,7 @@ Discussions 当前没有守护订阅配置。可从 [QueueOptions](https://githu
 ## 相关资源
 
 * [事件通道](components/events.md)
-* [消息队列插件](../messaging/)
+* [消息队列插件](../messaging/README.md)
 * [连接配置](../data/connections.md)
 * [插件文件与加载](../plugins/plugin-file.md)
 * [Messaging 源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Messaging)

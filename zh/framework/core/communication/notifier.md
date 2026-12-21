@@ -3,18 +3,18 @@ description: INotifier 通知激发器接口和实现状态。
 icon: bell
 ---
 
-# 通知器
+# Notifier
 
 `INotifier` 是通知激发器接口，用于向指定接收者激发一条命名通知。它比 `ITransmitter` 更泛化：通知内容、接收者、设置对象和返回结果都由具体实现自行定义。
 
 ## 接口成员
 
-| 成员            | 说明      |
-| ------------- | ------- |
-| `Notify`      | 同步激发通知。 |
+| 成员 | 说明 |
+| --- | --- |
+| `Notify` | 同步激发通知。 |
 | `NotifyAsync` | 异步激发通知。 |
 
-来源：[framework/Zongsoft.Core/src/Communication/INotifier.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/INotifier.cs#L38)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Communication/INotifier.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Communication/INotifier.cs#L23-L40)（节选）。
 
 {% code title="INotifier.cs" %}
 ```csharp
@@ -43,16 +43,16 @@ public interface INotifier
 
 `INotifier` 和 `ITransmitter` 都可以用于“通知”，但关注点不同：
 
-| 抽象             | 关注点                     | 适合场景                    |
-| -------------- | ----------------------- | ----------------------- |
-| `INotifier`    | 激发一条命名通知，目标、设置和结果由实现定义。 | 站内通知、会话通知、桌面推送、自定义业务提醒。 |
-| `ITransmitter` | 按发送器、通道、模板和参数发送模板化信息。   | 模板短信、语音通知、微信模板消息、验证码发送。 |
+| 抽象 | 关注点 | 适合场景 |
+| --- | --- | --- |
+| `INotifier` | 激发一条命名通知，目标、设置和结果由实现定义。 | 站内通知、会话通知、桌面推送、自定义业务提醒。 |
+| `ITransmitter` | 按发送器、通道、模板和参数发送模板化信息。 | 模板短信、语音通知、微信模板消息、验证码发送。 |
 
 ## Discussions 的站内消息路径
 
 当前 Discussions 和 framework 中没有可供复用的 INotifier 完整实现。Discussions 使用 MessageService 保存站内消息与接收者关系；它不是 INotifier 的实现，也不负责把消息实时推送到在线会话。
 
-来源：[src/Services/MessageService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/MessageService.cs#L49)（节选；上下文见源文件）。
+来源：[src/Services/MessageService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/MessageService.cs#L49-L71)（历史版本 9d61ac85 节选）。
 
 {% code title="MessageService.cs" %}
 ```csharp

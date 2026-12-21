@@ -1,8 +1,5 @@
 ---
-description: >-
-  Select third-party adapters according to application scenarios, and understand
-  the relationship between public contracts, plugin deployment, and external
-  operating environments.
+description: "Select third-party adapters according to application scenarios, and understand the relationship between public contracts, plugin deployment, and external operating environments."
 icon: plug-circle-bolt
 ---
 
@@ -14,18 +11,18 @@ External extensions integrate third-party runtimes, infrastructure or cloud serv
 
 ## Read on Demand
 
-| demand                                                          | Expand               | Topics                                                  |
-| --------------------------------------------------------------- | -------------------- | ------------------------------------------------------- |
-| Cache, serial number, distributed lock, in-process cache server | Redis、etcd、Garnet    | [Caching and Distributed Coordination](caching.md)      |
-| Rule calculations, language scripts, text expressions           | Lua、Python、Scriban   | [Scripts and Expressions](scripting.md)                 |
-| Background jobs, retries, timeouts and circuit breaking         | Hangfire、Polly       | [Task Scheduling and Resilient Execution](execution.md) |
-| Workbook exchange, template and cell operations                 | ClosedXml、OpenXml    | [Spreadsheet and Template Extensions](documents.md)     |
-| Object storage, SMS push, WeChat and callback                   | Amazon、Aliyun、Wechat | [Cloud Services and Callbacks](cloud.md)                |
-| Industrial communication and equipment data integration         | Opc                  | [OPC UA Device Protocol](integration.md)                |
+| demand | Expand | Topics |
+| --- | --- | --- |
+| Cache, serial number, distributed lock, in-process cache server | Redis、etcd、Garnet | [Caching and Distributed Coordination](caching.md) |
+| Rule calculations, language scripts, text expressions | Lua、Python、Scriban | [Scripts and Expressions](scripting.md) |
+| Background jobs, retries, timeouts and circuit breaking | Hangfire、Polly | [Task Scheduling and Resilient Execution](execution.md) |
+| Workbook exchange, template and cell operations | ClosedXml、OpenXml | [Spreadsheet and Template Extensions](documents.md) |
+| Object storage, SMS push, WeChat and callback | Amazon、Aliyun、Wechat | [Cloud Services and Callbacks](cloud.md) |
+| Industrial communication and equipment data integration | Opc | [OPC UA Device Protocol](integration.md) |
 
 ## Browse by Project
 
-If the project name has been determined, you can enter the independent pages of 14 projects including Aliyun, Amazon, Redis, etcd, and Hangfire from [Project index](projects/) to view packages, configuration entries, and implementation restrictions.
+If the project name has been determined, you can enter the independent pages of 14 projects including Aliyun, Amazon, Redis, etcd, and Hangfire from [Project index](projects/README.md) to view packages, configuration entries, and implementation restrictions.
 
 ## Common Path of Integration
 

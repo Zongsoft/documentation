@@ -17,14 +17,14 @@ icon: database
 
 ## 子命名空间
 
-| 命名空间                                            | 说明                       |
-| ----------------------------------------------- | ------------------------ |
-| `Zongsoft.Data.Archiving`                       | 数据归档相关抽象。                |
-| `Zongsoft.Data.Metadata`                        | 实体、属性、关联、命令和参数等数据元数据模型。  |
+| 命名空间 | 说明 |
+| --- | --- |
+| `Zongsoft.Data.Archiving` | 数据归档相关抽象。 |
+| `Zongsoft.Data.Metadata` | 实体、属性、关联、命令和参数等数据元数据模型。 |
 | [`Zongsoft.Data.Transactions`](transactions.md) | 事务状态、事务信息、登记上下文和事务参与者抽象。 |
 
 ## 相关资源
 
 * [Data 源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Data)
-* [数据引擎](../../data/)
+* [数据引擎](../../data/README.md)
 * [Zongsoft.Data NuGet 包](https://www.nuget.org/packages/Zongsoft.Data)

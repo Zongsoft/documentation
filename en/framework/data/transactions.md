@@ -1,15 +1,14 @@
 ---
-description: >-
-  Understand transaction boundaries, commits, and external side effects from
-  publishing topics and update statistics.
+description: "Understand transaction boundaries, commits, and external side effects from publishing topics and update statistics."
 icon: book-open
 ---
 
 # Transactions and Consistency
 
+
 Posting a topic is not an isolated insertion: the topic, body post, and associated statistics must work together. Discussions organize this unit of work in ThreadService.OnInsert.
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L200) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L200-L234) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp

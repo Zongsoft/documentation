@@ -1,7 +1,5 @@
 ---
-description: >-
-  Understand OPC UA nodes, sessions, subscriptions, and certificates, and plan
-  industrial device integration.
+description: "Understand OPC UA nodes, sessions, subscriptions, and certificates, and plan industrial device integration."
 icon: plug
 ---
 

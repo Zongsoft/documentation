@@ -9,7 +9,7 @@ icon: calendar
 
 ## 从处理器开始
 
-来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11)（节选；上下文见源文件）。
+来源：[framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25)（节选）。
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -35,7 +35,7 @@ public class MyHandler : HandlerBase<object>
 
 ## 挂到调度器可发现的位置
 
-来源：[framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19)（节选；上下文见源文件）。
+来源：[framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19-L21)（节选）。
 
 {% code title="Zongsoft.Externals.Hangfire.Samples.plugin" %}
 ```xml
@@ -49,12 +49,12 @@ public class MyHandler : HandlerBase<object>
 
 ## 调度方式与资源
 
-| 方式    | 应核对的内容              |
-| ----- | ------------------- |
-| 延迟执行  | 时间基准、取消、到期时宿主是否运行   |
-| 周期执行  | cron 语法、时区、错过触发时的策略 |
-| 持久作业  | 存储可用性、重启恢复、参数兼容性    |
-| 多实例执行 | 分配机制、重复执行与幂等        |
+| 方式 | 应核对的内容 |
+| --- | --- |
+| 延迟执行 | 时间基准、取消、到期时宿主是否运行 |
+| 周期执行 | cron 语法、时区、错过触发时的策略 |
+| 持久作业 | 存储可用性、重启恢复、参数兼容性 |
+| 多实例执行 | 分配机制、重复执行与幂等 |
 
 具体能力以实现为准。Hangfire 集成及存储插件见[项目说明](../externals/projects/hangfire.md)，不能把 [核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) 契约理解为自动具备全部持久化能力。
 

@@ -3,14 +3,14 @@ description: Opc 项目的能力范围、部署产物、接入入口与使用边
 icon: plug
 ---
 
-# Opc (opc)
+# Opc
 
 提供 OPC UA 客户端、服务端及读写订阅适配，用于连接工业数据服务。节点标识、数值质量和采样时间都属于业务数据。
 
-| 项目项  | 值                                |
-| ---- | -------------------------------- |
-| 源码目录 | `externals/opc`                  |
-| 主包   | `Zongsoft.Externals.Opc`         |
+| 项目项 | 值 |
+| --- | --- |
+| 源码目录 | `externals/opc` |
+| 主包 | `Zongsoft.Externals.Opc` |
 | 配套主题 | [OPC UA 设备协议](../integration.md) |
 
 ## 部署与使用入口
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Opc
 
 ## 继续阅读
 
-[按项目浏览扩展](./) · [OPC UA 设备协议](../integration.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/opc)
+[按项目浏览扩展](README.md) · [OPC UA 设备协议](../integration.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/opc)

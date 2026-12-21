@@ -17,7 +17,27 @@ icon: database
 
 ## 类型
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">页面</th></tr></thead><tbody><tr><td><strong>MemoryCache</strong></td><td>进程内缓存、过期策略、依赖令牌、淘汰事件和容量提醒。</td><td><a href="memory-cache.md">memory-cache.md</a></td></tr><tr><td><strong>Spooler&#x3C;T></strong></td><td>基于 Channel 的异步缓冲器，用于高频写入的批量刷新。</td><td><a href="spooler.md">spooler.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">页面</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>MemoryCache</strong></td>
+			<td>进程内缓存、过期策略、依赖令牌、淘汰事件和容量提醒。</td>
+			<td><a href="memory-cache.md">memory-cache.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Spooler&lt;T&gt;</strong></td>
+			<td>基于 Channel 的异步缓冲器，用于高频写入的批量刷新。</td>
+			<td><a href="spooler.md">spooler.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## 相关资源
 

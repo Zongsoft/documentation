@@ -3,17 +3,17 @@ description: Notification 变更令牌工具。
 icon: message
 ---
 
-# 通知
+# Notification
 
 `Notification` 用于创建或获取变更令牌，常与缓存依赖、配置刷新和状态观察配合。
 
-| 成员                                  | 说明                                   |
-| ----------------------------------- | ------------------------------------ |
-| `Notified`                          | 永远处于已变更状态的令牌。                        |
-| `GetToken(CancellationToken)`       | 将可取消令牌包装为变更令牌。                       |
+| 成员 | 说明 |
+| --- | --- |
+| `Notified` | 永远处于已变更状态的令牌。 |
+| `GetToken(CancellationToken)` | 将可取消令牌包装为变更令牌。 |
 | `GetToken(CancellationTokenSource)` | 从取消源创建变更令牌；传入 `null` 时返回 `Notified`。 |
 
-来源：[framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessBase.cs#L120)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Data/DataAccessBase.cs#L109-L109)（节选）。
 
 {% code title="DataAccessBase.cs" %}
 ```csharp

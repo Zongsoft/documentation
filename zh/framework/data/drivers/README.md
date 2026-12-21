@@ -3,7 +3,7 @@ description: 选择、部署和扩展 Zongsoft.Data 数据库驱动。
 icon: hard-drive
 ---
 
-# 按驱动阅读
+# 驱动
 
 驱动负责把统一的数据表达式转换为具体数据库语法，并执行命令。一个完整驱动通常包含两个部分：连接设置驱动和数据驱动。
 
@@ -11,22 +11,22 @@ icon: hard-drive
 
 已经确定数据库时，可以从对应项目页进入。每页集中说明包名、驱动键、部署连接和专项验证；[查询](../querying.md)、[写入](../writing.md)、[映射](../mapping.md)等主题继续说明各驱动共享的用法。
 
-| 驱动                          | 源码目录         | NuGet 包                    |
-| --------------------------- | ------------ | -------------------------- |
-| [MySQL](mysql.md)           | `mysql`      | `Zongsoft.Data.MySql`      |
-| [SQL Server](mssql.md)      | `mssql`      | `Zongsoft.Data.MsSql`      |
-| [PostgreSQL](postgres.md)   | `postgres`   | `Zongsoft.Data.PostgreSql` |
-| [SQLite](sqlite.md)         | `sqlite`     | `Zongsoft.Data.SQLite`     |
-| [DuckDB](duckdb.md)         | `duckdb`     | `Zongsoft.Data.DuckDB`     |
+| 驱动 | 源码目录 | NuGet 包 |
+| --- | --- | --- |
+| [MySQL](mysql.md) | `mysql` | `Zongsoft.Data.MySql` |
+| [SQL Server](mssql.md) | `mssql` | `Zongsoft.Data.MsSql` |
+| [PostgreSQL](postgres.md) | `postgres` | `Zongsoft.Data.PostgreSql` |
+| [SQLite](sqlite.md) | `sqlite` | `Zongsoft.Data.SQLite` |
+| [DuckDB](duckdb.md) | `duckdb` | `Zongsoft.Data.DuckDB` |
 | [ClickHouse](clickhouse.md) | `clickhouse` | `Zongsoft.Data.ClickHouse` |
-| [TDengine](tdengine.md)     | `tdengine`   | `Zongsoft.Data.TDengine`   |
-| [InfluxDB](influx.md)       | `influx`     | `Zongsoft.Data.Influx`     |
+| [TDengine](tdengine.md) | `tdengine` | `Zongsoft.Data.TDengine` |
+| [InfluxDB](influx.md) | `influx` | `Zongsoft.Data.Influx` |
 
 ## 插件注册
 
 驱动以插件方式部署。以 MySQL 为例，插件会依赖 [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data)，并向两个扩展点注册对象：
 
-来源：[framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin](https://github.com/Zongsoft/framework/blob/8dbe98cde343f70994521be6ffb5b31bcffbc377/Zongsoft.Data/drivers/mysql/src/Zongsoft.Data.MySql.plugin#L19-L21)（历史版本 8dbe98cd 节选）。
 
 {% code title="Zongsoft.Data.MySql.plugin" %}
 ```xml
@@ -42,9 +42,9 @@ icon: hard-drive
 
 使用某个数据库前，检查三件事：
 
-* 插件目录中有对应驱动的 `.plugin` 和 `.dll`。
-* 驱动插件声明了对 [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data) 的依赖。
-* 连接配置的 `driver` 名称与插件注册名称一致。
+- 插件目录中有对应驱动的 `.plugin` 和 `.dll`。
+- 驱动插件声明了对 [`Zongsoft.Data`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data) 的依赖。
+- 连接配置的 `driver` 名称与插件注册名称一致。
 
 如果访问器无法创建，优先检查连接配置路径、默认连接名和驱动插件是否加载。
 
@@ -52,12 +52,12 @@ icon: hard-drive
 
 驱动通常需要实现：
 
-* 连接字符串解析。
-* 数据源创建。
-* SQL 或类 SQL 表达式生成。
-* 查询、插入、更新、删除、增改和聚合执行。
-* 数据导入。
-* 数据库方言中的函数、分页、返回值和参数处理。
+- 连接字符串解析。
+- 数据源创建。
+- SQL 或类 SQL 表达式生成。
+- 查询、插入、更新、删除、增改和聚合执行。
+- 数据导入。
+- 数据库方言中的函数、分页、返回值和参数处理。
 
 业务代码不应直接依赖具体驱动类型。通过连接配置和数据访问接口选择驱动，才能保持模块可替换。
 
@@ -67,14 +67,14 @@ icon: hard-drive
 
 建议用一个能代表业务的最小模型验证以下项目：
 
-| 检查项             | 为什么会影响业务              |
-| --------------- | --------------------- |
-| 字符串、标识符大小写与空值比较 | 相同条件在不同数据库上可能匹配不同记录   |
-| 金额精度、时间精度与时区    | 可能影响结算、排序与时间范围筛选      |
-| 自增值、返回值及增改操作    | 影响写入后模型是否取得正确标识与最终值   |
-| 导航查询和分页         | 要检查实际 SQL、结果数量及执行成本   |
-| 事务、并发更新与失败回滚    | 统一事务入口不能创造数据库不支持的事务   |
-| 批量导入、默认值和约束     | 跳过字段、忽略冲突与失败批次的行为必须明确 |
+| 检查项 | 为什么会影响业务 |
+| --- | --- |
+| 字符串、标识符大小写与空值比较 | 相同条件在不同数据库上可能匹配不同记录 |
+| 金额精度、时间精度与时区 | 可能影响结算、排序与时间范围筛选 |
+| 自增值、返回值及增改操作 | 影响写入后模型是否取得正确标识与最终值 |
+| 导航查询和分页 | 要检查实际 SQL、结果数量及执行成本 |
+| 事务、并发更新与失败回滚 | 统一事务入口不能创造数据库不支持的事务 |
+| 批量导入、默认值和约束 | 跳过字段、忽略冲突与失败批次的行为必须明确 |
 
 开始时可使用[首次查询](../quickstart.md)验证宿主链路；接着在独立测试库中验证这些业务语义。连接能打开、常量查询成功，只说明基础连通性。
 
@@ -98,13 +98,13 @@ icon: hard-drive
 
 ## 相关资源
 
-| 驱动         | 源码                                                                                             | README                                                                                               | NuGet                                                                               |
-| ---------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| SQL Server | [mssql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mssql)           | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/README.md)      | [Zongsoft.Data.MsSql](https://www.nuget.org/packages/Zongsoft.Data.MsSql)           |
-| MySQL      | [mysql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mysql)           | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/README.md)      | [Zongsoft.Data.MySql](https://www.nuget.org/packages/Zongsoft.Data.MySql)           |
-| PostgreSQL | [postgres](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/postgres)     | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/postgres/README.md)   | [Zongsoft.Data.PostgreSql](https://www.nuget.org/packages/Zongsoft.Data.PostgreSql) |
-| SQLite     | [sqlite](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/sqlite)         | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/sqlite/README.md)     | [Zongsoft.Data.SQLite](https://www.nuget.org/packages/Zongsoft.Data.SQLite)         |
-| DuckDB     | [duckdb](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/duckdb)         | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/README.md)     | [Zongsoft.Data.DuckDB](https://www.nuget.org/packages/Zongsoft.Data.DuckDB)         |
+| 驱动 | 源码 | README | NuGet |
+| --- | --- | --- | --- |
+| SQL Server | [mssql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mssql) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/README.md) | [Zongsoft.Data.MsSql](https://www.nuget.org/packages/Zongsoft.Data.MsSql) |
+| MySQL | [mysql](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mysql) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/README.md) | [Zongsoft.Data.MySql](https://www.nuget.org/packages/Zongsoft.Data.MySql) |
+| PostgreSQL | [postgres](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/postgres) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/postgres/README.md) | [Zongsoft.Data.PostgreSql](https://www.nuget.org/packages/Zongsoft.Data.PostgreSql) |
+| SQLite | [sqlite](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/sqlite) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/sqlite/README.md) | [Zongsoft.Data.SQLite](https://www.nuget.org/packages/Zongsoft.Data.SQLite) |
+| DuckDB | [duckdb](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/duckdb) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/README.md) | [Zongsoft.Data.DuckDB](https://www.nuget.org/packages/Zongsoft.Data.DuckDB) |
 | ClickHouse | [clickhouse](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/clickhouse) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/README.md) | [Zongsoft.Data.ClickHouse](https://www.nuget.org/packages/Zongsoft.Data.ClickHouse) |
-| TDengine   | [tdengine](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/tdengine)     | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/README.md)   | [Zongsoft.Data.TDengine](https://www.nuget.org/packages/Zongsoft.Data.TDengine)     |
-| InfluxDB   | [influx](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/influx)         | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/README.md)     | [Zongsoft.Data.Influx](https://www.nuget.org/packages/Zongsoft.Data.Influx)         |
+| TDengine | [tdengine](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/tdengine) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/README.md) | [Zongsoft.Data.TDengine](https://www.nuget.org/packages/Zongsoft.Data.TDengine) |
+| InfluxDB | [influx](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/influx) | [README](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/README.md) | [Zongsoft.Data.Influx](https://www.nuget.org/packages/Zongsoft.Data.Influx) |

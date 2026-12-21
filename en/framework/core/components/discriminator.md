@@ -1,9 +1,9 @@
 ---
-description: Zongsoft.Components Discriminator discriminator and plugin builtin assembly.
+description: "Zongsoft.Components Discriminator discriminator and plugin builtin assembly."
 icon: tags
 ---
 
-# Discriminators
+# Discriminator
 
 `IDiscriminator` is a small but useful interface: it lets a container object identify a target type or a subset of targets based on input parameters. When plugin builtin is assembled, if the parent object implements the recognizer, the child builtin can be appended to the correct location instead of relying on fixed property names or collection types.
 
@@ -11,15 +11,15 @@ It is suitable for solving the assembly problem of "allowing multiple sub-object
 
 ## Key Types
 
-| Type             | Description                                                                                          |
-| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| Type | Description |
+| --- | --- |
 | `IDiscriminator` | Define `Discriminate(object argument)` to return the recognition result according to the parameters. |
 
 ## Example of Permission Classification
 
 `PrivilegeCategory` contains both subcategory collections and permission collections. After it implements `IDiscriminator`, it can return which collection it should be appended to based on the input content.
 
-Source: [framework/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs#L128) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs#L115-L134) (excerpt).
 
 {% code title="PrivilegeCategory.cs" %}
 ```csharp
@@ -50,7 +50,7 @@ This is the actual implementation of the core permission classification. The emp
 
 ## Use in Plugin Assembly
 
-`BuiltinType` in [`Zongsoft.Plugins`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Plugins) will first ask the owner or default member whether it implements `IDiscriminator`. If [`Type`](https://learn.microsoft.com/en-us/dotnet/api/system.type) [_Source_](https://source.dot.net/#System.Private.CoreLib/Type.cs) or a collection is returned, it will be used to determine the builtin type. When `ObjectBuilder` appends a child object, it will also first call the container's identifier and hand the child object to the correct collection.
+`BuiltinType` in [`Zongsoft.Plugins`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Plugins) will first ask the owner or default member whether it implements `IDiscriminator`. If [`Type`](https://learn.microsoft.com/en-us/dotnet/api/system.type) _[Source](https://source.dot.net/#System.Private.CoreLib/Type.cs)_ or a collection is returned, it will be used to determine the builtin type. When `ObjectBuilder` appends a child object, it will also first call the container's identifier and hand the child object to the correct collection.
 
 {% stepper %}
 {% step %}

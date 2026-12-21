@@ -9,11 +9,11 @@ icon: server
 
 ## 选择宿主
 
-| 类型       | 主要入口                                                                                             | 适合场景             | 阅读                  |
-| -------- | ------------------------------------------------------------------------------------------------ | ---------------- | ------------------- |
-| Terminal | 交互命令                                                                                             | 开发调试、手工诊断、复现后台行为 | [终端宿主](terminal.md) |
-| Daemon   | 长期[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) | 消费消息、执行作业、系统服务   | [后台服务宿主](daemon.md) |
-| Web      | HTTP 管线                                                                                          | 控制器、接口、网关        | [Web 宿主](web.md)    |
+| 类型 | 主要入口 | 适合场景 | 阅读 |
+| --- | --- | --- | --- |
+| Terminal | 交互命令 | 开发调试、手工诊断、复现后台行为 | [终端宿主](terminal.md) |
+| Daemon | 长期[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) | 消费消息、执行作业、系统服务 | [后台服务宿主](daemon.md) |
+| Web | HTTP 管线 | 控制器、接口、网关 | [Web 宿主](web.md) |
 
 终端可模拟后台业务，但 Web 控制器和中间件仍需 Web 宿主；使用终端输入的插件也不应无条件在无交互服务中启动。
 
@@ -27,7 +27,7 @@ hosting 根目录的 `Directory.Build.props` 当前设置 `net10.0`，并启用 
 
 以 hosting/web/default 的实际部署清单为例，Main.plugin 放入 plugins，其他配置由 scheme、site、environment 等变量选择；Discussions 的部署位置见[部署第一个插件](../get-started/deploy-first-plugin.md)。
 
-来源：[hosting/web/default/.deploy](https://github.com/Zongsoft/hosting/blob/main/web/default/.deploy#L7)（节选；上下文见源文件）。
+来源：[hosting/web/default/.deploy](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/default/.deploy#L7-L10)（历史版本 064f7cb4 节选）。
 
 {% code title=".deploy" %}
 ```ini

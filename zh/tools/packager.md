@@ -3,17 +3,17 @@ description: 将完整发布目录制作为 Linux 安装包，检查入口、sys
 icon: box
 ---
 
-# 打包工具
+# 打包工具 dotnet-pack
 
 `dotnet-pack` 将已经准备好的应用目录制作为 `.tar.gz`、`.deb` 或 `.rpm`，并生成安装所需的元数据与生命周期脚本。它不会替你编译业务插件或自动补齐运行目录。
 
 ## 选择格式
 
-| 命令    | 产物           | 适用交付方式      |
-| ----- | ------------ | ----------- |
+| 命令 | 产物 | 适用交付方式 |
+| --- | --- | --- |
 | `tar` | tar.gz 及安装脚本 | 显式运行安装/卸载流程 |
-| `deb` | Debian 包     | 目标系统包管理器    |
-| `rpm` | RPM 包        | 目标系统包管理器    |
+| `deb` | Debian 包 | 目标系统包管理器 |
+| `rpm` | RPM 包 | 目标系统包管理器 |
 
 工具使用 .NET 写入格式，打包期不依赖外部打包命令；验证及安装仍应在适合的目标环境进行。Windows 生成 Linux 包时，还需检查可执行权限的推断结果。
 
@@ -21,7 +21,7 @@ icon: box
 
 Discussions 通过宿主承载，不单独充当可执行入口。安装 Zongsoft.Tools.Packager 并部署业务插件后，使用 hosting/web/default/pack.cmd 制作 Web 宿主安装包。下面保留该脚本实际命令和变量；format、edition 等值由脚本前面的交互输入决定，应在脚本目录执行完整 pack.cmd，不能把这段片段直接粘贴到 PowerShell。
 
-来源：[hosting/web/default/pack.cmd](https://github.com/Zongsoft/hosting/blob/main/web/default/pack.cmd#L77)（节选；上下文见源文件）。
+来源：[hosting/web/default/pack.cmd](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/default/pack.cmd#L77-L101)（历史版本 064f7cb4 节选）。
 
 {% code title="pack.cmd" %}
 ```bat

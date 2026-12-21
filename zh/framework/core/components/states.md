@@ -3,7 +3,7 @@ description: 结合 Discussions 的状态动作与框架状态机实现理解迁
 icon: code-branch
 ---
 
-# 状态机
+# Zongsoft.Components.States
 
 `Zongsoft.Components.States` 提供轻量状态机和状态图模型，用于表达状态、状态向量、状态上下文、状态处理器和状态流转。它关注的是“一个对象能否从当前状态迁移到目标状态，以及迁移过程中需要触发哪些处理”，适合把业务对象上的状态判断、副作用和持久化动作拆开管理。
 
@@ -27,21 +27,22 @@ icon: code-branch
 
 ## 类型关系
 
-| 类型                                                               | 说明                                    |
-| ---------------------------------------------------------------- | ------------------------------------- |
-| `State<TKey, TValue>`                                            | 表示某个对象键对应的状态值，持有所属状态图、对象键和值。          |
-| `StateVector<T>`                                                 | 表示从源状态到目标状态的迁移向量。                     |
-| `IStateMachine` / `StateMachine`                                 | 状态机入口，负责运行状态迁移并调度处理器。                 |
-| `IStateDiagram<TKey, TValue>` / `StateDiagramBase<TKey, TValue>` | 状态图，负责判断状态是否可迁移，并提供当前状态读取和状态写入能力。     |
-| `IStateContext<TKey, TValue>` / `StateContext<TKey, TValue>`     | 状态迁移上下文，保存对象键、迁移向量、描述和参数。             |
+| 类型 | 说明 |
+| --- | --- |
+| `State<TKey, TValue>` | 表示某个对象键对应的状态值，持有所属状态图、对象键和值。 |
+| `StateVector<T>` | 表示从源状态到目标状态的迁移向量。 |
+| `IStateMachine` / `StateMachine` | 状态机入口，负责运行状态迁移并调度处理器。 |
+| `IStateDiagram<TKey, TValue>` / `StateDiagramBase<TKey, TValue>` | 状态图，负责判断状态是否可迁移，并提供当前状态读取和状态写入能力。 |
+| `IStateContext<TKey, TValue>` / `StateContext<TKey, TValue>` | 状态迁移上下文，保存对象键、迁移向量、描述和参数。 |
 | `IStateHandler<TKey, TValue>` / `StateHandlerBase<TKey, TValue>` | 状态迁移处理器，负责处理迁移副作用；默认完成阶段会调用上下文写入目标状态。 |
-| `IStateHandlerProvider`                                          | 状态处理器提供器，通常从依赖注入容器中获取处理器集合。           |
+| `IStateHandlerProvider` | 状态处理器提供器，通常从依赖注入容器中获取处理器集合。 |
+
 
 ## Discussions 目前怎样处理状态
 
 Discussions 定义了 ThreadStatus，但主题审核、锁定、置顶等操作主要由独立布尔字段与服务方法表达。当前没有实现 StateDiagramBase 派生类，不能把论坛描述成已经接入这套状态机。
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L103)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L103-L109)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -61,7 +62,7 @@ public bool SetLocked(ulong threadId, bool value)
 
 下面来自框架状态机本身，是实现参考，并非另建的业务范例：
 
-来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L87)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L87-L111)（历史版本 590979a3 节选）。
 
 {% code title="StateMachine.cs" %}
 ```csharp
@@ -97,7 +98,7 @@ Run 取得迁移上下文，把参数合入上下文，查找处理器，再调�
 
 ## 完成阶段与事务
 
-来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L115)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L115-L132)（历史版本 590979a3 节选）。
 
 {% code title="StateMachine.cs" %}
 ```csharp
@@ -126,10 +127,10 @@ private void Stop()
 
 ## 选择前要回答的问题
 
-* 状态是互斥枚举，还是相互独立的属性？锁定与置顶可以同时成立，未必适合硬塞到同一枚举。
-* 哪些迁移允许发生，谁有权限发起，数据库并发变更怎样检查？
-* 副作用发生在迁移阶段还是完成阶段，失败时如何回滚或补偿？
-* 状态机实例的生命周期由谁控制，是否需要跨请求持久化？
+- 状态是互斥枚举，还是相互独立的属性？锁定与置顶可以同时成立，未必适合硬塞到同一枚举。
+- 哪些迁移允许发生，谁有权限发起，数据库并发变更怎样检查？
+- 副作用发生在迁移阶段还是完成阶段，失败时如何回滚或补偿？
+- 状态机实例的生命周期由谁控制，是否需要跨请求持久化？
 
 这套状态机不是持久化工作流引擎，也不会自动提供分布式事务、审批历史或所有资源的权限验证。有关业务事务见[Discussions 发帖事务](../../data/transactions.md)。
 

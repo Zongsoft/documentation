@@ -1,5 +1,5 @@
 ---
-description: Responsibilities and main types of the Zongsoft.Caching namespace.
+description: "Responsibilities and main types of the Zongsoft.Caching namespace."
 icon: database
 ---
 
@@ -17,7 +17,27 @@ icon: database
 
 ## Type
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">Page</th></tr></thead><tbody><tr><td><strong>MemoryCache</strong></td><td>In-process caching, expiration policies, dependency tokens, retirement events, and capacity reminders.</td><td><a href="memory-cache.md">memory-cache.md</a></td></tr><tr><td><strong>Spooler&#x3C;T></strong></td><td>Channel-based asynchronous buffer for batch refresh of high-frequency writes.</td><td><a href="spooler.md">spooler.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">Page</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>MemoryCache</strong></td>
+			<td>In-process caching, expiration policies, dependency tokens, retirement events, and capacity reminders.</td>
+			<td><a href="memory-cache.md">memory-cache.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Spooler&lt;T&gt;</strong></td>
+			<td>Channel-based asynchronous buffer for batch refresh of high-frequency writes.</td>
+			<td><a href="spooler.md">spooler.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## Related Resources
 

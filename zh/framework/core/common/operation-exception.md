@@ -3,20 +3,20 @@ description: OperationException 操作异常。
 icon: circle-info
 ---
 
-# 操作异常
+# OperationException
 
 `OperationException` 是框架级操作异常。它通过 `Reason` 表达失败类型，并提供一组静态工厂方法。
 
-| 工厂方法          | 语义      |
-| ------------- | ------- |
-| `Argument`    | 参数不正确。  |
-| `Unknown`     | 未知错误。   |
-| `Unfound`     | 目标不存在。  |
-| `Unsatisfied` | 条件不满足。  |
-| `Unprocessed` | 操作未处理。  |
+| 工厂方法 | 语义 |
+| --- | --- |
+| `Argument` | 参数不正确。 |
+| `Unknown` | 未知错误。 |
+| `Unfound` | 目标不存在。 |
+| `Unsatisfied` | 条件不满足。 |
+| `Unprocessed` | 操作未处理。 |
 | `Unsupported` | 不支持该操作。 |
 
-来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69)（历史版本 590979a3 节选）。
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp

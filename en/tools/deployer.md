@@ -1,7 +1,5 @@
 ---
-description: >-
-  Use dotnet-deploy to combine local and NuGet artifacts into a verifiable host
-  run directory.
+description: "Use dotnet-deploy to combine local and NuGet artifacts into a verifiable host run directory."
 icon: truck-ramp-box
 ---
 

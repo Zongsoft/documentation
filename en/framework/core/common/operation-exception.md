@@ -1,22 +1,22 @@
 ---
-description: OperationException Operation exception.
+description: "OperationException Operation exception."
 icon: circle-info
 ---
 
-# Operation Exceptions
+# OperationException
 
 `OperationException` is a frame-level operation exception. It expresses the failure type via `Reason` and provides a set of static factory methods.
 
-| factory method | Semantics                        |
-| -------------- | -------------------------------- |
-| `Argument`     | The parameter is incorrect.      |
-| `Unknown`      | Unknown error.                   |
-| `Unfound`      | The target does not exist.       |
-| `Unsatisfied`  | The conditions are not met.      |
-| `Unprocessed`  | The operation was not processed. |
-| `Unsupported`  | This operation is not supported. |
+| factory method | Semantics |
+| --- | --- |
+| `Argument` | The parameter is incorrect. |
+| `Unknown` | Unknown error. |
+| `Unfound` | The target does not exist. |
+| `Unsatisfied` | The conditions are not met. |
+| `Unprocessed` | The operation was not processed. |
+| `Unsupported` | This operation is not supported. |
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69) (excerpt from earlier revision 590979a3).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp

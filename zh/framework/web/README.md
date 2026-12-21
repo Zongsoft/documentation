@@ -42,10 +42,10 @@ static async Task Main(string[] args)
 
 ## 学习路径
 
-* [部署控制器插件](controllers.md)：从类库、清单到一次 HTTP 请求。
-* [请求与数据服务接口](data-services.md)：将数据服务接到 CRUD 接口，理解绑定、分页与能力开关。
-* [OpenAPI 与 gRPC](protocols.md)：查看接口文档、注册协议服务与核对端点。
-* [安全](../security/)：配置凭据、授权和验证码。
+- [部署控制器插件](controllers.md)：从类库、清单到一次 HTTP 请求。
+- [请求与数据服务接口](data-services.md)：将数据服务接到 CRUD 接口，理解绑定、分页与能力开关。
+- [OpenAPI 与 gRPC](protocols.md)：查看接口文档、注册协议服务与核对端点。
+- [安全](../security/README.md)：配置凭据、授权和验证码。
 
 ## 请求状态与共享服务
 

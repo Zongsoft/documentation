@@ -1,7 +1,5 @@
 ---
-description: >-
-  Choose the appropriate Zongsoft host based on debugging, service running, and
-  Web API scenarios.
+description: "Choose the appropriate Zongsoft host based on debugging, service running, and Web API scenarios."
 icon: server
 ---
 
@@ -17,7 +15,7 @@ The terminal host runs through a console and is suitable for interactive debuggi
 
 source code directory:
 
-```
+```text
 hosting/terminal
 ```
 
@@ -27,7 +25,7 @@ The background service host is suitable for deployment as a Windows Service or L
 
 source code directory:
 
-```
+```text
 hosting/daemon
 ```
 
@@ -37,7 +35,7 @@ Web hosting is based on ASP .NET and is suitable for Web API, authentication and
 
 source code directory:
 
-```
+```text
 hosting/web/default
 ```
 

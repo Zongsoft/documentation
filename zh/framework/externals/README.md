@@ -11,18 +11,18 @@ icon: plug-circle-bolt
 
 ## 按需求阅读
 
-| 需求                  | 扩展                   | 专题                            |
-| ------------------- | -------------------- | ----------------------------- |
-| 缓存、序号、分布式锁、进程内缓存服务器 | Redis、etcd、Garnet    | [缓存与分布式协作](caching.md)        |
-| 规则计算、语言脚本、文本表达式     | Lua、Python、Scriban   | [脚本与表达式](scripting.md)        |
-| 后台作业、重试、超时与熔断       | Hangfire、Polly       | [任务调度与弹性执行](execution.md)     |
-| 工作簿交换、模板与单元格操作      | ClosedXml、OpenXml    | [表格与模板扩展](documents.md)       |
-| 对象存储、短信推送、微信及回调     | Amazon、Aliyun、Wechat | [云服务与回调](cloud.md)            |
-| 工业通讯与设备数据接入         | Opc                  | [OPC UA 设备协议](integration.md) |
+| 需求 | 扩展 | 专题 |
+| --- | --- | --- |
+| 缓存、序号、分布式锁、进程内缓存服务器 | Redis、etcd、Garnet | [缓存与分布式协作](caching.md) |
+| 规则计算、语言脚本、文本表达式 | Lua、Python、Scriban | [脚本与表达式](scripting.md) |
+| 后台作业、重试、超时与熔断 | Hangfire、Polly | [任务调度与弹性执行](execution.md) |
+| 工作簿交换、模板与单元格操作 | ClosedXml、OpenXml | [表格与模板扩展](documents.md) |
+| 对象存储、短信推送、微信及回调 | Amazon、Aliyun、Wechat | [云服务与回调](cloud.md) |
+| 工业通讯与设备数据接入 | Opc | [OPC UA 设备协议](integration.md) |
 
 ## 按项目阅读
 
-如果已经确定项目名称，可从[项目索引](projects/)进入 Aliyun、Amazon、Redis、etcd、Hangfire 等 14 个项目的独立页面，查看包、配置入口和实现限制。
+如果已经确定项目名称，可从[项目索引](projects/README.md)进入 Aliyun、Amazon、Redis、etcd、Hangfire 等 14 个项目的独立页面，查看包、配置入口和实现限制。
 
 ## 接入的共同路径
 

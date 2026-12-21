@@ -3,15 +3,15 @@ description: SQL Server 数据驱动的部署、连接配置与专项验证。
 icon: database
 ---
 
-# SQL Server (mssql)
+# SQL Server
 
 通过 Microsoft.Data.SqlClient 连接 SQL Server，负责 SQL Server 的标识符、参数、分页和写入方言。应用通过[数据访问接口](../data-access.md)或[数据服务](../services.md)使用它，公共的映射、条件和数据模式仍沿用数据引擎的组织方式。
 
-| 项目项      | 值                             |
-| -------- | ----------------------------- |
-| 源码目录     | `Zongsoft.Data/drivers/mssql` |
-| NuGet 包  | `Zongsoft.Data.MsSql`         |
-| 连接及脚本驱动键 | `MsSql`                       |
+| 项目项 | 值 |
+| --- | --- |
+| 源码目录 | `Zongsoft.Data/drivers/mssql` |
+| NuGet 包 | `Zongsoft.Data.MsSql` |
+| 连接及脚本驱动键 | `MsSql` |
 
 ## 部署与连接
 
@@ -29,9 +29,9 @@ nuget:Zongsoft.Data.MsSql
 
 ## 可追溯的接入范例
 
-Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/database/Zongsoft.Discussions-mssql.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
+Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-mssql.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
 
-来源：[framework/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs#L10)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs#L8-L14)（节选）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -59,7 +59,7 @@ public void MaximumPoolSizeMatchesProviderDefault()
 
 先以部署环境的运行身份验证连接，再核对对象架构、表权限、自增标识返回及事务隔离。连接加密与证书验证由客户端配置和服务器共同决定，应按部署环境配置，不能靠关闭验证掩盖证书问题。
 
-验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](./)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
+验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](README.md)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
 
 ## 项目资源
 

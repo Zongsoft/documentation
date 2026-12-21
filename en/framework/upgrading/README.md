@@ -1,7 +1,5 @@
 ---
-description: >-
-  Understand the cooperation of upgrade packages, discovery channels, in-app
-  upgraders, and out-of-process deployers.
+description: "Understand the cooperation of upgrade packages, discovery channels, in-app upgraders, and out-of-process deployers."
 icon: rotate
 ---
 
@@ -9,11 +7,11 @@ icon: rotate
 
 Automated upgrades break application delivery into package production, release discovery, download preparation, and downtime deployment. The four components in `framework/upgrading` share a release agreement but assume responsibilities at different stages.
 
-| components                    | operating position                          | Responsibilities                                                              |
-| ----------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------- |
-| `Zongsoft.Tools.Upgrader`     | Build or release environment                | Create ZIP and manifest, recalculate checksum, publish                        |
-| `Zongsoft.Upgrading.Web`      | Package management server                   | Manage release metadata, package uploads, and discovery filters               |
-| `Zongsoft.Upgrading.Upgrader` | Within the upgraded app                     | Check, download, verify, decompress, generate deployment and handover         |
+| components | operating position | Responsibilities |
+| --- | --- | --- |
+| `Zongsoft.Tools.Upgrader` | Build or release environment | Create ZIP and manifest, recalculate checksum, publish |
+| `Zongsoft.Upgrading.Web` | Package management server | Manage release metadata, package uploads, and discovery filters |
+| `Zongsoft.Upgrading.Upgrader` | Within the upgraded app | Check, download, verify, decompress, generate deployment and handover |
 | `Zongsoft.Upgrading.Deployer` | Independent process outside the application | Wait for the app to exit, copy files, execute deployment commands and restart |
 
 For first-time integration, it is recommended to read this page first and then configure the isolation test application according to [Upgrade Integration and Recovery](workflow.md); see [Upgrade Tool](../../tools/upgrader.md) for the parameters of the production package.
@@ -32,10 +30,10 @@ When selecting a release, the current version, optional highest target version, 
 
 ## Full Amount and Incremental
 
-| Type    | File deployment method                                                                                                            | Things that require application guarantees                                                     |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Type | File deployment method | Things that require application guarantees |
+| --- | --- | --- |
 | `Fully` | Clean the application root directory first, then copy new files; keep the deployer itself and other content required for handover | Contains complete runtime artifacts; persistent data must have an independent storage strategy |
-| `Delta` | Overwrite the package contents to the original directory                                                                          | The required old files do exist; deleting old files must be designed separately.               |
+| `Delta` | Overwrite the package contents to the original directory | The required old files do exist; deleting old files must be designed separately. |
 
 If the client selects full release, the latest matching full package will be used as the backbone, and then updated incremental packages will be applied in ascending version order; if there is no full package, matching incremental packages will be applied in order. Delta is not a binary difference algorithm and does not automatically find old files that should be deleted.
 

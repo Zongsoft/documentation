@@ -5,11 +5,12 @@ icon: folder-tree
 
 # Zongsoft.IO
 
+
 Discussions 将短正文放在数据库，将较长正文保存为文件，并把文件路径存回数据模型。Zongsoft.IO 提供统一文件接口，实际本地磁盘或对象存储实现由部署决定。
 
 ## 基础路径来自配置
 
-来源：[src/Zongsoft.Discussions.option](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.option#L1)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.option](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.option#L1-L7)（节选）。
 
 {% code title="Zongsoft.Discussions.option" %}
 ```xml
@@ -27,7 +28,7 @@ Discussions 将短正文放在数据库，将较长正文保存为文件，并�
 
 ## 用同一入口写入文本
 
-来源：[src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L241)（节选；上下文见源文件）。
+来源：[src/Utility.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Utility.cs#L241-L258)（历史版本 9d61ac85 节选）。
 
 {% code title="Utility.cs" %}
 ```csharp
@@ -56,7 +57,7 @@ FileSystem.File 根据路径选择实现；流和文本写入器按作用域释�
 
 ## 内容与路径的区别
 
-来源：[src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L48)（节选；上下文见源文件）。
+来源：[src/Utility.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Utility.cs#L41-L47)（节选）。
 
 {% code title="Utility.cs" %}
 ```csharp
@@ -74,7 +75,7 @@ public static bool IsContentEmbedded(string contentType)
 
 ## HTTP 附件上传
 
-来源：[src/api/Controllers/FileController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/FileController.cs#L79)（节选；上下文见源文件）。
+来源：[api/Controllers/FileController.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Controllers/FileController.cs#L72-L74)（节选）。
 
 {% code title="FileController.cs" %}
 ```csharp

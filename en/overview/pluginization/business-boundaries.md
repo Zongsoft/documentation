@@ -1,7 +1,5 @@
 ---
-description: >-
-  Find module boundaries through business change: rules, composition,
-  compilation, and delivery each answer a different question.
+description: "Find module boundaries through business change: rules, composition, compilation, and delivery each answer a different question."
 icon: cubes
 ---
 
@@ -21,21 +19,21 @@ Approving a thread does more than set a Boolean to true. [ThreadService.Approve]
 
 Boundaries can be read from real business operations:
 
-* Which data always **changes together** (a thread with its content post and statistics);
-* Which rules need **one place to interpret them** (moderator eligibility, visibility, approval state);
-* Which failures must be **handled together** (a thread must not half-commit when writing its content post fails);
-* Which capabilities must be **released and accepted together** (one call works end to end after deployment).
+- Which data always **changes together** (a thread with its content post and statistics);
+- Which rules need **one place to interpret them** (moderator eligibility, visibility, approval state);
+- Which failures must be **handled together** (a thread must not half-commit when writing its content post fails);
+- Which capabilities must be **released and accepted together** (one call works end to end after deployment).
 
 Grouping by names alone is unreliable. Two types that both contain “user” do not necessarily belong to the same business: login identity, forum author statistics, and customer records are three different owners. A boundary is a boundary of change and responsibility, not of names.
 
 ## Four Layers, One Question Each
 
-| Layer              | Question it answers                                                                                           | Where the forum shows it                                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Application module | What business identity does this capability have; how are module services resolved and where do events belong | [Module](https://github.com/Zongsoft/discussions/blob/main/src/Module.cs) defines Discussions and its accessor                            |
-| Assembly           | Which types compile together and which dependencies may be referenced                                         | The domain library and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/src/api) compile separately                    |
-| Plugin manifest    | Which assemblies load at runtime and where their objects attach                                               | The domain manifest declares the module and filters; the Web manifest declares its domain dependency and delivers the controller assembly |
-| Deployment         | Which versions, settings, mappings, and resources are delivered                                               | Domain and Web each describe artifact layout in a `.deploy` file                                                                          |
+| Layer | Question it answers | Where the forum shows it |
+| --- | --- | --- |
+| Application module | What business identity does this capability have; how are module services resolved and where do events belong | [Module](https://github.com/Zongsoft/discussions/blob/main/src/Module.cs) defines Discussions and its accessor |
+| Assembly | Which types compile together and which dependencies may be referenced | The domain library and [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/api) compile separately |
+| Plugin manifest | Which assemblies load at runtime and where their objects attach | The domain manifest declares the module and filters; the Web manifest declares its domain dependency and delivers the controller assembly |
+| Deployment | Which versions, settings, mappings, and resources are delivered | Domain and Web each describe artifact layout in a `.deploy` file |
 
 Application modules and plugins are **not one-to-one**. A module is a business identity; a plugin is a composition unit. The forum's domain manifest mounts the module instance at `/Workbench/Modules`, while the Web manifest depends on the domain plugin and delivers its controllers with the assembly. Splitting out a Web assembly constrains protocol dependencies; it does not require a separate “Web business module.” For the naming relationship, see [Core Concepts](../concepts.md#module-service-provider) and the [Plugin Application Model](../../framework/plugins/application-model.md).
 
@@ -47,7 +45,7 @@ The four layers can change independently: split assemblies before splitting depl
 
 For a business module to work on its own, its responsibility should cover the models, services, mappings, options, and resources needed to implement its rules. Adding a field only in C# while omitting the [mapping file](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping) and database scripts leaves a module that compiles but cannot run.
 
-Completeness does not mean putting every file into one assembly. The forum's [domain deployment file](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.deploy) delivers the manifest, options, mapping, and assemblies; the [Web deployment file](https://github.com/Zongsoft/discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy) additionally delivers the Web manifest and spreadsheet templates. Both artifacts must reach the runtime directory together for the Discussions module to work. Separately published files still need compatibility; maintainers must know how the two artifacts form one usable capability.
+Completeness does not mean putting every file into one assembly. The forum's [domain deployment file](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.deploy) delivers the manifest, options, mapping, and assemblies; the [Web deployment file](https://github.com/Zongsoft/discussions/blob/main/api/Zongsoft.Discussions.Web.deploy) additionally delivers the Web manifest and spreadsheet templates. Both artifacts must reach the runtime directory together for the Discussions module to work. Separately published files still need compatibility; maintainers must know how the two artifacts form one usable capability.
 
 Layering remains useful inside a boundary: services own rules, controllers adapt HTTP, and data filters shape results. With clear responsibilities, a moderation change can stay mostly in the service and its validation instead of spreading across controllers. For reuse across entry points, see [Reusing Business Capabilities Across Hosts](host-independent-business.md).
 
@@ -73,7 +71,7 @@ Boundaries can change as understanding improves. An application with few rules, 
 
 ## Further Reading
 
-* Continue from a business operation to [reusing business capabilities across hosts](host-independent-business.md).
-* Elux's [micro-module design](https://github.com/hiisea/elux/blob/main/docs/designed/micro-module.md) and its author's exploration of [frontend business modularization](https://www.cnblogs.com/hiisea/p/16624472.html) (in Chinese) approach organizing code and resources around business capabilities; this article develops the idea through Zongsoft's server-side modules, composition, and delivery, whose runtimes should be understood separately.
-* The naming boundary between modules, services, and providers: [Core Concepts](../concepts.md#module-service-provider).
-* Application modules and plugin composition: [Plugin Application Model](../../framework/plugins/application-model.md).
+- Continue from a business operation to [reusing business capabilities across hosts](host-independent-business.md).
+- Elux's [micro-module design](https://github.com/hiisea/elux/blob/main/docs/designed/micro-module.md) and its author's exploration of [frontend business modularization](https://www.cnblogs.com/hiisea/p/16624472.html) (in Chinese) approach organizing code and resources around business capabilities; this article develops the idea through Zongsoft's server-side modules, composition, and delivery, whose runtimes should be understood separately.
+- The naming boundary between modules, services, and providers: [Core Concepts](../concepts.md#module-service-provider).
+- Application modules and plugin composition: [Plugin Application Model](../../framework/plugins/application-model.md).

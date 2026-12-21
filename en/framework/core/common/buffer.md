@@ -1,15 +1,15 @@
 ---
-description: Buffer memory leasing, encoding, decoding and binary reading tools.
+description: "Buffer memory leasing, encoding, decoding and binary reading tools."
 icon: code
 ---
 
-# Buffer Utilities
+# Buffer
 
-`Buffer` provides tool methods around [`IMemoryOwner<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.imemoryowner-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/IMemoryOwner.cs), array leasing, text encoding decoding, and [`ReadOnlySequence<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1) [_Source_](https://source.dot.net/#System.Memory/ReadOnlySequence.cs) numeric reading.
+`Buffer` provides tool methods around [`IMemoryOwner<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.imemoryowner-1) _[Source](https://source.dot.net/#System.Private.CoreLib/IMemoryOwner.cs)_, array leasing, text encoding decoding, and [`ReadOnlySequence<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1) _[Source](https://source.dot.net/#System.Memory/ReadOnlySequence.cs)_ numeric reading.
 
 ## Memory Leasing
 
-Source: [framework/Zongsoft.Core/test/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/BufferTest.cs#L10) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/BufferTest.cs#L8-L18) (excerpt).
 
 {% code title="BufferTest.cs" %}
 ```csharp
@@ -31,7 +31,7 @@ The above framework regression use case verifies that Lease copies a valid prefi
 
 ## Release and Ownership
 
-Source: [framework/Zongsoft.Core/test/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/BufferTest.cs#L35) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/BufferTest.cs#L33-L43) (excerpt).
 
 {% code title="BufferTest.cs" %}
 ```csharp

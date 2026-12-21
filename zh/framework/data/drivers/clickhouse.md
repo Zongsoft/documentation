@@ -3,15 +3,15 @@ description: ClickHouse 数据驱动的部署、连接配置与专项验证。
 icon: database
 ---
 
-# ClickHouse (clickhouse)
+# ClickHouse
 
 通过 ClickHouse.Client 访问 ClickHouse，连接列式分析数据库并适配数据引擎的表达式与导入操作。应用通过[数据访问接口](../data-access.md)或[数据服务](../services.md)使用它，公共的映射、条件和数据模式仍沿用数据引擎的组织方式。
 
-| 项目项      | 值                                  |
-| -------- | ---------------------------------- |
-| 源码目录     | `Zongsoft.Data/drivers/clickhouse` |
-| NuGet 包  | `Zongsoft.Data.ClickHouse`         |
-| 连接及脚本驱动键 | `ClickHouse`                       |
+| 项目项 | 值 |
+| --- | --- |
+| 源码目录 | `Zongsoft.Data/drivers/clickhouse` |
+| NuGet 包 | `Zongsoft.Data.ClickHouse` |
+| 连接及脚本驱动键 | `ClickHouse` |
 
 ## 部署与连接
 
@@ -29,9 +29,9 @@ nuget:Zongsoft.Data.ClickHouse
 
 ## 可追溯的接入范例
 
-Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
+Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
 
-来源：[framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23-L24)（历史版本 590979a3 节选）。
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -40,9 +40,9 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 ```
 {% endcode %}
 
-CONNECTION\_STRING 来自测试环境；此处只摘录设置解析与访问器创建，不复制测试服务器地址和凭据。运行测试前检查同目录夹具、映射和初始化条件。下列离线测试说明扩展设置保留在 Properties 中，保留文本不等于底层驱动一定使用这些设置。
+CONNECTION_STRING 来自测试环境；此处只摘录设置解析与访问器创建，不复制测试服务器地址和凭据。运行测试前检查同目录夹具、映射和初始化条件。下列离线测试说明扩展设置保留在 Properties 中，保留文本不等于底层驱动一定使用这些设置。
 
-来源：[framework/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs#L8)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/clickhouse/test/ConnectionSettingsPropertiesTest.cs#L21-L28)（节选）。
 
 {% code title="ConnectionSettingsPropertiesTest.cs" %}
 ```csharp
@@ -69,7 +69,7 @@ public void UnknownPropertiesArePreserved()
 
 用真实查询形状验证聚合、分页、时间和数值类型，再验证批量写入及后续可见性。需要频繁逐条更新的模型，应先核对目标表引擎、驱动实现和服务器行为。
 
-验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](./)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
+验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](README.md)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
 
 ## 项目资源
 

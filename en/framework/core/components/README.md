@@ -1,5 +1,5 @@
 ---
-description: Responsibilities of the Zongsoft.Components namespace and its subnamespaces.
+description: "Responsibilities of the Zongsoft.Components namespace and its subnamespaces."
 icon: cubes
 ---
 
@@ -27,17 +27,82 @@ This mode is particularly suitable for cross-domain calls. The caller only needs
 
 ## Sub Namespace
 
-| namespace                        | Description                                                                                                                                                                                                                         |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Zongsoft.Components`            | [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) types of command models, such as `ICommand`, `CommandBase`, `CommandContext`, `CommandNode`, `CommandLine`, and `CommandExecutor`.                            |
-| `Zongsoft.Components.Commands`   | Built-in component commands implemented based on the command model, such as [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) start, stop, pause, resume and status query commands. |
-| `Zongsoft.Components.Converters` | Common converters for Boolean, enum, version, schema, etc.                                                                                                                                                                          |
-| `Zongsoft.Components.Features`   | Retry, Fallback, Breaker, Throttle, Timeout and other execution feature models.                                                                                                                                                     |
-| `Zongsoft.Components.States`     | State machine, state diagram, state context, state handler and state flow.                                                                                                                                                          |
+| namespace | Description |
+| --- | --- |
+| `Zongsoft.Components` | [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) types of command models, such as `ICommand`, `CommandBase`, `CommandContext`, `CommandNode`, `CommandLine`, and `CommandExecutor`. |
+| `Zongsoft.Components.Commands` | Built-in component commands implemented based on the command model, such as [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) start, stop, pause, resume and status query commands. |
+| `Zongsoft.Components.Converters` | Common converters for Boolean, enum, version, schema, etc. |
+| `Zongsoft.Components.Features` | Retry, Fallback, Breaker, Throttle, Timeout and other execution feature models. |
+| `Zongsoft.Components.States` | State machine, state diagram, state context, state handler and state flow. |
 
 ## Type
 
-<table data-view="cards"><thead><tr><th></th><th data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td>Identity: Object identification abstraction and unified identification value.</td><td><a href="identifier.md">identifier.md</a></td></tr><tr><td>AliasAttribute: declare aliases for types, members, parameters, etc.</td><td><a href="alias-attribute.md">alias-attribute.md</a></td></tr><tr><td>Command: low-coupling cross-domain calling model, command line parsing and terminal interaction foundation.</td><td><a href="commands.md">commands.md</a></td></tr><tr><td>Events: event description, event location, event exchange, and plugin architecture handler mounting.</td><td><a href="events.md">events.md</a></td></tr><tr><td><a href="https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs">Worker</a>: A background worker model that can start, stop, pause, and resume.</td><td><a href="worker.md">worker.md</a></td></tr><tr><td>Handler: handler abstraction, selector, and plugin architecture handler collection.</td><td><a href="handler.md">handler.md</a></td></tr><tr><td>Filter: filter interface that performs pre- and post-processing around the context.</td><td><a href="filter.md">filter.md</a></td></tr><tr><td>Superviser: An observation, failure, and recovery model for supervisory objects.</td><td><a href="superviser.md">superviser.md</a></td></tr><tr><td>Weighter: Smooth weighted polling selector.</td><td><a href="weighter.md">weighter.md</a></td></tr><tr><td>Discriminator: Let the container identify subcollections or target types by content.</td><td><a href="discriminator.md">discriminator.md</a></td></tr><tr><td>Attempter: Failed attempt count statistics and lock window control.</td><td><a href="attempter.md">attempter.md</a></td></tr><tr><td>Converters: Commonly used type converters at the component layer.</td><td><a href="converters.md">converters.md</a></td></tr><tr><td>State machine: state diagram, state context, state handler and state flow.</td><td><a href="states.md">states.md</a></td></tr><tr><td>execution pipeline: combines Executor, context and Feature attributes into an execution unit.</td><td><a href="executor.md">executor.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th data-card-target data-type="content-ref"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Identity: Object identification abstraction and unified identification value.</td>
+			<td><a href="identifier.md">identifier.md</a></td>
+		</tr>
+		<tr>
+			<td>AliasAttribute: declare aliases for types, members, parameters, etc.</td>
+			<td><a href="alias-attribute.md">alias-attribute.md</a></td>
+		</tr>
+		<tr>
+			<td>Command: low-coupling cross-domain calling model, command line parsing and terminal interaction foundation.</td>
+			<td><a href="commands.md">commands.md</a></td>
+		</tr>
+		<tr>
+			<td>Events: event description, event location, event exchange, and plugin architecture handler mounting.</td>
+			<td><a href="events.md">events.md</a></td>
+		</tr>
+		<tr>
+			<td><a href="https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs">Worker</a>: A background worker model that can start, stop, pause, and resume.</td>
+			<td><a href="worker.md">worker.md</a></td>
+		</tr>
+		<tr>
+			<td>Handler: handler abstraction, selector, and plugin architecture handler collection.</td>
+			<td><a href="handler.md">handler.md</a></td>
+		</tr>
+		<tr>
+			<td>Filter: filter interface that performs pre- and post-processing around the context.</td>
+			<td><a href="filter.md">filter.md</a></td>
+		</tr>
+		<tr>
+			<td>Superviser: An observation, failure, and recovery model for supervisory objects.</td>
+			<td><a href="superviser.md">superviser.md</a></td>
+		</tr>
+		<tr>
+			<td>Weighter: Smooth weighted polling selector.</td>
+			<td><a href="weighter.md">weighter.md</a></td>
+		</tr>
+		<tr>
+			<td>Discriminator: Let the container identify subcollections or target types by content.</td>
+			<td><a href="discriminator.md">discriminator.md</a></td>
+		</tr>
+		<tr>
+			<td>Attempter: Failed attempt count statistics and lock window control.</td>
+			<td><a href="attempter.md">attempter.md</a></td>
+		</tr>
+		<tr>
+			<td>Converters: Commonly used type converters at the component layer.</td>
+			<td><a href="converters.md">converters.md</a></td>
+		</tr>
+		<tr>
+			<td>State machine: state diagram, state context, state handler and state flow.</td>
+			<td><a href="states.md">states.md</a></td>
+		</tr>
+		<tr>
+			<td>execution pipeline: combines Executor, context and Feature attributes into an execution unit.</td>
+			<td><a href="executor.md">executor.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## Related Resources
 

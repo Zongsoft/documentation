@@ -1,9 +1,9 @@
 ---
-description: EnumUtility and EnumEntry enumeration metadata tools.
+description: "EnumUtility and EnumEntry enumeration metadata tools."
 icon: list-check
 ---
 
-# Enum Utilities
+# EnumUtility
 
 `EnumUtility` reads the name, alias, description, and value of an enumeration item and returns it as a `EnumEntry` structure.
 
@@ -13,17 +13,17 @@ The following code is from the framework test, Gender is the test enumeration in
 
 `EnumEntry` contains metadata for the enumeration items:
 
-| Field                                                                                                                                 | Description                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| [`Type`](https://learn.microsoft.com/en-us/dotnet/api/system.type) [_Source_](https://source.dot.net/#System.Private.CoreLib/Type.cs) | Enumeration type.                                                             |
-| `Name`                                                                                                                                | Enumeration item name.                                                        |
-| `Value`                                                                                                                               | Enumeration item value; you can select an enumeration value or a basic value. |
-| `Aliases`                                                                                                                             | Enumeration item alias.                                                       |
-| `Description`                                                                                                                         | Enumeration item description.                                                 |
+| Field | Description |
+| --- | --- |
+| [`Type`](https://learn.microsoft.com/en-us/dotnet/api/system.type) _[Source](https://source.dot.net/#System.Private.CoreLib/Type.cs)_ | Enumeration type. |
+| `Name` | Enumeration item name. |
+| `Value` | Enumeration item value; you can select an enumeration value or a basic value. |
+| `Aliases` | Enumeration item alias. |
+| `Description` | Enumeration item description. |
 
 ## Read Enumeration Items
 
-Source: [framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L12) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L12-L29) (excerpt from earlier revision 590979a3).
 
 {% code title="EnumUtilityTest.cs" %}
 ```csharp
@@ -50,7 +50,7 @@ public void TestGetEnumEntry()
 
 `GetEnumEntries` can read the entire enumeration type, and can also append null value items to nullable enumerations.
 
-Source: [framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L32) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs#L26-L43) (excerpt).
 
 {% code title="EnumUtilityTest.cs" %}
 ```csharp
@@ -79,4 +79,4 @@ public void TestGetEnumEntries()
 
 * [EnumUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/EnumUtility.cs)
 * [EnumEntry.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/EnumEntry.cs)
-* [EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs)
+* [EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs)

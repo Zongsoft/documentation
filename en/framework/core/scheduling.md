@@ -1,7 +1,5 @@
 ---
-description: >-
-  Use the framework Hangfire example to concatenate the dispatch contract,
-  handler and host lifecycle.
+description: "Use the framework Hangfire example to concatenate the dispatch contract, handler and host lifecycle."
 icon: calendar
 ---
 
@@ -11,7 +9,7 @@ Scheduling separates "when to execute" from "what to execute". [Core](https://gi
 
 ## Start with Handler
 
-Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11) (excerpt; see source for context).
+Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25) (excerpt).
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -37,7 +35,7 @@ The handler receives business parameters, extended Parameters and cancellation t
 
 ## Hang to a Location Discoverable by the Scheduler
 
-Source: [framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19) (excerpt; see source for context).
+Source: [framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19-L21) (excerpt).
 
 {% code title="Zongsoft.Externals.Hangfire.Samples.plugin" %}
 ```xml
@@ -51,12 +49,12 @@ Scheduled jobs are associated with handlers by stable names. When renaming types
 
 ## Scheduling Methods and Resources
 
-| way                         | Things to check                                                      |
-| --------------------------- | -------------------------------------------------------------------- |
-| Delayed execution           | Whether the host is running when time base, cancellation, expiration |
-| Periodic execution          | cron syntax, time zone, strategy on missed triggers                  |
-| persistent job              | Storage availability, restart recovery, parameter compatibility      |
-| Multiple instance execution | Allocation mechanism, repetitive execution and idempotent            |
+| way | Things to check |
+| --- | --- |
+| Delayed execution | Whether the host is running when time base, cancellation, expiration |
+| Periodic execution | cron syntax, time zone, strategy on missed triggers |
+| persistent job | Storage availability, restart recovery, parameter compatibility |
+| Multiple instance execution | Allocation mechanism, repetitive execution and idempotent |
 
 Specific capabilities are subject to implementation. See [Project description](../externals/projects/hangfire.md) for Hangfire integration and storage plugins. The [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) contract cannot be understood as automatically having all persistence capabilities.
 

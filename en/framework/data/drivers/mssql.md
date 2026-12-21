@@ -1,19 +1,17 @@
 ---
-description: >-
-  SQL Server data driver deployment, connection configuration and ad hoc
-  validation.
+description: "SQL Server data driver deployment, connection configuration and ad hoc validation."
 icon: database
 ---
 
-# SQL Server (mssql)
+# SQL Server
 
 Connected to SQL Server via Microsoft.Data.SqlClient and was responsible for SQL Server's identifiers, parameters, paging and writing dialect. The application uses it through [Data Access Interfaces](../data-access.md) or [Data Services](../services.md), and the public mapping, conditions and data schema still follow the organization of the data engine.
 
-| Item                             | value                         |
-| -------------------------------- | ----------------------------- |
-| source code directory            | `Zongsoft.Data/drivers/mssql` |
-| NuGet package                    | `Zongsoft.Data.MsSql`         |
-| Connection and Script Driver Key | `MsSql`                       |
+| Item | value |
+| --- | --- |
+| source code directory | `Zongsoft.Data/drivers/mssql` |
+| NuGet package | `Zongsoft.Data.MsSql` |
+| Connection and Script Driver Key | `MsSql` |
 
 ## Deployment and Connection
 
@@ -31,9 +29,9 @@ nuget:Zongsoft.Data.MsSql
 
 ## Traceable Integration Example
 
-Discussions provides the corresponding [database script](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/database/Zongsoft.Discussions-mssql.sql). Follow the real Feedback, Forum, Thread, Post and other models and [Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping). For query and writing, see [Data Services](../services.md). The existence of the script does not mean that end-to-end verification has been completed for all tables and all driver combinations; in particular, model members, column lengths, default values, relationships, and tables used by the current business must be checked.
+Discussions provides the corresponding [database script](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-mssql.sql). Follow the real Feedback, Forum, Thread, Post and other models and [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping). For query and writing, see [Data Services](../services.md). The existence of the script does not mean that end-to-end verification has been completed for all tables and all driver combinations; in particular, model members, column lengths, default values, relationships, and tables used by the current business must be checked.
 
-Source: [framework/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs#L10) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/mssql/test/ConnectionSettingsTest.cs#L8-L14) (excerpt).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -61,7 +59,7 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 First authenticate the connection with the running authentication of the deployment environment, and then check the object schema, table permissions, auto-increment ID return and transaction isolation. Connection encryption and certificate verification are determined by the client configuration and the server. They should be configured according to the deployment environment. Certificate issues cannot be covered up by turning off verification.
 
-Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](./), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
+Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](README.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 
 ## Project Resources
 

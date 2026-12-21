@@ -24,17 +24,17 @@ icon: code
 
 ## 核心类型
 
-| 类型                                                                                                                                          | 作用         | 常见用法                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------ |
-| [`IExpressionEvaluator`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/IExpressionEvaluator.cs)             | 表达式求值器契约。  | 按表达式文本、选项和变量集合返回求值结果。          |
-| [`ExpressionEvaluatorBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs)       | 求值器基类。     | 统一名称匹配、默认选项、全局变量和释放逻辑。         |
-| [`ExpressionEvaluatorOptions`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorOptions.cs) | 求值运行选项。    | 指定输入、输出、错误输出和扩展属性。             |
-| [`Lexer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Lexer.cs)                                           | 词法分析入口。    | 从字符串或流创建 `TokenScanner`。       |
-| [`TokenScanner`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/TokenScanner.cs)                             | token 扫描器。 | 逐个扫描 token，或作为集合枚举所有 token。    |
-| [`ITokenizer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ITokenizer.cs)                                 | 分词器接口。     | 为新的字面量、关键字或领域符号提供识别逻辑。         |
-| [`Token`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Token.cs)                                           | token 对象。  | 携带 token 类型和值。                 |
-| [`SymbolToken`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SymbolToken.cs)                               | 符号 token。  | 表示 `+`、`==`、`&&`、`??`、括号等内置符号。 |
-| [`SyntaxException`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SyntaxException.cs)                       | 语法异常。      | 分词过程中遇到非法字符或不完整字面量时抛出。         |
+| 类型 | 作用 | 常见用法 |
+| --- | --- | --- |
+| [`IExpressionEvaluator`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/IExpressionEvaluator.cs) | 表达式求值器契约。 | 按表达式文本、选项和变量集合返回求值结果。 |
+| [`ExpressionEvaluatorBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs) | 求值器基类。 | 统一名称匹配、默认选项、全局变量和释放逻辑。 |
+| [`ExpressionEvaluatorOptions`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorOptions.cs) | 求值运行选项。 | 指定输入、输出、错误输出和扩展属性。 |
+| [`Lexer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Lexer.cs) | 词法分析入口。 | 从字符串或流创建 `TokenScanner`。 |
+| [`TokenScanner`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/TokenScanner.cs) | token 扫描器。 | 逐个扫描 token，或作为集合枚举所有 token。 |
+| [`ITokenizer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ITokenizer.cs) | 分词器接口。 | 为新的字面量、关键字或领域符号提供识别逻辑。 |
+| [`Token`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Token.cs) | token 对象。 | 携带 token 类型和值。 |
+| [`SymbolToken`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SymbolToken.cs) | 符号 token。 | 表示 `+`、`==`、`&&`、`??`、括号等内置符号。 |
+| [`SyntaxException`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SyntaxException.cs) | 语法异常。 | 分词过程中遇到非法字符或不完整字面量时抛出。 |
 
 ## 词法分析流程
 
@@ -42,16 +42,16 @@ icon: code
 
 默认 `Lexer` 的 tokenizer 顺序如下：
 
-| 顺序 | tokenizer             | 识别内容                            |
-| -- | --------------------- | ------------------------------- |
-| 1  | `NullTokenizer`       | `null`，忽略大小写。                   |
-| 2  | `NumberTokenizer`     | 整数、小数，以及 `L`、`F`、`D`、`M` 数字后缀。  |
-| 3  | `StringTokenizer`     | 单引号或双引号字符串。                     |
-| 4  | `BooleanTokenizer`    | `true`、`false`，忽略大小写。           |
-| 5  | `IdentifierTokenizer` | 以字母或 `_` 开头，后续为字母、数字或 `_` 的标识符。 |
-| 6  | `SymbolTokenizer`     | 内置符号 token。                     |
+| 顺序 | tokenizer | 识别内容 |
+| --- | --- | --- |
+| 1 | `NullTokenizer` | `null`，忽略大小写。 |
+| 2 | `NumberTokenizer` | 整数、小数，以及 `L`、`F`、`D`、`M` 数字后缀。 |
+| 3 | `StringTokenizer` | 单引号或双引号字符串。 |
+| 4 | `BooleanTokenizer` | `true`、`false`，忽略大小写。 |
+| 5 | `IdentifierTokenizer` | 以字母或 `_` 开头，后续为字母、数字或 `_` 的标识符。 |
+| 6 | `SymbolTokenizer` | 内置符号 token。 |
 
-来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L15)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L15-L34)（历史版本 590979a3 节选）。
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -84,12 +84,12 @@ Discussions 没有自行构造词法器；上面的 [核心类库](https://githu
 
 内置 token 大致分为四类：
 
-| token 类型     | 示例                                             | 说明                                  |
-| ------------ | ---------------------------------------------- | ----------------------------------- |
-| `Constant`   | `null`、`true`、`30L`、`4.5`、`5.5m`、`'text'`      | 字面量常量，`Token.Value` 会保存解析后的 .NET 值。 |
-| `Identifier` | `Name`、`_abc123`、`Field1`                      | 变量名、字段名、参数名、方法名或调用方定义的标识。           |
-| `Symbol`     | `+`、`-`、`*`、`/`、`==`、`&&`、`??`、`(`、`)`、`[`、`]` | 内置操作符或分隔符。                          |
-| `Keyword`    | `in`、`between`                                 | 由调用方显式加入 `KeywordTokenizer` 后才会出现。  |
+| token 类型 | 示例 | 说明 |
+| --- | --- | --- |
+| `Constant` | `null`、`true`、`30L`、`4.5`、`5.5m`、`'text'` | 字面量常量，`Token.Value` 会保存解析后的 .NET 值。 |
+| `Identifier` | `Name`、`_abc123`、`Field1` | 变量名、字段名、参数名、方法名或调用方定义的标识。 |
+| `Symbol` | `+`、`-`、`*`、`/`、`==`、`&&`、`??`、`(`、`)`、`[`、`]` | 内置操作符或分隔符。 |
+| `Keyword` | `in`、`between` | 由调用方显式加入 `KeywordTokenizer` 后才会出现。 |
 
 数字字面量从数字开始：不带小数点时默认解析为 `int`，包含小数点时默认解析为 `double`；后缀 `L` 表示 `long`，`F` 表示 `float`，`D` 表示 `double`，`M` 表示 `decimal`。数字不能以小数点结尾，也不能包含多个小数点。
 
@@ -97,13 +97,13 @@ Discussions 没有自行构造词法器；上面的 [核心类库](https://githu
 
 内置符号覆盖常见运算和分隔场景：
 
-| 类别    | 符号                      |
-| ----- | ----------------------- |
-| 算术    | `+`、`-`、`*`、`/`、`%`     |
-| 逻辑与比较 | `!`、`&&`、\`             |
-| 空值与条件 | `??`、`?`、`:`            |
-| 访问与分隔 | `.`、`,`、`;`、\`          |
-| 括号    | `(`、`)`、`[`、`]`、`{`、`}` |
+| 类别 | 符号 |
+| --- | --- |
+| 算术 | `+`、`-`、`*`、`/`、`%` |
+| 逻辑与比较 | `!`、`&&`、`||`、`==`、`!=`、`<`、`<=`、`>`、`>=` |
+| 空值与条件 | `??`、`?`、`:` |
+| 访问与分隔 | `.`、`,`、`;`、`|` |
+| 括号 | `(`、`)`、`[`、`]`、`{`、`}` |
 
 {% hint style="warning" %}
 数字负号不是数字字面量的一部分。表达式 `-30L` 会被扫描为符号 `-` 和常量 `30L`，是否把它解释为负数由后续语法解析或求值阶段决定。
@@ -113,7 +113,7 @@ Discussions 没有自行构造词法器；上面的 [核心类库](https://githu
 
 默认词法器没有启用业务关键字，因此 `in`、`between` 这类文本会先被识别为标识符。需要领域关键字时，可以创建新的 `Lexer` 实例，并把 `KeywordTokenizer` 放在 `IdentifierTokenizer` 之前。
 
-来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L139)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L139-L150)（历史版本 590979a3 节选）。
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -146,7 +146,7 @@ Assert.Equal("Field1", token.Value);
 
 `IExpressionEvaluator` 定义了表达式求值的公共形状。调用方传入表达式文本、可选变量集合和可选运行选项，求值器返回一个对象结果。
 
-来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L14)（节选；上下文见源文件）。
+来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L12-L30)（节选）。
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -182,7 +182,7 @@ public void TestEvaluate1()
 
 `ExpressionEvaluatorOptions` 默认使用 `Console.In`、`Console.Out` 和 `Console.Error`，也可以通过静态方法或扩展方法替换输入输出。
 
-来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L98)（节选；上下文见源文件）。
+来源：[framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L96-L114)（节选）。
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -228,14 +228,14 @@ public void TestEvaluateOutputDoesNotLeakAcrossCallsOrEvaluators()
 
 ## 子命名空间
 
-| 命名空间                                | 说明                                                        |
-| ----------------------------------- | --------------------------------------------------------- |
+| 命名空间 | 说明 |
+| --- | --- |
 | `Zongsoft.Expressions.Tokenization` | 内置 tokenizer、字面量 tokenizer 基类和关键字、字符串、数字、布尔、空值、标识符、符号分词器。 |
 
 ## 相关资源
 
 * [Expressions 源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions)
 * [Tokenization 源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions/Tokenization)
-* [Lexer 测试](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs)
-* [服务发现](services/#根据参数查找)
+* [Lexer 测试](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Expressions/LexerTest.cs)
+* [服务发现](services/README.md#根据参数查找)
 * [数据引擎条件与操作元](../data/conditions-and-operands.md)

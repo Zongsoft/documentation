@@ -1,5 +1,5 @@
 ---
-description: Responsibilities and core concepts of Zongsoft.Plugins plugin framework.
+description: "Responsibilities and core concepts of Zongsoft.Plugins plugin framework."
 icon: puzzle-piece
 ---
 
@@ -59,9 +59,39 @@ Focus on host startup, configuration loading, plugin directory locations, servic
 
 ## Further Reading
 
-Before writing manifests, explore the [Plugin Design Essays](../../overview/pluginization/#plugin-design-essays) to clarify module ownership, extension contracts, and delivery responsibilities.
+Before writing manifests, explore the [Plugin Design Essays](../../overview/pluginization/README.md#plugin-design-essays) to clarify module ownership, extension contracts, and delivery responsibilities.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">Page</th></tr></thead><tbody><tr><td><strong>Plugin Application Model</strong></td><td>The relationship between hosts, application contexts, modules and services.</td><td><a href="application-model.md">application-model.md</a></td></tr><tr><td><strong>Plugin Manifests and Loading</strong></td><td>plugin manifest, dependencies, extension point and loading strategy.</td><td><a href="plugin-file.md">plugin-file.md</a></td></tr><tr><td><strong>Host Integration</strong></td><td>Launch plugin-based applications in the .NET Host.</td><td><a href="hosting.md">hosting.md</a></td></tr><tr><td><strong>Builtins and Services</strong></td><td>builder, resolver, plugin tree paths and service discovery.</td><td><a href="builtins-and-services.md">builtins-and-services.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">Page</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Plugin Application Model</strong></td>
+			<td>The relationship between hosts, application contexts, modules and services.</td>
+			<td><a href="application-model.md">application-model.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Plugin Manifests and Loading</strong></td>
+			<td>plugin manifest, dependencies, extension point and loading strategy.</td>
+			<td><a href="plugin-file.md">plugin-file.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Host Integration</strong></td>
+			<td>Launch plugin-based applications in the .NET Host.</td>
+			<td><a href="hosting.md">hosting.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Builtins and Services</strong></td>
+			<td>builder, resolver, plugin tree paths and service discovery.</td>
+			<td><a href="builtins-and-services.md">builtins-and-services.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## Related Resources
 

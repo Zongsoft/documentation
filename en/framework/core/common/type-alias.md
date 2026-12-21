@@ -1,11 +1,9 @@
 ---
-description: >-
-  TypeAlias type aliases, generic types, nullable types, and array type
-  resolution.
+description: "TypeAlias type aliases, generic types, nullable types, and array type resolution."
 icon: book
 ---
 
-# Type Aliases
+# TypeAlias
 
 `TypeAlias` is used to convert between types and readable strings. It supports built-in type aliases, nullable types, arrays, generic types, assembly shorthand, and nested types.
 
@@ -13,19 +11,19 @@ icon: book
 
 `TypeAlias` provides short names for common CLR types, such as:
 
-| Type              | Alias example     |
-| ----------------- | ----------------- |
-| `System.Object`   | `object`          |
-| `System.String`   | `string`          |
-| `System.Int32`    | `int32`、`int`     |
-| `System.Guid`     | `guid`            |
+| Type | Alias example |
+| --- | --- |
+| `System.Object` | `object` |
+| `System.String` | `string` |
+| `System.Int32` | `int32`、`int` |
+| `System.Guid` | `guid` |
 | `System.DateOnly` | `date`、`dateOnly` |
 | `System.TimeOnly` | `time`、`timeOnly` |
-| `System.TimeSpan` | `timeSpan`        |
+| `System.TimeSpan` | `timeSpan` |
 
 ## Parsing Type
 
-Source: [framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L15) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L13-L29) (excerpt).
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -51,7 +49,7 @@ Assert.Same(typeof(int?[]), TypeAlias.Parse(" int?[]"));
 
 Complex types support generics and assembly shorthand.
 
-Source: [framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L107) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L105-L115) (excerpt).
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -73,7 +71,7 @@ public void TestParseNested()
 
 ## Generate Alias
 
-Source: [framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L120) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L118-L189) (excerpt).
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -168,4 +166,4 @@ This uses the actual assertions from the framework TypeAliasTest, the Zongsoft.T
 
 * [TypeAlias.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeAlias.cs)
 * [TypeAlias.Parser.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeAlias.Parser.cs)
-* [TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs)
+* [TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs)

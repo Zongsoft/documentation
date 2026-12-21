@@ -3,7 +3,7 @@ description: 周期异步回调的启动、取消、停止通知和资源所有�
 icon: clock
 ---
 
-# 计时器
+# Timer
 
 `Zongsoft.Common.Timer` 串行执行周期异步回调，适合宿主内的轻量轮询、采集和定期刷新。它管理每次运行的取消与资源，不记录日志、不决定重试策略。跨进程持久化调度见[任务调度](../scheduling.md)。
 
@@ -33,12 +33,12 @@ static async Task RunAsync(Func<CancellationToken, ValueTask> save, Task finishe
 
 ## 停止与释放
 
-| 方法               | 行为                           |
-| ---------------- | ---------------------------- |
-| `Stop()`         | 请求取消后续调度及在途回调，不等待结束。         |
-| `StopAsync()`    | 请求取消，并等待回调、取消通知、资源清理及事件通知结束。 |
-| `Dispose()`      | 永久关闭并请求取消，不等待清理结束。           |
-| `DisposeAsync()` | 永久关闭并等待同一次运行的清理及通知结束。        |
+| 方法 | 行为 |
+| --- | --- |
+| `Stop()` | 请求取消后续调度及在途回调，不等待结束。 |
+| `StopAsync()` | 请求取消，并等待回调、取消通知、资源清理及事件通知结束。 |
+| `Dispose()` | 永久关闭并请求取消，不等待清理结束。 |
+| `DisposeAsync()` | 永久关闭并等待同一次运行的清理及通知结束。 |
 
 上述方法均无取消参数。取消是协作请求，不强制中断业务代码；异步停止和释放须等待回调实际退出。需要限制等待时，调用方可对 `StopAsync()` 返回任务使用 `WaitAsync`，结束等待不撤销停止请求。
 
@@ -60,4 +60,4 @@ static async Task RunAsync(Func<CancellationToken, ValueTask> save, Task finishe
 
 计时器拥有每次运行的底层时钟和取消源，不释放传入的状态、时钟提供者或回调对象。自定义 `System.TimeProvider.CreateTimer` 必须成功返回支持同步释放的有效计时器；底层 `System.Threading.PeriodicTimer` 的构造失败限制见[完整计时器契约](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/docs/timers.zh-Hans.md)。
 
-实现见 [Timer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Timer.cs)，时序与故障用例见 [TimerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TimerTest.cs)。
+实现见 [Timer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Timer.cs)，时序与故障用例见 [TimerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TimerTest.cs)。

@@ -3,7 +3,7 @@ description: EnumUtility 和 EnumEntry 枚举元数据工具。
 icon: list-check
 ---
 
-# 枚举工具
+# EnumUtility
 
 `EnumUtility` 用于读取枚举项的名称、别名、描述和值，并以 `EnumEntry` 结构返回。
 
@@ -13,17 +13,17 @@ icon: list-check
 
 `EnumEntry` 包含枚举项的元数据：
 
-| 字段                                                                                                                                | 说明                |
-| --------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [`Type`](https://learn.microsoft.com/zh-cn/dotnet/api/system.type) [_源码_](https://source.dot.net/#System.Private.CoreLib/Type.cs) | 枚举类型。             |
-| `Name`                                                                                                                            | 枚举项名称。            |
-| `Value`                                                                                                                           | 枚举项值；可选择枚举值或基础数值。 |
-| `Aliases`                                                                                                                         | 枚举项别名。            |
-| `Description`                                                                                                                     | 枚举项说明。            |
+| 字段 | 说明 |
+| --- | --- |
+| [`Type`](https://learn.microsoft.com/zh-cn/dotnet/api/system.type) _[源码](https://source.dot.net/#System.Private.CoreLib/Type.cs)_ | 枚举类型。 |
+| `Name` | 枚举项名称。 |
+| `Value` | 枚举项值；可选择枚举值或基础数值。 |
+| `Aliases` | 枚举项别名。 |
+| `Description` | 枚举项说明。 |
 
 ## 读取枚举项
 
-来源：[framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L12)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L12-L29)（历史版本 590979a3 节选）。
 
 {% code title="EnumUtilityTest.cs" %}
 ```csharp
@@ -50,7 +50,7 @@ public void TestGetEnumEntry()
 
 `GetEnumEntries` 可以读取整个枚举类型，也可以为可空枚举追加空值项。
 
-来源：[framework/Zongsoft.Core/test/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs#L32)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs#L26-L43)（节选）。
 
 {% code title="EnumUtilityTest.cs" %}
 ```csharp
@@ -79,4 +79,4 @@ public void TestGetEnumEntries()
 
 * [EnumUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/EnumUtility.cs)
 * [EnumEntry.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/EnumEntry.cs)
-* [EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/EnumUtilityTest.cs)
+* [EnumUtilityTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/EnumUtilityTest.cs)

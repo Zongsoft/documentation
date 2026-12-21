@@ -1,7 +1,5 @@
 ---
-description: >-
-  Understand the application context, service registration, service resolution
-  and plugin service discovery of Zongsoft.Services.
+description: "Understand the application context, service registration, service resolution and plugin service discovery of Zongsoft.Services."
 icon: server
 ---
 
@@ -9,7 +7,7 @@ icon: server
 
 `Zongsoft.Services` is the service model of Zongsoft runtime. It connects standard .NET dependency injection, application context, [application modules](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationModule.cs), and plugin trees, allowing hosts, plugin assemblies, and declarative builtins to register capabilities into the same runtime and resolve them by application, module, or plugin tree location.
 
-It is not intended to replace .NET DI, but rather complements these capabilities on top of [`IServiceCollection`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection) [_Source_](https://source.dot.net/#Microsoft.Extensions.DependencyInjection.Abstractions/IServiceCollection.cs), `System.IServiceProvider`, and [`IServiceProviderFactory<TContainerBuilder>`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iserviceproviderfactory-1) [_Source_](https://source.dot.net/#Microsoft.Extensions.DependencyInjection.Abstractions/IServiceProviderFactory.cs):
+It is not intended to replace .NET DI, but rather complements these capabilities on top of [`IServiceCollection`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection) _[Source](https://source.dot.net/#Microsoft.Extensions.DependencyInjection.Abstractions/IServiceCollection.cs)_, `System.IServiceProvider`, and [`IServiceProviderFactory<TContainerBuilder>`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iserviceproviderfactory-1) _[Source](https://source.dot.net/#Microsoft.Extensions.DependencyInjection.Abstractions/IServiceProviderFactory.cs)_:
 
 * application context: Use [`IApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationContext.cs) to represent the current application instance, uniformly exposing configuration, environment, modules, services, events, [workers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) and lifecycle.
 * Application module: Use [`IApplicationModule`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationModule.cs) to represent a subsystem or plugin module, and provide the module with its own service resolution domain.
@@ -21,11 +19,11 @@ It is not intended to replace .NET DI, but rather complements these capabilities
 
 In plugin-based applications, the service model usually forms three layers:
 
-| Hierarchy                     | entrance                                             | function                                                                                                                                                                                    |
-| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Application service container | `ApplicationContext.Current.Services`                | The global default container hosts services registered by hosts, plugins, and frameworks.                                                                                                   |
-| module service container      | `ApplicationContext.Current.Modules["模块名"].Services` | The service is resolved based on the module name boundary; if it is not found within the module, it will fallback to the application service container.                                     |
-| plugin tree builtin           | `/Workspace/Environment/Services`、`/Workbench/...`   | Declarative objects and extension points; where service nodes are registered with the application service container, other nodes are usually discovered through paths or builtin resolvers. |
+| Hierarchy | entrance | function |
+| --- | --- | --- |
+| Application service container | `ApplicationContext.Current.Services` | The global default container hosts services registered by hosts, plugins, and frameworks. |
+| module service container | `ApplicationContext.Current.Modules["模块名"].Services` | The service is resolved based on the module name boundary; if it is not found within the module, it will fallback to the application service container. |
+| plugin tree builtin | `/Workspace/Environment/Services`、`/Workbench/...` | Declarative objects and extension points; where service nodes are registered with the application service container, other nodes are usually discovered through paths or builtin resolvers. |
 
 The design intention of this structure is to separate "process-level infrastructure" and "business capabilities provided by plugins": the host is responsible for establishing the Host and service container, the plugin is responsible for declaring assembly, builtin and extension point, and the application context is responsible for organizing the two into a queryable runtime.
 
@@ -41,7 +39,7 @@ Services typically enter an application from four sources.
 
 Hosts or plugins can add services directly to the services collection during the Host build phase. Below is the actual register for the gRPC extension in the framework, configuring protocol services and reflection support. Normal .NET service lifecycle still takes effect according to DI rules, such as singleton, scope and transient.
 
-Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/GrpcInitializer.cs#L86) (excerpt; see source for context).
+Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/grpc/GrpcInitializer.cs#L86-L90) (excerpt from earlier revision 590979a3).
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -65,12 +63,12 @@ When the plugin host builds the application, it will call [`ServiceCollectionExt
 
 There are two registration modes when scanning:
 
-| mode                             | Applicable scenarios                                                                                         | behavior                                                                                                                                              |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| mode | Applicable scenarios | behavior |
+| --- | --- | --- |
 | Implement `IServiceRegistration` | An assembly needs to centrally register multiple services, complex lifecycles, or conditional registrations. | The framework creates a registrar instance and calls `Register(services, configuration)`; the registrar takes over service registration of this type. |
-| Mark `ServiceAttribute`          | The type itself is a service, suitable for simple and conventional registration.                             | The framework registers the implementation type as a singleton and additionally registers it by contract, name, label, and static member rules.       |
+| Mark `ServiceAttribute` | The type itself is a service, suitable for simple and conventional registration. | The framework registers the implementation type as a singleton and additionally registers it by contract, name, label, and static member rules. |
 
-Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L41) (excerpt; see source for context).
+Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ForumService.cs#L31-L36) (excerpt).
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -89,7 +87,7 @@ When `ServiceAttribute` specifies a name, the framework will register the name. 
 
 If the service object is inherently a static property or field, the member value can be exposed through `ServiceAttribute.Members`. The framework reads the specified public static members and registers them as singleton instances by member type and explicit contract.
 
-Source: [framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L51) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L38-L42) (excerpt).
 
 {% code title="Listener.Metrics.cs" %}
 ```csharp
@@ -115,12 +113,12 @@ This method is suitable for services that require slave plugin file declaration 
 
 Service resolution is divided into four categories: by type, by name, by label, and by matching parameters.
 
-| way             | API                                                     | Description                                                                                                                                                                                                                                                                                                                                                                                    |
-| --------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type resolution | `Resolve<T>()`、`ResolveRequired<T>()`、`ResolveAll<T>()` | Semantic encapsulation of standards `GetService`, `GetRequiredService`, `GetServices`.                                                                                                                                                                                                                                                                                                         |
-| name resolution | `Resolve("name")`、`ResolveRequired("name")`             | Name resolution service registered under `ServiceAttribute.Name`.                                                                                                                                                                                                                                                                                                                              |
-| Match parsing   | `Find<T>(argument)`、`FindAll<T>(argument)`              | Find matches among multiple implementations of the same contract. The service can implement [`IMatchable`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IMatchable.cs) or [`IMatcher<T>`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IMatcher.cs), and can also use the `Name` attribute and parameters to ignore case matching. |
-| Tag parsing     | `Resolves(tag)`、`GetTags(tag)`                          | Organizing service collections according to `ServiceAttribute.Tags` is suitable for grouping a group of similar extensions into the same purpose.                                                                                                                                                                                                                                              |
+| way | API | Description |
+| --- | --- | --- |
+| type resolution | `Resolve<T>()`、`ResolveRequired<T>()`、`ResolveAll<T>()` | Semantic encapsulation of standards `GetService`, `GetRequiredService`, `GetServices`. |
+| name resolution | `Resolve("name")`、`ResolveRequired("name")` | Name resolution service registered under `ServiceAttribute.Name`. |
+| Match parsing | `Find<T>(argument)`、`FindAll<T>(argument)` | Find matches among multiple implementations of the same contract. The service can implement [`IMatchable`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IMatchable.cs) or [`IMatcher<T>`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IMatcher.cs), and can also use the `Name` attribute and parameters to ignore case matching. |
+| Tag parsing | `Resolves(tag)`、`GetTags(tag)` | Organizing service collections according to `ServiceAttribute.Tags` is suitable for grouping a group of similar extensions into the same purpose. |
 
 {% hint style="warning" %}
 Resolution by name relies on the name mapping recorded during the registration phase, mainly from `ServiceAttribute.Name`. If you only manually register `services.AddSingleton<T>()` without additional registration names, you cannot find it directly through `Resolve("name")`.
@@ -132,43 +130,26 @@ Parsing by type is suitable for ordinary dependencies: the caller knows which co
 
 There are two typical usages in [`ApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs):
 
-* `Exit(...)` finds the current [`IHost`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.hosting.ihost) [_Source_](https://source.dot.net/#Microsoft.Extensions.Hosting.Abstractions/IHost.cs) via `Resolve<IHost>()`. Only when the host and lifecycle services exist and the host has not been stopped, the process will be stopped; then System.Environment.Exit will still be called to exit the process. Therefore this method cannot be treated as a "do nothing without a host" query.
+* `Exit()` or `Exit(exitCode)` resolves [`Microsoft.Extensions.Hosting.IHostApplicationLifetime`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.hosting.ihostapplicationlifetime) _[Source](https://source.dot.net/#Microsoft.Extensions.Hosting.Abstractions/IHostApplicationLifetime.cs)_, sets the process exit code, and requests shutdown. It returns without waiting for cleanup or forcing the process to exit. An undisposed context throws if the lifetime service is missing. The host entry point awaits shutdown and disposal.
 * `Initialize()` collects all application [initializers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) through `ResolveAll<IApplicationInitializer>()` and then executes them one by one.
 
-Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs#L150) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Services/ApplicationContext.cs#L132-L140) (excerpt).
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
-public void Exit(int exitCode, TimeSpan timeout = default)
+public void Exit(int exitCode)
 {
 	if(_disposed != 0)
 		return;
 
-	var host = _services.Resolve<IHost>();
-	var lifetime = _services.GetService<IHostApplicationLifetime>();
-
-	if(host != null && lifetime != null)
-	{
-		//如果应用程序正在停止或已经停止，则不再执行停止操作，否则会导致死锁
-		var exiting = lifetime.ApplicationStopping.IsCancellationRequested || lifetime.ApplicationStopped.IsCancellationRequested;
-
-		if(!exiting)
-		{
-			if(timeout > TimeSpan.Zero)
-				host.StopAsync(timeout).GetAwaiter().GetResult();
-			else
-				host.StopAsync().GetAwaiter().GetResult();
-
-			host.WaitForShutdown();
-		}
-	}
-
-	System.Environment.Exit(exitCode);
+	var lifetime = _lifetime ?? _services.GetRequiredService<IHostApplicationLifetime>();
+	System.Environment.ExitCode = exitCode;
+	lifetime.StopApplication();
 }
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs#L188) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Services/ApplicationContext.cs#L153-L174) (excerpt).
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
@@ -183,7 +164,11 @@ public virtual bool Initialize()
 	var services = this.Services;
 
 	if(services != null)
-		_initializers.AddRange(services.ResolveAll<IApplicationInitializer>());
+	{
+		var initializers = services.ResolveAll<IApplicationInitializer>().ToArray();
+		_serviceInitializers.UnionWith(initializers);
+		_initializers.AddRange(initializers);
+	}
 
 	foreach(var initializer in _initializers)
 		initializer?.Initialize(this);
@@ -193,7 +178,7 @@ public virtual bool Initialize()
 ```
 {% endcode %}
 
-These two examples illustrate the boundaries of type resolution: `Resolve<T>()` for a single optional object, and `ResolveAll<T>()` for a collection of multiple extension points. If the caller must get the service before continuing, use `ResolveRequired<T>()` instead, which exposes the missing registration as an explicit exception.
+Resolve a single required service with a method that throws when its registration is missing. Use `ResolveAll` for collections of extensions. The container disposes the initializers it resolves. The context disposes only the initializers it owns. Reserve nullable resolution methods for optional dependencies.
 
 ### Parse by Name
 
@@ -205,7 +190,7 @@ Its parsing order is:
 2. If no provider is specified, `ResolveAll<IMessageQueueProvider>()` is traversed to find the first provider containing the queue name.
 3. If all providers are not found, the queue instance is finally resolved by service name using `Resolve(text)`.
 
-Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs#L47) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueConverter.cs#L34-L58) (excerpt).
 
 {% code title="MessageQueueConverter.cs" %}
 ```csharp
@@ -245,7 +230,7 @@ public static IMessageQueue Resolve(IServiceProvider services, string text)
 
 For example, [`ExpressionEvaluatorBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs) represents the expression evaluator name with `Name`, and `IMatchable` supports ignoring case matching. The caller only needs to pass in the name to find the target evaluator among multiple `IExpressionEvaluator` implementations.
 
-Source: [framework/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs#L71) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs#L58-L59) (excerpt).
 
 {% code title="ExpressionEvaluatorBase.cs" %}
 ```csharp
@@ -258,7 +243,7 @@ The actual call to match by name and get the queue is shown in the MessageQueueC
 
 [`TextRegular`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs) treats the matching parameters as text to be verified. In other words, `Find<ITextRegular>(text)` does not find regular rules by name, but finds rules that can match the text in a set of text rule services.
 
-Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L108) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L95-L95) (excerpt).
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -268,7 +253,7 @@ bool Services.IMatchable.Match(object parameter) => parameter != null && this.Ma
 
 Message queue providers are also typical scenarios. [`MessageQueueFactoryBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs) matches the queue factory by name, and `Find<IMessageQueueProvider>(provider)` is called when `MessageQueueConverter` parses `queue@provider`.
 
-Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs#L48) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueFactoryBase.cs#L35-L37) (excerpt).
 
 {% code title="MessageQueueFactoryBase.cs" %}
 ```csharp
@@ -288,9 +273,9 @@ In [`Listener.Metrics.cs`](https://github.com/Zongsoft/framework/blob/main/Zongs
 
 For static members and their Service annotations, see the real source code snippet of "Static Member Registration" above.
 
-When `ServiceCollectionExtension` scans this annotation, it will register the `Metrics` member value as a service and classify the service type into the `gRPC` tag. By [`GrpcInitializer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/GrpcInitializer.cs), the [initializer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) does not need to know which diagnostics or business gRPC services there are, it only needs to read the service type under the tag:
+When `ServiceCollectionExtension` finds this annotation, it registers the value of `Metrics` as a service and tags its type with `gRPC`. The [initializer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) in [`GrpcInitializer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs) can then read all service types under that tag without knowing each diagnostic or application gRPC service in advance.
 
-Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/GrpcInitializer.cs#L57) (excerpt; see source for context).
+Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/grpc/GrpcInitializer.cs#L57-L68) (excerpt from earlier revision 590979a3).
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -317,7 +302,7 @@ The applicable scenario of this example is clear: the plugin or module is respon
 
 The framework TaggedServiceTest provides real instance parsing testing. ITaggedContractA, ITaggedContractB, TaggedService and ProviderScope are all defined in the same test file; the two contracts should resolve to the same object.
 
-Source: [framework/Zongsoft.Core/test/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Services/TaggedServiceTest.cs#L15) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs#L13-L21) (excerpt).
 
 {% code title="TaggedServiceTest.cs" %}
 ```csharp
@@ -335,7 +320,7 @@ public void Register_SameServiceAndTagAcrossAttributes_MergesAllContracts()
 
 The test scans the test assembly through the following factory and then creates the framework service provider. Registration must be completed before parsing; tags do not rely on the caller to be temporarily attached to the object.
 
-Source: [framework/Zongsoft.Core/test/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Services/TaggedServiceTest.cs#L57) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Services/TaggedServiceTest.cs#L55-L60) (excerpt).
 
 {% code title="TaggedServiceTest.cs" %}
 ```csharp
@@ -356,7 +341,7 @@ The module service domain is used to solve the problem of "the same contract may
 
 The source of modular services is usually a service type with [`ApplicationModuleAttribute`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationModuleAttribute.cs). When the framework scans the service contract, it will additionally register the packaging service with the module name, so that the module container can obtain the implementation of this module first.
 
-Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L31) (excerpt; see source for context).
+Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L21-L21) (excerpt).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -374,13 +359,13 @@ Constructor injection is still preferred. Property or field injection is mainly 
 
 [`ServiceDependencyAttribute`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ServiceDependencyAttribute.cs) supports three types of choices:
 
-| settings                             | meaning                                                                                                                                            |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Do not specify `Provider`            | Use the service container of the module where the injection target is located; fallback to the application service container when it is not found. |
-| `Provider = "/"` or `Provider = "*"` | Use the application service container directly.                                                                                                    |
-| `Provider = "模块名"`                   | Use the service container of the specified module; fallback to the application service container when it is not found.                             |
+| settings | meaning |
+| --- | --- |
+| Do not specify `Provider` | Use the service container of the module where the injection target is located; fallback to the application service container when it is not found. |
+| `Provider = "/"` or `Provider = "*"` | Use the application service container directly. |
+| `Provider = "模块名"` | Use the service container of the specified module; fallback to the application service container when it is not found. |
 
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L58) (excerpt; see source for context).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L48-L49) (excerpt).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -395,16 +380,16 @@ If `ServiceName` is set, the injector will instead use the `GetService(string)` 
 
 The `{service:...}` expression in the plugin manifest is processed by [`ServicesParser`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/Services/ServicesParser.cs) in [`Zongsoft.Plugins`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Plugins). Instead of simply fetching objects from the global container, it selects the service domain based on the current builtin location and explicit container name.
 
-| expression                          | result                                                                                                                 |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `{service:@}`                       | Return the application default service container.                                                                      |
-| `{service:@模块名}`                    | Returns the module service container named `模块名`; if the module does not exist, it returns empty.                      |
-| `{service:服务名}`                     | Resolve a service named `服务名` from the module container or application container to which the current builtin belongs. |
-| `{service:服务名@模块名}`                 | Resolve a service named `服务名` from the `模块名` module service container.                                                 |
-| `{service:~}`                       | Resolve a service based on the current target member type.                                                             |
-| `{service:*}`                       | Resolve all services by current target member type.                                                                    |
-| `{service:~@}`、`{service:*@}`       | Forces resolution by target member type from the application's default service container.                              |
-| `{service:~@模块名}`、`{service:*@模块名}` | Resolves by target member type from the specified module service container.                                            |
+| expression | result |
+| --- | --- |
+| `{service:@}` | Return the application default service container. |
+| `{service:@模块名}` | Returns the module service container named `模块名`; if the module does not exist, it returns empty. |
+| `{service:服务名}` | Resolve a service named `服务名` from the module container or application container to which the current builtin belongs. |
+| `{service:服务名@模块名}` | Resolve a service named `服务名` from the `模块名` module service container. |
+| `{service:~}` | Resolve a service based on the current target member type. |
+| `{service:*}` | Resolve all services by current target member type. |
+| `{service:~@}`、`{service:*@}` | Forces resolution by target member type from the application's default service container. |
+| `{service:~@模块名}`、`{service:*@模块名}` | Resolves by target member type from the specified module service container. |
 
 The "module name" and "service name" in the above table are syntax placeholders, not registered services. Discussions.plugin actually uses static and path expressions to mount modules, accessors and filters. You can read it with reference to [Builtins and Services](../../plugins/builtins-and-services.md).
 
@@ -416,7 +401,7 @@ When `@模块名` is not explicitly written, the service resolver will try to us
 
 ## Plugin Host Build Order
 
-The application builder in `Zongsoft.Plugins.Hosting` orchestrates service registration and plugin loading. When using `Application.Daemon(...)` and `Application.Terminal(...)` as the entry points, the construction process is roughly as follows:
+The application builders in `Zongsoft.Plugins.Hosting` coordinate service registration and plugin loading. When you call `Application.DaemonAsync(...)` or `Application.TerminalAsync(...)`, the build proceeds in the following order.
 
 1. Create a .NET Host builder and set the container factory to `Zongsoft.Services.ServiceProviderFactory`.
 2. Load host `.option` configuration by application name.
@@ -425,10 +410,10 @@ The application builder in `Zongsoft.Plugins.Hosting` orchestrates service regis
 5. Scan the host reference assembly, host assembly and plugin manifest assembly, and perform service registration.
 6. Register the default `System.Net.Http.HttpClient` service.
 7. Register the builtin under `/Workspace/Environment/Services` as a singleton service.
-8. Build the Host and initialize [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs) through `Initialize()`.
-9. When the application starts, open the [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs) and load the [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) under `/Workbench/Startup`.
+8. Await `BuildAsync` to build the host, then call `Initialize()` to initialize [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs).
+9. At startup, the host opens the [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs), registers [workers](../components/worker.md) under `/Workbench/Startup`, and awaits their startup. Shutdown and disposal also wait for workers and plugins to finish.
 
-`Daemon` and `Terminal` will first register their respective application context implementations and then map to [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs) and [`IApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationContext.cs). This means that application code typically only depends on `IApplicationContext`, while the plugin host still has access to the plugin tree and [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs) using a more specific plugin context.
+`DaemonAsync` and `TerminalAsync` register their concrete application contexts and map them to [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs) and [`IApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationContext.cs). Application code can depend on `IApplicationContext` while the plugin host uses the concrete plugin context to access the plugin tree and [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs).
 
 ## Usage Suggestions
 
@@ -445,8 +430,8 @@ The common types `ServiceAttribute` scanned and registered are registered as sin
 
 ## Sub Namespace
 
-| namespace                        | Description                                                             |
-| -------------------------------- | ----------------------------------------------------------------------- |
+| namespace | Description |
+| --- | --- |
 | `Zongsoft.Services.Distributing` | distributed lock, lock token, and distributed collaboration base types. |
 
 ## Related Resources
@@ -458,5 +443,6 @@ The common types `ServiceAttribute` scanned and registered are registered as sin
 * [Services source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Services)
 * [Plugins Hosting source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Plugins/src/Hosting)
 * [Plugins Services source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Plugins/src/Services)
+
 
 For information on parsing by contract, matching by name, provider positioning, and shared instance ownership, see [Service Resolution and Ownership](locating.md). For the language and concurrency differences of expression implementation, see [Scripts and Expressions](../../externals/scripting.md).

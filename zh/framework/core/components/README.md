@@ -27,17 +27,82 @@ icon: cubes
 
 ## 子命名空间
 
-| 命名空间                             | 说明                                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `Zongsoft.Components`            | 命令模型的核心类型，例如 `ICommand`、`CommandBase`、`CommandContext`、`CommandNode`、`CommandLine` 和 `CommandExecutor`。                              |
-| `Zongsoft.Components.Commands`   | 基于命令模型实现的内置组件命令，例如[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)的启动、停止、暂停、恢复和状态查询命令。 |
-| `Zongsoft.Components.Converters` | 布尔、枚举、版本、架构等常用转换器。                                                                                                                   |
-| `Zongsoft.Components.Features`   | Retry、Fallback、Breaker、Throttle、Timeout 等执行特性模型。                                                                                     |
-| `Zongsoft.Components.States`     | 状态机、状态图、状态上下文、状态处理器和状态流转。                                                                                                            |
+| 命名空间 | 说明 |
+| --- | --- |
+| `Zongsoft.Components` | 命令模型的核心类型，例如 `ICommand`、`CommandBase`、`CommandContext`、`CommandNode`、`CommandLine` 和 `CommandExecutor`。 |
+| `Zongsoft.Components.Commands` | 基于命令模型实现的内置组件命令，例如[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)的启动、停止、暂停、恢复和状态查询命令。 |
+| `Zongsoft.Components.Converters` | 布尔、枚举、版本、架构等常用转换器。 |
+| `Zongsoft.Components.Features` | Retry、Fallback、Breaker、Throttle、Timeout 等执行特性模型。 |
+| `Zongsoft.Components.States` | 状态机、状态图、状态上下文、状态处理器和状态流转。 |
 
 ## 类型
 
-<table data-view="cards"><thead><tr><th></th><th data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td>标识：对象标识抽象和统一标识值。</td><td><a href="identifier.md">identifier.md</a></td></tr><tr><td>AliasAttribute：为类型、成员、参数等声明别名。</td><td><a href="alias-attribute.md">alias-attribute.md</a></td></tr><tr><td>命令：低耦合的跨领域调用模型、命令行解析和终端交互基础。</td><td><a href="commands.md">commands.md</a></td></tr><tr><td>事件：事件描述、事件定位、事件交换和插件化处理器挂载。</td><td><a href="events.md">events.md</a></td></tr><tr><td>Worker：可启动、停止、暂停、恢复的后台工作者模型。</td><td><a href="worker.md">worker.md</a></td></tr><tr><td>Handler：处理器抽象、选择器和插件化处理器集合。</td><td><a href="handler.md">handler.md</a></td></tr><tr><td>Filter：围绕上下文执行前后处理的过滤器接口。</td><td><a href="filter.md">filter.md</a></td></tr><tr><td>Superviser：面向可监管对象的观察、失效和恢复模型。</td><td><a href="superviser.md">superviser.md</a></td></tr><tr><td>Weighter：平滑加权轮询选择器。</td><td><a href="weighter.md">weighter.md</a></td></tr><tr><td>Discriminator：让容器按内容识别子集合或目标类型。</td><td><a href="discriminator.md">discriminator.md</a></td></tr><tr><td>Attempter：失败尝试次数统计和锁定窗口控制。</td><td><a href="attempter.md">attempter.md</a></td></tr><tr><td>Converters：组件层常用类型转换器。</td><td><a href="converters.md">converters.md</a></td></tr><tr><td>状态机：状态图、状态上下文、状态处理器和状态流转。</td><td><a href="states.md">states.md</a></td></tr><tr><td>执行管线：把 Executor、上下文和 Feature 特性组合为可执行单元。</td><td><a href="executor.md">executor.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th data-card-target data-type="content-ref"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>标识：对象标识抽象和统一标识值。</td>
+			<td><a href="identifier.md">identifier.md</a></td>
+		</tr>
+		<tr>
+			<td>AliasAttribute：为类型、成员、参数等声明别名。</td>
+			<td><a href="alias-attribute.md">alias-attribute.md</a></td>
+		</tr>
+		<tr>
+			<td>命令：低耦合的跨领域调用模型、命令行解析和终端交互基础。</td>
+			<td><a href="commands.md">commands.md</a></td>
+		</tr>
+		<tr>
+			<td>事件：事件描述、事件定位、事件交换和插件化处理器挂载。</td>
+			<td><a href="events.md">events.md</a></td>
+		</tr>
+		<tr>
+			<td>Worker：可启动、停止、暂停、恢复的后台工作者模型。</td>
+			<td><a href="worker.md">worker.md</a></td>
+		</tr>
+		<tr>
+			<td>Handler：处理器抽象、选择器和插件化处理器集合。</td>
+			<td><a href="handler.md">handler.md</a></td>
+		</tr>
+		<tr>
+			<td>Filter：围绕上下文执行前后处理的过滤器接口。</td>
+			<td><a href="filter.md">filter.md</a></td>
+		</tr>
+		<tr>
+			<td>Superviser：面向可监管对象的观察、失效和恢复模型。</td>
+			<td><a href="superviser.md">superviser.md</a></td>
+		</tr>
+		<tr>
+			<td>Weighter：平滑加权轮询选择器。</td>
+			<td><a href="weighter.md">weighter.md</a></td>
+		</tr>
+		<tr>
+			<td>Discriminator：让容器按内容识别子集合或目标类型。</td>
+			<td><a href="discriminator.md">discriminator.md</a></td>
+		</tr>
+		<tr>
+			<td>Attempter：失败尝试次数统计和锁定窗口控制。</td>
+			<td><a href="attempter.md">attempter.md</a></td>
+		</tr>
+		<tr>
+			<td>Converters：组件层常用类型转换器。</td>
+			<td><a href="converters.md">converters.md</a></td>
+		</tr>
+		<tr>
+			<td>状态机：状态图、状态上下文、状态处理器和状态流转。</td>
+			<td><a href="states.md">states.md</a></td>
+		</tr>
+		<tr>
+			<td>执行管线：把 Executor、上下文和 Feature 特性组合为可执行单元。</td>
+			<td><a href="executor.md">executor.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## 相关资源
 

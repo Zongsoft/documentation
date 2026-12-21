@@ -1,7 +1,5 @@
 ---
-description: >-
-  Use Hangfire handler and framework log test to explain log entry, context and
-  placement.
+description: "Use Hangfire handler and framework log test to explain log entry, context and placement."
 icon: stethoscope
 ---
 
@@ -11,7 +9,7 @@ diagnostics logs record what happened, where it happened, and the necessary cont
 
 ## How Does the Business Handler Write Logs?
 
-Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11) (excerpt; see source for context).
+Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25) (excerpt).
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -43,7 +41,7 @@ The log level expresses the severity, the source is used to locate the module, t
 
 ## Real Concurrency Testing with Text Logs
 
-Source: [framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs#L13-L29) (excerpt from earlier revision 590979a3).
 
 {% code title="TextFileLoggerTest.cs" %}
 ```csharp
@@ -75,4 +73,4 @@ Log filtering should first control the source and level, and then consider the o
 
 File paths, scrolling, resource text, and exception serialization are also checked with the actual outputter. Do not define a database log class out of thin air just to demonstrate the extended interface; the existing implementations can be read from [diagnostics source code](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Diagnostics) and [Log assertion](../common/predication.md).
 
-Related pages: [Spooler](../caching/spooler.md), [diagnostics configuration](../../diagnostics/), [Operational troubleshooting](../../../get-started/run-and-debug.md).
+Related pages: [Spooler](../caching/spooler.md), [diagnostics configuration](../../diagnostics/README.md), [Operational troubleshooting](../../../get-started/run-and-debug.md).

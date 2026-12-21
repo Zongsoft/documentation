@@ -9,7 +9,7 @@ Zongsoft.Diagnostics 将 [核心类库](https://github.com/Zongsoft/framework/tr
 
 ## 指标导出配置
 
-来源：[framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6-L16)（历史版本 590979a3 节选）。
 
 {% code title="Zongsoft.Diagnostics.option" %}
 ```xml
@@ -31,7 +31,7 @@ Zongsoft.Diagnostics 将 [核心类库](https://github.com/Zongsoft/framework/tr
 
 ## 追踪与日志不是同一个配置对象
 
-同一文件还有 traces 节，配置 OTLP 和 Zipkin。日志输出另由[核心类库 日志体系](../core/diagnostics/)组织；启用指标导出不等于应用日志也会发送到相同目标。
+同一文件还有 traces 节，配置 OTLP 和 Zipkin。日志输出另由[核心类库 日志体系](../core/diagnostics/README.md)组织；启用指标导出不等于应用日志也会发送到相同目标。
 
 ## 从业务测量到后端
 

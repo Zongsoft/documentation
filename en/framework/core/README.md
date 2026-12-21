@@ -1,5 +1,5 @@
 ---
-description: Responsibilities and main namespace of Zongsoft.Core core class library.
+description: "Responsibilities and main namespace of Zongsoft.Core core class library."
 icon: cube
 ---
 
@@ -9,23 +9,63 @@ icon: cube
 
 ## Main Abilities
 
-* Collections, transformations, randomization, enumerations, and common extensions.
-* Communication, execution pipeline and component model.
-* Configuration, options, INI Profile and resource handling.
-* Caching, serialization, transactions and lightweight state machines.
-* Security, credentials, and authorization basic abstractions.
-* service container, command model, background worker.
-* Terminal application support.
+- Collections, transformations, randomization, enumerations, and common extensions.
+- Communication, execution pipeline and component model.
+- Configuration, options, INI Profile and resource handling.
+- Caching, serialization, transactions and lightweight state machines.
+- Security, credentials, and authorization basic abstractions.
+- service container, command model, background worker.
+- Terminal application support.
 
 ## Code Location
 
-```
+```text
 framework/Zongsoft.Core
 ```
 
 ## Namespace
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">Page</th></tr></thead><tbody><tr><td><strong>common base</strong></td><td>Collections, common tools, reflection, resources, and text processing.</td><td><a href="common/">common</a></td></tr><tr><td><strong>Components and Services</strong></td><td>Component model, commands, application context, service access and distributed collaboration.</td><td><a href="components/">components</a></td></tr><tr><td><strong>version expression</strong></td><td>Semantic versioning, four-segment numerical version numbers, and version comparison.</td><td><a href="version.md">version.md</a></td></tr><tr><td><strong>Configuration and data abstraction</strong></td><td>Configure bindings, options files, data access abstractions, and data metadata.</td><td><a href="configuration.md">configuration.md</a></td></tr><tr><td><strong>runtime capabilities</strong></td><td>Caching, communication, messaging, scheduling, serialization, transactions and state flow.</td><td><a href="caching/">caching</a></td></tr><tr><td><strong>Application support</strong></td><td>diagnostics, security, terminal, IO and expression handling.</td><td><a href="diagnostics/">diagnostics</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">Page</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>common base</strong></td>
+			<td>Collections, common tools, reflection, resources, and text processing.</td>
+			<td><a href="common/README.md">common/README.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Components and Services</strong></td>
+			<td>Component model, commands, application context, service access and distributed collaboration.</td>
+			<td><a href="components/README.md">components/README.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>version expression</strong></td>
+			<td>Semantic versioning, four-segment numerical version numbers, and version comparison.</td>
+			<td><a href="version.md">version.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Configuration and data abstraction</strong></td>
+			<td>Configure bindings, options files, data access abstractions, and data metadata.</td>
+			<td><a href="configuration.md">configuration.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>runtime capabilities</strong></td>
+			<td>Caching, communication, messaging, scheduling, serialization, transactions and state flow.</td>
+			<td><a href="caching/README.md">caching/README.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Application support</strong></td>
+			<td>diagnostics, security, terminal, IO and expression handling.</td>
+			<td><a href="diagnostics/README.md">diagnostics/README.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## When to Read This Section
 

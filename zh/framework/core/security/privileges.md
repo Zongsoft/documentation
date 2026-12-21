@@ -3,7 +3,7 @@ description: Zongsoft.Core 中 Zongsoft.Security.Privileges 的权限模型、�
 icon: user-shield
 ---
 
-# Privileges
+# Zongsoft.Security.Privileges
 
 `Zongsoft.Security.Privileges` 是核心库中的身份认证与权限模型命名空间。它定义用户、角色、成员关系、权限定义、认证器、授权器、权限服务和权限计算规则；默认数据库实现位于 [Zongsoft.Security 项目](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Security)，业务系统可以继承这些基类并替换存储模型。
 
@@ -11,13 +11,13 @@ icon: user-shield
 
 Privileges 的设计不是把权限写死在接口、控制器或页面上，而是把“权限定义”和“授权结果”分开：
 
-| 概念   | 类型                                                                                                                                                                                                                                                                                                                              | 说明                                                              |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| 权限定义 | [`Privilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Privilege.cs)、`Privilege.Permission`                                                                                                                                                                                        | 插件声明出来的权限树，说明系统有哪些可授权能力。                                        |
-| 授权记录 | [`IPrivilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilege.cs)、[`IPrivilegable`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilegable.cs)                                                                                   | 数据库存储的“某个用户或角色被授予/拒绝了哪些权限”。                                     |
-| 授权目标 | `Privilege.Permission.Target`                                                                                                                                                                                                                                                                                                   | 业务资源或功能点，由具体模块声明，不能仅凭数据表名推断。                                    |
-| 授权操作 | `Privilege.Permission.Action`                                                                                                                                                                                                                                                                                                   | 对目标的动作，例如 `Get`、`Query`、`Create`、`Update`、`Delete`，空操作按 `*` 处理。 |
-| 权限主体 | [`IUser`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IUser.cs)、[`IRole`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IRole.cs)、[`Member`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Member.cs) | 用户、角色，以及用户或角色加入角色后的成员关系。                                        |
+| 概念 | 类型 | 说明 |
+| --- | --- | --- |
+| 权限定义 | [`Privilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Privilege.cs)、`Privilege.Permission` | 插件声明出来的权限树，说明系统有哪些可授权能力。 |
+| 授权记录 | [`IPrivilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilege.cs)、[`IPrivilegable`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilegable.cs) | 数据库存储的“某个用户或角色被授予/拒绝了哪些权限”。 |
+| 授权目标 | `Privilege.Permission.Target` | 业务资源或功能点，由具体模块声明，不能仅凭数据表名推断。 |
+| 授权操作 | `Privilege.Permission.Action` | 对目标的动作，例如 `Get`、`Query`、`Create`、`Update`、`Delete`，空操作按 `*` 处理。 |
+| 权限主体 | [`IUser`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IUser.cs)、[`IRole`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IRole.cs)、[`Member`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Member.cs) | 用户、角色，以及用户或角色加入角色后的成员关系。 |
 
 一句话概括：插件负责声明“系统有什么权限”，数据库负责记录“谁被授予或拒绝了什么”，运行时负责根据角色继承和拒绝规则算出最终结果。
 
@@ -39,9 +39,9 @@ Discussions 当前没有声明独立的权限定义树。它在主题读取中�
 
 `Member` 表示角色成员，成员可以是用户，也可以是角色：
 
-| 成员类型              | 含义             |
-| ----------------- | -------------- |
-| `MemberType.User` | 用户加入角色。        |
+| 成员类型 | 含义 |
+| --- | --- |
+| `MemberType.User` | 用户加入角色。 |
 | `MemberType.Role` | 角色加入角色，形成角色继承。 |
 
 默认数据库中的 `Member` 表用 `RoleId + MemberId + MemberType` 保存成员关系。Discussions 的 UserIdentity 实现 IUser 并增加 SiteId 等讨论业务信息，其论坛成员关系仍由模块自己的模型维护。
@@ -52,7 +52,7 @@ Discussions 当前没有声明独立的权限定义树。它在主题读取中�
 
 1. 触发 Authenticating 事件，根据 scheme 从 `Authentication.Authenticators` 找到 `IAuthenticator`。
 2. 调用 `VerifyAsync(...)` 校验输入凭据并返回票证。
-3. 调用 `IssueAsync(...)` 把票证签发成 [`ClaimsIdentity`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsidentity) [_源码_](https://source.dot.net/#System.Security.Claims/ClaimsIdentity.cs)。
+3. 调用 `IssueAsync(...)` 把票证签发成 [`ClaimsIdentity`](https://learn.microsoft.com/zh-cn/dotnet/api/system.security.claims.claimsidentity) _[源码](https://source.dot.net/#System.Security.Claims/ClaimsIdentity.cs)_。
 4. 创建 `CredentialPrincipal`，携带 `CredentialId`、`RenewalToken`、`Scenario` 和 `Validity`。
 5. 依次执行 `Authentication.Challengers`。
 6. 通过 `Authentication.Authority` 注册凭证。
@@ -60,14 +60,14 @@ Discussions 当前没有声明独立的权限定义树。它在主题读取中�
 
 核心库提供两个认证器基类：
 
-| 基类                                         | 默认 scheme | 输入         | 适用场景                    |
-| ------------------------------------------ | --------- | ---------- | ----------------------- |
-| `Authentication.IdentityAuthenticatorBase` | 空字符串      | 命名空间、身份、密码 | 用户名、邮箱、手机号加密码登录。        |
-| `Authentication.SecretorAuthenticatorBase` | `Secret`  | 验证码或一次性秘密  | 短信验证码登录、邮箱验证码登录、找回密码确认。 |
+| 基类 | 默认 scheme | 输入 | 适用场景 |
+| --- | --- | --- | --- |
+| `Authentication.IdentityAuthenticatorBase` | 空字符串 | 命名空间、身份、密码 | 用户名、邮箱、手机号加密码登录。 |
+| `Authentication.SecretorAuthenticatorBase` | `Secret` | 验证码或一次性秘密 | 短信验证码登录、邮箱验证码登录、找回密码确认。 |
 
 默认安全插件把实现挂载到 `/Workbench/Security/Authentication`：
 
-来源：[framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Zongsoft.Security.plugin#L55)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Zongsoft.Security.plugin#L55-L59)（节选）。
 
 {% code title="Zongsoft.Security.plugin" %}
 ```xml
@@ -83,7 +83,7 @@ Discussions 当前没有声明独立的权限定义树。它在主题读取中�
 
 `IChallenger` 在认证器签发身份之后执行，适合放业务准入规则和 claims 增强。业务系统把站点差异放在各站点的 `UserChallenger` 中，并通过插件挂载到 `Authentication.Challengers`：
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L40)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L40-L48)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -99,23 +99,23 @@ Discussions 当前没有声明独立的权限定义树。它在主题读取中�
 ```
 {% endcode %}
 
-Discussions 的 UserChallenger 追加站点身份，并写入 SiteId、头像、等级和发帖统计等声明。UserIdentity.Transformer 仅识别 [Zongsoft.Discussions](https://github.com/Zongsoft/discussions/tree/main/src) 认证方案，把这些声明转换为业务身份；业务代码通过 UserIdentity.Current 读取。完整源码与字段含义见[安全基础](./)。
+Discussions 的 UserChallenger 追加站点身份，并写入 SiteId、头像、等级和发帖统计等声明。UserIdentity.Transformer 仅识别 [Zongsoft.Discussions](https://github.com/Zongsoft/discussions/tree/main/src) 认证方案，把这些声明转换为业务身份；业务代码通过 UserIdentity.Current 读取。完整源码与字段含义见[安全基础](README.md)。
 
 ## 授权记录
 
 授权记录由 `IPrivilegeService` 读写。默认数据库有两张授权表：
 
-| 表                    | 作用                  |
-| -------------------- | ------------------- |
-| `Privilege`          | 保存用户或角色对某个权限名的授权方式。 |
+| 表 | 作用 |
+| --- | --- |
+| `Privilege` | 保存用户或角色对某个权限名的授权方式。 |
 | `PrivilegeFiltering` | 保存某个权限下的字段或数据过滤表达式。 |
 
 授权方式由 `PrivilegeMode` 表示：
 
-| 值         | 含义                       |
-| --------- | ------------------------ |
-| `Granted` | 明确授予。                    |
-| `Denied`  | 明确拒绝，计算时会压过同层级授予。        |
+| 值 | 含义 |
+| --- | --- |
+| `Granted` | 明确授予。 |
+| `Denied` | 明确拒绝，计算时会压过同层级授予。 |
 | `Revoked` | 撤回或空状态，默认实现通常把它视为没有有效授权。 |
 
 默认安全插件提供通用权限存储。Discussions 没有增加 TenantId、BranchId 形式的权限表覆写；其站点查询边界通过 DataValidator 实现，不能将两种机制混为一谈。
@@ -140,7 +140,7 @@ Discussions 未实现独立的角色权限写入范例；默认数据库的写�
 * 同一层级中，`Denied` 会移除同名权限，并阻止同层级的 `Granted` 重新加入。
 * 下一层级如果再次 `Granted`，可以覆盖更远层级的拒绝；这就是“就近优先”。
 
-来源：[framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L67)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L54-L77)（节选）。
 
 {% code title="AuthorizerBase.cs" %}
 ```csharp
@@ -194,7 +194,7 @@ public virtual async ValueTask<bool> AuthorizeAsync(ClaimsIdentity user, string 
 
 ## 相关页面
 
-* [Zongsoft.Security](./)
+* [Zongsoft.Security](README.md)
 * [插件文件与加载](../../plugins/plugin-file.md)
 * [数据访问接口](../../data/data-access.md)
 * [分层类](../collections/category.md)

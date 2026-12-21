@@ -13,8 +13,8 @@ icon: sitemap
 
 框架提供两类常用启动入口：
 
-* `Application.DaemonAsync(...)`：用于后台服务、Worker 和常驻进程。
-* `Application.TerminalAsync(...)`：用于命令行、终端工具和交互式程序。
+- `Application.DaemonAsync(...)`：用于后台服务、Worker 和常驻进程。
+- `Application.TerminalAsync(...)`：用于命令行、终端工具和交互式程序。
 
 调用方先等待这些入口创建 .NET Host、加载宿主 `.option` 配置与插件树、注册服务并初始化应用上下文，再等待宿主 RunAsync。创建失败会等待已创建宿主的异步释放。
 
@@ -42,11 +42,11 @@ Web 宿主中的 `/Modules` 接口可用于查看当前加载的模块信息。
 
 默认插件会把常用运行时对象挂载到 `/Workbench` 下，例如：
 
-* `/Workbench/Modules`：当前[应用模块](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationModule.cs)集合。
-* `/Workbench/Services`：当前应用服务容器。
-* `/Workbench/Events`：全局事件管理器。
-* `/Workbench/Configuration/ConnectionSettings/Drivers`：连接设置驱动集合。
-* `/Workbench/Startup`：启动时需要加载或运行的[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)集合。
+- `/Workbench/Modules`：当前[应用模块](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationModule.cs)集合。
+- `/Workbench/Services`：当前应用服务容器。
+- `/Workbench/Events`：全局事件管理器。
+- `/Workbench/Configuration/ConnectionSettings/Drivers`：连接设置驱动集合。
+- `/Workbench/Startup`：启动时需要加载或运行的[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)集合。
 
 这使插件之间可以通过稳定路径发现能力，而不是直接引用彼此的实现类型。
 

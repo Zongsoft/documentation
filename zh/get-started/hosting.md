@@ -15,7 +15,7 @@ Zongsoft 的宿主程序位于 [`Zongsoft/hosting`](https://github.com/Zongsoft/
 
 源码目录：
 
-```
+```text
 hosting/terminal
 ```
 
@@ -25,7 +25,7 @@ hosting/terminal
 
 源码目录：
 
-```
+```text
 hosting/daemon
 ```
 
@@ -35,7 +35,7 @@ Web 宿主基于 ASP.NET，适合 Web API、认证授权、HTTP 管线、站点�
 
 源码目录：
 
-```
+```text
 hosting/web/default
 ```
 

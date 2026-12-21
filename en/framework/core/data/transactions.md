@@ -1,11 +1,9 @@
 ---
-description: >-
-  Responsibilities and main types of Zongsoft.Data.Transaction class and
-  Zongsoft.Data.Transactions namespace.
+description: "Responsibilities and main types of Zongsoft.Data.Transaction class and Zongsoft.Data.Transactions namespace."
 icon: rotate
 ---
 
-# Transactions
+# Zongsoft.Data.Transaction
 
 `Zongsoft.Data.Transaction` provides lightweight ambient transaction objects in the core class library. Transaction status, transaction information, transaction stages and transaction participation registration types are located in the `Zongsoft.Data.Transactions` namespace. It is used to express a commit or rollback application layer transaction in a data service, batch or cross-component operation.
 
@@ -25,8 +23,8 @@ If you need to make the component aware of transaction commit or rollback, you c
 
 ## Related Resources
 
-* [Zongsoft.Data](./)
-* [Data Engine](../../data/)
+* [Zongsoft.Data](README.md)
+* [Data Engine](../../data/README.md)
 * [Transaction source code](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/Transaction.cs)
 * [Transactions source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Data/Transactions)
 
@@ -36,7 +34,7 @@ Below are the actual asynchronous insertion hooks for Discussions; the Posting, 
 
 Asynchronous data operations can use `await using` to manage the transaction, and then wait for `CommitAsync` to let the caller observe the actual completion or failure:
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L336) (excerpt; see source for context).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L336-L371) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp

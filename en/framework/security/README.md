@@ -1,7 +1,5 @@
 ---
-description: >-
-  Connect the Core security contract, persistent identity permissions, web
-  interface and verification code to establish a complete security call chain.
+description: "Connect the Core security contract, persistent identity permissions, web interface and verification code to establish a complete security call chain."
 icon: shield-halved
 ---
 

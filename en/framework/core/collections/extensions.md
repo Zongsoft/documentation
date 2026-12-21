@@ -1,7 +1,5 @@
 ---
-description: >-
-  Enumerable, CollectionUtility, DictionaryUtility, and collection extension
-  methods.
+description: "Enumerable, CollectionUtility, DictionaryUtility, and collection extension methods."
 icon: wrench
 ---
 
@@ -11,21 +9,21 @@ Collection extension types provide a set of low-level utility methods for handli
 
 ## Type Relationship
 
-| Type                    | Description                                                                                                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Enumerable`            | Synchronous/asynchronous enumeration adaptation, empty enumeration, single value enumeration and typed enumeration.                                                                              |
-| `CollectionUtility`     | Perform reflective `Add` and `Remove` on unknown collection objects.                                                                                                                             |
-| `DictionaryUtility`     | Perform reflective `Add`, `Remove` and key extraction on unknown dictionary objects.                                                                                                             |
-| `KeyValuePairExtension` | Create an array of key-value pairs and convert between an array of key-value pairs and an array of objects.                                                                                      |
-| `DictionaryExtension`   | Dictionary reading, conversion, synchronization packaging and enumeration to dictionary items.                                                                                                   |
-| `HashSetExtension`      | Copy [`HashSet<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/HashSet.cs) as an array.        |
-| `ListUtility`           | Wrap [`IList<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ilist-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/IList.cs) as `SynchronizedList<T>`. |
+| Type | Description |
+| --- | --- |
+| `Enumerable` | Synchronous/asynchronous enumeration adaptation, empty enumeration, single value enumeration and typed enumeration. |
+| `CollectionUtility` | Perform reflective `Add` and `Remove` on unknown collection objects. |
+| `DictionaryUtility` | Perform reflective `Add`, `Remove` and key extraction on unknown dictionary objects. |
+| `KeyValuePairExtension` | Create an array of key-value pairs and convert between an array of key-value pairs and an array of objects. |
+| `DictionaryExtension` | Dictionary reading, conversion, synchronization packaging and enumeration to dictionary items. |
+| `HashSetExtension` | Copy [`HashSet<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1) _[Source](https://source.dot.net/#System.Private.CoreLib/HashSet.cs)_ as an array. |
+| `ListUtility` | Wrap [`IList<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ilist-1) _[Source](https://source.dot.net/#System.Private.CoreLib/IList.cs)_ as `SynchronizedList<T>`. |
 
 ## Enumerable
 
 `Enumerable` mainly handles the scenario where "the object may be a value, a synchronous enumeration, or an asynchronous enumeration".
 
-Source: [framework/Zongsoft.Core/test/Collections/EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/EnumerableTest.cs#L241) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs#L239-L255) (excerpt).
 
 {% code title="EnumerableTest.cs" %}
 ```csharp
@@ -56,20 +54,20 @@ Common capabilities include:
 * `First<T>()`, `FirstOrDefault<T>()`: Get the first element asynchronously, and pass the cancellation and release enumerators; the former throws an exception when the sequence is empty, and the latter returns the default value of the element type. For actual usage of Discussions, see [Asynchronous query](../../data/querying.md).
 * `Asynchronize<T>()`: Wrap synchronous enumeration into asynchronous enumeration.
 * `Synchronize<T>()`: Convert asynchronous enumeration to blocking synchronous enumeration.
-* `Enumerate<T>(object)`: Convert the object to [`IEnumerable<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/IEnumerable.cs).
-* `EnumerateAsync<T>(object)`: Convert the object to [`IAsyncEnumerable<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/IAsyncEnumerable.cs).
+* `Enumerate<T>(object)`: Convert the object to [`IEnumerable<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1) _[Source](https://source.dot.net/#System.Private.CoreLib/IEnumerable.cs)_.
+* `EnumerateAsync<T>(object)`: Convert the object to [`IAsyncEnumerable<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) _[Source](https://source.dot.net/#System.Private.CoreLib/IAsyncEnumerable.cs)_.
 
 These methods preferentially identify synchronous or asynchronous collections as sequences, and only non-collection objects are type-converted according to single values; single-value enumerators only borrow the object, and releasing the enumerator does not release the element itself.
 
-`Asynchronize<T>` and `EnumerateAsync<T>` only perform enumeration form adaptation and will not arrange synchronized enumeration to background threads. After the asynchronous enumerator receives the cancellation mark, it will throw [`OperationCanceledException`](https://learn.microsoft.com/en-us/dotnet/api/system.operationcanceledexception) [_Source_](https://source.dot.net/#System.Private.CoreLib/OperationCanceledException.cs); when `EnumerateAsync<T>` receives both method-level and enumerator-level cancellation marks, either cancellation will terminate the enumeration. `Synchronize<T>` will block the current thread waiting for asynchronous enumeration. `await foreach` should be used directly in the asynchronous call chain.
+`Asynchronize<T>` and `EnumerateAsync<T>` only perform enumeration form adaptation and will not arrange synchronized enumeration to background threads. After the asynchronous enumerator receives the cancellation mark, it will throw [`OperationCanceledException`](https://learn.microsoft.com/en-us/dotnet/api/system.operationcanceledexception) _[Source](https://source.dot.net/#System.Private.CoreLib/OperationCanceledException.cs)_; when `EnumerateAsync<T>` receives both method-level and enumerator-level cancellation marks, either cancellation will terminate the enumeration. `Synchronize<T>` will block the current thread waiting for asynchronous enumeration. `await foreach` should be used directly in the asynchronous call chain.
 
 When the source sequence implements `IPageable`, the adaptation results of `Asynchronize<T>`, `EnumerateAsync<T>` and `Synchronize<T>` continue to implement `IPageable`, and forward the dynamic `Suppressed` state and `Paginated` event; the event sender is the outer result object held by the caller.
 
 ## CollectionUtility
 
-`CollectionUtility` is used in scenarios where the target object type is undefined, but may implement [`ICollection<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/ICollection.cs) or the non-generic [`IList`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ilist) [_Source_](https://source.dot.net/#System.Private.CoreLib/IList.cs).
+`CollectionUtility` is used in scenarios where the target object type is undefined, but may implement [`ICollection<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1) _[Source](https://source.dot.net/#System.Private.CoreLib/ICollection.cs)_ or the non-generic [`IList`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ilist) _[Source](https://source.dot.net/#System.Private.CoreLib/IList.cs)_.
 
-Source: [framework/Zongsoft.Core/test/Collections/CollectionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/CollectionTest.cs#L12) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/CollectionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/CollectionTest.cs#L10-L27) (excerpt).
 
 {% code title="CollectionTest.cs" %}
 ```csharp
@@ -98,9 +96,9 @@ It will try to convert the incoming value to the collection element type, and th
 
 ## DictionaryUtility
 
-`DictionaryUtility` is used in scenarios where the target object type is undefined, but may implement [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) [_Source_](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs) or the non-generic [`IDictionary`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.idictionary) [_Source_](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs).
+`DictionaryUtility` is used in scenarios where the target object type is undefined, but may implement [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) _[Source](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_ or the non-generic [`IDictionary`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.idictionary) _[Source](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_.
 
-Source: [framework/Zongsoft.Core/test/Collections/DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/DictionaryTest.cs#L12) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs#L10-L27) (excerpt).
 
 {% code title="DictionaryTest.cs" %}
 ```csharp
@@ -125,7 +123,7 @@ public void TestGenericDictionary()
 ```
 {% endcode %}
 
-`TryGetEntry` can extract keys and values from [`DictionaryEntry`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.dictionaryentry) [_Source_](https://source.dot.net/#System.Private.CoreLib/DictionaryEntry.cs) or [`KeyValuePair<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2) [_Source_](https://source.dot.net/#System.Private.CoreLib/KeyValuePair.cs).
+`TryGetEntry` can extract keys and values from [`DictionaryEntry`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.dictionaryentry) _[Source](https://source.dot.net/#System.Private.CoreLib/DictionaryEntry.cs)_ or [`KeyValuePair<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2) _[Source](https://source.dot.net/#System.Private.CoreLib/KeyValuePair.cs)_.
 
 ## Dictionary Expansion
 
@@ -152,5 +150,5 @@ When a key-value pair needs to be constructed, the key array and value array mus
 * [DictionaryExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/DictionaryExtension.cs)
 * [HashSetExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/HashSetExtension.cs)
 * [ListUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/ListUtility.cs)
-* [EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/EnumerableTest.cs)
-* [DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/DictionaryTest.cs)
+* [EnumerableTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/EnumerableTest.cs)
+* [DictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/DictionaryTest.cs)

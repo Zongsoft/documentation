@@ -1,7 +1,5 @@
 ---
-description: >-
-  Filtering and exporting configurations for metrics and tracking are described
-  in terms of framework package options.
+description: "Filtering and exporting configurations for metrics and tracking are described in terms of framework package options."
 icon: stethoscope
 ---
 
@@ -11,7 +9,7 @@ Zongsoft.Diagnostics connects [Core](https://github.com/Zongsoft/framework/tree/
 
 ## Indicator Export Configuration
 
-Source: [framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6) (excerpt; see source for context).
+Source: [framework/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Diagnostics/src/Zongsoft.Diagnostics.option#L6-L16) (excerpt from earlier revision 590979a3).
 
 {% code title="Zongsoft.Diagnostics.option" %}
 ```xml
@@ -33,7 +31,7 @@ This is the meters section from the original configuration: the wildcard filter 
 
 ## Tracking and Logging Are Not the Same Configuration Object
 
-The same file also has a traces section that configures OTLP and Zipkin. Log output is also organized by [Core log system](../core/diagnostics/); enabling indicator export does not mean that application logs will also be sent to the same target.
+The same file also has a traces section that configures OTLP and Zipkin. Log output is also organized by [Core log system](../core/diagnostics/README.md); enabling indicator export does not mean that application logs will also be sent to the same target.
 
 ## From Business Measurement to Backend
 

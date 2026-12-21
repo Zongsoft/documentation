@@ -1,19 +1,17 @@
 ---
-description: >-
-  MySQL data driver deployment, connection configuration and ad hoc
-  verification.
+description: "MySQL data driver deployment, connection configuration and ad hoc verification."
 icon: database
 ---
 
-# MySQL (mysql)
+# MySQL
 
 Connect to MySQL via MySqlConnector and convert model queries and writes to the MySQL dialect. The application uses it through [Data Access Interfaces](../data-access.md) or [Data Services](../services.md), and the public mapping, conditions and data schema still follow the organization of the data engine.
 
-| Item                             | value                         |
-| -------------------------------- | ----------------------------- |
-| source code directory            | `Zongsoft.Data/drivers/mysql` |
-| NuGet package                    | `Zongsoft.Data.MySql`         |
-| Connection and Script Driver Key | `MySql`                       |
+| Item | value |
+| --- | --- |
+| source code directory | `Zongsoft.Data/drivers/mysql` |
+| NuGet package | `Zongsoft.Data.MySql` |
+| Connection and Script Driver Key | `MySql` |
 
 ## Deployment and Connection
 
@@ -31,9 +29,9 @@ nuget:Zongsoft.Data.MySql
 
 ## Traceable Integration Example
 
-Discussions provides the corresponding [database script](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/database/Zongsoft.Discussions-mysql.sql). Follow the real Feedback, Forum, Thread, Post and other models and [Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping). For query and writing, see [Data Services](../services.md). The existence of the script does not mean that end-to-end verification has been completed for all tables and all driver combinations; in particular, model members, column lengths, default values, relationships, and tables used by the current business must be checked.
+Discussions provides the corresponding [database script](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-mysql.sql). Follow the real Feedback, Forum, Thread, Post and other models and [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping). For query and writing, see [Data Services](../services.md). The existence of the script does not mean that end-to-end verification has been completed for all tables and all driver combinations; in particular, model members, column lengths, default values, relationships, and tables used by the current business must be checked.
 
-Source: [framework/Zongsoft.Data/drivers/mysql/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mysql/test/ConnectionSettingsTest.cs#L10) (excerpt; see source for context).
+Source: [framework/Zongsoft.Data/drivers/mysql/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/mysql/test/ConnectionSettingsTest.cs#L23-L29) (excerpt).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -61,7 +59,7 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 Check whether the account can access the target database, whether the connection character set is consistent with the table and column, and then check the case of the table name in the mapping, the generated identification and the batch import results. Read/write separation requires additional configuration of database replication; the driver does not create a replication topology.
 
-Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](./), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
+Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](README.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 
 ## Project Resources
 

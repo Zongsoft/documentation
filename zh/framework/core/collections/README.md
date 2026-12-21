@@ -15,7 +15,42 @@ icon: list-tree
 
 ## 类型
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">页面</th></tr></thead><tbody><tr><td><strong>Category</strong></td><td>分类树、排序分类集合、本地化标题和描述。</td><td><a href="category.md">category.md</a></td></tr><tr><td><strong>Hierarchical</strong></td><td>层级节点、节点集合、路径查找和层级表达式。</td><td><a href="hierarchical.md">hierarchical.md</a></td></tr><tr><td><strong>Parameters</strong></td><td>字符串键、类型键、链式构建和 JSON 序列化。</td><td><a href="parameters.md">parameters.md</a></td></tr><tr><td><strong>同步集合</strong></td><td>线程安全列表和字典包装。</td><td><a href="synchronized.md">synchronized.md</a></td></tr><tr><td><strong>集合扩展</strong></td><td>枚举、集合、字典、键值对、哈希集和列表工具。</td><td><a href="extensions.md">extensions.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">页面</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><strong>Category</strong></td>
+			<td>分类树、排序分类集合、本地化标题和描述。</td>
+			<td><a href="category.md">category.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Hierarchical</strong></td>
+			<td>层级节点、节点集合、路径查找和层级表达式。</td>
+			<td><a href="hierarchical.md">hierarchical.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>Parameters</strong></td>
+			<td>字符串键、类型键、链式构建和 JSON 序列化。</td>
+			<td><a href="parameters.md">parameters.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>同步集合</strong></td>
+			<td>线程安全列表和字典包装。</td>
+			<td><a href="synchronized.md">synchronized.md</a></td>
+		</tr>
+		<tr>
+			<td><strong>集合扩展</strong></td>
+			<td>枚举、集合、字典、键值对、哈希集和列表工具。</td>
+			<td><a href="extensions.md">extensions.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## 相关资源
 

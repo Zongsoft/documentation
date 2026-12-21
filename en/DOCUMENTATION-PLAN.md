@@ -21,12 +21,12 @@ This document records the outline, delivery and verification of this round and d
 | 3 | plugin framework | [plugin manifest](framework/plugins/plugin-file.md), [Builtins and Services](framework/plugins/builtins-and-services.md), [Host Integration](framework/plugins/hosting.md): Mounting and parsing process in source code |
 | 4 | data engine | [First query](framework/data/quickstart.md), [mapping](framework/data/mapping.md), [Data Services](framework/data/services.md), [affairs](framework/data/transactions.md): forum composite key, text navigation, tenant and review |
 | 5 | Web | [controller](framework/web/controllers.md), [data service interface](framework/web/data-services.md), [agreement](framework/web/protocols.md): actual routing, request context and asynchronous service entry |
-| 6 | security | [Certification](framework/security/authentication.md), [Identity and Credentials](framework/core/security.md), [Privileges](framework/core/security/privileges.md): True Statement, Identity Transformation and Business Permission Boundaries |
-| 7 | diagnostics | [Diagnostics](framework/diagnostics.md), [OTLP](framework/diagnostics/otlp.md): indicators, logs, links, export and receive services |
-| 8 | Other modules | [AI Integration](framework/intelligences.md), [Machine Learning](framework/learning.md), [Hardware](framework/hardwares.md), [Reporting](framework/reporting.md): existing calls, dependencies and unfinished implementation |
-| 9 | news | [Message Queues](framework/messaging.md), [reliable delivery](framework/messaging/reliability.md): production, subscription, confirmation, storage and protocol differences |
+| 6 | security | [Certification](framework/security/authentication.md), [Identity and Credentials](framework/core/security/README.md), [Privileges](framework/core/security/privileges.md): True Statement, Identity Transformation and Business Permission Boundaries |
+| 7 | diagnostics | [Diagnostics](framework/diagnostics/README.md), [OTLP](framework/diagnostics/otlp.md): indicators, logs, links, export and receive services |
+| 8 | Other modules | [AI Integration](framework/intelligences/README.md), [Machine Learning](framework/learning.md), [Hardware](framework/hardwares.md), [Reporting](framework/reporting.md): existing calls, dependencies and unfinished implementation |
+| 9 | news | [Message Queues](framework/messaging/README.md), [reliable delivery](framework/messaging/reliability.md): production, subscription, confirmation, storage and protocol differences |
 | 10 | Automatic upgrade | [Upgrade process](framework/upgrading/workflow.md): configuration, package discovery, deployment, failure recovery and cleanup scope |
-| 11 | external extension | [Read according to ability](framework/externals.md): cache, lock, execution, script, spreadsheet, cloud storage and OPC UA |
+| 11 | external extension | [Read according to ability](framework/externals/README.md): cache, lock, execution, script, spreadsheet, cloud storage and OPC UA |
 | 12 | Hosts and tools | [host](hosting/hosting.md)、[deployer](tools/deployer.md)、[packager](tools/packager.md)、[Upgrader](tools/upgrader.md)、[Regular tools](tools/regular.md) |
 | 13 | [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) and reference | Collection, configuration, IO, serialization, command, event, filtering, service, communication and other real source code examples; synchronization [package index](references/packages.md), [option format](references/option-files.md), [Terminology](references/glossary.md) and FAQ |
 | 14 | Verification | Navigation, relative paths, anchors, code sources, type links, GitBook blocks, XML, line breaks, images, and representative page previews |
@@ -37,7 +37,7 @@ The above content has been edited and checked for this round. Functions with ext
 
 The original capability classification is retained and cross-linked through independent project entries. SUMMARY.md does not mount the same file repeatedly.
 
-- [data driven](framework/data/drivers.md): MySQL, SQL Server, PostgreSQL, SQLite, DuckDB, ClickHouse, TDengine, InfluxDB, 8 items in total.
+- [data driven](framework/data/drivers/README.md): MySQL, SQL Server, PostgreSQL, SQLite, DuckDB, ClickHouse, TDengine, InfluxDB, 8 items in total.
 - [message item](framework/messaging/projects/README.md): kafka, rabbit, mqtt, zero,.storages, 5 items in total.
 - [external projects](framework/externals/projects/README.md): aliyun, amazon, closedxml, etcd, garnet, hangfire, lua, opc, openxml, polly, python, redis, scriban, wechat, a total of 14 items.
 

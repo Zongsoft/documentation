@@ -7,6 +7,8 @@ Zongsoft 开发框架、宿主和工具链的双语文档。中英文共用一�
 | 简体中文 | [中文文档](https://docs.zongsoft.com/) | [zh/](zh/README.md) | [目录](zh/SUMMARY.md) |
 | English | [English documentation](https://docs.zongsoft.com/documentation/en/) | [en/](en/README.md) | [Contents](en/SUMMARY.md) |
 
+[GitBook 站点映射](gitbook-docs.yaml)把两个现有空间连接到 `main` 分支。保留 `section-1`、`space-1`、`space-2` 三个标识。专题首页使用目录下的 `README.md`。技术更新应通过同一个拉取请求提交两个语言版本。
+
 ## 贡献文档
 
 1. 在同一分支编辑 `zh/` 和 `en/` 下相同路径的页面。新增、移动或删除页面时，同步维护两份 `SUMMARY.md`。

@@ -1,27 +1,25 @@
 ---
-description: >-
-  Parameters parameter packs, type keys, string keys, chain building and JSON
-  serialization.
+description: "Parameters parameter packs, type keys, string keys, chain building and JSON serialization."
 icon: sliders
 ---
 
 # Parameters
 
-`Parameters` is a lightweight parameter package that can save parameters by string name or [`Type`](https://learn.microsoft.com/en-us/dotnet/api/system.type) [_Source_](https://source.dot.net/#System.Private.CoreLib/Type.cs). It is commonly used for command invocations, service contexts, data access options, event parameters, and passing small amounts of context data across layers.
+`Parameters` is a lightweight parameter package that can save parameters by string name or [`Type`](https://learn.microsoft.com/en-us/dotnet/api/system.type) _[Source](https://source.dot.net/#System.Private.CoreLib/Type.cs)_. It is commonly used for command invocations, service contexts, data access options, event parameters, and passing small amounts of context data across layers.
 
 ## Type Relationship
 
-| Type                | Description                                                                                                                                                                                                                         |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Parameters`        | Parameter container, implementing [`IDictionary<object, object>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) [_Source_](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs). |
-| `Parameters.Json`   | JSON converter implementation for `Parameters`.                                                                                                                                                                                     |
-| `ParametersUtility` | Provides extension methods for adding parameters in a chained manner.                                                                                                                                                               |
+| Type | Description |
+| --- | --- |
+| `Parameters` | Parameter container, implementing [`IDictionary<object, object>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) _[Source](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_. |
+| `Parameters.Json` | JSON converter implementation for `Parameters`. |
+| `ParametersUtility` | Provides extension methods for adding parameters in a chained manner. |
 
 ## String Keys and Concurrent Initialization
 
 String keys ignore case. `null` names are converted to empty strings.
 
-Source: [framework/Zongsoft.Core/test/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs#L18) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/ParametersTest.cs#L16-L44) (excerpt).
 
 {% code title="ParametersTest.cs" %}
 ```csharp
@@ -63,7 +61,7 @@ public async Task GetOrAdd_ConcurrentSameName_CreatesSingleValueAsync()
 
 When saving parameters by type, they can be read directly through generics. If an exact matching type key is not found when reading, `Parameters` will look for an assignable type key.
 
-Source: [framework/Zongsoft.Core/test/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs#L49) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/ParametersTest.cs#L47-L56) (excerpt).
 
 {% code title="ParametersTest.cs" %}
 ```csharp
@@ -96,7 +94,7 @@ The following is an excerpt from TestJson in the same test file. Parameters come
 
 `Parameters.Json` provides a JSON converter for `Parameters`. String keys are output as attribute names, and type keys are output using the `$` prefix plus type alias.
 
-Source: [framework/Zongsoft.Core/test/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs#L107) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Collections/ParametersTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/ParametersTest.cs#L105-L111) (excerpt).
 
 {% code title="ParametersTest.cs" %}
 ```csharp
@@ -117,4 +115,4 @@ Complex objects are saved as objects containing `$type` and `$value`, and the va
 * [Parameters.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/Parameters.cs)
 * [Parameters.Json.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/Parameters.Json.cs)
 * [ParametersUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/ParametersUtility.cs)
-* [ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/ParametersTest.cs)
+* [ParametersTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/ParametersTest.cs)

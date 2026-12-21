@@ -1,19 +1,19 @@
 ---
-description: Notification change token tool.
+description: "Notification change token tool."
 icon: message
 ---
 
-# Notifications
+# Notification
 
 `Notification` is used to create or obtain change tokens, often in conjunction with cache dependencies, configuration refresh, and status observation.
 
-| member                              | Description                                                                                       |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `Notified`                          | A token that is always in a changed state.                                                        |
-| `GetToken(CancellationToken)`       | Wrap a cancelable token as a change token.                                                        |
+| member | Description |
+| --- | --- |
+| `Notified` | A token that is always in a changed state. |
+| `GetToken(CancellationToken)` | Wrap a cancelable token as a change token. |
 | `GetToken(CancellationTokenSource)` | Creates a change token from the cancellation source; returns `Notified` when `null` is passed in. |
 
-Source: [framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessBase.cs#L120) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Data/DataAccessBase.cs#L109-L109) (excerpt).
 
 {% code title="DataAccessBase.cs" %}
 ```csharp

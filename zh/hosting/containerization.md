@@ -9,14 +9,14 @@ hosting 仓库的 Podman 清单主要用于准备开发和验证依赖。清单�
 
 ## 现有清单
 
-| 清单                           | Pod 名                  | 用途                 |
-| ---------------------------- | ---------------------- | ------------------ |
-| `zongsoft.pod-host.yaml`     | `zongsoft`             | 开发/构建宿主环境及工作区挂载    |
-| `zongsoft.pod-redis.yaml`    | `zongsoft.caching`     | Redis              |
-| `zongsoft.pod-etcd.yaml`     | `zongsoft.distributed` | etcd，映射 2379       |
-| `zongsoft.pod-mysql.yaml`    | `zongsoft.data`        | MySQL，映射 3306      |
-| `zongsoft.pod-postgres.yaml` | `zongsoft.data`        | PostgreSQL，映射 5432 |
-| `zongsoft.pod-rustfs.yaml`   | `zongsoft.io`          | S3 兼容存储            |
+| 清单 | Pod 名 | 用途 |
+| --- | --- | --- |
+| `zongsoft.pod-host.yaml` | `zongsoft` | 开发/构建宿主环境及工作区挂载 |
+| `zongsoft.pod-redis.yaml` | `zongsoft.caching` | Redis |
+| `zongsoft.pod-etcd.yaml` | `zongsoft.distributed` | etcd，映射 2379 |
+| `zongsoft.pod-mysql.yaml` | `zongsoft.data` | MySQL，映射 3306 |
+| `zongsoft.pod-postgres.yaml` | `zongsoft.data` | PostgreSQL，映射 5432 |
+| `zongsoft.pod-rustfs.yaml` | `zongsoft.io` | S3 兼容存储 |
 
 MySQL 与 PostgreSQL 清单使用相同 Pod 名，不应未经检查把它们当成可同时独立启动的两套环境。需要共存时，应由环境方案明确资源命名和网络组织。
 

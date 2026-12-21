@@ -5,6 +5,7 @@ icon: puzzle-piece
 
 # 编写第一个业务插件
 
+
 本篇直接阅读并构建 Discussions 业务插件。先从已有实现理解框架的分工，再在同一个业务模型上扩展需求。前置条件是[准备环境](prerequisites.md)所需 SDK 与 discussions 源码。
 
 ## 1. 构建现有业务库
@@ -24,7 +25,7 @@ dotnet build src/api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrame
 
 ## 2. 模块是装配入口
 
-来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L31)（节选；上下文见源文件）。
+来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L21-L30)（节选）。
 
 {% code title="Module.cs" %}
 ```csharp
@@ -45,7 +46,7 @@ public class Module : ApplicationModule<Module.EventRegistry>
 
 ## 3. 服务承载业务动作
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L41)（节选；上下文见源文件）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ThreadService.cs#L31-L40)（节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -66,7 +67,7 @@ ThreadService 的数据模型是 Thread，查询条件模型是 ThreadCriteria�
 
 ## 4. 清单把模块接入框架
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L20)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L20-L29)（节选）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -87,7 +88,7 @@ ThreadService 的数据模型是 Thread，查询条件模型是 ThreadCriteria�
 
 ## 5. 交付程序集与元数据
 
-来源：[src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.deploy#L1)（节选；上下文见源文件）。
+来源：[src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Zongsoft.Discussions.deploy#L1-L4)（历史版本 9d61ac85 节选）。
 
 {% code title="Zongsoft.Discussions.deploy" %}
 ```ini

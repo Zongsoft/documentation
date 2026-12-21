@@ -1,5 +1,5 @@
 ---
-description: Responsibilities and main types of the Zongsoft.Communication namespace.
+description: "Responsibilities and main types of the Zongsoft.Communication namespace."
 icon: radio
 ---
 
@@ -16,7 +16,21 @@ icon: radio
 
 ## Type
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref">Page</th></tr></thead><tbody><tr><td><strong>General Communication</strong></td><td>Transceivers, listeners, channels and protocol packet parsing.</td><td><a href="general.md">general.md</a></td></tr><tr><td><strong>Request/Response</strong></td><td>Multi-response requests, response correlation, and ZeroMQ implementation.</td><td><a href="request-response.md">request-response.md</a></td></tr><tr><td><strong>Notifier</strong></td><td>Notifies the initiator abstraction and current implementation status.</td><td><a href="notifier.md">notifier.md</a></td></tr><tr><td><strong>Transmitter</strong></td><td>Template notification senders, descriptors and GUI configuration scenarios.</td><td><a href="transmitter.md">transmitter.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th></th>
+			<th data-hidden data-card-target data-type="content-ref">Page</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr><td><strong>General Communication</strong></td><td>Transceivers, listeners, channels and protocol packet parsing.</td><td><a href="general.md">general.md</a></td></tr>
+		<tr><td><strong>Request/Response</strong></td><td>Multi-response requests, response correlation, and ZeroMQ implementation.</td><td><a href="request-response.md">request-response.md</a></td></tr>
+		<tr><td><strong>Notifier</strong></td><td>Notifies the initiator abstraction and current implementation status.</td><td><a href="notifier.md">notifier.md</a></td></tr>
+		<tr><td><strong>Transmitter</strong></td><td>Template notification senders, descriptors and GUI configuration scenarios.</td><td><a href="transmitter.md">transmitter.md</a></td></tr>
+	</tbody>
+</table>
 
 ## Related Resources
 

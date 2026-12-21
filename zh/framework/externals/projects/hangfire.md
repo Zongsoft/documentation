@@ -3,15 +3,15 @@ description: Hangfire 项目的能力范围、部署产物、接入入口与使�
 icon: plug
 ---
 
-# Hangfire (hangfire)
+# Hangfire
 
 将持久后台作业与框架调度契约连接起来，适合延迟执行和周期任务。作业存储、执行进程和管理界面分别承担不同职责。
 
-| 项目项  | 值                             |
-| ---- | ----------------------------- |
-| 源码目录 | `externals/hangfire`          |
-| 主包   | `Zongsoft.Externals.Hangfire` |
-| 配套主题 | [任务调度与弹性执行](../execution.md)  |
+| 项目项 | 值 |
+| --- | --- |
+| 源码目录 | `externals/hangfire` |
+| 主包 | `Zongsoft.Externals.Hangfire` |
+| 配套主题 | [任务调度与弹性执行](../execution.md) |
 
 ## 部署与使用入口
 
@@ -44,4 +44,4 @@ nuget:Zongsoft.Externals.Hangfire
 
 ## 继续阅读
 
-[按项目浏览扩展](./) · [任务调度与弹性执行](../execution.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/hangfire)
+[按项目浏览扩展](README.md) · [任务调度与弹性执行](../execution.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/hangfire)

@@ -49,7 +49,7 @@ nuget:Zongsoft.Web.Grpc
 
 Discussions 当前没有 gRPC 服务实现。框架诊断协议服务通过 Listener 的静态 Metrics 成员注册 OTLP 指标接收器：
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L51)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs#L38-L42)（节选）。
 
 {% code title="Listener.Metrics.cs" %}
 ```csharp
@@ -75,4 +75,4 @@ MetricsProcessor 在同一文件中继承 MetricsService.MetricsServiceBase，�
 {% endtab %}
 {% endtabs %}
 
-实现依据：[OpenAPI 初始化](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/openapi/WebInitializer.cs)、[文档端点](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/openapi/WebExtension.cs)、[gRPC 初始化](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/GrpcInitializer.cs)。OTLP 协议接入示例见[诊断协议](../diagnostics/otlp.md)。
+实现依据：[OpenAPI 初始化](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/openapi/WebInitializer.cs)、[文档端点](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Web/openapi/WebExtension.cs)、[gRPC 初始化](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs)。OTLP 协议接入示例见[诊断协议](../diagnostics/otlp.md)。

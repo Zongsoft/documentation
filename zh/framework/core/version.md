@@ -19,7 +19,7 @@ Discussions 没有直接操作此版本类型；下面采用 [核心类库](http
 
 `Version` 是引用类型，构造时必须提供非负的 `Major`、`Minor` 和 `Patch`。`Label` 和 `Extra` 会去掉首尾空白；空白值会视为没有标签或额外信息。
 
-来源：[framework/Zongsoft.Core/test/Versioning/VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionTest.cs#L94)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Versioning/VersionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Versioning/VersionTest.cs#L92-L103)（节选）。
 
 {% code title="VersionTest.cs" %}
 ```csharp
@@ -42,29 +42,29 @@ public void TestFormat()
 
 比较时先比较 `Major`、`Minor`、`Patch`。数字相同时，没有 `Label` 的稳定版本高于有 `Label` 的预发布版本；标签按点分段比较，数字标识符按数值比较，数字标识符低于非数字标识符，文本比较忽略大小写。`Extra` 只作为构建或附加信息输出，不参与相等性和大小比较。
 
-| 成员                             | 说明                          |
-| ------------------------------ | --------------------------- |
-| `Major`、`Minor`、`Patch`        | 语义化版本的三段数字。                 |
-| `Label`                        | 预发布标签，对应语义化版本中的 `-alpha.1`。 |
-| `Extra`                        | 额外信息，对应语义化版本中的 `+build.5`。  |
-| `HasLabel()` / `HasExtra()`    | 判断并读取可选的标签或额外信息。            |
-| `Parse(...)` / `TryParse(...)` | 从文本解析 `Version`。            |
-| `CompareTo(...)`               | 按语义化版本优先级比较。                |
-| `ToString(format)`             | 按格式字符输出不同形态的版本文本。           |
+| 成员 | 说明 |
+| --- | --- |
+| `Major`、`Minor`、`Patch` | 语义化版本的三段数字。 |
+| `Label` | 预发布标签，对应语义化版本中的 `-alpha.1`。 |
+| `Extra` | 额外信息，对应语义化版本中的 `+build.5`。 |
+| `HasLabel()` / `HasExtra()` | 判断并读取可选的标签或额外信息。 |
+| `Parse(...)` / `TryParse(...)` | 从文本解析 `Version`。 |
+| `CompareTo(...)` | 按语义化版本优先级比较。 |
+| `ToString(format)` | 按格式字符输出不同形态的版本文本。 |
 
 ### 格式化
 
 `Version.ToString()` 默认等同于 `ToString("N")`，会输出数字版本和预发布标签，但不输出 `Extra`。如果需要保留构建信息，应使用 `ToString("F")`。
 
-| 格式          | 输出                               |
-| ----------- | -------------------------------- |
-| `N`         | 规范化版本：`1.2.3` 或 `1.2.3-alpha.1`。 |
-| `V`         | 仅数字版本：`1.2.3`。                   |
-| `F`         | 完整版本：`1.2.3-alpha.1+build.5`。    |
-| `R` / `L`   | 仅标签。                             |
-| `M` / `E`   | 仅额外信息。                           |
-| `x`、`y`、`z` | 分别输出主版本、次版本和修订号。                 |
-| `r`         | 保留的第四段，当前恒为 `0`。                 |
+| 格式 | 输出 |
+| --- | --- |
+| `N` | 规范化版本：`1.2.3` 或 `1.2.3-alpha.1`。 |
+| `V` | 仅数字版本：`1.2.3`。 |
+| `F` | 完整版本：`1.2.3-alpha.1+build.5`。 |
+| `R` / `L` | 仅标签。 |
+| `M` / `E` | 仅额外信息。 |
+| `x`、`y`、`z` | 分别输出主版本、次版本和修订号。 |
+| `r` | 保留的第四段，当前恒为 `0`。 |
 
 {% hint style="warning" %}
 `Version` 的 JSON 转换器会写出 `ToString("F")`，因此会保留 `Extra`；类型转换器转换为字符串时使用默认 `ToString()`，不会输出 `Extra`。
@@ -74,7 +74,7 @@ public void TestFormat()
 
 `Version.Number` 是值类型，保留旧四段式版本值的使用场景。它可以从 `1.2`、`1.2.3`、`1.2.3.4` 解析；缺失的 `Patch` 或 `Revision` 会补为 `0`，但不支持单段版本和超过 `ushort` 范围的版本段。
 
-来源：[framework/Zongsoft.Core/test/Versioning/VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionNumberTest.cs#L172)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/Versioning/VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Versioning/VersionNumberTest.cs#L172-L186)（历史版本 590979a3 节选）。
 
 {% code title="VersionNumberTest.cs" %}
 ```csharp
@@ -98,14 +98,14 @@ public void TestNumericConversion()
 
 整数形式按 `Major`、`Minor`、`Patch`、`Revision` 四个 `ushort` 依次打包到 64 位无符号整数中，因此数值排序、版本比较和持久化结果可以保持一致。`Version.Number` 也支持与 `long`、`ulong`、`System.Version` 隐式转换，便于兼容旧数据和 .NET 标准版本类型。
 
-| 能力                             | 说明                                                  |
-| ------------------------------ | --------------------------------------------------- |
-| `IsZero`                       | 判断是否为 `0.0.0.0`。                                    |
-| `Parse(...)` / `TryParse(...)` | 从二段、三段或四段数字文本解析。                                    |
-| 比较运算符                          | 支持 `==`、`!=`、`>`、`>=`、`<`、`<=`。                     |
-| 整数转换                           | 可隐式转换为 `ulong`、`long`，也可从这两种整数恢复。                   |
-| `System.Version` 转换            | 可与 `System.Version` 互转；没有修订号时输出三段 `System.Version`。 |
-| JSON 转换                        | 写出字符串形式；读取时支持字符串版本号，也支持 64 位整数。                     |
+| 能力 | 说明 |
+| --- | --- |
+| `IsZero` | 判断是否为 `0.0.0.0`。 |
+| `Parse(...)` / `TryParse(...)` | 从二段、三段或四段数字文本解析。 |
+| 比较运算符 | 支持 `==`、`!=`、`>`、`>=`、`<`、`<=`。 |
+| 整数转换 | 可隐式转换为 `ulong`、`long`，也可从这两种整数恢复。 |
+| `System.Version` 转换 | 可与 `System.Version` 互转；没有修订号时输出三段 `System.Version`。 |
+| JSON 转换 | 写出字符串形式；读取时支持字符串版本号，也支持 64 位整数。 |
 
 {% hint style="warning" %}
 `Version.Number` 每段最大值为 `65535`。如果版本需要预发布标签、构建元数据或超过该范围的数字段，应使用 `Version` 或专门的版本模型，而不是把这些信息塞进四段数字中。
@@ -123,5 +123,5 @@ public void TestNumericConversion()
 
 * [Version.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Versioning/Version.cs)
 * [Version.Number.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Versioning/Version.Number.cs)
-* [VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionTest.cs)
-* [VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Versioning/VersionNumberTest.cs)
+* [VersionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Versioning/VersionTest.cs)
+* [VersionNumberTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Versioning/VersionNumberTest.cs)

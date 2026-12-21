@@ -20,14 +20,14 @@ icon: terminal
 
 ## 关键类型
 
-| 类型                       | 说明                                                                            |
-| ------------------------ | ----------------------------------------------------------------------------- |
-| `ITerminal`              | 终端接口，提供输入输出、错误输出、样式、清屏、重置和中断事件。                                               |
-| `ITerminalExecutor`      | 终端命令执行器接口，继承命令执行器并提供三个 `RunAsync(...)` 重载；调用方等待命令循环结束并取得退出码。                  |
-| `Terminal`               | 静态入口，暴露 `Console`、`Default`、`Write(...)`、`WriteLine(...)`、`Clear(...)` 等快捷方法。 |
-| `TerminalStyles`         | 终端样式重置选项，例如前景色、背景色和字体样式。                                                      |
-| `Terminal.ExitException` | 用于终止终端命令循环的专用异常。                                                              |
-| `Terminal.ExitEventArgs` | 终端退出事件参数，包含退出码。                                                               |
+| 类型 | 说明 |
+| --- | --- |
+| `ITerminal` | 终端接口，提供输入输出、错误输出、样式、清屏、重置和中断事件。 |
+| `ITerminalExecutor` | 终端命令执行器接口，继承命令执行器并提供三个 `RunAsync(...)` 重载；调用方等待命令循环结束并取得退出码。 |
+| `Terminal` | 静态入口，暴露 `Console`、`Default`、`Write(...)`、`WriteLine(...)`、`Clear(...)` 等快捷方法。 |
+| `TerminalStyles` | 终端样式重置选项，例如前景色、背景色和字体样式。 |
+| `Terminal.ExitException` | 用于终止终端命令循环的专用异常。 |
+| `Terminal.ExitEventArgs` | 终端退出事件参数，包含退出码。 |
 
 ## 适用场景
 
@@ -40,7 +40,7 @@ icon: terminal
 
 Discussions 的实际命令是 MessageSendCommand：从命令选项构建站内信，解析收件人后交给 MessageService。它不创建自己的控制台循环，宿主通过命令树和插件装配提供执行入口。
 
-来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L63)（节选；上下文见源文件）。
+来源：[src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/Commands/MessageSendCommand.cs#L63-L87)（历史版本 9d61ac85 节选）。
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp
@@ -82,7 +82,7 @@ protected override ValueTask<object> OnExecuteAsync(CommandContext context, Canc
 
 在插件宿主中，终端插件会把 `/Workbench/Executor` 指向 `Terminal.Console.Executor`，并把它设为 `CommandExecutor.Default`。这样其它插件挂载到命令树上的命令，可以直接在终端宿主里输入执行。
 
-来源：[framework/Zongsoft.Plugins/plugins/Terminal.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/plugins/Terminal.plugin#L15)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Plugins/plugins/Terminal.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Plugins/plugins/Terminal.plugin#L15-L20)（节选）。
 
 {% code title="Terminal.plugin" %}
 ```xml
@@ -99,13 +99,30 @@ protected override ValueTask<object> OnExecuteAsync(CommandContext context, Canc
 
 ## 子命名空间
 
-| 命名空间                          | 说明      |
-| ----------------------------- | ------- |
+| 命名空间 | 说明 |
+| --- | --- |
 | `Zongsoft.Terminals.Commands` | 终端内置命令。 |
 
 ## 类型
 
-<table data-view="cards"><thead><tr><th></th><th data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td>Terminal：终端抽象、控制台终端、终端执行器、输出样式和响应式命令。</td><td><a href="terminal.md">terminal.md</a></td></tr><tr><td>Commands：清屏、退出和 Shell 命令。</td><td><a href="commands.md">commands.md</a></td></tr></tbody></table>
+<table data-view="cards">
+	<thead>
+		<tr>
+			<th></th>
+			<th data-card-target data-type="content-ref"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>Terminal：终端抽象、控制台终端、终端执行器、输出样式和响应式命令。</td>
+			<td><a href="terminal.md">terminal.md</a></td>
+		</tr>
+		<tr>
+			<td>Commands：清屏、退出和 Shell 命令。</td>
+			<td><a href="commands.md">commands.md</a></td>
+		</tr>
+	</tbody>
+</table>
 
 ## 相关资源
 

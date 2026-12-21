@@ -1,7 +1,5 @@
 ---
-description: >-
-  Ability to organize report descriptions, template resources and data loading,
-  and identify report contracts and specific engines.
+description: "Ability to organize report descriptions, template resources and data loading, and identify report contracts and specific engines."
 icon: file-chart-column
 ---
 
@@ -11,13 +9,13 @@ icon: file-chart-column
 
 ## What Responsibilities Are Involved in Report Generation
 
-| link                    | Problem solved                                      | Corresponding abstraction                          |
-| ----------------------- | --------------------------------------------------- | -------------------------------------------------- |
-| Identify template       | What is the report name, source and description?    | `IReportDescriptor`                                |
-| Open resource           | Get template content from a file or other location  | Describe objects, resources and resource resolvers |
-| Create report instance  | Load template with specific engine                  | `IReport` implemented by engine                    |
-| Provide data            | Mapping report models to business queries           | `IReportDataLoader`、`IReportDataModel`             |
-| Rendering and exporting | Generate output that can be displayed or downloaded | Specific reporting engine                          |
+| link | Problem solved | Corresponding abstraction |
+| --- | --- | --- |
+| Identify template | What is the report name, source and description? | `IReportDescriptor` |
+| Open resource | Get template content from a file or other location | Describe objects, resources and resource resolvers |
+| Create report instance | Load template with specific engine | `IReport` implemented by engine |
+| Provide data | Mapping report models to business queries | `IReportDataLoader`、`IReportDataModel` |
+| Rendering and exporting | Generate output that can be displayed or downloaded | Specific reporting engine |
 
 The resource resolver returns report resources and cannot be directly used as a report instance factory. There are save, render or export methods in the interface, which does not mean that each adapter has implemented the corresponding methods.
 

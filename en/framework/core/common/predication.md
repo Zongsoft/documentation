@@ -1,17 +1,15 @@
 ---
-description: >-
-  Composable conditional assertions from the security module event and log
-  filtering instructions.
+description: "Composable conditional assertions from the security module event and log filtering instructions."
 icon: circle-check
 ---
 
-# Predicates
+# Predication
 
 Predication expresses "whether the condition is true" as an object that can be executed synchronously or asynchronously. Discussions' business conditions primarily use data engine Condition; it does not have a custom PredicationBase. Therefore, the event registration of the framework security module is used here as a real use case.
 
 ## Use Delegate for Event Description
 
-Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L63) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L50-L51) (excerpt).
 
 {% code title="Module.Events.cs" %}
 ```csharp
@@ -22,7 +20,7 @@ public static readonly EventDescriptor<Privileges.AuthenticatingEventArgs> Authe
 
 The security module uses Predication.Predicate to wrap methods into assertions corresponding to parameter types. The event descriptor and binding logic are still the responsibility of the module, and the assertion factory does not automatically complete event registration.
 
-Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L114) (excerpt; see source for context).
+Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L102-L109) (excerpt).
 
 {% code title="Module.Events.cs" %}
 ```csharp
@@ -41,13 +39,13 @@ This real callback first records the authentication indicator and then returns t
 
 ## Types and Combinations
 
-| Type                          | responsibility                                    |
-| ----------------------------- | ------------------------------------------------- |
-| IPredication、IPredication\<T> | Non-generic and strongly typed judgment contracts |
-| Predication                   | Create implementation from delegate               |
-| PredicationBase\<T>           | Naming, parameter conversion and service matching |
-| PredicationCollection         | Combining multiple assertions                     |
-| PredicationCombination        | Short-circuit rules for AND or OR                 |
+| Type | responsibility |
+| --- | --- |
+| IPredication、IPredication&lt;T&gt; | Non-generic and strongly typed judgment contracts |
+| Predication | Create implementation from delegate |
+| PredicationBase&lt;T&gt; | Naming, parameter conversion and service matching |
+| PredicationCollection | Combining multiple assertions |
+| PredicationCombination | Short-circuit rules for AND or OR |
 
 Returns success if the collection is empty; AND short-circuit on failure, OR short-circuit on success. Default object conversion affects weakly typed entries, and extensions should check parameter types, additional Parameters, and cancellation semantics.
 

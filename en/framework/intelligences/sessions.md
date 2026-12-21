@@ -1,7 +1,5 @@
 ---
-description: >-
-  Understand chat history, streaming enumeration, session isolation, and
-  post-interruption state.
+description: "Understand chat history, streaming enumeration, session isolation, and post-interruption state."
 icon: comments
 ---
 
@@ -23,12 +21,12 @@ Therefore, local history does not equal server-side state, nor does it equal com
 
 A normal response adds the return message to the history after getting the result. The streaming response returns updates item by item, and adds the accumulated helper text to the history after complete enumeration of the stream.
 
-| scene                         | What the caller has to do                                                            |
-| ----------------------------- | ------------------------------------------------------------------------------------ |
-| Full read response            | Display the incremental content and finally record the completion status             |
-| User stops generating         | Cancel the upstream call and clearly show that the answer is not completed           |
-| Connection interrupted        | Keep the displayed text and error status, and do not pretend to be a complete answer |
-| Audit tool calls are required | Save structured events separately; don’t rely solely on streaming cumulative text    |
+| scene | What the caller has to do |
+| --- | --- |
+| Full read response | Display the incremental content and finally record the completion status |
+| User stops generating | Cancel the upstream call and clearly show that the answer is not completed |
+| Connection interrupted | Keep the displayed text and error status, and do not pretend to be a complete answer |
+| Audit tool calls are required | Save structured events separately; don’t rely solely on streaming cumulative text |
 
 The streaming response is an asynchronous data sequence; getting the sequence does not mean that the request has been completed successfully. Exceptions may occur during subsequent enumerations. The read loop should be wrapped in error handling and cancellation, not just the line that gets the sequence.
 
@@ -46,17 +44,17 @@ Concurrent requests in the same session will share history and options; the curr
 
 ## Web Call Path
 
-The following path takes the assistant named `ollama` as an example. See [AI Integration](./) for deployment and connection settings.
+The following path takes the assistant named `ollama` as an example. See [AI Integration](README.md) for deployment and connection settings.
 
-| methods and paths                                 | meaning                                                 |
-| ------------------------------------------------- | ------------------------------------------------------- |
-| `POST /AI/Assistants/ollama/Chats`                | Create a session and return the session ID              |
-| `GET /AI/Assistants/ollama/Chats/{id}`            | Read session summary                                    |
-| `POST /AI/Assistants/ollama/Chats/{id}/Chat`      | Chat in the specified session, the request body is text |
-| `POST /AI/Assistants/ollama/Chats/Chat`           | Chat without local conversation history                 |
-| `GET /AI/Assistants/ollama/Chats/{id}/History`    | Get character and text history                          |
-| `DELETE /AI/Assistants/ollama/Chats/{id}/History` | Clear local history                                     |
-| `DELETE /AI/Assistants/ollama/Chats/{id}`         | Remove and release session                              |
+| methods and paths | meaning |
+| --- | --- |
+| `POST /AI/Assistants/ollama/Chats` | Create a session and return the session ID |
+| `GET /AI/Assistants/ollama/Chats/{id}` | Read session summary |
+| `POST /AI/Assistants/ollama/Chats/{id}/Chat` | Chat in the specified session, the request body is text |
+| `POST /AI/Assistants/ollama/Chats/Chat` | Chat without local conversation history |
+| `GET /AI/Assistants/ollama/Chats/{id}/History` | Get character and text history |
+| `DELETE /AI/Assistants/ollama/Chats/{id}/History` | Clear local history |
+| `DELETE /AI/Assistants/ollama/Chats/{id}` | Remove and release session |
 
 The current chat controller will return a no-session call when the specified identifier is not found, instead of uniformly returning that the session does not exist. Businesses that require strict continuity should first verify the existence of the session and verify ownership. Do not regard "received reply" as evidence that "old history has participated in the request".
 

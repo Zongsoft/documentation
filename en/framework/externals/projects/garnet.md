@@ -1,19 +1,17 @@
 ---
-description: >-
-  The Garnet project's capability scope, deployment products, integration
-  portals and usage boundaries.
+description: "The Garnet project's capability scope, deployment products, integration portals and usage boundaries."
 icon: plug
 ---
 
-# Garnet (garnet)
+# Garnet
 
 Run a Garnet server that supports the Redis protocol through a host [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs). The project assumes server hosting responsibilities, and business clients still need corresponding access adapters.
 
-| Item                  | value                                                 |
-| --------------------- | ----------------------------------------------------- |
-| source code directory | `externals/garnet`                                    |
-| main bag              | `Zongsoft.Externals.Garnet`                           |
-| Companion theme       | [Caching and Distributed Coordination](../caching.md) |
+| Item | value |
+| --- | --- |
+| source code directory | `externals/garnet` |
+| main bag | `Zongsoft.Externals.Garnet` |
+| Companion theme | [Caching and Distributed Coordination](../caching.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +42,4 @@ For specific configuration, calling examples and related basic concepts, see [Ca
 
 ## Further Reading
 
-[Browse extensions by project](./) · [Caching and Distributed Coordination](../caching.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/garnet)
+[Browse extensions by project](README.md) · [Caching and Distributed Coordination](../caching.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/garnet)

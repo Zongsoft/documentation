@@ -5,9 +5,10 @@ icon: route
 
 # 请求与数据服务接口
 
+
 Discussions Web 插件让控制器适配 HTTP，让业务服务处理论坛规则。ThreadController 继承泛型 ServiceController，模型和服务由类型参数明确指定。
 
-来源：[src/api/Controllers/ThreadController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/ThreadController.cs#L40)（节选；上下文见源文件）。
+来源：[src/api/Controllers/ThreadController.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/api/Controllers/ThreadController.cs#L40-L121)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadController.cs" %}
 ```csharp

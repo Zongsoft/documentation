@@ -1,7 +1,5 @@
 ---
-description: >-
-  Understand the machine learning module's datasets, estimator catalog, and
-  training pipeline, as well as the current implementation scope.
+description: "Understand the machine learning module's datasets, estimator catalog, and training pipeline, as well as the current implementation scope."
 icon: graduation-cap
 ---
 
@@ -11,18 +9,18 @@ icon: graduation-cap
 
 ## Differences from Large Language Model Calls
 
-[AI Integration Module](intelligences/) mainly connects to existing model services for inference. The machine learning module here focuses on how structured data is loaded, transformed, and how to describe training steps. A common training process includes preparing samples, splitting the training set and the test set, fitting the model, evaluating the error and saving the model; deploying the prediction service is a subsequent stage.
+[AI Integration Module](intelligences/README.md) mainly connects to existing model services for inference. The machine learning module here focuses on how structured data is loaded, transformed, and how to describe training steps. A common training process includes preparing samples, splitting the training set and the test set, fitting the model, evaluating the error and saving the model; deploying the prediction service is a subsequent stage.
 
 Don’t judge a model’s availability based solely on the results on the training set. Data leaks, changes in feature definitions, and inconsistencies in preprocessing during training/prediction will make offline indicators lose their reference value. The business should first determine the prediction goals and evaluation methods, and then select the algorithm.
 
 ## Main Components
 
-| composition           | function                                                                        | Current considerations                                                                  |
-| --------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Dataset               | Describe sources, fields, and load settings                                     | Field metadata does not automatically equal text loader's column configuration          |
-| data loader           | Convert external data to training data                                          | There is a text file loading path, and the specific options are consumed by the loader. |
-| Estimator description | Provide a name, parameters, and builder for the transformation or training step | Discover registered capabilities through catalog                                        |
-| pipeline              | Describe multiple steps in sequence                                             | There are limitations to the current build implementation, see below                    |
+| composition | function | Current considerations |
+| --- | --- | --- |
+| Dataset | Describe sources, fields, and load settings | Field metadata does not automatically equal text loader's column configuration |
+| data loader | Convert external data to training data | There is a text file loading path, and the specific options are consumed by the loader. |
+| Estimator description | Provide a name, parameters, and builder for the transformation or training step | Discover registered capabilities through catalog |
+| pipeline | Describe multiple steps in sequence | There are limitations to the current build implementation, see below |
 
 Capabilities such as text file loading, column merging, one-hot encoding and hash encoding, and LightGBM regression are visible in the current directory. The directory structure is more important than mere algorithmic enumeration: extenders register steps by describing objects and builders, and consumers refer to them by name.
 
@@ -30,7 +28,7 @@ Capabilities such as text file loading, column merging, one-hot encoding and has
 
 Discussions does not have machine learning use cases, and Learning does not have independent complete training examples. You can first understand the directory registration by referring to the existing plugin list of the framework: Next, mount the LightGbmRegressionTrainer as the LightGbm trainer in the Regression category.
 
-Source: [framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46) (excerpt; see source for context).
+Source: [framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46-L48) (excerpt from earlier revision 590979a3).
 
 {% code title="Zongsoft.Learning.plugin" %}
 ```xml
@@ -61,4 +59,4 @@ The controller skeleton in the web project also does not constitute a complete t
 
 When you need a directly runnable ML .NET training path, you should also refer to the official examples of the ML .NET version used, and verify the model results in the application. The metadata declaration of this module cannot be regarded as evidence of successful training.
 
-Source references: [Machine learning module](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Learning), [Pipeline construction](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Pipeline.cs).
+Source references: [Machine learning module](https://github.com/Zongsoft/framework/tree/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning), [Pipeline construction](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Pipeline.cs).

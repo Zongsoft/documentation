@@ -1,7 +1,5 @@
 ---
-description: >-
-  Combine hosts, plugins and environment configurations into runnable
-  directories, and check variables, versions and update boundaries.
+description: "Combine hosts, plugins and environment configurations into runnable directories, and check variables, versions and update boundaries."
 icon: truck
 ---
 
@@ -13,15 +11,15 @@ Host deployment includes host release products, plugin assemblies and manifests,
 
 The deployment script of hosting combines the public scheme files under hosts `.deploy` and `.deploy/{scheme}`.
 
-| variable                | meaning                                                          | confusion                                                                                  |
-| ----------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `scheme`                | Deployment plan                                                  | Not the operating environment                                                              |
-| `environment`           | Development/test/production and other configuration environments | Not equal to Debug/Release                                                                 |
-| `edition`               | Compile output configuration in this deployment tool call        | The option with the same name in the upgrade tool represents the version distribution name |
-| `framework`             | Target framework, such as net10.0                                | Need to match existing compilation output                                                  |
-| `platform/architecture` | Native resources and runtime selection                           | It is not a necessary value for the machine currently executing the script.                |
-| `host/site`             | Host and site combination selection                              | The use of terminal/daemon by the terminal is intentional                                  |
-| `debug`                 | Debug switches defined in the scheme                             | Possibility to choose additional configurations beyond just generating a PDB               |
+| variable | meaning | confusion |
+| --- | --- | --- |
+| `scheme` | Deployment plan | Not the operating environment |
+| `environment` | Development/test/production and other configuration environments | Not equal to Debug/Release |
+| `edition` | Compile output configuration in this deployment tool call | The option with the same name in the upgrade tool represents the version distribution name |
+| `framework` | Target framework, such as net10.0 | Need to match existing compilation output |
+| `platform/architecture` | Native resources and runtime selection | It is not a necessary value for the machine currently executing the script. |
+| `host/site` | Host and site combination selection | The use of terminal/daemon by the terminal is intentional |
+| `debug` | Debug switches defined in the scheme | Possibility to choose additional configurations beyond just generating a PDB |
 
 Variables are used by scripts, command lines, and deployment definitions. See [Deployment File Format](../references/deploy-files.md) for details. The target directory should be confirmed before copying the command to avoid accidentally overwriting another host.
 
@@ -51,4 +49,4 @@ Manual copying does not have the semantics of automatically undoing old files. W
 
 Environmental secrets, persistent data, and replaceable program files should have clear ownership. The complete program directory is not necessarily suitable for packaging as is: run logs, cache databases, and temporary files may be locked or contain environment data.
 
-When using [Automatic Upgrades](../framework/upgrading/), additionally check `.deployer`, upgrader plugin, actual application name and persistent data location. After re-executing the deployment script, confirm whether the manually added runtime artifacts are still in the directory.
+When using [Automatic Upgrades](../framework/upgrading/README.md), additionally check `.deployer`, upgrader plugin, actual application name and persistent data location. After re-executing the deployment script, confirm whether the manually added runtime artifacts are still in the directory.

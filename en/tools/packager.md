@@ -1,7 +1,5 @@
 ---
-description: >-
-  Make the complete release directory into a Linux installation package, check
-  the entry, systemd and installation lifecycle.
+description: "Make the complete release directory into a Linux installation package, check the entry, systemd and installation lifecycle."
 icon: box
 ---
 
@@ -11,11 +9,11 @@ icon: box
 
 ## Select Format
 
-| Commands | product                        | Applicable delivery methods                  |
-| -------- | ------------------------------ | -------------------------------------------- |
-| `tar`    | tar.gz and installation script | Explicitly run the install/uninstall process |
-| `deb`    | Debian packages                | Target system package manager                |
-| `rpm`    | RPM package                    | Target system package manager                |
+| Commands | product | Applicable delivery methods |
+| --- | --- | --- |
+| `tar` | tar.gz and installation script | Explicitly run the install/uninstall process |
+| `deb` | Debian packages | Target system package manager |
+| `rpm` | RPM package | Target system package manager |
 
 The tool uses .NET writing format, and the packaging phase does not rely on external packaging commands; verification and installation should still be performed in a suitable target environment. When Windows generates Linux packages, it also checks for inference of executable permissions.
 
@@ -23,7 +21,7 @@ The tool uses .NET writing format, and the packaging phase does not rely on exte
 
 Discussions are hosted through the host and do not serve as separate executable portals. After installing Zongsoft.Tools.Packager and deploying business plugins, use hosting/web/default/pack.cmd to make a web hosting installation package. The actual commands and variables of the script are retained below; values such as format and edition are determined by the interactive input in front of the script. The complete pack.cmd should be executed in the script directory. This fragment cannot be pasted directly into PowerShell.
 
-Source: [hosting/web/default/pack.cmd](https://github.com/Zongsoft/hosting/blob/main/web/default/pack.cmd#L77) (excerpt; see source for context).
+Source: [hosting/web/default/pack.cmd](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/default/pack.cmd#L77-L101) (excerpt from earlier revision 064f7cb4).
 
 {% code title="pack.cmd" %}
 ```bat

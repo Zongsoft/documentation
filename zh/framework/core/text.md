@@ -19,21 +19,21 @@ icon: font
 
 ## 关键类型
 
-| 类型                    | 说明                                        |
-| --------------------- | ----------------------------------------- |
-| `ITemplate`           | 文本模板接口，提供模板名称和 `Evaluate(...)` 求值入口。      |
-| `ITemplateFormatter`  | 模板数据格式化器接口，按模板名称、数据和附加参数返回格式化后的模板数据。      |
-| `ITextRegular`        | 文本匹配接口，继承可匹配对象约定，并支持输出匹配结果。               |
-| `TextRegular`         | 正则文本匹配器，提供 `Match(...)` 和 `IsMatch(...)`。 |
-| `TextRegular.Web`     | Web 常用验证器，目前提供邮箱验证器。                      |
-| `TextRegular.Uri`     | URL 验证器，包含任意协议、HTTP、FTP 和按协议创建验证器。        |
-| `TextRegular.Chinese` | 中国手机号、固定电话、身份证号和邮政编码验证器。                  |
+| 类型 | 说明 |
+| --- | --- |
+| `ITemplate` | 文本模板接口，提供模板名称和 `Evaluate(...)` 求值入口。 |
+| `ITemplateFormatter` | 模板数据格式化器接口，按模板名称、数据和附加参数返回格式化后的模板数据。 |
+| `ITextRegular` | 文本匹配接口，继承可匹配对象约定，并支持输出匹配结果。 |
+| `TextRegular` | 正则文本匹配器，提供 `Match(...)` 和 `IsMatch(...)`。 |
+| `TextRegular.Web` | Web 常用验证器，目前提供邮箱验证器。 |
+| `TextRegular.Uri` | URL 验证器，包含任意协议、HTTP、FTP 和按协议创建验证器。 |
+| `TextRegular.Chinese` | 中国手机号、固定电话、身份证号和邮政编码验证器。 |
 
 ## 正则验证器
 
 `TextRegular` 用一个正则表达式构造可复用的文本验证器。它内部启用编译、忽略大小写、忽略模式空白和显式捕获，并设置匹配超时时间。调用 `Match(...)` 只返回是否匹配，调用 `IsMatch(...)` 则会在匹配成功时返回结果文本。
 
-来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L115)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L102-L102)（节选）。
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -43,7 +43,7 @@ public static readonly TextRegular Email = new(@"^\s*(?<value>[A-Za-z0-9]([-_\.]
 
 `IsMatch(...)` 的结果提取有一个重要约定：如果正则包含名为 `value` 的捕获组，则会把该组所有捕获值连接成结果；使用结果提取时，应显式定义 value 组；当前实现对缺少该组的处理不能作为返回完整匹配文本的保证。这个约定适合把用户输入中的空格、分隔符、国家码等非核心内容去掉，返回更适合保存或后续处理的规范化值。
 
-来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L183)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L170-L170)（节选）。
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -53,7 +53,7 @@ public static readonly TextRegular Cellphone = new(@"^\s*((\+|00)86\s*[-\.]?)?\s
 
 如果只需要判断某个字符串是不是 URL，可以使用 `Match(...)`：
 
-来源：[framework/Zongsoft.Core/src/IO/FileSystem.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/IO/FileSystem.cs#L78)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/IO/FileSystem.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/IO/FileSystem.cs#L65-L75)（节选）。
 
 {% code title="FileSystem.cs" %}
 ```csharp
@@ -75,17 +75,17 @@ public static string GetUrl(string virtualPath)
 
 ## 预置验证器
 
-| 验证器                                  | 用途                       |
-| ------------------------------------ | ------------------------ |
-| `TextRegular.Web.Email`              | 验证并提取邮箱地址。               |
-| `TextRegular.Uri.Url`                | 验证任意协议 URL。              |
-| `TextRegular.Uri.Http`               | 验证 `http` 或 `https` URL。 |
-| `TextRegular.Uri.Ftp`                | 验证 `ftp` 或 `ftps` URL。   |
-| `TextRegular.Uri.GetRegular(scheme)` | 按指定协议创建并缓存 URL 验证器。      |
-| `TextRegular.Chinese.Cellphone`      | 验证并规范化中国手机号。             |
-| `TextRegular.Chinese.Telephone`      | 验证并规范化中国固定电话。            |
-| `TextRegular.Chinese.IdentityNo`     | 验证并规范化中国身份证号码。           |
-| `TextRegular.Chinese.PostalCode`     | 验证并提取中国邮政编码。             |
+| 验证器 | 用途 |
+| --- | --- |
+| `TextRegular.Web.Email` | 验证并提取邮箱地址。 |
+| `TextRegular.Uri.Url` | 验证任意协议 URL。 |
+| `TextRegular.Uri.Http` | 验证 `http` 或 `https` URL。 |
+| `TextRegular.Uri.Ftp` | 验证 `ftp` 或 `ftps` URL。 |
+| `TextRegular.Uri.GetRegular(scheme)` | 按指定协议创建并缓存 URL 验证器。 |
+| `TextRegular.Chinese.Cellphone` | 验证并规范化中国手机号。 |
+| `TextRegular.Chinese.Telephone` | 验证并规范化中国固定电话。 |
+| `TextRegular.Chinese.IdentityNo` | 验证并规范化中国身份证号码。 |
+| `TextRegular.Chinese.PostalCode` | 验证并提取中国邮政编码。 |
 
 这些验证器更适合做输入格式确认和基础规范化，不应当被当成完整业务校验。例如身份证号码是否真实存在、手机号是否已实名、邮箱域名是否可投递，都需要交给更具体的业务流程或外部服务确认。
 
@@ -93,7 +93,7 @@ public static string GetUrl(string virtualPath)
 
 下面是框架实际构造入口。业务模块可以用自己的正则创建 TextRegular。只要在正则中使用 `(?<value>...)` 捕获真正需要的片段，调用方就能拿到规范化后的结果。
 
-来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L43)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L30-L36)（节选）。
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -115,7 +115,7 @@ public TextRegular(string pattern)
 
 当前仓库没有现成的 ITemplate 求值实现，下面保留真实接口契约，不把未实现的通知类作为可运行范例。ITemplate 表示一个可求值的文本模板。它只规定模板名称和求值入口，不限定模板语法，因此实现可以来自字符串模板、脚本模板、资源文件、外部服务模板或自定义模板引擎。
 
-来源：[framework/Zongsoft.Core/src/Text/ITemplate.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/ITemplate.cs#L37)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Text/ITemplate.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Text/ITemplate.cs#L37-L47)（历史版本 590979a3 节选）。
 
 {% code title="ITemplate.cs" %}
 ```csharp
@@ -135,7 +135,7 @@ public interface ITemplate
 
 `ITemplateFormatter` 更偏向“发送前格式化”。它接收模板名称、原始数据和附加参数，返回格式化后的数据对象。这个返回值可以继续被序列化为 JSON、查询字符串或供应商 API 需要的参数结构。
 
-来源：[framework/externals/aliyun/src/Telecom/Phone.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/Phone.cs#L126)（节选；上下文见源文件）。
+来源：[framework/externals/aliyun/src/Telecom/Phone.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/aliyun/src/Telecom/Phone.cs#L126-L129)（历史版本 590979a3 节选）。
 
 {% code title="Phone.cs" %}
 ```csharp

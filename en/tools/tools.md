@@ -1,5 +1,5 @@
 ---
-description: Zongsoft toolchain overview.
+description: "Zongsoft toolchain overview."
 icon: screwdriver-wrench
 ---
 
@@ -9,12 +9,12 @@ Zongsoft toolchain is used to assist deployment, packaging, upgrade and developm
 
 ## Tool List
 
-| Tools                   | Commands         | Purpose                                                        |
-| ----------------------- | ---------------- | -------------------------------------------------------------- |
-| Zongsoft.Tools.Deployer | `dotnet deploy`  | Deploy plugins and accompanying files based on `.deploy` files |
-| Zongsoft.Tools.Packager | `dotnet-pack`    | Make `.tar.gz`, `.deb`, `.rpm` installation packages           |
-| Zongsoft.Tools.Upgrader | `dotnet-upgrade` | Produce, verify and publish automatic upgrade packages         |
-| Zongsoft.Tools.Regular  | GUI              | Regular expression testing tool                                |
+| Tools | Commands | Purpose |
+| --- | --- | --- |
+| Zongsoft.Tools.Deployer | `dotnet deploy` | Deploy plugins and accompanying files based on `.deploy` files |
+| Zongsoft.Tools.Packager | `dotnet-pack` | Make `.tar.gz`, `.deb`, `.rpm` installation packages |
+| Zongsoft.Tools.Upgrader | `dotnet-upgrade` | Produce, verify and publish automatic upgrade packages |
+| Zongsoft.Tools.Regular | GUI | Regular expression testing tool |
 
 ## Recommended Order of Use
 
@@ -31,5 +31,6 @@ Zongsoft toolchain is used to assist deployment, packaging, upgrade and developm
 * [Zongsoft.Tools.Deployer NuGet package](https://www.nuget.org/packages/Zongsoft.Tools.Deployer)
 * [Zongsoft.Tools.Packager NuGet package](https://www.nuget.org/packages/Zongsoft.Tools.Packager)
 * [Zongsoft.Tools.Upgrader NuGet package](https://www.nuget.org/packages/Zongsoft.Tools.Upgrader)
+
 
 Parameters and formats of each tool: [deployer](deployer.md), [Install packager](packager.md), [Upgrade packager](upgrader.md), [Regular tester](regular.md). The command examples distinguish between PowerShell and Bash. Before execution, confirm the source directory, target directory, and actual application identity.

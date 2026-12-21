@@ -9,12 +9,12 @@ icon: brain
 
 ## 先理解四个概念
 
-| 概念  | 负责什么           | 配置或使用时的选择                          |
-| --- | -------------- | ---------------------------------- |
-| 提供者 | 适配模型服务协议       | 例如 `ollama` 驱动                     |
-| 助手  | 给一组连接设置和服务能力命名 | 例如名为 `ollama` 的助手                  |
-| 模型  | 实际执行推理的模型      | 连接中的 `model`，必须在服务器可用              |
-| 会话  | 保存连续对话的状态与历史   | 有上下文的多轮聊天；详见[会话与流式响应](sessions.md) |
+| 概念 | 负责什么 | 配置或使用时的选择 |
+| --- | --- | --- |
+| 提供者 | 适配模型服务协议 | 例如 `ollama` 驱动 |
+| 助手 | 给一组连接设置和服务能力命名 | 例如名为 `ollama` 的助手 |
+| 模型 | 实际执行推理的模型 | 连接中的 `model`，必须在服务器可用 |
+| 会话 | 保存连续对话的状态与历史 | 有上下文的多轮聊天；详见[会话与流式响应](sessions.md) |
 
 助手名与驱动名可以相同，但不是同一个概念。同一驱动可以配置不同服务器或模型的多个助手。`AssistantManager` 是查找助手的入口；具体助手通过聊天服务和模型服务提供能力。调用者不应把某个服务器特有的模型管理操作视为所有提供者都支持的功能。
 
@@ -33,7 +33,7 @@ nuget:Zongsoft.Intelligences
 
 将设置合并到应用自己的 `.option` 文件；不要依赖覆盖包内文件来保存环境配置。
 
-来源：[framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Intelligences/src/Zongsoft.Intelligences.option#L3-L11)（节选）。
 
 {% code title="Zongsoft.Intelligences.option" %}
 ```xml
@@ -56,7 +56,7 @@ nuget:Zongsoft.Intelligences
 下列命令串联框架已有终端命令，作为操作步骤；不是 Discussions 已部署 AI 助手的声明。先确认助手被发现，再确认模型服务可用，最后发起一次短对话。这样能区分配置加载失败和远程推理失败。
 
 {% code title="Assistant.commands" %}
-```
+```text
 ai.assistant
 ai.assistant ollama
 ai.assistant.model.list

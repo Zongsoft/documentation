@@ -3,15 +3,15 @@ description: Redis 项目的能力范围、部署产物、接入入口与使用�
 icon: plug
 ---
 
-# Redis (redis)
+# Redis
 
 把 Redis 接入缓存、序号、分布式锁、消息流、配置和可靠消息存储。各项能力共用基础设施，但有不同的契约与一致性边界。
 
-| 项目项  | 值                          |
-| ---- | -------------------------- |
-| 源码目录 | `externals/redis`          |
-| 主包   | `Zongsoft.Externals.Redis` |
-| 配套主题 | [缓存与分布式协作](../caching.md)  |
+| 项目项 | 值 |
+| --- | --- |
+| 源码目录 | `externals/redis` |
+| 主包 | `Zongsoft.Externals.Redis` |
+| 配套主题 | [缓存与分布式协作](../caching.md) |
 
 ## 部署与使用入口
 
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Redis
 
 ## 继续阅读
 
-[按项目浏览扩展](./) · [缓存与分布式协作](../caching.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/redis)
+[按项目浏览扩展](README.md) · [缓存与分布式协作](../caching.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/redis)

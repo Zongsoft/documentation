@@ -1,5 +1,5 @@
 ---
-description: Zongsoft.Components.Converters Common type converters.
+description: "Zongsoft.Components.Converters Common type converters."
 icon: repeat
 ---
 
@@ -11,17 +11,17 @@ The goal of these converters is not to replace business parsing logic, but to ma
 
 ## Converter List
 
-| converter                                | Description                                                                                  |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `ArchitectureConverter`                  | Convert between text and handler schema enumerations.                                        |
-| `BooleanConverter`                       | Boolean value conversion, suitable for compatibility with multiple text representations.     |
-| `CollectionConverter`                    | Collection converter, used to convert text or objects into target collections.               |
-| `CollectionConverter<TElementConverter>` | A collection converter that specifies a converter for collection elements.                   |
-| `EncodingConverter`                      | Character encoding converter, for example from `utf-8` to `Encoding.UTF8`.                   |
-| `EndpointConverter`                      | Network endpoint converter.                                                                  |
-| `EnumConverter`                          | Enumeration converter.                                                                       |
-| `GuidConverter`                          | GUID converter.                                                                              |
-| `TimeSpanConverter`                      | Time interval converter that supports time expressions in command options and configuration. |
+| converter | Description |
+| --- | --- |
+| `ArchitectureConverter` | Convert between text and handler schema enumerations. |
+| `BooleanConverter` | Boolean value conversion, suitable for compatibility with multiple text representations. |
+| `CollectionConverter` | Collection converter, used to convert text or objects into target collections. |
+| `CollectionConverter<TElementConverter>` | A collection converter that specifies a converter for collection elements. |
+| `EncodingConverter` | Character encoding converter, for example from `utf-8` to `Encoding.UTF8`. |
+| `EndpointConverter` | Network endpoint converter. |
+| `EnumConverter` | Enumeration converter. |
+| `GuidConverter` | GUID converter. |
+| `TimeSpanConverter` | Time interval converter that supports time expressions in command options and configuration. |
 
 ## Use Location
 
@@ -30,7 +30,7 @@ The goal of these converters is not to replace business parsing logic, but to ma
 * Command line option bindings, such as `--timeout:5s`.
 * Where JSON, type descriptors or configuration bindings require text to object conversion.
 
-Source: [framework/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs#L42) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Terminals/Commands/ShellCommand.cs#L30-L34) (excerpt).
 
 {% code title="ShellCommand.cs" %}
 ```csharp
@@ -50,7 +50,7 @@ public class ShellCommand : CommandBase<CommandContext>
 
 If the target type is an array, the converter creates an array of the corresponding element type; if the target type is an abstract collection type, it creates `System.Collections.Generic.List<T>`; if the target type is a concrete collection type, it creates the collection and adds elements one by one.
 
-Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L462) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L460-L465) (excerpt).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -63,7 +63,7 @@ public MappingEntry[] Mapping
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L485) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L483-L498) (excerpt).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -86,7 +86,7 @@ public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo c
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L130) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L128-L136) (excerpt).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp

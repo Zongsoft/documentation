@@ -1,7 +1,5 @@
 ---
-description: >-
-  Choose a terminal, backend, or web host, and understand application identity,
-  configuration directories, and plugin lifecycle.
+description: "Choose a terminal, backend, or web host, and understand application identity, configuration directories, and plugin lifecycle."
 icon: server
 ---
 
@@ -11,11 +9,11 @@ The host provides process entry, configuration, service container, logs and star
 
 ## Choose a Host
 
-| Type     | main entrance                                                                                               | Suitable for the scene                                                                 | read                                 |
-| -------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------ |
-| Terminal | Interactive commands                                                                                        | Development and debugging, manual diagnostics, and reproduction of background behavior | [Terminal Host](terminal.md)         |
-| Daemon   | long term [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) | Consume messages, execute jobs, and system services                                    | [Background Service Host](daemon.md) |
-| Web      | HTTP pipeline                                                                                               | Controller, interface, gateway                                                         | [Web Host](web.md)                   |
+| Type | main entrance | Suitable for the scene | read |
+| --- | --- | --- | --- |
+| Terminal | Interactive commands | Development and debugging, manual diagnostics, and reproduction of background behavior | [Terminal Host](terminal.md) |
+| Daemon | long term [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) | Consume messages, execute jobs, and system services | [Background Service Host](daemon.md) |
+| Web | HTTP pipeline | Controller, interface, gateway | [Web Host](web.md) |
 
 The terminal can simulate background business, but the web controller and middleware still require a web host; plugins that use terminal input should not be started unconditionally in non-interactive services.
 
@@ -29,7 +27,7 @@ The framework library itself may support .NET 8, 9, 10, this does not mean that 
 
 Taking the actual deployment list of hosting/web/default as an example, Main.plugin is placed in plugins, and other configurations are selected by variables such as scheme, site, environment, etc.; see [Deploy Your First Plugin](../get-started/deploy-first-plugin.md) for the deployment location of Discussions.
 
-Source: [hosting/web/default/.deploy](https://github.com/Zongsoft/hosting/blob/main/web/default/.deploy#L7) (excerpt; see source for context).
+Source: [hosting/web/default/.deploy](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/default/.deploy#L7-L10) (excerpt from earlier revision 064f7cb4).
 
 {% code title=".deploy" %}
 ```ini

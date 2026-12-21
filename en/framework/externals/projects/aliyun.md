@@ -1,19 +1,17 @@
 ---
-description: >-
-  The Aliyun project's capability scope, deployment products, integration
-  entrance and usage boundaries.
+description: "The Aliyun project's capability scope, deployment products, integration entrance and usage boundaries."
 icon: plug
 ---
 
-# Aliyun (aliyun)
+# Aliyun
 
 Integrate Alibaba Cloud OSS, messaging, SMS and voice, mobile push and other capabilities. Different services have independent resources, templates and permission conditions, and are configured according to the actual capabilities used.
 
-| Item                  | value                                       |
-| --------------------- | ------------------------------------------- |
-| source code directory | `externals/aliyun`                          |
-| main bag              | `Zongsoft.Externals.Aliyun`                 |
-| Companion theme       | [Cloud Services and Callbacks](../cloud.md) |
+| Item | value |
+| --- | --- |
+| source code directory | `externals/aliyun` |
+| main bag | `Zongsoft.Externals.Aliyun` |
+| Companion theme | [Cloud Services and Callbacks](../cloud.md) |
 
 ## Deployment and Usage Portal
 
@@ -46,4 +44,4 @@ For specific configuration, calling examples and related basic concepts, see [Cl
 
 ## Further Reading
 
-[Browse extensions by project](./) · [Cloud Services and Callbacks](../cloud.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/aliyun)
+[Browse extensions by project](README.md) · [Cloud Services and Callbacks](../cloud.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/aliyun)

@@ -3,9 +3,9 @@ description: 制作 ZIP 升级包与 manifest，理解文件选择、校验和�
 icon: arrows-rotate
 ---
 
-# 升级工具
+# 升级打包器 dotnet-upgrade
 
-`Zongsoft.Tools.Upgrader` 位于 framework 的 `upgrading/tool`，生成供[自动升级](../framework/upgrading/)消费的 ZIP 和 manifest。它与制作 deb/rpm 的 `dotnet-pack` 是不同工具。
+`Zongsoft.Tools.Upgrader` 位于 framework 的 `upgrading/tool`，生成供[自动升级](../framework/upgrading/README.md)消费的 ZIP 和 manifest。它与制作 deb/rpm 的 `dotnet-pack` 是不同工具。
 
 ## 安装和输入目录
 
@@ -21,7 +21,7 @@ dotnet tool install -g Zongsoft.Tools.Upgrader
 
 Discussions 没有独立升级打包脚本，可参考现有守护宿主 hosting/daemon/upgrade.pack.cmd。以下是它的实际命令，变量由脚本前部设置，使用 cmd 的续行与变量语法；按完整脚本执行，先核对其中源码根路径和输出目录。
 
-来源：[hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/main/daemon/upgrade.pack.cmd#L56)（节选；上下文见源文件）。
+来源：[hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/4f68307f4f1a6a88f6c43f33c8e8e370588260f2/daemon/upgrade.pack.cmd#L56-L67)（节选）。
 
 {% code title="upgrade.pack.cmd" %}
 ```bat
@@ -52,11 +52,11 @@ dotnet-upgrade pack               ^
 
 排除规则以分号分隔，不应假定支持 `**` globstar。变量支持 `$(name)` 和 `%name%`，先使用命令选项，再使用环境变量；PowerShell 应以单引号传递需要工具展开的字面变量。
 
-`Delta` 只是覆盖型增量文件包，不是自动生成二进制差分。选择全量或增量前，先阅读[发布类型及清理边界](../framework/upgrading/)。
+`Delta` 只是覆盖型增量文件包，不是自动生成二进制差分。选择全量或增量前，先阅读[发布类型及清理边界](../framework/upgrading/README.md)。
 
 ## checksum 会修改清单
 
-来源：[framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/main/upgrading/tool/README.zh-Hans.md#L289)（节选；上下文见源文件）。
+来源：[framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/tool/README.zh-Hans.md#L293-L293)（节选）。
 
 {% code title="README.zh-Hans.md" %}
 ```shell

@@ -3,13 +3,13 @@ description: Buffer 内存租赁、编码解码和二进制读取工具。
 icon: code
 ---
 
-# 缓冲工具
+# Buffer
 
-`Buffer` 提供围绕 [`IMemoryOwner<T>`](https://learn.microsoft.com/zh-cn/dotnet/api/system.buffers.imemoryowner-1) [_源码_](https://source.dot.net/#System.Private.CoreLib/IMemoryOwner.cs)、数组租赁、文本编码解码和 [`ReadOnlySequence<byte>`](https://learn.microsoft.com/zh-cn/dotnet/api/system.buffers.readonlysequence-1) [_源码_](https://source.dot.net/#System.Memory/ReadOnlySequence.cs) 数值读取的工具方法。
+`Buffer` 提供围绕 [`IMemoryOwner<T>`](https://learn.microsoft.com/zh-cn/dotnet/api/system.buffers.imemoryowner-1) _[源码](https://source.dot.net/#System.Private.CoreLib/IMemoryOwner.cs)_、数组租赁、文本编码解码和 [`ReadOnlySequence<byte>`](https://learn.microsoft.com/zh-cn/dotnet/api/system.buffers.readonlysequence-1) _[源码](https://source.dot.net/#System.Memory/ReadOnlySequence.cs)_ 数值读取的工具方法。
 
 ## 内存租赁
 
-来源：[framework/Zongsoft.Core/test/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/BufferTest.cs#L10)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/BufferTest.cs#L8-L18)（节选）。
 
 {% code title="BufferTest.cs" %}
 ```csharp
@@ -31,7 +31,7 @@ public void Lease_Array_CopiesValidPrefixAndDoesNotObserveCallerMutation()
 
 ## 释放与所有权
 
-来源：[framework/Zongsoft.Core/test/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/BufferTest.cs#L35)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/test/unit/Common/BufferTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/BufferTest.cs#L33-L43)（节选）。
 
 {% code title="BufferTest.cs" %}
 ```csharp

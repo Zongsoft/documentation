@@ -13,16 +13,16 @@ Zongsoft 的消息队列体系由 [Zongsoft.Messaging](../core/messaging.md) 核
 
 ## 按项目阅读
 
-已经选定消息实现时，可直接进入 [Kafka](projects/kafka.md)、[RabbitMQ](projects/rabbit.md)、[MQTT](projects/mqtt.md)、[ZeroMQ](projects/zero.md) 或 [.storages 消息存储](projects/storages.md)。[项目索引](projects/)按源码目录组织，与下面的共同用法和协议比较配合阅读。
+已经选定消息实现时，可直接进入 [Kafka](projects/kafka.md)、[RabbitMQ](projects/rabbit.md)、[MQTT](projects/mqtt.md)、[ZeroMQ](projects/zero.md) 或 [.storages 消息存储](projects/storages.md)。[项目索引](projects/README.md)按源码目录组织，与下面的共同用法和协议比较配合阅读。
 
 ## 插件一览
 
-| 插件                            | 底层库               | 适合场景                   | 主要特点                                          |
-| ----------------------------- | ----------------- | ---------------------- | --------------------------------------------- |
-| `Zongsoft.Messaging.Kafka`    | `Confluent.Kafka` | 高吞吐日志流、事件流、消费组处理。      | 发布到 Kafka topic，订阅后轮询消费，确认时提交 offset。         |
-| `Zongsoft.Messaging.RabbitMQ` | `RabbitMQ.Client` | 传统消息队列、路由、工作队列和可靠投递。   | 使用 topic exchange，支持消息过期、优先级、headers 和手动 ACK。 |
-| `Zongsoft.Messaging.Mqtt`     | `MQTTnet`         | 设备消息、轻量发布订阅、网络不稳定环境。   | 通过连接管理器直接发布，支持重连、重新订阅和 QoS 映射。                |
-| `Zongsoft.Messaging.ZeroMQ`   | `NetMQ`           | 进程间或局域网内轻量消息转发、内部事件通道。 | 自带 Broker，支持最多一次广播、至少一次持久接纳和事件/请求应答适配。        |
+| 插件 | 底层库 | 适合场景 | 主要特点 |
+| --- | --- | --- | --- |
+| `Zongsoft.Messaging.Kafka` | `Confluent.Kafka` | 高吞吐日志流、事件流、消费组处理。 | 发布到 Kafka topic，订阅后轮询消费，确认时提交 offset。 |
+| `Zongsoft.Messaging.RabbitMQ` | `RabbitMQ.Client` | 传统消息队列、路由、工作队列和可靠投递。 | 使用 topic exchange，支持消息过期、优先级、headers 和手动 ACK。 |
+| `Zongsoft.Messaging.Mqtt` | `MQTTnet` | 设备消息、轻量发布订阅、网络不稳定环境。 | 通过连接管理器直接发布，支持重连、重新订阅和 QoS 映射。 |
+| `Zongsoft.Messaging.ZeroMQ` | `NetMQ` | 进程间或局域网内轻量消息转发、内部事件通道。 | 自带 Broker，支持最多一次广播、至少一次持久接纳和事件/请求应答适配。 |
 
 {% hint style="info" %}
 这些插件共享 `IMessageQueue` 接口，但底层协议并不等价。主题、标签、确认、重试、事务、顺序性和持久化都要按具体实现理解。
@@ -44,7 +44,7 @@ Discussions 没有直接使用这些队列，因此以下采用 framework 各项
 
 {% tabs %}
 {% tab title="Kafka" %}
-来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L17)（节选；上下文见源文件）。
+来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L17-L18)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -55,7 +55,7 @@ using var queue = new KafkaQueue("Kafka",
 {% endtab %}
 
 {% tab title="RabbitMQ" %}
-来源：[framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/rabbit/samples/Program.cs#L17)（节选；上下文见源文件）。
+来源：[framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/rabbit/samples/Program.cs#L17-L18)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -66,7 +66,7 @@ using var queue = new RabbitQueue("RabbitMQ",
 {% endtab %}
 
 {% tab title="MQTT" %}
-来源：[framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/mqtt/samples/client/Program.cs#L17)（节选；上下文见源文件）。
+来源：[framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/mqtt/samples/client/Program.cs#L17-L18)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -77,7 +77,7 @@ using var queue = new MqttQueue("MQTT",
 {% endtab %}
 
 {% tab title="ZeroMQ" %}
-来源：[framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/samples/client/Program.cs#L17)（节选；上下文见源文件）。
+来源：[framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/samples/client/Program.cs#L17-L18)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -94,7 +94,7 @@ using var queue = new ZeroQueue("ZeroMQ",
 
 通过核心提供器解析队列时，框架会从 `/Messaging/ConnectionSettings` 中查找名称匹配的连接项：
 
-来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L40)（节选；上下文见源文件）。
+来源：[framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L27-L39)（节选）。
 
 {% code title="MessageQueueUtility.cs" %}
 ```csharp
@@ -122,7 +122,7 @@ public static IMessageQueue Queue(IServiceProvider services, string name, IEnume
 
 四个实现都遵循同一个核心用法：创建或解析队列，订阅主题，发送消息，在处理成功后确认。下面的片段摘自保持交互循环的 Kafka 样例；executor 是该程序的终端执行器，context.Arguments 是用户输入的主题。MQTT 和 ZeroMQ 默认过滤自身发布，验证时使用两个客户端或按实现配置自接收。
 
-来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L38)（节选；上下文见源文件）。
+来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L38-L52)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -148,9 +148,9 @@ executor.Command("subscribe", async (context, cancellation) =>
 示例中的 `AcknowledgeAsync()` 是有意放在处理逻辑之后。生产环境应先完成业务处理、落库或幂等记录，再确认消息。
 {% endhint %}
 
-下面是同一个 Kafka Program.cs 内部 Handler 的处理方法，\_count 和 Handler.Instance 均已在该嵌套类中定义。异步处理不能直接传给同步 `System.Action<Message>` 重载，否则会形成 `async void`，框架无法等待其完成或正确观察异常。
+下面是同一个 Kafka Program.cs 内部 Handler 的处理方法，_count 和 Handler.Instance 均已在该嵌套类中定义。异步处理不能直接传给同步 `System.Action<Message>` 重载，否则会形成 `async void`，框架无法等待其完成或正确观察异常。
 
-来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L121)（节选；上下文见源文件）。
+来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/kafka/samples/Program.cs#L121-L136)（节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -187,7 +187,7 @@ protected override async ValueTask OnHandleAsync(Message message, Parameters par
 * `heartbeat`、`timeout`、`transactionId`、`transactionTimeout` 等连接属性会映射到 Kafka 配置。
 * 当前实现没有把 `tags`、`Delay`、`Expiration`、`Priority` 映射到 Kafka 消息。
 
-来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/samples/Program.cs#L66)（节选；上下文见源文件）。
+来源：[framework/messaging/kafka/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/kafka/samples/Program.cs#L66-L92)（历史版本 590979a3 节选）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -259,11 +259,11 @@ executor.Command("produce", async (context, cancellation) =>
 
 `ZeroQueueServer` 现在包含两个投递通道：`MostOnce` 通过 XPUB/XSUB 广播，`LeastOnce` 通过 Control 通道登记消费者、持久接纳消息、竞争投递并处理确认。可靠通道只在 Broker 配置消息存储后启动，发布端不保存待投递消息。
 
-| 模式            | `ProduceAsync` 完成意味着什么   | 没有在线匹配订阅时             |
-| ------------- | ------------------------ | --------------------- |
-| `MostOnce`    | 当前发布端可见匹配订阅，并完成一次本地发送    | 返回 `null`，不会等待未来订阅或补发 |
-| `LeastOnce`   | Broker 已把 Pending 消息写入存储 | 返回 `null`，不写入存储       |
-| `ExactlyOnce` | 不支持                      | 请求在建立传输状态前被拒绝         |
+| 模式 | `ProduceAsync` 完成意味着什么 | 没有在线匹配订阅时 |
+| --- | --- | --- |
+| `MostOnce` | 当前发布端可见匹配订阅，并完成一次本地发送 | 返回 `null`，不会等待未来订阅或补发 |
+| `LeastOnce` | Broker 已把 Pending 消息写入存储 | 返回 `null`，不写入存储 |
+| `ExactlyOnce` | 不支持 | 请求在建立传输状态前被拒绝 |
 
 两种模式的非空返回值都不是处理器完成通知。至少一次模式下，处理器必须显式调用 `AcknowledgeAsync()`；未确认会沿用同一消息标识重投，也可能交给另一个在线消费者。
 
@@ -271,7 +271,7 @@ executor.Command("produce", async (context, cancellation) =>
 
 发现端口默认 `7969`。运行端口通过发现协议取得，配置三个值时依次为 `Control,Incoming,Outgoing`；两个值时为 `Incoming,Outgoing`，启用存储后随机绑定 Control。未指定或指定 `*` 的运行端口可以随机分配。
 
-来源：[framework/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option](https://github.com/Zongsoft/framework/blob/main/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option#L11)（节选；上下文见源文件）。
+来源：[framework/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/src/Zongsoft.Messaging.ZeroMQ.option#L11-L15)（历史版本 590979a3 节选）。
 
 {% code title="Zongsoft.Messaging.ZeroMQ.option" %}
 ```xml
@@ -305,12 +305,12 @@ executor.Command("produce", async (context, cancellation) =>
 
 源码目录 `framework/messaging` 下每个实现都有 sample：
 
-| 实现       | 示例                                                                                    | 说明                              |
-| -------- | ------------------------------------------------------------------------------------- | ------------------------------- |
-| Kafka    | `messaging/kafka/samples/Program.cs`                                                  | 交互式命令接收主题、消息内容和 round，显式订阅及确认。  |
-| RabbitMQ | `messaging/rabbit/samples/Program.cs`                                                 | 交互式客户端按命令参数订阅、发布、取消订阅和关闭。       |
-| MQTT     | `messaging/mqtt/samples/server/Program.cs`、`messaging/mqtt/samples/client/Program.cs` | 交互式 Broker 与客户端，可验证发布、订阅、重连和确认。 |
-| ZeroMQ   | `messaging/zero/samples/server/Program.cs`、`messaging/zero/samples/client/Program.cs` | 服务端启动转发器；客户端通过终端命令订阅、取消订阅和发布消息。 |
+| 实现 | 示例 | 说明 |
+| --- | --- | --- |
+| Kafka | `messaging/kafka/samples/Program.cs` | 交互式命令接收主题、消息内容和 round，显式订阅及确认。 |
+| RabbitMQ | `messaging/rabbit/samples/Program.cs` | 交互式客户端按命令参数订阅、发布、取消订阅和关闭。 |
+| MQTT | `messaging/mqtt/samples/server/Program.cs`、`messaging/mqtt/samples/client/Program.cs` | 交互式 Broker 与客户端，可验证发布、订阅、重连和确认。 |
+| ZeroMQ | `messaging/zero/samples/server/Program.cs`、`messaging/zero/samples/client/Program.cs` | 服务端启动转发器；客户端通过终端命令订阅、取消订阅和发布消息。 |
 
 ## 使用建议
 

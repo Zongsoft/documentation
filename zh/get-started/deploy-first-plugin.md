@@ -9,7 +9,7 @@ icon: rocket
 
 ## 1. 确认现有方案已经包含业务插件
 
-来源：[hosting/web/web.deploy](https://github.com/Zongsoft/hosting/blob/main/web/web.deploy#L29)（节选；上下文见源文件）。
+来源：[hosting/web/web.deploy](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/web.deploy#L29-L31)（历史版本 064f7cb4 节选）。
 
 {% code title="web.deploy" %}
 ```ini

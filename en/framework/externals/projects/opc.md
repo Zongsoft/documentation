@@ -1,19 +1,17 @@
 ---
-description: >-
-  Opc project's capability scope, deployment products, integration entry and
-  usage boundaries.
+description: "Opc project's capability scope, deployment products, integration entry and usage boundaries."
 icon: plug
 ---
 
-# Opc (opc)
+# Opc
 
 Provides OPC UA client, server and read-write subscription adaptation for connecting to industrial data services. Node identification, numerical quality and sampling time are all business data.
 
-| Item                  | value                                       |
-| --------------------- | ------------------------------------------- |
-| source code directory | `externals/opc`                             |
-| main bag              | `Zongsoft.Externals.Opc`                    |
-| Companion theme       | [OPC UA Device Protocol](../integration.md) |
+| Item | value |
+| --- | --- |
+| source code directory | `externals/opc` |
+| main bag | `Zongsoft.Externals.Opc` |
+| Companion theme | [OPC UA Device Protocol](../integration.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +42,4 @@ For specific configuration, calling examples and related basic concepts, see [OP
 
 ## Further Reading
 
-[Browse extensions by project](./) · [OPC UA Device Protocol](../integration.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/opc)
+[Browse extensions by project](README.md) · [OPC UA Device Protocol](../integration.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/opc)

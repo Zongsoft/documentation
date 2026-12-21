@@ -1,17 +1,16 @@
 ---
-description: >-
-  Use forum top topics, browsing records and voting statistics to illustrate
-  conditions, modes, paging and aggregation.
+description: "Use forum top topics, browsing records and voting statistics to illustrate conditions, modes, paging and aggregation."
 icon: book-open
 ---
 
 # Queries and Navigation
 
+
 A Discussions query expresses four things at once: which model to read, which records to filter, which fields or relationships to return, and how to sort and paginate. You can start with the real path of reading the pinned topic from ForumService.
 
 ## Query Visible Pinned Topics
 
-Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L83) (excerpt; see source for context).
+Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ForumService.cs#L83-L90) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -30,7 +29,7 @@ ForumId, IsPinned and Visible are combined using AND; the schema is provided by 
 
 ## Global and Top Themes on the First Screen
 
-Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L92) (excerpt; see source for context).
+Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ForumService.cs#L92-L100) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -50,7 +49,7 @@ The maximum limit here is 50, read the global topic and the top topic of the cur
 
 ## Expand Navigation with Patterns
 
-Source: [src/Services/UserService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/UserService.cs#L67) (excerpt; see source for context).
+Source: [src/Services/UserService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/UserService.cs#L67-L73) (excerpt from earlier revision 9d61ac85).
 
 {% code title="UserService.cs" %}
 ```csharp
@@ -68,7 +67,7 @@ History's Thread navigation comes from mapping; the asterisk in the pattern read
 
 ## Get Only One Record Required for Identity Initialization
 
-Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserChallenger.cs#L87) (excerpt; see source for context).
+Source: [src/Security/UserChallenger.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Security/UserChallenger.cs#L77-L81) (excerpt).
 
 {% code title="UserChallenger.cs" %}
 ```csharp
@@ -84,7 +83,7 @@ This is the query during the authentication challenge phase, where the cancellat
 
 ## Restore Voting Statistics with Counts
 
-Source: [src/Services/PostService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/PostService.cs#L229) (excerpt; see source for context).
+Source: [src/Services/PostService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/PostService.cs#L229-L244) (excerpt from earlier revision 9d61ac85).
 
 {% code title="PostService.cs" %}
 ```csharp
@@ -111,4 +110,4 @@ The current implementation counts positive and negative vote records separately 
 
 ## What Else to Consider Before Returning a Collection
 
-Stable sorting, pagination, field ranges, and identity constraints work together to determine whether a query is appropriate for a business page. Collections are usually lazy enumerations, and the caller should consume them within the effective lifecycle. The enumerator should also be released when it ends early. Discussions' filter uses [FilteredResult](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Data/FilteredResult.cs) to retain paginated notifications and process the body. Discussions There is currently no native data command call. For the format and driver boundary of the named command, please refer to [Mapping Files](mapping.md).
+Stable sorting, pagination, field ranges, and identity constraints work together to determine whether a query is appropriate for a business page. Collections are usually lazy enumerations, and the caller should consume them within the effective lifecycle. The enumerator should also be released when it ends early. Discussions' filter uses [FilteredResult](https://github.com/Zongsoft/discussions/blob/main/src/Data/FilteredResult.cs) to retain paginated notifications and process the body. Discussions There is currently no native data command call. For the format and driver boundary of the named command, please refer to [Mapping Files](mapping.md).
