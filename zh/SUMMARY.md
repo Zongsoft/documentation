@@ -24,6 +24,7 @@
 * [部署第一个插件](get-started/deploy-first-plugin.md)
 * [编写第一个业务插件](get-started/first-business-plugin.md)
 * [运行与调试](get-started/run-and-debug.md)
+* [使用 Codex 技能](get-started/codex.md)
 
 ## 框架指南 <a href="#framework" id="framework"></a>
 

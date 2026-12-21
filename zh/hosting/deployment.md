@@ -25,7 +25,7 @@ hosting 的部署脚本组合宿主 `.deploy` 与 `.deploy/{scheme}` 下的公�
 
 ## 配置应该放在哪里
 
-应用通用设置进入宿主应用选项，插件专属设置可用与清单文件基名匹配的 `.option`。环境变体如 `Zongsoft.Security.development.option`，附加调试变体如 `Zongsoft.Security.development-debug.option`。
+把宿主通用设置与插件专属选项分开。部署多个站点时，分别选择 source 和独立输出目录。每站从直属 .env 显式导入方案，按 environment 和 network 选择组合文件，再用 template: 渲染共享模板。检查每站最终 .option 的站点键和值，避免把 .env 随安装包分发。见[双站点练习](../get-started/codex.md)。
 
 具体匹配和优先级见[选项文件](../references/option-files.md)。同一配置键尽量由明确的一处最终配置负责，避免依赖不同插件之间未承诺的覆盖顺序。
 

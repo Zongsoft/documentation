@@ -20,11 +20,13 @@ Use `dotnet tool update -g Zongsoft.Tools.Deployer` when installed. The team’s
 
 ## Minimal Deployment
 
+With Deployer 8.1.0, `--source` resolves from the calling directory. The selected source anchors `--output` and manifest arguments. Add `--dry-run --report:plan.json` to inspect the plan first. Reports still write to disk and package resolution may use the network. The framework uses `.deployment` for the [upgrade handoff](../framework/upgrading/README.md). Keep that file out of dotnet-deploy inputs.
+
 Execute in the project directory containing `.deploy` and specify the target run directory and framework parameters:
 
 {% code title="DeployApplication.ps1" %}
 ```powershell
-dotnet deploy .deploy --destination:./out --edition:Release --framework:net10.0 --platform:win --architecture:x64
+dotnet deploy .deploy --source:. --output:./out --edition:Release --framework:net10.0 --platform:win --architecture:x64
 ```
 {% endcode %}
 

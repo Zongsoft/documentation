@@ -84,6 +84,8 @@ Discussions 1.1.0 候选版使用 [MySQL 建库脚本](https://github.com/Zongso
 
 复杂属性的 multiplicity 区分可选单值、必需单值和集合。需要级联写入时应明确审核 immutable 与 behaviors；默认值必须以[映射加载器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Metadata/Profiles/MetadataFileResolver.cs)为准。XSD 验证检查格式，实际驱动验证检查数据库语义，两者不能互相替代。
 
+例如，XSD 允许 key 中引用一个拼错的成员名。逐项核对简单属性和复合键顺序，继承映射需合并基实体后再判断。参见[离线校验](../../get-started/codex.md)。
+
 Discussions 当前没有命名 SQL 命令。该能力可继续查阅框架 [MetadataCommandScriptorTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/MetadataCommandScriptorTest.cs)，不要为论坛另造 Answer 或订单统计命令。
 
 继续阅读：[数据模式](schema.md)、[连接配置](connections.md)、[写入](writing.md)。

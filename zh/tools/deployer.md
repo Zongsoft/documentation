@@ -20,11 +20,13 @@ dotnet tool list -g
 
 ## 最小部署
 
+以下命令使用 Deployer 8.1.0。`--source` 相对调用目录解析，`--output` 和命令行清单路径相对选定的源目录解析。先加 `--dry-run --report:plan.json` 核对计划。报告仍会写入，包解析可能访问网络。框架[自动升级](../framework/upgrading/README.md)的 `.deployment` 是升级交接描述，不能交给 dotnet-deploy。
+
 在包含 `.deploy` 的项目目录执行，明确目标运行目录和框架参数：
 
 {% code title="DeployApplication.ps1" %}
 ```powershell
-dotnet deploy .deploy --destination:./out --edition:Release --framework:net10.0 --platform:win --architecture:x64
+dotnet deploy .deploy --source:. --output:./out --edition:Release --framework:net10.0 --platform:win --architecture:x64
 ```
 {% endcode %}
 

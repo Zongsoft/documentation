@@ -10,5 +10,7 @@
 	{ "zh": "事务终结结果", "en": "transaction completion", "api": "TransactionCompletion" },
 	{ "zh": "终端", "en": "terminal", "api": "ITerminal" },
 	{ "zh": "命令执行器", "en": "command executor", "api": "ICommandExecutor" },
-	{ "zh": "计时器", "en": "timer", "api": "Zongsoft.Common.Timer" }
+	{ "zh": "计时器", "en": "timer", "api": "Zongsoft.Common.Timer" },
+	{ "zh": "Codex 技能", "en": "Codex skill", "api": "SKILL.md" },
+	{ "zh": "插件市场", "en": "plugin marketplace", "api": "marketplace.json" }
 ]

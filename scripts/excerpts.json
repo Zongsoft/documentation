@@ -273,7 +273,7 @@
 	{"page": "framework/web/controllers.md", "repo": "discussions", "file": "src/api/Zongsoft.Discussions.Web.deploy", "commit": "9d61ac85f1eba68d33d25211e33f7ae920590e0b", "start": 1, "end": 5},
 	{"page": "framework/web/data-services.md", "repo": "discussions", "file": "src/api/Controllers/ThreadController.cs", "commit": "9d61ac85f1eba68d33d25211e33f7ae920590e0b", "start": 40, "end": 121},
 	{"page": "framework/web/protocols.md", "repo": "framework", "file": "Zongsoft.Diagnostics/protocols/server/src/Listener.Metrics.cs", "commit": "a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa", "start": 38, "end": 42},
-	{"page": "get-started/deploy-first-plugin.md", "repo": "hosting", "file": "web/web.deploy", "commit": "064f7cb4c05e3d0b7182b350655126e5e658b8f9", "start": 29, "end": 31},
+	{"page": "get-started/deploy-first-plugin.md", "repo": "hosting", "file": "web/web.deploy", "commit": "4f68307f4f1a6a88f6c43f33c8e8e370588260f2", "start": 33, "end": 35},
 	{"page": "get-started/first-business-plugin.md", "repo": "discussions", "file": "src/Module.cs", "commit": "529debb92d0f9f58665bab7a01a1711bfb818ae8", "start": 21, "end": 30},
 	{"page": "get-started/first-business-plugin.md", "repo": "discussions", "file": "src/Services/ThreadService.cs", "commit": "529debb92d0f9f58665bab7a01a1711bfb818ae8", "start": 31, "end": 40},
 	{"page": "get-started/first-business-plugin.md", "repo": "discussions", "file": "src/Zongsoft.Discussions.deploy", "commit": "9d61ac85f1eba68d33d25211e33f7ae920590e0b", "start": 1, "end": 4},

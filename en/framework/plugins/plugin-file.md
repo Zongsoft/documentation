@@ -82,3 +82,5 @@ The validator is named Discussions and corresponds to the business scope of the 
 ## Troubleshoot Loading Failure
 
 Check in order whether the file is deployed, whether the XML is valid, whether dependencies exist, whether the assembly can be loaded, whether types and expressions can be parsed, and whether the target extension point exists. In particular, distinguish between plugin manifest filename, plugin name, and module name: they are related in Discussions, but participate in configuration matching, dependency ordering, and module service scoping respectively.
+
+A dependency can satisfy the XSD and still be absent. [Check the complete set of manifests](../../get-started/codex.md), then verify directory visibility, load order and the first service call.

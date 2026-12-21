@@ -84,6 +84,8 @@ The Discussions 1.1.0 candidate uses the [MySQL setup script](https://github.com
 
 The multiplicity of complex attributes distinguishes between optional single values, required single values, and sets. When cascading writing is required, immutable and behaviors should be clearly reviewed; the default value must be [map loader](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Metadata/Profiles/MetadataFileResolver.cs). XSD validation checks the format, and the actual driver validation checks the database semantics. The two cannot replace each other.
 
+A misspelled key member can pass XSD validation. Check simple properties and composite key order. Resolve inherited members against the base entity first. See [offline checks](../../get-started/codex.md).
+
 Discussions currently has no named SQL commands. This capability can continue to check the frame [MetadataCommandScriptorTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/MetadataCommandScriptorTest.cs). Do not create another Answer or order statistics command for the forum.
 
 Continue reading: [Data Schemas](schema.md), [Connection Configuration](connections.md), [write](writing.md).

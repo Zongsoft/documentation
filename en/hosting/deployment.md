@@ -25,7 +25,7 @@ Variables are used by scripts, command lines, and deployment definitions. See [D
 
 ## Where Should the Configuration Be Placed?
 
-Apply general settings to the host application options, and plugin-specific settings can be `.option` that matches the base name of the manifest file. Environment variants such as `Zongsoft.Security.development.option`, additional debug variants such as `Zongsoft.Security.development-debug.option`.
+Separate host settings from plugin options. Give each site its own source and output. Import the scheme explicitly from the source .env, select one environment and network combination and render shared templates with template:. Check the final .option site key in each output and exclude .env from packages. See the [two-site exercise](../get-started/codex.md).
 
 See [options file](../references/option-files.md) for specific matching and priority. The same configuration key should be responsible for a clear final configuration as much as possible to avoid relying on the uncommitted coverage order between different plugins.
 

@@ -24,6 +24,7 @@
 * [Deploy Your First Plugin](get-started/deploy-first-plugin.md)
 * [Write Your First Business Plugin](get-started/first-business-plugin.md)
 * [Run and Debug](get-started/run-and-debug.md)
+* [Use Codex Skills](get-started/codex.md)
 
 ## Framework Guides <a href="#framework" id="framework"></a>
 

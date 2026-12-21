@@ -5,47 +5,47 @@ icon: rocket
 
 # Deploy Your First Plugin
 
-This article uses the real web host of the hosting repository and the Discussions deployment item. Requires peer framework, hosting, discussions source code, and its own isolation database, identity and file storage configuration.
+Use the Web host from hosting revision 4f68307f with .NET 11 and published Discussions packages. Prepare isolated database, identity and file storage settings. The package-based path requires no framework or discussions checkout. For offline practice, see [Use Codex Skills](codex.md).
 
 ## 1. Confirm That the Existing Solution Already Contains Business Plugins
 
-Source: [hosting/web/web.deploy](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/web.deploy#L29-L31) (excerpt from earlier revision 064f7cb4).
+Source: [hosting/web/web.deploy](https://github.com/Zongsoft/hosting/blob/4f68307f4f1a6a88f6c43f33c8e8e370588260f2/web/web.deploy#L33-L35) (excerpt from revision 4f68307f).
 
 {% code title="web.deploy" %}
 ```ini
 [plugins zongsoft discussions]
-nuget:Zongsoft.Discussions@0.8.0
-nuget:Zongsoft.Discussions.Web@0.8.0
+nuget:Zongsoft.Discussions@0.13.0
+nuget:Zongsoft.Discussions.Web@0.13.0
 ```
 {% endcode %}
 
-0.8.0 is the package version locked by the current plan, which does not mean that it will always be the latest on NuGet. The domain library and web library are deployed together; data, security and other public plugins are provided by the remaining entries in the same scheme.
+0.13.0 is the package version locked by this revision, which does not mean that it will always be the latest on NuGet. The domain library and web library are deployed together; data, security and other public plugins are provided by the remaining entries in the same scheme.
 
 ## 2. Distinguish Between Host Publishing and Business Construction
 
-The hosting project is located at hosting/web/default, and the entry point is Zongsoft.Hosting.Web.dll. By default, [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core), Web, Plugins, and Plugins.Web are referenced from the sibling framework output, so the same target framework and configuration of these projects must be built before publishing. The command is executed from hosting/web/default:
+Run this in hosting/web/default. Disable local assembly references to restore the host dependencies from NuGet. The entry point is Zongsoft.Hosting.Web.dll.
 
 {% code title="Publish a real web host" %}
 ```powershell
-dotnet publish Zongsoft.Hosting.Web.csproj -c Release -f net10.0 -o ./out
+dotnet publish Zongsoft.Hosting.Web.csproj -c Release -f net11.0 -p:ZongsoftFrameworkPathReferenced=false -o ./out
 ```
 {% endcode %}
 
-This command only prepares the host run file. Locally built discussions will not automatically replace NuGet 0.8.0 in the deployment manifest; see [Business plugin](first-business-plugin.md) for local source code building steps.
+This command only prepares the host run file. Locally built discussions will not automatically replace NuGet 0.13.0 in the deployment manifest; see [Business plugin](first-business-plugin.md) for local source code building steps.
 
 ## 3. Prepare the Configuration for the Isolation Environment
 
-Check the application, data, security, and file configurations in hosting/.deploy/default/options and replace them with your own test endpoints. The mapping of Discussions includes external serial numbers and entity-driven selections, and the database script must match the actual deployment, see [First query](../framework/data/quickstart.md).
+Review the site .env, web/.env, the environment and network settings under .deploy/default and the templates in .deploy/.shared. Use isolated test settings. Check mappings, drivers and database scripts against [First Query](../framework/data/quickstart.md).
 
-Do not run deploy.cmd directly as a learning validation: the script also cleans the plugin directory and may continue packaging. Below we use the same deployer and existing scheme, with the target set to the out directory from the previous step:
+Preview the deployment with Deployer 8.1.0. This writes a report in the current directory and may access package feeds.
 
 {% code title="Collect plugins from hosting/web/default" %}
 ```powershell
-dotnet deploy .deploy --destination:./out --host:web --site:default --scheme:default --environment:development --debug:off --edition:Release --framework:net10.0 --platform:win --architecture:x64
+dotnet deploy .deploy --source:. --output:./out --dry-run --report:plan.json --host:web --site:default --scheme:default --environment:development --network:internal --debug:off --edition:Release --framework:net11.0 --platform:win --architecture:x64
 ```
 {% endcode %}
 
-Parameters come from real deployment scripts; the platform and architecture should be adjusted according to the actual operating environment. The configuration in the environment directory must be reviewed first. The command will not create a security test database for you.
+Select the platform, architecture and network for the target. Review the plan, package feeds and output. In the isolated directory, remove `--dry-run` and rerun to write the files. Provision the test database separately.
 
 ## 4. Check Whether the Local Modification Has Entered the Runtime Directory
 
@@ -62,6 +62,6 @@ dotnet ./Zongsoft.Hosting.Web.dll
 ```
 {% endcode %}
 
-The listening address is provided by the host configuration. Confirm /Application first, and then verify the forum interface with a read-only query of discussions/docs/http/forum.http. 401/403, 404, connection failure and empty results represent different problems. Check them layer by layer according to [Run and Debug](run-and-debug.md).
+The listening address is provided by the host configuration. Confirm /Application first, and then verify the forum interface with a read-only query of [forum.http](https://github.com/Zongsoft/discussions/blob/main/docs/http/forum.http). 401/403, 404, connection failure and empty results represent different problems. Check them layer by layer according to [Run and Debug](run-and-debug.md).
 
 This path connects the business dependencies in the configuration. Offline compilation and regression checking during the document migration phase cannot replace a complete deployment acceptance of your environment.
