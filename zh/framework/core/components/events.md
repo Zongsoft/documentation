@@ -5,10 +5,9 @@ icon: bolt
 
 # 事件
 
-
 模块事件为业务组件提供显式的事件入口。Discussions 的 Module 继承带事件注册表类型参数的 [ApplicationModule](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationModule.cs)，并在插件树中暴露 Events。
 
-来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L46-L52)（节选）。
+来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L56)（节选；上下文见源文件）。
 
 {% code title="Module.cs" %}
 ```csharp
@@ -26,7 +25,7 @@ public sealed class EventRegistry : EventRegistryBase
 
 ## 插件暴露事件入口
 
-来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L26-L27)（节选）。
+来源：[src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L26)（节选；上下文见源文件）。
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -41,4 +40,4 @@ public sealed class EventRegistry : EventRegistryBase
 
 Discussions 尚无完整业务事件流程，可继续核对框架[组件事件实现](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Components)与[安全模块](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Security/src)的实际事件定义。事件与消息队列之间需要明确桥接，不能因为框架支持事件就推断论坛已经使用 Broker。
 
-相关概念：[处理器](handler.md)、[消息队列](../../messaging.md)、[事务](../../data/transactions.md)。
+相关概念：[处理器](handler.md)、[消息队列](../../messaging/)、[事务](../../data/transactions.md)。

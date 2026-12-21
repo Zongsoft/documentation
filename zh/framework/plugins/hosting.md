@@ -5,7 +5,7 @@ icon: power-off
 
 # 宿主集成
 
-宿主集成的目标是把标准 .NET Host 与 Zongsoft 插件框架连接起来。宿主仍然使用 [`IHost`](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.extensions.hosting.ihost) _[源码](https://source.dot.net/#Microsoft.Extensions.Hosting.Abstractions/IHost.cs)_、配置、依赖注入和生命周期事件；插件框架负责在 Host 构建过程中加载插件树、注册插件程序集服务，并创建应用上下文。
+宿主集成的目标是把标准 .NET Host 与 Zongsoft 插件框架连接起来。宿主仍然使用 [`IHost`](https://learn.microsoft.com/zh-cn/dotnet/api/microsoft.extensions.hosting.ihost) [_源码_](https://source.dot.net/#Microsoft.Extensions.Hosting.Abstractions/IHost.cs)、配置、依赖注入和生命周期事件；插件框架负责在 Host 构建过程中加载插件树、注册插件程序集服务，并创建应用上下文。
 
 ## 启动入口
 
@@ -40,12 +40,12 @@ static async Task Main(string[] args)
 
 宿主启动时会按应用名加载 `.option` 文件：
 
-- `{ApplicationName}.option`
-- `{ApplicationName}.{Environment}.option`
-- `{ApplicationName}.{Host}.option`
-- `{ApplicationName}.{Host}.{Environment}.option`
-- `{ApplicationName}.{Site}.option`
-- `{ApplicationName}.{Site}.{Environment}.option`
+* `{ApplicationName}.option`
+* `{ApplicationName}.{Environment}.option`
+* `{ApplicationName}.{Host}.option`
+* `{ApplicationName}.{Host}.{Environment}.option`
+* `{ApplicationName}.{Site}.option`
+* `{ApplicationName}.{Site}.{Environment}.option`
 
 其中 `Environment` 来自 Host 环境名，`host` 和 `site` 来自配置节。应用名可由 Host 设置、`appsettings.json` 或入口程序集名确定。
 
@@ -74,8 +74,8 @@ static async Task Main(string[] args)
 
 插件程序集服务注册来自两个来源：
 
-- 程序集扫描：宿主程序集、宿主引用程序集和插件 `manifest` 中声明的程序集。
-- 插件树服务节点：`/Workspace/Environment/Services` 下的构件会作为单例注册到服务集合。
+* 程序集扫描：宿主程序集、宿主引用程序集和插件 `manifest` 中声明的程序集。
+* 插件树服务节点：`/Workspace/Environment/Services` 下的构件会作为单例注册到服务集合。
 
 这意味着普通服务可以用代码特性和约定注册；需要声明式配置的服务可以放进插件树。
 
@@ -85,9 +85,9 @@ BuildAsync 构建宿主并初始化 ApplicationContext，解析应用初始化�
 
 插件式应用的推荐边界是：
 
-- 宿主负责进程、环境和少量基础配置。
-- 插件负责模块、服务、命令、驱动、控制器和业务能力。
-- 应用上下文负责在运行时统一暴露模块、服务、事件和生命周期。
+* 宿主负责进程、环境和少量基础配置。
+* 插件负责模块、服务、命令、驱动、控制器和业务能力。
+* 应用上下文负责在运行时统一暴露模块、服务、事件和生命周期。
 
 <details>
 
@@ -107,4 +107,4 @@ BuildAsync 构建宿主并初始化 ApplicationContext，解析应用初始化�
 
 程序集引用扫描只处理当时已加载的入口引用，再处理入口程序集及已加载插件清单声明的程序集。不要以为放进目录的每个 DLL 都会自动参与服务扫描。
 
-Web 应用使用配套的 `Zongsoft.Web.Application.WebAsync(...)` 入口，并额外完成控制器、[初始化器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs)和中间件装配，见[Web 基础](../web.md)。
+Web 应用使用配套的 `Zongsoft.Web.Application.WebAsync(...)` 入口，并额外完成控制器、[初始化器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs)和中间件装配，见[Web 基础](../web/)。

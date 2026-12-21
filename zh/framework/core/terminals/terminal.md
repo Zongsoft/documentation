@@ -3,7 +3,7 @@ description: Zongsoft.Terminals 终端抽象、控制台终端和交互式命令
 icon: terminal
 ---
 
-# Terminal
+# 终端
 
 `Zongsoft.Terminals` 把控制台程序抽象为终端和终端命令执行器。终端负责输入、输出、样式和中断事件；执行器继承命令执行模型，负责读取命令、执行命令和维护当前命令节点。
 
@@ -11,21 +11,21 @@ icon: terminal
 
 ## 关键类型
 
-| 类型 | 说明 |
-| --- | --- |
-| `ITerminal` | 终端接口，继承 `ICommandOutlet`，提供输入、输出、错误输出、样式、清屏和重置。 |
-| `ITerminalExecutor` | 终端命令执行器接口，继承 `ICommandExecutor`，提供三个 `RunAsync` 重载和退出事件，运行结果包含退出码。 |
-| `Terminal` | 静态入口，提供 `Default`、`Console`、输出和样式快捷方法。 |
-| `ConsoleTerminal` | 控制台终端实现，封装 `System.Console`、共享标准输入、ANSI 样式和中断通知。 |
-| `ConsoleExecutor` | 控制台命令执行器，读取终端输入并执行命令。 |
-| `TerminalStyles` | 终端样式重置选项。 |
-| `Terminal.ExitException` | 终端命令用于退出命令循环的专用异常。 |
+| 类型                       | 说明                                                                 |
+| ------------------------ | ------------------------------------------------------------------ |
+| `ITerminal`              | 终端接口，继承 `ICommandOutlet`，提供输入、输出、错误输出、样式、清屏和重置。                    |
+| `ITerminalExecutor`      | 终端命令执行器接口，继承 `ICommandExecutor`，提供三个 `RunAsync` 重载和退出事件，运行结果包含退出码。 |
+| `Terminal`               | 静态入口，提供 `Default`、`Console`、输出和样式快捷方法。                             |
+| `ConsoleTerminal`        | 控制台终端实现，封装 `System.Console`、共享标准输入、ANSI 样式和中断通知。                   |
+| `ConsoleExecutor`        | 控制台命令执行器，读取终端输入并执行命令。                                              |
+| `TerminalStyles`         | 终端样式重置选项。                                                          |
+| `Terminal.ExitException` | 终端命令用于退出命令循环的专用异常。                                                 |
 
 ## 启动终端
 
 终端执行器运行时会打印闪屏、进入命令循环并等待用户输入。可以传入纯文本闪屏，也可以传入 `CommandOutletContent` 组合多色输出。
 
-来源：[framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Net/samples/server/Program.cs#L46-L51)（历史版本 590979a3 节选）。
+来源：[framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Net/samples/server/Program.cs#L46)（节选；上下文见源文件）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -80,7 +80,7 @@ ITerminal.Input 使用 System.IO.TextReader。默认标准输入与进程同寿�
 
 `Terminal.ReactiveAsync(...)` 让命令进入等待中断的模式。它挂载终端的 `Aborting` 事件，中断已处理时结束等待并返回命令循环；运行取消也会结束等待。进入失败、等待取消或正常结束均等待退出回调，退出回调使用不可取消的令牌完成资源清理，并保留运行及清理故障。
 
-来源：[framework/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs#L39-L40)（节选）。
+来源：[framework/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs#L52)（节选；上下文见源文件）。
 
 {% code title="QueueSubscribeCommand.cs" %}
 ```csharp
@@ -99,7 +99,7 @@ protected override ValueTask<object> OnExecuteAsync(CommandContext context, Canc
 
 `ITerminal` 继承 `ICommandOutlet`，因此命令可以使用 `CommandOutletContent` 组合颜色、样式和文本片段。控制台终端会把这些样式转换为 ANSI 转义序列输出。
 
-来源：[framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/samples/memorycache/Program.cs#L78-L94)（节选）。
+来源：[framework/Zongsoft.Core/samples/memorycache/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/samples/memorycache/Program.cs#L78)（节选；上下文见源文件）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -129,12 +129,12 @@ private static void Cache_Evicted(object sender, CacheEvictedEventArgs e)
 
 `Terminal.Utility` 提供了从命令执行器或命令上下文取得终端的扩展方法：
 
-| 方法 | 说明 |
-| --- | --- |
-| `GetTerminal(this ICommandExecutor executor)` | 如果执行器是终端执行器，返回所属终端。 |
-| `GetTerminal(this CommandContextBase context)` | 从命令上下文取得所属终端。 |
-| `TryGetTerminal(...)` | 尝试取得终端，适合命令兼容终端和非终端两种环境。 |
-| `ReactiveAsync(...)` | 让命令进入 Ctrl+C 退出的响应式模式。 |
+| 方法                                             | 说明                       |
+| ---------------------------------------------- | ------------------------ |
+| `GetTerminal(this ICommandExecutor executor)`  | 如果执行器是终端执行器，返回所属终端。      |
+| `GetTerminal(this CommandContextBase context)` | 从命令上下文取得所属终端。            |
+| `TryGetTerminal(...)`                          | 尝试取得终端，适合命令兼容终端和非终端两种环境。 |
+| `ReactiveAsync(...)`                           | 让命令进入 Ctrl+C 退出的响应式模式。   |
 
 ## 使用建议
 

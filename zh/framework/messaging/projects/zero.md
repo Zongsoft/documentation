@@ -3,15 +3,15 @@ description: ZeroMQ 消息项目的部署、连接、协议映射与可靠性边
 icon: message
 ---
 
-# ZeroMQ
+# ZeroMQ (zero)
 
-基于 NetMQ 提供队列、内置 Broker 和事件/请求应答适配，适合由应用掌控协议与部署边界的内部消息通讯。公共概念见[发布订阅与投递](../concepts.md)，跨项目比较和完整调用示例见[消息队列](../../messaging.md)。
+基于 NetMQ 提供队列、内置 Broker 和事件/请求应答适配，适合由应用掌控协议与部署边界的内部消息通讯。公共概念见[发布订阅与投递](../concepts.md)，跨项目比较和完整调用示例见[消息队列](../)。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `messaging/zero` |
-| NuGet 包 | `Zongsoft.Messaging.ZeroMQ` |
-| 提供者及连接驱动名 | `ZeroMQ` |
+| 项目项       | 值                           |
+| --------- | --------------------------- |
+| 源码目录      | `messaging/zero`            |
+| NuGet 包   | `Zongsoft.Messaging.ZeroMQ` |
+| 提供者及连接驱动名 | `ZeroMQ`                    |
 
 ## 部署与连接
 
@@ -24,7 +24,7 @@ nuget:Zongsoft.Messaging.ZeroMQ
 ```
 {% endcode %}
 
-来源：[framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/samples/client/Program.cs#L17-L18)（历史版本 590979a3 节选）。
+来源：[framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/samples/client/Program.cs#L17)（节选；上下文见源文件）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ Discussions 当前没有接入此队列的业务流程，因此采用该项目�
 
 ## 示例中的订阅入口
 
-来源：[framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/samples/client/Program.cs#L41-L55)（历史版本 590979a3 节选）。
+来源：[framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/samples/client/Program.cs#L41)（节选；上下文见源文件）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ executor 和 Handler.Instance 来自同一 Program.cs。客户端保持交互循
 2. 用独立测试 Group 和主题验证最多一次的发布与订阅。
 3. 需要可靠性时，再按存储专题注入工厂并验证至少一次、确认和 Broker 重启恢复。
 
-异步业务处理使用公共处理器契约，不能把异步 lambda 交给同步委托订阅重载。提供者取得的队列可能共享，消费者只释放自己拥有的订阅资源；完整示例见[消息队列](../../messaging.md)。
+异步业务处理使用公共处理器契约，不能把异步 lambda 交给同步委托订阅重载。提供者取得的队列可能共享，消费者只释放自己拥有的订阅资源；完整示例见[消息队列](../)。
 
 ## 可靠性边界
 
@@ -83,4 +83,4 @@ executor 和 Handler.Instance 来自同一 Program.cs。客户端保持交互循
 
 ## 项目资源
 
-[消息项目索引](README.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/messaging/zero)
+[消息项目索引](./) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/messaging/zero)

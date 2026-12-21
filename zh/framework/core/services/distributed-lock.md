@@ -17,23 +17,23 @@ Zongsoft.Services.Distributing 用来协调多个进程对同一资源的短时�
 
 ## 核心类型
 
-| 类型 | 使用时关心的内容 |
-| --- | --- |
-| [IDistributedLockManager](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockManager.cs) | AcquireAsync 获取句柄、GetExpiryAsync 查询剩余租约、ReleaseAsync 按所有权令牌释放。 |
-| [IDistributedLock](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLock.cs) | EnterAsync 等待进入、RenewAsync 手动续期，释放句柄结束使用。 |
-| [DistributedLockOptions](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockOptions.cs) | Expiry 必须为正；RenewalInterval 指定自动续期间隔。 |
-| [DistributedLockBase](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockBase.cs) | 封装等待、持有时间、续期与释放；具体原子操作由实现负责。 |
-| [IDistributedLockTokenizer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockTokenizer.cs) | 生成字节所有权令牌 Token；这个随机令牌与递增的 FencingToken 用途不同。 |
+| 类型                                                                                                                                                | 使用时关心的内容                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [IDistributedLockManager](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockManager.cs)     | AcquireAsync 获取句柄、GetExpiryAsync 查询剩余租约、ReleaseAsync 按所有权令牌释放。 |
+| [IDistributedLock](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLock.cs)                   | EnterAsync 等待进入、RenewAsync 手动续期，释放句柄结束使用。                      |
+| [DistributedLockOptions](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockOptions.cs)       | Expiry 必须为正；RenewalInterval 指定自动续期间隔。                          |
+| [DistributedLockBase](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockBase.cs)             | 封装等待、持有时间、续期与释放；具体原子操作由实现负责。                                   |
+| [IDistributedLockTokenizer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockTokenizer.cs) | 生成字节所有权令牌 Token；这个随机令牌与递增的 FencingToken 用途不同。                  |
 
 ## 锁对象状态
 
-| 属性 | 含义 |
-| --- | --- |
-| Key / Token | 被保护的资源键，以及本次获取的所有权令牌。 |
-| IsHeld / IsUnheld | 句柄是否记录为持有状态；IsHeld 本身不检查是否超过租约。 |
-| IsExpired | 根据本地记录的持有时间判断是否过期。 |
-| IsLocked / IsUnlocked | 是否持有且未过期，以及相反状态。 |
-| FencingToken | 本次成功获取的栅栏令牌；Redis 获取失败为零，不支持该能力的其他实现也可以返回零。 |
+| 属性                    | 含义                                          |
+| --------------------- | ------------------------------------------- |
+| Key / Token           | 被保护的资源键，以及本次获取的所有权令牌。                       |
+| IsHeld / IsUnheld     | 句柄是否记录为持有状态；IsHeld 本身不检查是否超过租约。             |
+| IsExpired             | 根据本地记录的持有时间判断是否过期。                          |
+| IsLocked / IsUnlocked | 是否持有且未过期，以及相反状态。                            |
+| FencingToken          | 本次成功获取的栅栏令牌；Redis 获取失败为零，不支持该能力的其他实现也可以返回零。 |
 
 这些状态不是对服务端所有权的实时强一致查询。进程暂停、网络延迟或服务端状态变化之后，本地判断不能替代受保护存储的校验。
 
@@ -41,7 +41,7 @@ Zongsoft.Services.Distributing 用来协调多个进程对同一资源的短时�
 
 Redis 的 slaver 范例循环竞争同一锁，按配置选择普通租约或自动续期，并把命令取消与总超时合并。下面是循环内取得锁和等待进入的原始片段：
 
-来源：[framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L25-L28)（节选）。
+来源：[framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L24)（节选；上下文见源文件）。
 
 {% code title="RunCommand.cs" %}
 ```csharp
@@ -56,7 +56,7 @@ settings、redis 和 linked 由同一 OnExecuteAsync 方法建立。await using 
 
 如果不准备等待，应检查刚取得的句柄是否 IsLocked，再决定是否开始工作。Redis 当前获取失败会返回未持有句柄；只检查非空不足以证明抢到锁。框架测试明确验证了这个区别：
 
-来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L38-L44)（节选）。
+来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L38)（节选；上下文见源文件）。
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -70,13 +70,13 @@ settings、redis 和 linked 由同一 OnExecuteAsync 方法建立。await using 
 ```
 {% endcode %}
 
-该片段位于 SuccessfulAcquisitions_ReturnStrictlyIncreasingFencingTokens；完整测试还释放 first 后重新获取，并检查编号递增。cache 与 KEY 来自测试，不是 Discussions 的配置。
+该片段位于 SuccessfulAcquisitions\_ReturnStrictlyIncreasingFencingTokens；完整测试还释放 first 后重新获取，并检查编号递增。cache 与 KEY 来自测试，不是 Discussions 的配置。
 
 ## 续期与失去所有权
 
 Redis 默认不自动续期。启用时，RenewalInterval 必须大于零且小于 Expiry；空值或零表示关闭，负值会被拒绝。实际测试以 300 毫秒租约、75 毫秒间隔演示续期：
 
-来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L109-L113)（节选）。
+来源：[framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L109)（节选；上下文见源文件）。
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -110,11 +110,11 @@ Redis 默认不自动续期。启用时，RenewalInterval 必须大于零且小�
 
 多进程范例在进入临界区和模拟工作结束后各提交一次 FencingToken。expiry 场景故意让工作时间超过租约，使读者观察旧持有者的迟到写入；mutex 和 renew 则用于对照。
 
-| 范例场景 | 观察目标 |
-| --- | --- |
-| mutex | 临界区短于租约，查看是否出现重叠进入。 |
+| 范例场景   | 观察目标                              |
+| ------ | --------------------------------- |
+| mutex  | 临界区短于租约，查看是否出现重叠进入。               |
 | expiry | 临界区超过租约，观察 Violations 与 Stale 计数。 |
-| renew | 较长临界区配合自动续期，观察续期是否维持持有状态。 |
+| renew  | 较长临界区配合自动续期，观察续期是否维持持有状态。         |
 
 完整操作见 [Redis 分布式锁范例](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedlock/README.zh-Hans.md)。它包含 master 与 slaver 两个真实项目，使用独立运行标识，并支持专用 Redis 连接。
 
@@ -124,7 +124,7 @@ Redis 默认不自动续期。启用时，RenewalInterval 必须大于零且小�
 
 插件通过 RedisServiceProvider 注册具名的锁管理器提供器。真实调用方是微信 CredentialManager，它从应用服务中解析提供器，再按缓存配置名取得服务：
 
-来源：[framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/wechat/src/CredentialManager.cs#L76-L80)（历史版本 590979a3 节选）。
+来源：[framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/main/externals/wechat/src/CredentialManager.cs#L76)（节选；上下文见源文件）。
 
 {% code title="CredentialManager.cs" %}
 ```csharp

@@ -15,13 +15,13 @@ _各入口先补齐身份、业务范围与配置，再调用同一个审核服�
 
 ## 从一次真实调用读出职责
 
-[ThreadController](https://github.com/Zongsoft/discussions/blob/main/api/Controllers/ThreadController.cs) 的审核动作调用 [ThreadService.Approve](https://github.com/Zongsoft/discussions/blob/main/src/Services/ThreadService.cs)，再把布尔结果映射为 HTTP 204 或 404。控制器薄而直白：它不重新实现“版主才能批准”“未审核才能批准”，只决定“批准成功返回 204，否则返回 404”。相关实现见[请求与数据服务接口](../../framework/web/data-services.md)。
+[ThreadController](https://github.com/Zongsoft/discussions/blob/main/src/api/Controllers/ThreadController.cs) 的审核动作调用 [ThreadService.Approve](https://github.com/Zongsoft/discussions/blob/main/src/Services/ThreadService.cs)，再把布尔结果映射为 HTTP 204 或 404。控制器薄而直白：它不重新实现“版主才能批准”“未审核才能批准”，只决定“批准成功返回 204，否则返回 404”。相关实现见[请求与数据服务接口](../../framework/web/data-services.md)。
 
 这次分离留下一个值得注意的结果约定：`Approve` 返回 `false` 表示没有发生符合条件的更新，它不区分主题不存在、已经批准或当前用户不是版主。如果新的命令入口需要向操作者展示更细的原因，应当评估扩展业务结果契约，并注意权限信息暴露的范围；命令不应自行猜测失败原因。
 
 ## 依赖方向决定复用是否成立
 
-让入口和服务可以拆开使用的前提是依赖方向一致：业务库不引用 Web 库，Web 库引用业务库。Discussions 的领域程序集保持自身依赖边界，[Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/api) 只做适配。业务服务返回领域结果，不产生 HTTP 响应；终端命令也不该为了让服务执行而模拟一次 HTTP 请求。
+让入口和服务可以拆开使用的前提是依赖方向一致：业务库不引用 Web 库，Web 库引用业务库。Discussions 的领域程序集保持自身依赖边界，[Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/src/api) 只做适配。业务服务返回领域结果，不产生 HTTP 响应；终端命令也不该为了让服务执行而模拟一次 HTTP 请求。
 
 依赖方向同样约束元数据：领域能力需要的服务、映射、选项随领域插件交付；Web 入口需要的能力（控制器、认证中间件）依赖 Web 宿主。把 HTTP 语义写进领域服务，就等于要求所有复用入口都提供 HTTP 环境。
 
@@ -33,13 +33,13 @@ _各入口先补齐身份、业务范围与配置，再调用同一个审核服�
 
 从 Web 入口进入服务时，应用已经建立了认证主体、请求环境和已装配的插件。换成命令或后台入口，这些条件不会自动出现——尤其是“当前调用者是谁”这件事。
 
-| 需要明确的内容 | Web 入口中的来源 | 新入口需要安排的事情 |
-| --- | --- | --- |
-| 调用身份 | 认证与授权流程 | 建立受信任的执行身份及对应权限，后台不等于版主 |
-| 业务范围 | 请求参数及服务约束 | 明确站点、目标资源与允许处理的范围 |
-| 配置与服务 | 插件宿主装配 | 部署领域依赖、配置连接并验证服务解析 |
-| 完成与失败 | HTTP 响应 | 约定命令结果、任务记录与失败处理 |
-| 中止与重试 | 请求生命周期 | 采用入口支持的取消方式，并验证重复执行语义 |
+| 需要明确的内容 | Web 入口中的来源 | 新入口需要安排的事情              |
+| ------- | ---------- | ----------------------- |
+| 调用身份    | 认证与授权流程    | 建立受信任的执行身份及对应权限，后台不等于版主 |
+| 业务范围    | 请求参数及服务约束  | 明确站点、目标资源与允许处理的范围       |
+| 配置与服务   | 插件宿主装配     | 部署领域依赖、配置连接并验证服务解析      |
+| 完成与失败   | HTTP 响应    | 约定命令结果、任务记录与失败处理        |
+| 中止与重试   | 请求生命周期     | 采用入口支持的取消方式，并验证重复执行语义   |
 
 表中的“需要明确的内容”是设计责任，不表示当前所有服务方法都接收统一上下文参数。实现新入口时，应按现有 API 显式传参或建立执行上下文；需要补充契约时，把兼容性作为变更的一部分。
 
@@ -61,7 +61,7 @@ HTTP 入口遵守 [REST API 设计规范](https://github.com/Zongsoft/Guidelines
 
 ## 延伸阅读
 
-- 选择承载业务能力的宿主：终端、后台服务与 Web 的差异见[宿主概览](../../hosting/hosting.md)。
-- 模块服务如何解析与回退见[插件应用模型](../../framework/plugins/application-model.md)。
-- 服务所有权与作用域见[服务定位与所有权](../../framework/core/services/locating.md)。
-- 需要多入口共享的业务应先划清边界，见[从业务变化确定模块边界](business-boundaries.md)。
+* 选择承载业务能力的宿主：终端、后台服务与 Web 的差异见[宿主概览](../../hosting/hosting.md)。
+* 模块服务如何解析与回退见[插件应用模型](../../framework/plugins/application-model.md)。
+* 服务所有权与作用域见[服务定位与所有权](../../framework/core/services/locating.md)。
+* 需要多入口共享的业务应先划清边界，见[从业务变化确定模块边界](business-boundaries.md)。

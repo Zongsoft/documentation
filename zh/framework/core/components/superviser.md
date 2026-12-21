@@ -9,7 +9,7 @@ Superviser 管理被监测对象，按键查找和取消监测，并通过事件
 
 ## 注册与键的含义
 
-来源：[framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L15-L23)（节选）。
+来源：[framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L17)（节选；上下文见源文件）。
 
 {% code title="SuperviserTest.cs" %}
 ```csharp
@@ -25,11 +25,11 @@ private void Initialize(int count = 2)
 ```
 {% endcode %}
 
-测试类持有 Superviser&lt;string&gt;，MySupervisable 是同一测试文件内的被监测对象。这里对同一个键重复注册，用于验证监测器不会按调用次数重复计数。测试对象不是设备协议客户端，不能据此推断网络重连行为。
+测试类持有 Superviser\<string>，MySupervisable 是同一测试文件内的被监测对象。这里对同一个键重复注册，用于验证监测器不会按调用次数重复计数。测试对象不是设备协议客户端，不能据此推断网络重连行为。
 
 ## 取消监测与对象通知
 
-来源：[framework/Zongsoft.Core/test/unit/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Components/SuperviserTest.cs#L41-L60)（节选）。
+来源：[framework/Zongsoft.Core/test/Components/SuperviserTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Components/SuperviserTest.cs#L43)（节选；上下文见源文件）。
 
 {% code title="SuperviserTest.cs" %}
 ```csharp

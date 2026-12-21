@@ -24,7 +24,7 @@ nuget:Zongsoft.Hardwares
 
 Discussions 没有硬件采集用例。本页采用 framework 中 HardwareCollectorTest 的真实测试：通过采集器读取设备，验证集合及元素非空，不输出真实设备标识。插件应用也可以通过核心硬件契约解析采集器。
 
-来源：[framework/Zongsoft.Hardwares/test/HardwareCollectorTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Hardwares/test/HardwareCollectorTest.cs#L11-L17)（历史版本 590979a3 节选）。
+来源：[framework/Zongsoft.Hardwares/test/HardwareCollectorTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Hardwares/test/HardwareCollectorTest.cs#L11)（节选；上下文见源文件）。
 
 {% code title="HardwareCollectorTest.cs" %}
 ```csharp

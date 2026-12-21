@@ -3,15 +3,15 @@ description: PostgreSQL 数据驱动的部署、连接配置与专项验证。
 icon: database
 ---
 
-# PostgreSQL
+# PostgreSQL (postgres)
 
 通过 Npgsql 连接 PostgreSQL，提供标识符、参数、RETURNING 和查询表达式的方言适配。应用通过[数据访问接口](../data-access.md)或[数据服务](../services.md)使用它，公共的映射、条件和数据模式仍沿用数据引擎的组织方式。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `Zongsoft.Data/drivers/postgres` |
-| NuGet 包 | `Zongsoft.Data.PostgreSql` |
-| 连接及脚本驱动键 | `PostgreSQL` |
+| 项目项      | 值                                |
+| -------- | -------------------------------- |
+| 源码目录     | `Zongsoft.Data/drivers/postgres` |
+| NuGet 包  | `Zongsoft.Data.PostgreSql`       |
+| 连接及脚本驱动键 | `PostgreSQL`                     |
 
 ## 部署与连接
 
@@ -29,9 +29,9 @@ nuget:Zongsoft.Data.PostgreSql
 
 ## 可追溯的接入范例
 
-Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-postgres.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
+Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/database/Zongsoft.Discussions-postgres.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
 
-来源：[framework/Zongsoft.Data/drivers/postgres/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/postgres/test/ConnectionSettingsTest.cs#L8-L14)（节选）。
+来源：[framework/Zongsoft.Data/drivers/postgres/test/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/postgres/test/ConnectionSettingsTest.cs#L10)（节选；上下文见源文件）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -59,7 +59,7 @@ public void MaximumPoolSizeMatchesProviderDefault()
 
 核对数据库架构和搜索路径，以及映射标识符的大小写。数组、自定义类型、扩展和时间值需要使用实际模型验证；部署此驱动不会自动安装服务器扩展或迁移数据库结构。
 
-验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](../drivers.md)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
+验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](./)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
 
 ## 项目资源
 

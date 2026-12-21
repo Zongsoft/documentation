@@ -3,14 +3,14 @@ description: BitVector32 和 BitVector64 位标记结构。
 icon: code
 ---
 
-# BitVector
+# 位向量
 
 `BitVector32` 和 `BitVector64` 用于把多个布尔状态压缩到一个整数值中，适合保存标志位、状态位和权限位这类低成本标记。
 
 ## 类型关系
 
-| 类型 | 说明 |
-| --- | --- |
+| 类型            | 说明                |
+| ------------- | ----------------- |
 | `BitVector32` | 使用 32 位整数保存一组位标记。 |
 | `BitVector64` | 使用 64 位整数保存一组位标记。 |
 
@@ -18,7 +18,7 @@ icon: code
 
 位向量可以把多个布尔状态压缩到一个整数中。索引器中的 `bit` 参数表示位掩码，不是从零开始的序号。
 
-来源：[framework/Zongsoft.Core/test/unit/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ConvertTest.cs#L92-L110)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ConvertTest.cs#L94)（节选；上下文见源文件）。
 
 {% code title="ConvertTest.cs" %}
 ```csharp

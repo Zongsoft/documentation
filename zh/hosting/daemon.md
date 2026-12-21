@@ -60,6 +60,6 @@ Windows 目录提供 `install.cmd` 和 `uninstall.cmd`；Linux 安装包由[打�
 
 启动即退出时，检查入口、运行时、程序集及配置加载错误。进程存活但不工作时，检查[工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)是否挂载、启动是否失败、消息订阅或作业存储是否正常。仅在服务环境出错时，重点比较工作目录、账号和环境配置。
 
-日志和持久数据应有独立路径及权限，尤其采用[全量升级](../framework/upgrading.md)时，不能把应用内数据默认当作被保留的内容。
+日志和持久数据应有独立路径及权限，尤其采用[全量升级](../framework/upgrading/)时，不能把应用内数据默认当作被保留的内容。
 
 源码入口：[后台宿主](https://github.com/Zongsoft/hosting/tree/main/daemon)。

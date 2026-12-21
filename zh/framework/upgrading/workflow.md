@@ -17,7 +17,7 @@ icon: stairs
 
 Discussions 没有独立升级客户端配置。下面采用框架升级器随包选项，默认选择 Web 包管理器，并同时声明 File 通道；地址需要按待升级应用实际部署环境调整。
 
-来源：[framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3-L13)（节选）。
+来源：[framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/main/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3)（节选；上下文见源文件）。
 
 {% code title="Zongsoft.Upgrading.Upgrader.option" %}
 ```xml
@@ -47,7 +47,7 @@ Web 模块需要数据引擎、实际数据库驱动、初始化后的升级库�
 
 发现入口的真实控制器方法如下。name 和 edition 来自路由，platform、architecture 及附加参数来自请求；调用时使用实际宿主发布身份，而不是把 Discussions 插件包名当成宿主名：
 
-来源：[framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/upgrading/web/Controllers/UpgraderController.cs#L48-L64)（历史版本 590979a3 节选）。
+来源：[framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/main/upgrading/web/Controllers/UpgraderController.cs#L48)（节选；上下文见源文件）。
 
 {% code title="UpgraderController.cs" %}
 ```csharp
@@ -81,24 +81,24 @@ public async Task<IActionResult> GetAsync(string name, string edition, [FromQuer
 
 `Deploy` 检查部署器存在，启动该程序后关闭当前宿主。进程外部署器等待宿主退出，独占读取描述文件，按全量或增量方式处理文件，再执行相应启动器。
 
-| 应用/平台 | 当前重启路径 |
-| --- | --- |
-| Windows Web | IIS 应用池回收路径 |
-| Windows 后台服务 | `sc start` |
+| 应用/平台            | 当前重启路径            |
+| ---------------- | ----------------- |
+| Windows Web      | IIS 应用池回收路径       |
+| Windows 后台服务     | `sc start`        |
 | Linux/FreeBSD 服务 | `systemctl start` |
-| 终端及通用宿主 | 直接启动进程 |
+| 终端及通用宿主          | 直接启动进程            |
 
 部署账号必须具备相应权限，宿主类型和启动参数必须正确。某个平台能运行 .NET，并不代表其中每一种系统服务管理方式都存在。
 
 ## 5. 检查结果与恢复
 
-| 现象 | 优先检查 |
-| --- | --- |
-| 没发现发布 | 实际应用名、分发名、版本、平台/架构、发布状态、评估器 |
-| 下载失败 | 包 URL、存储提供者、凭据、超时、文件大小和 checksum |
-| 已有 `.deployment` 但不退出 | `.deployer` 是否存在、进程启动日志、文件锁 |
-| 已退出但文件不完整 | 清理/复制错误、磁盘空间、文件占用、执行器日志 |
-| 文件已更新但未恢复服务 | 启动器、服务名、工作目录、权限及实际进程日志 |
+| 现象                    | 优先检查                             |
+| --------------------- | -------------------------------- |
+| 没发现发布                 | 实际应用名、分发名、版本、平台/架构、发布状态、评估器      |
+| 下载失败                  | 包 URL、存储提供者、凭据、超时、文件大小和 checksum |
+| 已有 `.deployment` 但不退出 | `.deployer` 是否存在、进程启动日志、文件锁      |
+| 已退出但文件不完整             | 清理/复制错误、磁盘空间、文件占用、执行器日志          |
+| 文件已更新但未恢复服务           | 启动器、服务名、工作目录、权限及实际进程日志           |
 
 全量部署会清理应用内日志，升级验收时应把日志输出或快照保存在应用目录外。最后同时确认 `.deployment` 生命周期结束、`.version` 内容和新进程的健康状态。
 

@@ -5,10 +5,9 @@ icon: fingerprint
 
 # 标识
 
-
 Identifier 将标识类别与标识值放在一起，使通用安全组件不必依赖具体的论坛用户类。Discussions 的 UserIdentity 实现用户契约，将 UserId 转换为通用标识。
 
-来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Security/UserIdentity.cs#L102-L107)（历史版本 9d61ac85 节选）。
+来源：[src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L102)（节选；上下文见源文件）。
 
 {% code title="UserIdentity.cs" %}
 ```csharp
@@ -25,11 +24,11 @@ Identifier IIdentifiable.Identifier
 
 ## 相关契约
 
-| 类型 | 责任 |
-| --- | --- |
-| IIdentifiable | 提供统一标识属性 |
-| Identifier | 保存类型、值及可选标签、描述 |
-| Identifier&lt;T&gt; | 值类型已确定的标识 |
+| 类型             | 责任             |
+| -------------- | -------------- |
+| IIdentifiable  | 提供统一标识属性       |
+| Identifier     | 保存类型、值及可选标签、描述 |
+| Identifier\<T> | 值类型已确定的标识      |
 
 UserIdentity 还包含 SiteId。用户编号和站点范围承担不同责任，跨模块传递 Identifier 后，业务操作仍需恢复或验证当前站点和资源权限。参见[认证与授权](../../security/authentication.md)。
 

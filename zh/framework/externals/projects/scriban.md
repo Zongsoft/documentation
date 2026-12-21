@@ -3,15 +3,15 @@ description: Scriban 项目的能力范围、部署产物、接入入口与使�
 icon: plug
 ---
 
-# Scriban
+# Scriban (scriban)
 
 提供 Scriban 纯脚本表达式求值，适合把小范围规则按名称和配置接入业务插件。完整入门示例使用此项目演示服务匹配。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/scriban` |
-| 主包 | `Zongsoft.Externals.Scriban` |
-| 配套主题 | [脚本与表达式](../scripting.md) |
+| 项目项  | 值                            |
+| ---- | ---------------------------- |
+| 源码目录 | `externals/scriban`          |
+| 主包   | `Zongsoft.Externals.Scriban` |
+| 配套主题 | [脚本与表达式](../scripting.md)    |
 
 ## 部署与使用入口
 
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Scriban
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [脚本与表达式](../scripting.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/scriban)
+[按项目浏览扩展](./) · [脚本与表达式](../scripting.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/scriban)

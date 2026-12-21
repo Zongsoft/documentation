@@ -11,7 +11,7 @@ icon: plug
 
 连接配置位于 `/Data/ConnectionSettings` 选项路径下。`DataAccessProvider` 获取访问器时会从当前应用配置读取该集合：
 
-```text
+```
 /Data/ConnectionSettings
 ```
 
@@ -29,7 +29,7 @@ Discussions 传入的访问器名来自 Module.NAME。没有传入名称或指�
 
 Discussions 的 Module.Accessor 按模块名取得访问器：
 
-来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42)（节选）。
+来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52)（节选；上下文见源文件）。
 
 {% code title="Module.cs" %}
 ```csharp
@@ -39,7 +39,7 @@ public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IData
 
 下列 db1 配置来自 framework 的 XML 解析测试，用于解释 option 结构；它不是 Discussions 的现成数据库连接。部署 Discussions 时应配置对应访问器名称或明确默认连接，驱动与实际数据库环境一起核对。
 
-来源：[framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option#L30-L34)（节选）。
+来源：[framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option#L30)（节选；上下文见源文件）。
 
 {% code title="OptionConfigurationTest-1.option" %}
 ```xml
@@ -57,7 +57,7 @@ public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IData
 
 `value` 是传给对应驱动的连接字符串，通常由分号分隔的键值项组成。连接设置对象会把这些键值项映射到驱动定义的属性，并按属性类型转换，例如端口、布尔值、时间间隔、网络端点或集合。
 
-来源：[framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L16-L17)（历史版本 590979a3 节选）。
+来源：[framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L16)（节选；上下文见源文件）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -72,7 +72,7 @@ private static readonly string ConnectionString = $" ;; server=192.168.0.1:8080,
 
 驱动设置对象还可以把多个扁平键组装成一个复合属性。下面的框架测试不会要求连接字符串里出现完整的 cluster 值，而是用 `cluster.` 前缀为 `Cluster` 属性填充子成员：
 
-来源：[framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L176-L186)（节选）。
+来源：[framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L178)（节选；上下文见源文件）。
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -104,13 +104,13 @@ public void TestConnectionSettingsCompositeProperty()
 
 `driver` 属性必须匹配已部署驱动注册的名称。例如 MySQL 驱动插件会注册：
 
-- `/Workbench/Configuration/ConnectionSettings/Drivers/MySql`
-- `/Workbench/Data/Drivers/MySql`
+* `/Workbench/Configuration/ConnectionSettings/Drivers/MySql`
+* `/Workbench/Data/Drivers/MySql`
 
 如果插件目录中没有部署对应驱动，连接字符串即使正确也无法被解析和执行。
 
-{% content-ref url="drivers.md" %}
-[drivers.md](drivers.md)
+{% content-ref url="drivers/" %}
+[drivers](drivers/)
 {% endcontent-ref %}
 
 ## 注意事项

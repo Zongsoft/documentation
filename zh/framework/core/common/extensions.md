@@ -1,5 +1,7 @@
 ---
-description: ArrayExtension、StringExtension、DateTimeExtension、TimeSpanUtility、TypeExtension、UriExtension 常用扩展。
+description: >-
+  ArrayExtension、StringExtension、DateTimeExtension、TimeSpanUtility、TypeExtension、UriExtension
+  常用扩展。
 icon: wrench
 ---
 
@@ -9,18 +11,18 @@ icon: wrench
 
 ## 类型关系
 
-| 类型 | 说明 |
-| --- | --- |
-| `ArrayExtension` | 数组空值判断和按运行时类型创建空数组。 |
-| `StringExtension` | 字符移除、字符串修剪、数字检测、脱敏、分片解析。 |
-| `DateTimeExtension` | 时间重置、耗时计算。 |
-| `TimeSpanUtility` | 时间间隔解析、限制到指定范围。 |
-| `TypeExtension` | 类型兼容性、泛型定义、集合类型、标量类型、默认值等判断。 |
-| `UriExtension` | 从 URL 查询字符串读取指定键。 |
+| 类型                  | 说明                           |
+| ------------------- | ---------------------------- |
+| `ArrayExtension`    | 数组空值判断和按运行时类型创建空数组。          |
+| `StringExtension`   | 字符移除、字符串修剪、数字检测、脱敏、分片解析。     |
+| `DateTimeExtension` | 时间重置、耗时计算。                   |
+| `TimeSpanUtility`   | 时间间隔解析、限制到指定范围。              |
+| `TypeExtension`     | 类型兼容性、泛型定义、集合类型、标量类型、默认值等判断。 |
+| `UriExtension`      | 从 URL 查询字符串读取指定键。            |
 
 ## 字符串扩展
 
-来源：[framework/Zongsoft.Core/test/unit/Common/StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/StringExtensionTest.cs#L42-L60)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/StringExtensionTest.cs#L44)（节选；上下文见源文件）。
 
 {% code title="StringExtensionTest.cs" %}
 ```csharp
@@ -52,7 +54,7 @@ public void TestSlice()
 
 `TimeSpanUtility` 支持 `ms`、`s`、`m`、`h`、`d` 等简写格式，也支持标准时间格式。
 
-来源：[framework/Zongsoft.Core/test/unit/Common/TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TimeSpanTest.cs#L8-L27)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TimeSpanTest.cs#L10)（节选；上下文见源文件）。
 
 {% code title="TimeSpanTest.cs" %}
 ```csharp
@@ -81,7 +83,7 @@ public void Clamp()
 
 `DateTimeExtension.GetElapsed` 可以计算从某个时间点到现在的耗时。Discussions 的文件上传控制器以千年纪元至今的天数加随机串生成文件名；下列是 UploadAsync 回调参数片段，完整方法见源码链接。这个日期差使用墙上时钟，测量代码执行耗时应使用专门的计时工具。
 
-来源：[api/Controllers/FileController.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Controllers/FileController.cs#L74-L74)（节选）。
+来源：[src/api/Controllers/FileController.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Controllers/FileController.cs#L81)（节选；上下文见源文件）。
 
 {% code title="FileController.cs" %}
 ```csharp
@@ -93,7 +95,7 @@ public void Clamp()
 
 `TypeExtension` 提供比 `Type.IsAssignableFrom` 更灵活的泛型判断能力。
 
-来源：[framework/Zongsoft.Core/test/unit/Common/TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeExtensionTest.cs#L12-L37)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeExtensionTest.cs#L14)（节选；上下文见源文件）。
 
 {% code title="TypeExtensionTest.cs" %}
 ```csharp
@@ -140,6 +142,6 @@ Discussions 与框架项目中暂未找到该扩展的调用用例。[UriExtensi
 * [TimeSpanUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TimeSpanUtility.cs)
 * [TypeExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeExtension.cs)
 * [UriExtension.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/UriExtension.cs)
-* [StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/StringExtensionTest.cs)
-* [TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TimeSpanTest.cs)
-* [TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TypeExtensionTest.cs)
+* [StringExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/StringExtensionTest.cs)
+* [TimeSpanTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TimeSpanTest.cs)
+* [TypeExtensionTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeExtensionTest.cs)

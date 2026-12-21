@@ -3,7 +3,7 @@ description: Zongsoft.Data.Transaction 类与 Zongsoft.Data.Transactions 命名�
 icon: rotate
 ---
 
-# Zongsoft.Data.Transaction
+# Transactions
 
 `Zongsoft.Data.Transaction` 提供[核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)中的轻量环境事务对象，事务状态、事务信息、事务阶段和事务参与登记类型位于 `Zongsoft.Data.Transactions` 命名空间。它用于在数据服务、批处理或跨组件操作中表达一段可提交或回滚的应用层事务。
 
@@ -23,8 +23,8 @@ Discussions 创建主题时把主记录、主题内容贴和作者统计放入�
 
 ## 相关资源
 
-* [Zongsoft.Data](../data.md)
-* [数据引擎](../../data/README.md)
+* [Zongsoft.Data](./)
+* [数据引擎](../../data/)
 * [Transaction 源码](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/Transaction.cs)
 * [Transactions 源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Data/Transactions)
 
@@ -34,7 +34,7 @@ Discussions 创建主题时把主记录、主题内容贴和作者统计放入�
 
 异步数据操作可用 `await using` 管理事务，再等待 `CommitAsync`，让调用方观察真实完成或失败：
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L336-L371)（历史版本 9d61ac85 节选）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L336)（节选；上下文见源文件）。
 
 {% code title="ThreadService.cs" %}
 ```csharp

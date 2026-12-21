@@ -3,7 +3,7 @@ description: TypeAlias 类型别名、泛型类型、可空类型和数组类型
 icon: book
 ---
 
-# TypeAlias
+# 类型别名
 
 `TypeAlias` 用于在类型和可读字符串之间转换。它支持内置类型别名、可空类型、数组、泛型类型、程序集简写和嵌套类型。
 
@@ -11,19 +11,19 @@ icon: book
 
 `TypeAlias` 为常见 CLR 类型提供简短名称，例如：
 
-| 类型 | 别名示例 |
-| --- | --- |
-| `System.Object` | `object` |
-| `System.String` | `string` |
-| `System.Int32` | `int32`、`int` |
-| `System.Guid` | `guid` |
+| 类型                | 别名示例              |
+| ----------------- | ----------------- |
+| `System.Object`   | `object`          |
+| `System.String`   | `string`          |
+| `System.Int32`    | `int32`、`int`     |
+| `System.Guid`     | `guid`            |
 | `System.DateOnly` | `date`、`dateOnly` |
 | `System.TimeOnly` | `time`、`timeOnly` |
-| `System.TimeSpan` | `timeSpan` |
+| `System.TimeSpan` | `timeSpan`        |
 
 ## 解析类型
 
-来源：[framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L13-L29)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L15)（节选；上下文见源文件）。
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -49,7 +49,7 @@ Assert.Same(typeof(int?[]), TypeAlias.Parse(" int?[]"));
 
 复杂类型支持泛型和程序集简写。
 
-来源：[framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L105-L115)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L107)（节选；上下文见源文件）。
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ public void TestParseNested()
 
 ## 生成别名
 
-来源：[framework/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs#L118-L189)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs#L120)（节选；上下文见源文件）。
 
 {% code title="TypeAliasTest.cs" %}
 ```csharp
@@ -166,4 +166,4 @@ public void TestGetAlias()
 
 * [TypeAlias.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeAlias.cs)
 * [TypeAlias.Parser.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/TypeAlias.Parser.cs)
-* [TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/TypeAliasTest.cs)
+* [TypeAliasTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/TypeAliasTest.cs)

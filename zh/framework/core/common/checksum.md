@@ -3,26 +3,26 @@ description: Checksum 校验和结构的计算、解析和验证。
 icon: shield
 ---
 
-# Checksum
+# 校验码
 
 `Checksum` 表示命名哈希校验值，由算法名称和字节数组组成。它支持计算、解析、验证、字符串转换、类型转换和 JSON 序列化。
 
 ## 核心成员
 
-| 成员 | 说明 |
-| --- | --- |
-| `Name` | 哈希算法名称，例如 `MD5`、`SHA256`、`SHA512`。 |
-| `Value` | 校验值字节数组。 |
-| `IsEmpty` | 是否为空校验值。 |
-| `Compute` / `ComputeAsync` | 从字节数据或流计算校验值。 |
-| `Verify` / `VerifyAsync` | 验证数据是否匹配当前校验值。 |
-| `Parse` / `TryParse` | 从 `Name:Hex` 文本解析校验值。 |
+| 成员                         | 说明                                 |
+| -------------------------- | ---------------------------------- |
+| `Name`                     | 哈希算法名称，例如 `MD5`、`SHA256`、`SHA512`。 |
+| `Value`                    | 校验值字节数组。                           |
+| `IsEmpty`                  | 是否为空校验值。                           |
+| `Compute` / `ComputeAsync` | 从字节数据或流计算校验值。                      |
+| `Verify` / `VerifyAsync`   | 验证数据是否匹配当前校验值。                     |
+| `Parse` / `TryParse`       | 从 `Name:Hex` 文本解析校验值。              |
 
-本页使用框架 ChecksumTest 的现有测试；共享字段 _data 由该测试类生成 1024 字节数据，断言用于明确预期结果。Discussions 当前没有直接使用 Checksum。
+本页使用框架 ChecksumTest 的现有测试；共享字段 \_data 由该测试类生成 1024 字节数据，断言用于明确预期结果。Discussions 当前没有直接使用 Checksum。
 
 ## 计算校验和
 
-来源：[framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L69-L90)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L71)（节选；上下文见源文件）。
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -55,7 +55,7 @@ public void Compute()
 
 ## 验证数据
 
-来源：[framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L109-L122)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L111)（节选；上下文见源文件）。
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -82,7 +82,7 @@ public void Verify()
 
 `Checksum.ToString()` 输出 `Name:Hex` 格式，`Parse` 可以还原该格式。
 
-来源：[framework/Zongsoft.Core/test/unit/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ChecksumTest.cs#L93-L106)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs#L95)（节选；上下文见源文件）。
 
 {% code title="ChecksumTest.cs" %}
 ```csharp
@@ -108,4 +108,4 @@ public void Parse()
 ## 相关资源
 
 * [Checksum.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Checksum.cs)
-* [ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/ChecksumTest.cs)
+* [ChecksumTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ChecksumTest.cs)

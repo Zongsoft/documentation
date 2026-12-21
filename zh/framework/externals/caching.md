@@ -9,11 +9,11 @@ icon: database
 
 ## 组件选择
 
-| 扩展 | 当前职责 | 使用入口 |
-| --- | --- | --- |
-| Redis | 缓存、序号、锁、消息流、配置和消息存储 | 注册的 `Redis` 提供者及相关插件树节点 |
-| etcd | 基础 KV、序号、租约锁 | 序号/锁提供者；不是公共分布式缓存实现 |
-| Garnet | 随宿主启动的 Redis 协议服务器 | [工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)及服务器设置；客户端仍需相应适配器 |
+| 扩展     | 当前职责                | 使用入口                                                                                                            |
+| ------ | ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Redis  | 缓存、序号、锁、消息流、配置和消息存储 | 注册的 `Redis` 提供者及相关插件树节点                                                                                         |
+| etcd   | 基础 KV、序号、租约锁        | 序号/锁提供者；不是公共分布式缓存实现                                                                                             |
+| Garnet | 随宿主启动的 Redis 协议服务器  | [工作器](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs)及服务器设置；客户端仍需相应适配器 |
 
 ## Redis 缓存闭环
 
@@ -21,7 +21,7 @@ Discussions 没有直接调用 Redis 缓存的业务用例；framework 的 distr
 
 set 命令从用户输入读取键、值、过期时间和写入条件，最终调用：
 
-来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L40-L42)（节选）。
+来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L40)（节选；上下文见源文件）。
 
 {% code title="Program.cs" %}
 ```csharp
@@ -33,7 +33,7 @@ var succeeded = expiry.HasValue ?
 
 get 命令同时取回值和剩余有效期：
 
-来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L65-L65)（节选）。
+来源：[framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L65)（节选；上下文见源文件）。
 
 {% code title="Program.cs" %}
 ```csharp

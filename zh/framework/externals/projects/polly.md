@@ -3,14 +3,14 @@ description: Polly 项目的能力范围、部署产物、接入入口与使用�
 icon: plug
 ---
 
-# Polly
+# Polly (polly)
 
 把重试、超时、熔断、限流和回退接入 [核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) 执行管线，用于处理一次操作遇到的暂时故障。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/polly` |
-| 主包 | `Zongsoft.Externals.Polly` |
+| 项目项  | 值                            |
+| ---- | ---------------------------- |
+| 源码目录 | `externals/polly`            |
+| 主包   | `Zongsoft.Externals.Polly`   |
 | 配套主题 | [任务调度与弹性执行](../execution.md) |
 
 ## 部署与使用入口
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Polly
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [任务调度与弹性执行](../execution.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/polly)
+[按项目浏览扩展](./) · [任务调度与弹性执行](../execution.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/polly)

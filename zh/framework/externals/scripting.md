@@ -11,11 +11,11 @@ icon: code
 
 三个插件都注册 `IExpressionEvaluator`，按名字匹配，但不会自动翻译语言语法。
 
-| 名称 | 实现 | 同一计算的写法 | 部署关注点 |
-| --- | --- | --- | --- |
-| `Lua` | NLua / KeraLua | `return x + y` | 平台和架构匹配的原生库 |
-| `Python` | IronPython | `x + y` | 部署 `lib` 标准库；不是系统 CPython 环境 |
-| `Scriban` | Scriban 纯脚本求值 | `x + y` | 不要把带模板分隔符的文本直接当成纯表达式 |
+| 名称        | 实现             | 同一计算的写法        | 部署关注点                        |
+| --------- | -------------- | -------------- | ---------------------------- |
+| `Lua`     | NLua / KeraLua | `return x + y` | 平台和架构匹配的原生库                  |
+| `Python`  | IronPython     | `x + y`        | 部署 `lib` 标准库；不是系统 CPython 环境 |
+| `Scriban` | Scriban 纯脚本求值  | `x + y`        | 不要把带模板分隔符的文本直接当成纯表达式         |
 
 Python 中能否导入某个库取决于 IronPython 兼容性和部署内容，安装了系统 Python 包不代表此运行时可用。
 
@@ -23,7 +23,7 @@ Python 中能否导入某个库取决于 IronPython 兼容性和部署内容，�
 
 Discussions 当前没有脚本求值业务。这里采用 Lua 插件的 JSON 往返测试：先把脚本对象序列化，再通过变量 text 传回脚本，修改 id 后检查结果。这样可以看到脚本语言、宿主变量和返回类型之间的边界。
 
-来源：[framework/externals/lua/test/LuaExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/lua/test/LuaExpressionEvaluatorTest.cs#L119-L137)（节选）。
+来源：[framework/externals/lua/test/LuaExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/lua/test/LuaExpressionEvaluatorTest.cs#L121)（节选；上下文见源文件）。
 
 {% code title="LuaExpressionEvaluatorTest.cs" %}
 ```csharp

@@ -19,21 +19,21 @@ _审核、正文与统计规则按业务归属组织，清单、映射、选项�
 
 这说明边界可以从真实的业务动作里读出来：
 
-- 哪些数据总是**一起变化**（主题与它的正文、统计字段）；
-- 哪些规则必须由**同一处解释**（版主资格、可见性、审核状态）；
-- 哪些失败必须**一起处理**（写正文失败时主题不能半提交）；
-- 哪些能力要**一起发布、一起验收**（部署到宿主后一次调用就能走通）。
+* 哪些数据总是**一起变化**（主题与它的正文、统计字段）；
+* 哪些规则必须由**同一处解释**（版主资格、可见性、审核状态）；
+* 哪些失败必须**一起处理**（写正文失败时主题不能半提交）；
+* 哪些能力要**一起发布、一起验收**（部署到宿主后一次调用就能走通）。
 
 反过来，只看名字分组是靠不住的。两个类型都含“用户”，未必属于同一业务：登录身份、论坛作者统计和客户档案是三种不同的归属。边界是“变化与责任的边界”，不是“名字的边界”。
 
 ## 四层组织手段各回答一个问题
 
-| 手段 | 回答的问题 | 论坛中的落点 |
-| --- | --- | --- |
+| 手段   | 回答的问题                       | 论坛中的落点                                                                                           |
+| ---- | --------------------------- | ------------------------------------------------------------------------------------------------ |
 | 应用模块 | 这套能力以什么业务身份存在，模块服务如何解析、事件归谁 | [Module](https://github.com/Zongsoft/discussions/blob/main/src/Module.cs) 定义 Discussions 模块及其访问器 |
-| 程序集 | 哪些类型一起编译，允许引用哪些依赖 | 领域库与 [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/api) 分开编译 |
-| 插件清单 | 运行时加载哪些程序集，把对象挂到哪些扩展点 | 领域清单声明模块与过滤器；Web 清单声明领域依赖并交付控制器程序集 |
-| 部署方案 | 交付哪些版本、配置、映射和资源 | 领域与 Web 分别用 `.deploy` 描述产物布局 |
+| 程序集  | 哪些类型一起编译，允许引用哪些依赖           | 领域库与 [Discussions.Web](https://github.com/Zongsoft/discussions/tree/main/src/api) 分开编译           |
+| 插件清单 | 运行时加载哪些程序集，把对象挂到哪些扩展点       | 领域清单声明模块与过滤器；Web 清单声明领域依赖并交付控制器程序集                                                               |
+| 部署方案 | 交付哪些版本、配置、映射和资源             | 领域与 Web 分别用 `.deploy` 描述产物布局                                                                     |
 
 应用模块和插件**不是一一对应**。模块是业务身份，插件是装配单位：论坛的领域清单把模块实例挂到 `/Workbench/Modules`，Web 清单依赖领域插件并把控制器随程序集交付。拆出一个 Web 程序集是为了约束协议依赖，不必因此再造一个“Web 业务模块”。名词关系见[基础概念](../concepts.md#module-service-provider)与[插件应用模型](../../framework/plugins/application-model.md)。
 
@@ -45,7 +45,7 @@ _审核、正文与统计规则按业务归属组织，清单、映射、选项�
 
 一个业务模块要能独立工作，责任范围应覆盖实现规则所需的模型、服务、映射、选项和资源。新增一个字段如果只改 C# 类型，却漏掉[映射文件](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping)与数据库脚本，编译成功的模块仍然无法运行。
 
-完整性不等于把所有文件放进同一个程序集。论坛的[领域部署文件](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.deploy)交付清单、选项、映射与程序集；[Web 部署文件](https://github.com/Zongsoft/discussions/blob/main/api/Zongsoft.Discussions.Web.deploy)额外交付 Web 清单与表格模板。两份产物必须一起进运行目录，Discussions 模块才可用。因此“分文件发布”不等于“彼此无需兼容”，维护者必须知道两份产物如何组成一个可用功能。
+完整性不等于把所有文件放进同一个程序集。论坛的[领域部署文件](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.deploy)交付清单、选项、映射与程序集；[Web 部署文件](https://github.com/Zongsoft/discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy)额外交付 Web 清单与表格模板。两份产物必须一起进运行目录，Discussions 模块才可用。因此“分文件发布”不等于“彼此无需兼容”，维护者必须知道两份产物如何组成一个可用功能。
 
 边界内部仍可分层：业务服务负责规则，控制器负责 HTTP 适配，数据过滤负责结果加工。职责清楚后，一次审核规则调整才能主要落在服务及其验证上，而不是散落在每个控制器里。跨入口复用的问题见[让业务能力跨宿主复用](host-independent-business.md)。
 
@@ -71,7 +71,7 @@ _审核、正文与统计规则按业务归属组织，清单、映射、选项�
 
 ## 延伸阅读
 
-- 从业务动作出发，进一步讨论[如何让业务能力跨宿主复用](host-independent-business.md)。
-- Elux 的[微模块设计](https://github.com/hiisea/elux/blob/main/docs/designed/micro-module.md)与作者对[前端业务模块化](https://www.cnblogs.com/hiisea/p/16624472.html)的探索，从按业务组织代码与资源的角度与本篇呼应；本篇按 Zongsoft 服务端的模块、装配与交付机制展开，两种框架的运行方式应分别理解。
-- 模块、服务与提供者的名词边界见[基础概念](../concepts.md#module-service-provider)。
-- 应用模块与插件装配的实现见[插件应用模型](../../framework/plugins/application-model.md)。
+* 从业务动作出发，进一步讨论[如何让业务能力跨宿主复用](host-independent-business.md)。
+* Elux 的[微模块设计](https://github.com/hiisea/elux/blob/main/docs/designed/micro-module.md)与作者对[前端业务模块化](https://www.cnblogs.com/hiisea/p/16624472.html)的探索，从按业务组织代码与资源的角度与本篇呼应；本篇按 Zongsoft 服务端的模块、装配与交付机制展开，两种框架的运行方式应分别理解。
+* 模块、服务与提供者的名词边界见[基础概念](../concepts.md#module-service-provider)。
+* 应用模块与插件装配的实现见[插件应用模型](../../framework/plugins/application-model.md)。

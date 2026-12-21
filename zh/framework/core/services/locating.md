@@ -5,12 +5,11 @@ icon: magnifying-glass
 
 # 服务定位与所有权
 
-
 服务定位应先明确由哪个容器提供、按哪个契约查找，以及谁负责释放。Discussions 的服务通常从自身 ServiceProvider 或模板提供者的 Services 解析依赖。
 
 ## 解析关联业务服务
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ThreadService.cs#L44-L54)（节选）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L54)（节选；上下文见源文件）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -32,7 +31,7 @@ ThreadService 缓存容器返回的 PostService 引用。这里没有创建新�
 
 ## 模板提供者使用同一业务入口
 
-来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L61-L66)（历史版本 9d61ac85 节选）。
+来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L61)（节选；上下文见源文件）。
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -51,4 +50,4 @@ var data = argument switch
 
 MessageSendCommand 的 ServiceDependency 指定 Provider 为 Discussions；访问器则由模块按名称取得。名称、特性注册、程序集扫描和插件挂载是不同环节，缺少任一步都可能导致定位失败。
 
-框架服务解析还有按名称、匹配参数与标签等形式；Discussions 没有覆盖这些全部形式。完整来源见[服务](../services.md)，不要为展示每个重载额外创建一套论坛服务。
+框架服务解析还有按名称、匹配参数与标签等形式；Discussions 没有覆盖这些全部形式。完整来源见[服务](./)，不要为展示每个重载额外创建一套论坛服务。

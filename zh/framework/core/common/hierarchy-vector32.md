@@ -3,11 +3,11 @@ description: HierarchyVector32 四级层级编码结构。
 icon: code-branch
 ---
 
-# HierarchyVector32
+# 分层向量
 
 `HierarchyVector32` 使用一个 32 位无符号整数表达最多四级层级编码，每级占用一个字节。
 
-来源：[framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10-L27)（历史版本 590979a3 节选）。
+来源：[framework/Zongsoft.Data/test/Models/AddressConditionConverter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/test/Models/AddressConditionConverter.cs#L10)（节选；上下文见源文件）。
 
 {% code title="AddressConditionConverter.cs" %}
 ```csharp
@@ -34,15 +34,15 @@ public override ICondition Convert(ConditionConverterContext context)
 
 ## 常用成员
 
-| 成员 | 说明 |
-| --- | --- |
-| `Depth` | 当前编码深度。 |
-| `Value` | 原始 32 位值。 |
-| `Minimum` / `Maximum` | 当前层级覆盖的值范围。 |
-| `Contains` | 判断一个编码是否包含另一个编码。 |
-| `IsChild` | 判断是否为直接或间接子级。 |
-| `GetParent` | 获取父级编码。 |
-| `GetAncestors` | 获取祖先编码列表。 |
+| 成员                    | 说明               |
+| --------------------- | ---------------- |
+| `Depth`               | 当前编码深度。          |
+| `Value`               | 原始 32 位值。        |
+| `Minimum` / `Maximum` | 当前层级覆盖的值范围。      |
+| `Contains`            | 判断一个编码是否包含另一个编码。 |
+| `IsChild`             | 判断是否为直接或间接子级。    |
+| `GetParent`           | 获取父级编码。          |
+| `GetAncestors`        | 获取祖先编码列表。        |
 
 ## 实际用途：层级范围查询
 

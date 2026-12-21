@@ -11,18 +11,18 @@ icon: list-check
 
 ## 先选择一条路径
 
-| 目标 | 必需内容 | 起点 |
-| --- | --- | --- |
-| 创建最小插件应用 | 匹配 SDK、部署工具、可用包源 | [第一个插件](deploy-first-plugin.md) |
-| 调试框架与现有宿主 | Git、framework/hosting 源码、匹配编译输出 | [宿主概览](../hosting/hosting.md) |
-| 连接数据库或消息系统 | 前面内容及所选外部服务 | 对应驱动与连接专题 |
+| 目标         | 必需内容                            | 起点                              |
+| ---------- | ------------------------------- | ------------------------------- |
+| 创建最小插件应用   | 匹配 SDK、部署工具、可用包源                | [第一个插件](deploy-first-plugin.md) |
+| 调试框架与现有宿主  | Git、framework/hosting 源码、匹配编译输出 | [宿主概览](../hosting/hosting.md)   |
+| 连接数据库或消息系统 | 前面内容及所选外部服务                     | 对应驱动与连接专题                       |
 
 ## 开发规范
 
 开始编写业务插件或 Web 接口前，开发者应阅读并遵守以下规范：
 
-- [C# 编码规范](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.csharp.guidelines.md)：编写和审查 C# 代码时遵守统一的命名、格式与编码约定。
-- [REST API 设计规范](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.rest-api.guidelines.md)：设计和实现 HTTP 接口时遵守资源命名、HTTP 方法、状态码与参数约定。
+* [C# 编码规范](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.csharp.guidelines.md)：编写和审查 C# 代码时遵守统一的命名、格式与编码约定。
+* [REST API 设计规范](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.rest-api.guidelines.md)：设计和实现 HTTP 接口时遵守资源命名、HTTP 方法、状态码与参数约定。
 
 规范以链接中的最新内容为准；学习示例时也应结合规范理解，开发与代码审查时按规范核对。
 
@@ -45,15 +45,13 @@ SDK 用于编译，运行时用于执行。安装较新运行时不代表机器�
 需要源码路径时，建议把仓库放在同一个父目录：
 
 {% code title="Workspace.layout" %}
-```text
+```
 Zongsoft/
 	framework/
 	discussions/
 	hosting/
 	tools/
-	documentation/
-		zh/
-		en/
+	documentation.zh/
 ```
 {% endcode %}
 

@@ -15,13 +15,13 @@ icon: shield-check
 
 ## 各实现的关键差异
 
-| 实现 | 当前需要特别核对的边界 |
-| --- | --- |
-| Kafka | 确认会提交消费位点，但当前配置未关闭 SDK 自动提交/自动记录，未确认不等于必然重投 |
-| RabbitMQ | 消费使用手动 ACK；持久队列、消息持久化、发布确认和 Broker 高可用仍需分别核对 |
-| MQTT | 发布等待客户端发布结果，QoS 映射为协议级可靠性；不等于业务副作用恰好一次 |
-| ZeroMQ `MostOnce` | 即时路由可见性与一次本地发送，无持久接纳或补发 |
-| ZeroMQ `LeastOnce` | 有在线匹配者才接纳，先持久化 Pending，再竞争投递和等待显式 ACK |
+| 实现                 | 当前需要特别核对的边界                                  |
+| ------------------ | -------------------------------------------- |
+| Kafka              | 确认会提交消费位点，但当前配置未关闭 SDK 自动提交/自动记录，未确认不等于必然重投  |
+| RabbitMQ           | 消费使用手动 ACK；持久队列、消息持久化、发布确认和 Broker 高可用仍需分别核对 |
+| MQTT               | 发布等待客户端发布结果，QoS 映射为协议级可靠性；不等于业务副作用恰好一次       |
+| ZeroMQ `MostOnce`  | 即时路由可见性与一次本地发送，无持久接纳或补发                      |
+| ZeroMQ `LeastOnce` | 有在线匹配者才接纳，先持久化 Pending，再竞争投递和等待显式 ACK        |
 
 {% hint style="warning" %}
 🚨 超时或取消可能发生在远端已经接受消息之后。此时应记录“结果未知”并通过业务标识恢复，不能把所有异常都解释为“消息肯定没有发送”。
@@ -38,7 +38,7 @@ icon: shield-check
 3. 配置与 Broker **严格同名**的数据连接。守护插件创建的 Broker 名为 `QueueServer`。
 4. 在进程启动前确定稳定存储身份，并把所选存储工厂注入 Broker。
 
-来源：[framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/.storages/test/options/SQLite.option#L3-L10)（节选）。
+来源：[framework/messaging/.storages/test/options/SQLite.option](https://github.com/Zongsoft/framework/blob/main/messaging/.storages/test/options/SQLite.option#L3)（节选；上下文见源文件）。
 
 {% code title="SQLite.option" %}
 ```xml
@@ -90,4 +90,4 @@ $env:ZONGSOFT_MESSAGING_STORAGE_IDENTIFIER = 'broker-storage-01'
 
 ## 按项目继续阅读
 
-[ZeroMQ](projects/zero.md) · [.storages 数据库存储](projects/storages.md) · [Redis 存储](../externals/projects/redis.md) · [全部消息项目](projects/README.md)
+[ZeroMQ](projects/zero.md) · [.storages 数据库存储](projects/storages.md) · [Redis 存储](../externals/projects/redis.md) · [全部消息项目](projects/)

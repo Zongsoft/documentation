@@ -13,19 +13,19 @@ icon: diagram-project
 
 以订单详情为例：映射声明订单的 `CustomerId` 关联客户的 `CustomerId`；一次详情查询使用 `OrderId, Amount, Customer{Name}, Lines:20{ProductId, Quantity}`；另一次列表查询只需要 `OrderId, Amount`。同一份映射可以支持不同形状，无需为每次查询重写关系。
 
-## 实体与名称 <a id="entity"></a>
+## 实体与名称 <a href="#entity" id="entity"></a>
 
-映射中的 `container` 为实体和命令提供命名空间。例如 Discussions 映射中的 Discussions.Forum 是实体限定名，实体 alias 指向 Discussions_Forum 物理表。访问器名、映射容器名和数据库名不是同一概念，即使项目常把它们命名为相同文本。
+映射中的 `container` 为实体和命令提供命名空间。例如 Discussions 映射中的 Discussions.Forum 是实体限定名，实体 alias 指向 Discussions\_Forum 物理表。访问器名、映射容器名和数据库名不是同一概念，即使项目常把它们命名为相同文本。
 
 泛型查询需要根据模型定位实体；动态或跨模块场景可显式传实体限定名。先核对[映射](mapping.md)，再确认代码使用的模型和实体名称。
 
-## 导航与关系基数 <a id="navigation"></a>
+## 导航与关系基数 <a href="#navigation" id="navigation"></a>
 
 导航属性表达“沿关系访问另一个对象”。关系基数说明能关联多少对象：`?` 表示零或一个，`!` 表示必须有一个，`*` 表示集合。它们影响连接与对象装配方式，不能只根据 C# 属性名称猜测。
 
 单值导航可通过连接读取，集合导航会形成独立的从查询，并在结果装配过程中填充。请求一个嵌套对象图不保证只执行一条 SQL；层次越深、集合越大，数据库往返和返回数据可能越多。应按页面实际需要选择字段与限量。
 
-## 数据模式与数据库结构 <a id="schema"></a>
+## 数据模式与数据库结构 <a href="#schema" id="schema"></a>
 
 这里的 Schema 指操作的数据形状，不是数据库建表脚本，也不是 GraphQL 服务端协议。它在语法上类似选择集，但有自己的解析规则。`.mapping` 则是稳定结构元数据，两者职责不同。
 
@@ -33,13 +33,13 @@ icon: diagram-project
 💡 部署 `.mapping` 不会自动创建表、迁移数据库或灌入初始化数据。首次接入必须分别准备映射、连接、驱动和真实数据库结构；只验证装配时可使用[无表的常量查询](quickstart.md)。
 {% endhint %}
 
-## 条件与操作元 <a id="condition"></a>
+## 条件与操作元 <a href="#condition" id="condition"></a>
 
 条件回答“哪些行参与操作”，操作元回答“表达式中的值如何计算”。例如 `Condition.Equal("OrderId", orderId)` 限定订单，`Operand.Field("Quantity") + 1` 表示数据库内的字段运算。
 
 将条件值交给引擎绑定，有助于避免手工拼 SQL。字段名和可访问成员仍须由应用控制；参数化不等于自动实现字段权限或租户隔离。
 
-## 访问器与数据服务 <a id="service"></a>
+## 访问器与数据服务 <a href="#service" id="service"></a>
 
 [访问器](data-access.md)提供通用数据操作。[数据服务](services.md)在其上组织模型相关的业务入口、可写能力、验证、授权与过滤。Web 控制器可以使用数据服务，而不必在每个端点重复定义相同的访问流程。
 
@@ -47,4 +47,4 @@ icon: diagram-project
 
 ## 推荐学习顺序
 
-先完成[首次查询](quickstart.md)，再学习[映射](mapping.md)和[数据模式](schema.md)，随后进入[查询](querying.md)、[写入](writing.md)、[事务](transactions.md)及[数据服务](services.md)。驱动差异集中见[驱动](drivers.md)。
+先完成[首次查询](quickstart.md)，再学习[映射](mapping.md)和[数据模式](schema.md)，随后进入[查询](querying.md)、[写入](writing.md)、[事务](transactions.md)及[数据服务](services.md)。驱动差异集中见[驱动](drivers/)。

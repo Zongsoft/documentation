@@ -9,7 +9,7 @@ icon: chart-line
 
 ## 创建模块计量器
 
-来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Meter.cs#L48-L57)（节选）。
+来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Meter.cs#L61)（节选；上下文见源文件）。
 
 {% code title="Module.Meter.cs" %}
 ```csharp
@@ -30,7 +30,7 @@ internal Diagnostor()
 
 ## 定义认证仪表
 
-来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Meter.cs#L61-L72)（节选）。
+来源：[framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Meter.cs#L74)（节选；上下文见源文件）。
 
 {% code title="Module.Meter.cs" %}
 ```csharp
@@ -53,7 +53,7 @@ Authenticated 与 Authenticating 是两个 Counter，用于不同阶段。仪表
 
 ## 在真实事件中记录测量值
 
-来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L102-L109)（节选）。
+来源：[framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L114)（节选；上下文见源文件）。
 
 {% code title="Module.Events.cs" %}
 ```csharp
@@ -72,13 +72,13 @@ private static bool OnAuthenticating(Privileges.AuthenticatingEventArgs args)
 
 ## 采集与导出是后续步骤
 
-创建 Meter 和记录 Counter 不代表外部后端已经收到数据。还需要选中来源、配置导出器与传输端点，并实际产生测量值。真实配置见[诊断扩展](../../diagnostics.md)。
+创建 Meter 和记录 Counter 不代表外部后端已经收到数据。还需要选中来源、配置导出器与传输端点，并实际产生测量值。真实配置见[诊断扩展](../../diagnostics/)。
 
-| 信号 | 适合回答的问题 |
-| --- | --- |
-| 日志 | 某次操作发生了什么，异常调用链是什么 |
+| 信号 | 适合回答的问题              |
+| -- | -------------------- |
+| 日志 | 某次操作发生了什么，异常调用链是什么   |
 | 指标 | 一段时间内多少次、分布如何、是否异常增长 |
-| 追踪 | 一次请求经过哪些组件，每段耗时如何 |
+| 追踪 | 一次请求经过哪些组件，每段耗时如何    |
 
 三者可以关联，但不能仅凭一个指标计数反推出完整业务过程。对发帖或文件存储的监控若要加入 Discussions，应先确定业务成功点、失败分类和事务边界，不能把安全模块的计数直接改名成论坛统计。
 

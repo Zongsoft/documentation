@@ -9,28 +9,28 @@ Resources 为程序集资源提供统一访问入口。一个资源键可以保�
 
 ## Discussions 中的资源组织
 
-Discussions 的 [Properties/Resources.resx](https://github.com/Zongsoft/discussions/blob/main/src/Properties/Resources.resx) 已经保存论坛领域文本，无需再创建假想的 UserCategory 或安全模块资源集。
+Discussions 的 [Properties/Resources.resx](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Properties/Resources.resx) 已经保存论坛领域文本，无需再创建假想的 UserCategory 或安全模块资源集。
 
-| 真实资源键 | 中文文本 | 用途 |
-| --- | --- | --- |
-| Accessibility | 可访问性 | 访问范围的显示名称 |
-| Accessibility.Internal | 内部人员 | 枚举值文本 |
-| Accessibility.Moderator | 版主 | 枚举值文本 |
-| Accessibility.Specified | 限定人员 | 枚举值文本 |
-| Approved | 已审核 | 审核状态的显示名称 |
-| Forum | 论坛 | 领域对象名称 |
-| ForumId | 论坛编号 | 字段名称 |
+| 真实资源键                   | 中文文本 | 用途        |
+| ----------------------- | ---- | --------- |
+| Accessibility           | 可访问性 | 访问范围的显示名称 |
+| Accessibility.Internal  | 内部人员 | 枚举值文本     |
+| Accessibility.Moderator | 版主   | 枚举值文本     |
+| Accessibility.Specified | 限定人员 | 枚举值文本     |
+| Approved                | 已审核  | 审核状态的显示名称 |
+| Forum                   | 论坛   | 领域对象名称    |
+| ForumId                 | 论坛编号 | 字段名称      |
 
 Resources.Designer.cs 是对应的生成访问器。调整文本应编辑 resx，再使用项目的资源生成流程更新访问器；直接修改生成文件不能稳定保留变更。资源键存在只说明文本可供查找，并不表示每个前端都已使用它。
 
 ## 主要对象怎样协作
 
-| 对象 | 职责 |
-| --- | --- |
-| IResource | 按键读取字符串、对象，以及尝试读取的结果 |
-| Resource | 扫描程序集内的资源集并组织读取 |
-| IResourceLocator | 把调用位置转换为资源集候选名称 |
-| ResourceLocator | 提供默认的逐级定位规则 |
+| 对象                            | 职责                     |
+| ----------------------------- | ---------------------- |
+| IResource                     | 按键读取字符串、对象，以及尝试读取的结果   |
+| Resource                      | 扫描程序集内的资源集并组织读取        |
+| IResourceLocator              | 把调用位置转换为资源集候选名称        |
+| ResourceLocator               | 提供默认的逐级定位规则            |
 | ResourceUtility 与 Resource 扩展 | 接收类型、成员和候选键，减少调用方的重复转换 |
 
 资源集定位与资源键查找是两个步骤：先找到可能包含文本的资源集，再在其中查找键。位置通常来自类型的命名空间，不能把位置字符串当作资源键。
@@ -39,7 +39,7 @@ Resources.Designer.cs 是对应的生成访问器。调整文本应编辑 resx�
 
 Discussions 没有独立的资源读取测试，因此使用框架 ResourceTest。这里的 Gender 来自该测试项目，不是 Discussions.Models.Gender；两个项目各自拥有资源文件。
 
-来源：[framework/Zongsoft.Core/test/Resources/ResourceTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Resources/ResourceTest.cs#L14-L34)（历史版本 590979a3 节选）。
+来源：[framework/Zongsoft.Core/test/Resources/ResourceTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Resources/ResourceTest.cs#L14)（节选；上下文见源文件）。
 
 {% code title="ResourceTest.cs" %}
 ```csharp
@@ -71,7 +71,7 @@ public void Test()
 
 ## 定位器的真实回退规则
 
-来源：[framework/Zongsoft.Core/src/Resources/ResourceLocator.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Resources/ResourceLocator.cs#L31-L49)（节选）。
+来源：[framework/Zongsoft.Core/src/Resources/ResourceLocator.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Resources/ResourceLocator.cs#L44)（节选；上下文见源文件）。
 
 {% code title="ResourceLocator.cs" %}
 ```csharp
@@ -101,7 +101,7 @@ public IEnumerable<string> Locate(string origin)
 
 ## 组件怎样选择候选键
 
-来源：[framework/Zongsoft.Core/src/Collections/CategoryBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Collections/CategoryBase.cs#L117-L127)（节选）。
+来源：[framework/Zongsoft.Core/src/Collections/CategoryBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/CategoryBase.cs#L130)（节选；上下文见源文件）。
 
 {% code title="CategoryBase.cs" %}
 ```csharp

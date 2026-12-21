@@ -3,7 +3,7 @@ description: 使用 dotnet-deploy 将本地和 NuGet 产物组合到可验证的
 icon: truck-ramp-box
 ---
 
-# 部署工具 dotnet-deploy
+# 部署工具
 
 `dotnet-deploy` 读取 `.deploy` 文件，执行文件复制、NuGet 包解析和显式删除。它解决运行目录的组装问题，不负责业务数据迁移、系统服务安装或保证所有 DLL 版本自动兼容。
 

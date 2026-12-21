@@ -3,15 +3,15 @@ description: Wechat 项目的能力范围、部署产物、接入入口与使用
 icon: plug
 ---
 
-# Wechat
+# Wechat (wechat)
 
 提供微信账户、公众平台、第三方平台和支付适配。应用身份、用户身份、平台授权与商户权限需要分别处理。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/wechat` |
-| 主包 | `Zongsoft.Externals.Wechat` |
-| 配套主题 | [云服务与回调](../cloud.md) |
+| 项目项  | 值                           |
+| ---- | --------------------------- |
+| 源码目录 | `externals/wechat`          |
+| 主包   | `Zongsoft.Externals.Wechat` |
+| 配套主题 | [云服务与回调](../cloud.md)       |
 
 ## 部署与使用入口
 
@@ -44,4 +44,4 @@ nuget:Zongsoft.Externals.Wechat
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [云服务与回调](../cloud.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/wechat)
+[按项目浏览扩展](./) · [云服务与回调](../cloud.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/wechat)

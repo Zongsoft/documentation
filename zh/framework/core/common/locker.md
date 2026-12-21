@@ -3,7 +3,7 @@ description: Locker 同步和异步互斥锁。
 icon: shield
 ---
 
-# Locker
+# 异步锁
 
 `Locker` 是一个轻量互斥锁封装，用于把同步代码和异步代码中的临界区串行化。
 
@@ -13,7 +13,7 @@ icon: shield
 
 同步代码使用 `Lock()` 获取一个可释放的锁句柄，离开 `using` 作用域时自动释放。
 
-来源：[framework/Zongsoft.Core/test/unit/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/LockerTest.cs#L133-L147)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/LockerTest.cs#L135)（节选；上下文见源文件）。
 
 {% code title="LockerTest.cs" %}
 ```csharp
@@ -39,7 +39,7 @@ public void Lock()
 
 异步代码使用 `LockAsync()`，并通过 `await using` 释放锁。
 
-来源：[framework/Zongsoft.Core/test/unit/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/LockerTest.cs#L187-L206)（节选）。
+来源：[framework/Zongsoft.Core/test/Common/LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/LockerTest.cs#L189)（节选；上下文见源文件）。
 
 {% code title="LockerTest.cs" %}
 ```csharp
@@ -75,4 +75,4 @@ LockAsync 支持取消令牌，适合需要取消等待锁的后台任务。
 ## 相关资源
 
 * [Locker.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Locker.cs)
-* [LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/LockerTest.cs)
+* [LockerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/LockerTest.cs)

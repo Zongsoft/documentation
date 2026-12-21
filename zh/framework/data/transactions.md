@@ -5,10 +5,9 @@ icon: book-open
 
 # 事务与一致性
 
-
 发表主题不是一次孤立插入：主题、正文帖和关联统计必须协同。Discussions 在 ThreadService.OnInsert 中组织这一工作单元。
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L200-L234)（历史版本 9d61ac85 节选）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L200)（节选；上下文见源文件）。
 
 {% code title="ThreadService.cs" %}
 ```csharp

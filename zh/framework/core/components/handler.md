@@ -3,7 +3,7 @@ description: Zongsoft.Components Handler 处理器抽象、定位和选择。
 icon: hand-pointer
 ---
 
-# Handler
+# 处理器
 
 `Handler` 用于表达“能够处理某类上下文或请求的对象”。它比具体服务接口更松散，适合在插件树、消息系统、事件通道和调度器中挂载可扩展处理器集合。
 
@@ -11,19 +11,19 @@ icon: hand-pointer
 
 ## 关键类型
 
-| 类型 | 说明 |
-| --- | --- |
-| `IHandler`、`IHandler<TContext>` | 处理器接口。 |
-| `IHandler<TArgument, TResult>` | 带返回值的处理器接口。 |
-| `IHandleable`、`IHandleable<TContext>` | 可处理对象接口，用于暴露处理能力。 |
-| `IHandlerLocator` | 处理器定位器。 |
-| `HandlerBase<TContext>`、`HandlerBase<TContext, TResult>` | 处理器基类。 |
-| `HandlerSelector` | 根据 URL 或上下文选择处理器。 |
-| `HandlerAttribute` | 为处理器声明 URL 模板和顺序。 |
-| `HandlerUtility` | 处理器 URL、名称和元数据辅助方法。 |
-| `Handler` | 静态工厂，可把委托包装成处理器代理。 |
+| 类型                                                       | 说明                  |
+| -------------------------------------------------------- | ------------------- |
+| `IHandler`、`IHandler<TContext>`                          | 处理器接口。              |
+| `IHandler<TArgument, TResult>`                           | 带返回值的处理器接口。         |
+| `IHandleable`、`IHandleable<TContext>`                    | 可处理对象接口，用于暴露处理能力。   |
+| `IHandlerLocator`                                        | 处理器定位器。             |
+| `HandlerBase<TContext>`、`HandlerBase<TContext, TResult>` | 处理器基类。              |
+| `HandlerSelector`                                        | 根据 URL 或上下文选择处理器。   |
+| `HandlerAttribute`                                       | 为处理器声明 URL 模板和顺序。   |
+| `HandlerUtility`                                         | 处理器 URL、名称和元数据辅助方法。 |
+| `Handler`                                                | 静态工厂，可把委托包装成处理器代理。  |
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L12-L21)（节选）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L12)（节选；上下文见源文件）。
 
 {% code title="MetricHandler.cs" %}
 ```csharp
@@ -46,7 +46,7 @@ public class MetricHandler : HandlerBase<IEnumerable<Zongsoft.Diagnostics.Teleme
 
 诊断样例把 MetricHandler 挂到 Metrics 监听器暴露的集合中。这里的路径、对象名和类型都来自同一个样例插件；启动顺序与监听地址见 [OTLP 接收](../../diagnostics/otlp.md)。
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19-L21)（节选）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19)（节选；上下文见源文件）。
 
 {% code title="Zongsoft.Diagnostics.Protocols.Server.Samples.plugin" %}
 ```xml
@@ -60,10 +60,10 @@ public class MetricHandler : HandlerBase<IEnumerable<Zongsoft.Diagnostics.Teleme
 
 ## 与命令和事件的区别
 
-| 模型 | 关注点 |
-| --- | --- |
-| 命令 | 调用方提交一段表达式，由命令树解析和执行。 |
-| 事件 | 发布方声明“发生了什么”，处理器通过事件节点解耦扩展。 |
+| 模型  | 关注点                           |
+| --- | ----------------------------- |
+| 命令  | 调用方提交一段表达式，由命令树解析和执行。         |
+| 事件  | 发布方声明“发生了什么”，处理器通过事件节点解耦扩展。   |
 | 处理器 | 扩展点维护一个处理器集合，由定位器或选择器挑选合适处理器。 |
 
 处理器适合插件化扩展点、消息响应、事件投递和调度任务。如果调用方明确依赖某个领域服务，并且需要强类型业务契约，直接定义服务接口通常更清楚。`HandlerSelector` 是基于处理器 URL 模板的本地选择器，复杂路由、权限判断或负载均衡通常应交给更专门的机制。

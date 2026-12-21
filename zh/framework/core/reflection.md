@@ -20,18 +20,18 @@ icon: magnifying-glass
 
 ## 核心类型
 
-| 类型 | 作用 | 常见用法 |
-| --- | --- | --- |
-| `Reflector` | 高层反射访问入口。 | 按 System.Reflection.MemberInfo 或字符串成员名读取、写入字段和属性。 |
-| `FieldInfoExtension` | 字段访问器扩展。 | 从 System.Reflection.FieldInfo 获取缓存的 getter、setter。 |
-| `PropertyInfoExtension` | 属性访问器扩展。 | 从 System.Reflection.PropertyInfo 获取缓存的 getter、setter，并支持索引器参数。 |
-| `MemberExpression` | 成员表达式基类和解析入口。 | 解析或手动构造成员路径表达式。 |
-| `IMemberExpression` | 表达式节点接口。 | 表示表达式链中的一个节点，并通过 `Previous`、`Next` 串联。 |
-| `IdentifierExpression` | 标识符节点。 | 表示普通字段或属性名。 |
-| `IndexerExpression` | 索引器节点。 | 表示 `[]` 访问，并携带索引参数。 |
-| `MethodExpression` | 方法节点。 | 表示方法调用和参数列表。 |
-| `ConstantExpression` | 常量节点。 | 表示字符串、数字和空值等参数值。 |
-| `MemberExpressionEvaluator` | 表达式求值器。 | 对目标对象读取路径值，或写入路径末端成员。 |
+| 类型                          | 作用            | 常见用法                                                           |
+| --------------------------- | ------------- | -------------------------------------------------------------- |
+| `Reflector`                 | 高层反射访问入口。     | 按 System.Reflection.MemberInfo 或字符串成员名读取、写入字段和属性。              |
+| `FieldInfoExtension`        | 字段访问器扩展。      | 从 System.Reflection.FieldInfo 获取缓存的 getter、setter。             |
+| `PropertyInfoExtension`     | 属性访问器扩展。      | 从 System.Reflection.PropertyInfo 获取缓存的 getter、setter，并支持索引器参数。 |
+| `MemberExpression`          | 成员表达式基类和解析入口。 | 解析或手动构造成员路径表达式。                                                |
+| `IMemberExpression`         | 表达式节点接口。      | 表示表达式链中的一个节点，并通过 `Previous`、`Next` 串联。                         |
+| `IdentifierExpression`      | 标识符节点。        | 表示普通字段或属性名。                                                    |
+| `IndexerExpression`         | 索引器节点。        | 表示 `[]` 访问，并携带索引参数。                                            |
+| `MethodExpression`          | 方法节点。         | 表示方法调用和参数列表。                                                   |
+| `ConstantExpression`        | 常量节点。         | 表示字符串、数字和空值等参数值。                                               |
+| `MemberExpressionEvaluator` | 表达式求值器。       | 对目标对象读取路径值，或写入路径末端成员。                                          |
 
 ## 成员访问
 
@@ -39,7 +39,7 @@ Discussions 没有直接调用 Reflector；它通过映射与配置间接使用�
 
 `Reflector` 是最常用的入口。它既可以接收已经解析好的 System.Reflection.MemberInfo，也可以直接按成员名称查找对象的公开字段或属性。
 
-来源：[framework/Zongsoft.Core/test/Reflection/ReflectorTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Reflection/ReflectorTest.cs#L14-L37)（历史版本 590979a3 节选）。
+来源：[framework/Zongsoft.Core/test/Reflection/ReflectorTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Reflection/ReflectorTest.cs#L14)（节选；上下文见源文件）。
 
 {% code title="ReflectorTest.cs" %}
 ```csharp
@@ -74,7 +74,7 @@ Assert.Equal("NewStringProperty", (string)Reflector.GetValue(ref target, nameof(
 
 如果调用方已经持有 System.Reflection.FieldInfo、System.Reflection.PropertyInfo 或 System.Reflection.MemberInfo，可以直接使用扩展方法。GetGetter/GetSetter 会复用缓存。下面的测试则显式调用 GenerateGetter/GenerateSetter，以验证动态访问器生成与读写结果；不要在热循环中反复 Generate。
 
-来源：[framework/Zongsoft.Core/test/unit/Reflection/PropertyInfoTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Reflection/PropertyInfoTest.cs#L11-L33)（节选）。
+来源：[framework/Zongsoft.Core/test/Reflection/PropertyInfoTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Reflection/PropertyInfoTest.cs#L13)（节选；上下文见源文件）。
 
 {% code title="PropertyInfoTest.cs" %}
 ```csharp
@@ -132,7 +132,7 @@ ReflectorTest.TestValueType 已在上面的片段中读取 Item 索引器的 0 �
 
 `Zongsoft.Reflection.Expressions` 子命名空间提供成员路径解析和求值能力。表达式会被解析为一条双向节点链，每个节点代表一次成员、方法或索引器访问。
 
-来源：[framework/Zongsoft.Plugins/src/Configuration/OptionParser.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Plugins/src/Configuration/OptionParser.cs#L27-L45)（节选）。
+来源：[framework/Zongsoft.Plugins/src/Configuration/OptionParser.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/Configuration/OptionParser.cs#L40)（节选；上下文见源文件）。
 
 {% code title="OptionParser.cs" %}
 ```csharp
@@ -162,14 +162,14 @@ public override object Parse(ParserContext context)
 
 常见表达式形态如下：
 
-| 表达式 | 含义 |
-| --- | --- |
-| `Name` | 读取目标对象的 `Name` 字段或属性。 |
-| `Address.City` | 逐级读取嵌套成员。 |
-| `Items[0]` | 访问默认索引器的第一个元素。 |
-| `Items[0].Name` | 先取集合元素，再读取元素成员。 |
-| `Options["theme"]` | 使用字符串常量作为索引器参数。 |
-| `GetValue("name")` | 调用公开方法，并传入字符串常量参数。 |
+| 表达式                   | 含义                    |
+| --------------------- | --------------------- |
+| `Name`                | 读取目标对象的 `Name` 字段或属性。 |
+| `Address.City`        | 逐级读取嵌套成员。             |
+| `Items[0]`            | 访问默认索引器的第一个元素。        |
+| `Items[0].Name`       | 先取集合元素，再读取元素成员。       |
+| `Options["theme"]`    | 使用字符串常量作为索引器参数。       |
+| `GetValue("name")`    | 调用公开方法，并传入字符串常量参数。    |
 | `GetItem(Index).Name` | 方法或索引器参数也可以是另一个成员表达式。 |
 
 表达式参数支持单引号或双引号字符串、数字常量和成员表达式。数字常量从数字开始，可使用 `L`、`F`、`M` 后缀表示长整型、单精度或十进制数；包含小数点的数字会按双精度解析。
@@ -200,8 +200,8 @@ public override object Parse(ParserContext context)
 
 ## 子命名空间
 
-| 命名空间 | 说明 |
-| --- | --- |
+| 命名空间                              | 说明                        |
+| --------------------------------- | ------------------------- |
 | `Zongsoft.Reflection.Expressions` | 成员路径表达式解析、表达式节点模型和表达式求值器。 |
 
 ## 相关资源

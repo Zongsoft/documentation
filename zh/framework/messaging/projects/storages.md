@@ -3,24 +3,24 @@ description: .storages 数据库消息存储项目的部署产物、Broker 连�
 icon: database
 ---
 
-# .storages：消息存储
+# 消息存储 (.storages)
 
 `messaging/.storages` 提供可靠消息的数据库存储实现。它保存 Broker 接纳后等待投递与确认的记录；它本身不负责建立 Kafka、RabbitMQ、MQTT 或 ZeroMQ 的网络连接。
 
 ## 项目组成
 
-| 组成 | 用途 |
-| --- | --- |
-| `Zongsoft.Messaging.Storages.Data` | 数据引擎支持的消息存储插件 |
-| `database` | SQLite、MySQL、PostgreSQL、SQL Server 建表资源 |
-| 映射与 scripts | 通过数据引擎的命名命令存取消息 |
-| 存储工厂 | 供 Broker 按名称创建存储，需显式装配 |
+| 组成                                 | 用途                                      |
+| ---------------------------------- | --------------------------------------- |
+| `Zongsoft.Messaging.Storages.Data` | 数据引擎支持的消息存储插件                           |
+| `database`                         | SQLite、MySQL、PostgreSQL、SQL Server 建表资源 |
+| 映射与 scripts                        | 通过数据引擎的命名命令存取消息                         |
+| 存储工厂                               | 供 Broker 按名称创建存储，需显式装配                  |
 
 Redis 存储位于 [externals/redis](../../externals/projects/redis.md)，不属于此项目的数据库实现。它们的应用接入与恢复规则汇总在[可靠投递与消息存储](../reliability.md)。
 
 ## 接入顺序
 
-1. 选择数据库，部署 Data、[相应数据驱动](../../data/drivers.md)和存储插件。
+1. 选择数据库，部署 Data、[相应数据驱动](../../data/drivers/)和存储插件。
 2. 在独立库中使用项目 database 目录的对应建表资源，并保留部署产物中的映射和 scripts。
 3. 配置与 Broker 严格同名的连接；默认 ZeroMQ 守护 Broker 名为 QueueServer。
 4. 启动前设置稳定存储身份，再把选定工厂注入 Broker。发布和订阅都显式启用 LeastOnce。
@@ -49,4 +49,4 @@ nuget:Zongsoft.Messaging.Storages.Data
 
 数据库中过期记录会在读取时被过滤，但不会由本插件自动后台清理。维护应限定分区，并核对旧身份和旧协议数据兼容性。业务仍须设计幂等处理，避免确认前后故障引发重复副作用。
 
-[ZeroMQ 项目](zero.md) · [消息项目索引](README.md) · [源码及数据库资源](https://github.com/Zongsoft/framework/tree/main/messaging/.storages)
+[ZeroMQ 项目](zero.md) · [消息项目索引](./) · [源码及数据库资源](https://github.com/Zongsoft/framework/tree/main/messaging/.storages)

@@ -3,14 +3,14 @@ description: Lua 项目的能力范围、部署产物、接入入口与使用边
 icon: plug
 ---
 
-# Lua
+# Lua (lua)
 
 通过 NLua 与 KeraLua 提供 Lua 表达式求值。业务通过公共求值器契约选择 Lua，脚本语法和返回值仍由 Lua 决定。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/lua` |
-| 主包 | `Zongsoft.Externals.Lua` |
+| 项目项  | 值                         |
+| ---- | ------------------------- |
+| 源码目录 | `externals/lua`           |
+| 主包   | `Zongsoft.Externals.Lua`  |
 | 配套主题 | [脚本与表达式](../scripting.md) |
 
 ## 部署与使用入口
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Lua
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [脚本与表达式](../scripting.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/lua)
+[按项目浏览扩展](./) · [脚本与表达式](../scripting.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/lua)

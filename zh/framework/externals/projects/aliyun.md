@@ -3,15 +3,15 @@ description: Aliyun 项目的能力范围、部署产物、接入入口与使用
 icon: plug
 ---
 
-# Aliyun
+# Aliyun (aliyun)
 
 接入阿里云 OSS、消息、短信与语音、移动推送等能力。不同服务有独立的资源、模板和权限条件，按实际使用的能力准备配置。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/aliyun` |
-| 主包 | `Zongsoft.Externals.Aliyun` |
-| 配套主题 | [云服务与回调](../cloud.md) |
+| 项目项  | 值                           |
+| ---- | --------------------------- |
+| 源码目录 | `externals/aliyun`          |
+| 主包   | `Zongsoft.Externals.Aliyun` |
+| 配套主题 | [云服务与回调](../cloud.md)       |
 
 ## 部署与使用入口
 
@@ -44,4 +44,4 @@ nuget:Zongsoft.Externals.Aliyun
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [云服务与回调](../cloud.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/aliyun)
+[按项目浏览扩展](./) · [云服务与回调](../cloud.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/aliyun)

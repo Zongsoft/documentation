@@ -3,15 +3,15 @@ description: ClosedXml 项目的能力范围、部署产物、接入入口与使
 icon: plug
 ---
 
-# ClosedXml
+# ClosedXml (closedxml)
 
 把业务模型接入 Excel 数据归档、提取与模板服务，适合导出业务记录、人工填写后再导入等流程。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/closedxml` |
-| 主包 | `Zongsoft.Externals.ClosedXml` |
-| 配套主题 | [表格与模板扩展](../documents.md) |
+| 项目项  | 值                              |
+| ---- | ------------------------------ |
+| 源码目录 | `externals/closedxml`          |
+| 主包   | `Zongsoft.Externals.ClosedXml` |
+| 配套主题 | [表格与模板扩展](../documents.md)     |
 
 ## 部署与使用入口
 
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.ClosedXml
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [表格与模板扩展](../documents.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/closedxml)
+[按项目浏览扩展](./) · [表格与模板扩展](../documents.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/closedxml)

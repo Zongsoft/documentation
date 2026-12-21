@@ -9,7 +9,7 @@ OTLP 是遥测数据传输协议。一个批次可包含多个 Resource，每个
 
 ## 客户端包的职责
 
-`Zongsoft.Diagnostics.Protocols.Client` 提供生成的消息类型及 gRPC 客户端 Stub。它不会自动插桩、采集、批处理、重试或建立 SDK 导出管线。普通应用从[诊断配置](../diagnostics.md)开始；直接协议调用才需要自行构造请求。
+`Zongsoft.Diagnostics.Protocols.Client` 提供生成的消息类型及 gRPC 客户端 Stub。它不会自动插桩、采集、批处理、重试或建立 SDK 导出管线。普通应用从[诊断配置](./)开始；直接协议调用才需要自行构造请求。
 
 Discussions 没有直接构造 OTLP Export 请求的用例，因此不再提供空请求的虚构客户端。发送端应使用现有诊断导出配置；需要直接操作协议时，核对客户端项目生成的服务与 DTO。
 
@@ -35,7 +35,7 @@ Listener 的 Logs、Metrics、Traces 服务通过 `gRPC` 标签映射。随包�
 
 接收服务把协议消息转换为框架模型，然后分派给处理器集合。下面是框架 samples 中实际使用的插件注册：
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19-L21)（节选）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/Zongsoft.Diagnostics.Protocols.Server.Samples.plugin#L19)（节选；上下文见源文件）。
 
 {% code title="Zongsoft.Diagnostics.Protocols.Server.Samples.plugin" %}
 ```xml
@@ -45,7 +45,7 @@ Listener 的 Logs、Metrics、Traces 服务通过 `gRPC` 标签映射。随包�
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L14-L20)（节选）。
+来源：[framework/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Diagnostics/protocols/server/samples/MetricHandler.cs#L14)（节选；上下文见源文件）。
 
 {% code title="MetricHandler.cs" %}
 ```csharp

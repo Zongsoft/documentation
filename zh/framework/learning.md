@@ -9,18 +9,18 @@ icon: graduation-cap
 
 ## 与大语言模型调用的区别
 
-[智能化模块](intelligences.md)主要连接已有模型服务进行推理。这里的机器学习模块关注结构化数据如何加载、转换，以及如何描述训练步骤。一个通常的训练过程包括准备样本、拆分训练集与测试集、拟合模型、评估误差及保存模型；部署预测服务又是后续阶段。
+[智能化模块](intelligences/)主要连接已有模型服务进行推理。这里的机器学习模块关注结构化数据如何加载、转换，以及如何描述训练步骤。一个通常的训练过程包括准备样本、拆分训练集与测试集、拟合模型、评估误差及保存模型；部署预测服务又是后续阶段。
 
 不要只根据训练集上的效果判断模型可用。数据泄漏、特征定义变化和训练/预测时预处理不一致，都会使离线指标失去参考价值。业务应先确定预测目标和评价方法，再选择算法。
 
 ## 主要组成
 
-| 组成 | 作用 | 当前注意事项 |
-| --- | --- | --- |
-| 数据集 | 描述来源、字段和加载设置 | 字段元数据不自动等于文本加载器的列配置 |
-| 数据加载器 | 把外部数据转换为训练数据 | 已有文本文件加载路径，具体选项由加载器消费 |
-| 估计器描述 | 为转换或训练步骤提供名称、参数和构建器 | 通过目录发现已注册能力 |
-| 管线 | 按顺序描述多个步骤 | 当前构建实现存在限制，见下文 |
+| 组成    | 作用                  | 当前注意事项                |
+| ----- | ------------------- | --------------------- |
+| 数据集   | 描述来源、字段和加载设置        | 字段元数据不自动等于文本加载器的列配置   |
+| 数据加载器 | 把外部数据转换为训练数据        | 已有文本文件加载路径，具体选项由加载器消费 |
+| 估计器描述 | 为转换或训练步骤提供名称、参数和构建器 | 通过目录发现已注册能力           |
+| 管线    | 按顺序描述多个步骤           | 当前构建实现存在限制，见下文        |
 
 当前目录中可见文本文件加载、列合并、独热编码及哈希编码、LightGBM 回归等能力。目录结构比单纯的算法枚举更重要：扩展者通过描述对象和构建器注册步骤，使用者按名称引用它们。
 
@@ -28,7 +28,7 @@ icon: graduation-cap
 
 Discussions 没有机器学习用例，Learning 也没有独立的完整训练示例。可先对照框架已有插件清单理解目录注册：下面将 LightGbmRegressionTrainer 挂载为 Regression 分类中的 LightGbm 训练器。
 
-来源：[framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46-L48)（历史版本 590979a3 节选）。
+来源：[framework/Zongsoft.Learning/src/Zongsoft.Learning.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Zongsoft.Learning.plugin#L46)（节选；上下文见源文件）。
 
 {% code title="Zongsoft.Learning.plugin" %}
 ```xml
@@ -59,4 +59,4 @@ Web 项目中的控制器骨架也不构成完整的训练任务 API。仅部署
 
 需要可直接运行的 ML.NET 训练路径时，应同时参考所用 ML.NET 版本的官方示例，并在应用中验证模型结果，不能把本模块的元数据声明当作训练成功的证据。
 
-源码入口：[机器学习模块](https://github.com/Zongsoft/framework/tree/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning)、[管线构建](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Learning/src/Pipeline.cs)。
+源码入口：[机器学习模块](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Learning)、[管线构建](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Learning/src/Pipeline.cs)。

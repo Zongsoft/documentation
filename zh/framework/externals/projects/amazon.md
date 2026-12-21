@@ -3,15 +3,15 @@ description: Amazon 项目的能力范围、部署产物、接入入口与使用
 icon: plug
 ---
 
-# Amazon
+# Amazon (amazon)
 
 通过框架文件系统接入 Amazon S3 及兼容对象存储。适用于以 Bucket 和对象 Key 管理文件资源的应用。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/amazon` |
-| 主包 | `Zongsoft.Externals.Amazon` |
-| 配套主题 | [云服务与回调](../cloud.md) |
+| 项目项  | 值                           |
+| ---- | --------------------------- |
+| 源码目录 | `externals/amazon`          |
+| 主包   | `Zongsoft.Externals.Amazon` |
+| 配套主题 | [云服务与回调](../cloud.md)       |
 
 ## 部署与使用入口
 
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Amazon
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [云服务与回调](../cloud.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/amazon)
+[按项目浏览扩展](./) · [云服务与回调](../cloud.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/amazon)

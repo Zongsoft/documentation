@@ -3,14 +3,14 @@ description: Etcd 项目的能力范围、部署产物、接入入口与使用�
 icon: plug
 ---
 
-# Etcd
+# Etcd (etcd)
 
 提供基础键值操作、序号和租约锁，适合需要原子序号分配或协调共享资源访问的场景。
 
-| 项目项 | 值 |
-| --- | --- |
-| 源码目录 | `externals/etcd` |
-| 主包 | `Zongsoft.Externals.Etcd` |
+| 项目项  | 值                         |
+| ---- | ------------------------- |
+| 源码目录 | `externals/etcd`          |
+| 主包   | `Zongsoft.Externals.Etcd` |
 | 配套主题 | [缓存与分布式协作](../caching.md) |
 
 ## 部署与使用入口
@@ -42,4 +42,4 @@ nuget:Zongsoft.Externals.Etcd
 
 ## 继续阅读
 
-[按项目浏览扩展](README.md) · [缓存与分布式协作](../caching.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/etcd)
+[按项目浏览扩展](./) · [缓存与分布式协作](../caching.md) · [源码与项目说明](https://github.com/Zongsoft/framework/tree/main/externals/etcd)

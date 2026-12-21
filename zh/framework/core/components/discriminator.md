@@ -3,7 +3,7 @@ description: Zongsoft.Components Discriminator 识别器和插件构件装配。
 icon: tags
 ---
 
-# Discriminator
+# 鉴别器
 
 `IDiscriminator` 是一个很小但很有用的接口：它让一个容器对象根据输入参数识别目标类型或目标子集合。插件构件装配时，如果父对象实现了识别器，就可以把子构件追加到正确的位置，而不是只能依赖固定的属性名或集合类型。
 
@@ -11,15 +11,15 @@ icon: tags
 
 ## 关键类型
 
-| 类型 | 说明 |
-| --- | --- |
+| 类型               | 说明                                             |
+| ---------------- | ---------------------------------------------- |
 | `IDiscriminator` | 定义 `Discriminate(object argument)`，根据参数返回识别结果。 |
 
 ## 权限分类示例
 
 `PrivilegeCategory` 同时包含子分类集合和权限集合。它实现 `IDiscriminator` 后，可以根据输入内容返回应该追加到哪个集合。
 
-来源：[framework/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs#L115-L134)（节选）。
+来源：[framework/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/PrivilegeCategory.cs#L128)（节选；上下文见源文件）。
 
 {% code title="PrivilegeCategory.cs" %}
 ```csharp
@@ -50,7 +50,7 @@ object IDiscriminator.Discriminate(object argument)
 
 ## 插件装配中的用途
 
-[`Zongsoft.Plugins`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Plugins) 中的 `BuiltinType` 会先询问拥有者或默认成员是否实现 `IDiscriminator`，如果返回 [`Type`](https://learn.microsoft.com/zh-cn/dotnet/api/system.type) _[源码](https://source.dot.net/#System.Private.CoreLib/Type.cs)_ 或集合，就用它判断构件类型。`ObjectBuilder` 在追加子对象时也会先调用容器的识别器，把子对象交给正确的集合。
+[`Zongsoft.Plugins`](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Plugins) 中的 `BuiltinType` 会先询问拥有者或默认成员是否实现 `IDiscriminator`，如果返回 [`Type`](https://learn.microsoft.com/zh-cn/dotnet/api/system.type) [_源码_](https://source.dot.net/#System.Private.CoreLib/Type.cs) 或集合，就用它判断构件类型。`ObjectBuilder` 在追加子对象时也会先调用容器的识别器，把子对象交给正确的集合。
 
 {% stepper %}
 {% step %}

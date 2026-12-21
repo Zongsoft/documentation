@@ -21,11 +21,11 @@ icon: comments
 
 普通响应在得到结果后把返回消息加入历史。流式响应则逐项返回更新，并在流完整枚举结束后把累积的助手文本加入历史。
 
-| 场景 | 调用者要处理的事情 |
-| --- | --- |
-| 完整读取响应 | 展示增量内容，最后记录完成状态 |
-| 用户停止生成 | 取消上游调用，明确显示回答未完成 |
-| 连接中断 | 保留已展示文本与错误状态，不能冒充完整回答 |
+| 场景       | 调用者要处理的事情             |
+| -------- | --------------------- |
+| 完整读取响应   | 展示增量内容，最后记录完成状态       |
+| 用户停止生成   | 取消上游调用，明确显示回答未完成      |
+| 连接中断     | 保留已展示文本与错误状态，不能冒充完整回答 |
 | 需要审计工具调用 | 另行保存结构化事件；不要只依赖流式累计文本 |
 
 流式响应是异步数据序列；得到序列不代表请求已经成功完成。异常可能发生在后续枚举中。应把读取循环包含在错误处理和取消范围内，而不是只包住获取序列的那一行。
@@ -44,17 +44,17 @@ icon: comments
 
 ## Web 调用路径
 
-以下路径以名为 `ollama` 的助手为例。部署和连接设置见[智能化](../intelligences.md)。
+以下路径以名为 `ollama` 的助手为例。部署和连接设置见[智能化](./)。
 
-| 方法与路径 | 含义 |
-| --- | --- |
-| `POST /AI/Assistants/ollama/Chats` | 创建会话，返回会话标识 |
-| `GET /AI/Assistants/ollama/Chats/{id}` | 读取会话摘要 |
-| `POST /AI/Assistants/ollama/Chats/{id}/Chat` | 在指定会话中聊天，请求体为文本 |
-| `POST /AI/Assistants/ollama/Chats/Chat` | 无本地会话历史的聊天 |
-| `GET /AI/Assistants/ollama/Chats/{id}/History` | 获取角色及文本历史 |
-| `DELETE /AI/Assistants/ollama/Chats/{id}/History` | 清空本地历史 |
-| `DELETE /AI/Assistants/ollama/Chats/{id}` | 移除并释放会话 |
+| 方法与路径                                             | 含义              |
+| ------------------------------------------------- | --------------- |
+| `POST /AI/Assistants/ollama/Chats`                | 创建会话，返回会话标识     |
+| `GET /AI/Assistants/ollama/Chats/{id}`            | 读取会话摘要          |
+| `POST /AI/Assistants/ollama/Chats/{id}/Chat`      | 在指定会话中聊天，请求体为文本 |
+| `POST /AI/Assistants/ollama/Chats/Chat`           | 无本地会话历史的聊天      |
+| `GET /AI/Assistants/ollama/Chats/{id}/History`    | 获取角色及文本历史       |
+| `DELETE /AI/Assistants/ollama/Chats/{id}/History` | 清空本地历史          |
+| `DELETE /AI/Assistants/ollama/Chats/{id}`         | 移除并释放会话         |
 
 当前聊天控制器在指定标识未找到时会退回无会话调用，而不是统一返回会话不存在。需要严格连续性的业务应先验证会话存在并校验归属，不要把“收到回答”当作“旧历史已经参与请求”的证据。
 

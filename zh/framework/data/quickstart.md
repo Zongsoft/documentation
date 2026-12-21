@@ -15,7 +15,7 @@ icon: play
 
 ## 2. 核对访问器、连接与身份
 
-来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42)（节选）。
+来源：[src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52)（节选；上下文见源文件）。
 
 {% code title="Module.cs" %}
 ```csharp
@@ -29,7 +29,7 @@ public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IData
 
 以下仅摘录请求行，省略 Host 和 Authorization；page 是原请求中的环境变量，由你的请求工具提供：
 
-来源：[docs/http/forum.http](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/docs/http/forum.http#L2-L2)（节选）。
+来源：[docs/http/forum.http](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/docs/http/forum.http#L2)（节选；上下文见源文件）。
 
 {% code title="forum.http" %}
 ```http
@@ -41,7 +41,7 @@ GET /Discussions/Forums?page={{page}} HTTP/1.1
 
 ## 4. 顺着服务检查结果
 
-来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ForumService.cs#L83-L90)（历史版本 9d61ac85 节选）。
+来源：[src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L83)（节选；上下文见源文件）。
 
 {% code title="ForumService.cs" %}
 ```csharp
