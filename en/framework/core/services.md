@@ -39,7 +39,7 @@ Services typically enter an application from four sources.
 
 Hosts or plugins can add services directly to the services collection during the Host build phase. Below is the actual register for the gRPC extension in the framework, configuring protocol services and reflection support. Normal .NET service lifecycle still takes effect according to DI rules, such as singleton, scope and transient.
 
-Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/GrpcInitializer.cs#L86) (excerpt; see source for context).
+Source: [framework/Zongsoft.Web/grpc/src/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs) (excerpt, see the source file for context).
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -130,43 +130,26 @@ Parsing by type is suitable for ordinary dependencies: the caller knows which co
 
 There are two typical usages in [`ApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs):
 
-* `Exit(...)` finds the current [`IHost`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.hosting.ihost) _[Source](https://source.dot.net/#Microsoft.Extensions.Hosting.Abstractions/IHost.cs)_ via `Resolve<IHost>()`. Only when the host and lifecycle services exist and the host has not been stopped, the process will be stopped; then System.Environment.Exit will still be called to exit the process. Therefore this method cannot be treated as a "do nothing without a host" query.
+* `Exit()` or `Exit(exitCode)` resolves `Microsoft.Extensions.Hosting.IHostApplicationLifetime`, sets the process exit code, and requests shutdown. It returns without waiting for cleanup or forcing the process to exit. An undisposed context throws if the lifetime service is missing. The host entry point awaits shutdown and disposal.
 * `Initialize()` collects all application [initializers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) through `ResolveAll<IApplicationInitializer>()` and then executes them one by one.
 
-Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs#L150) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs) (excerpt, see the source file for context).
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
-public void Exit(int exitCode, TimeSpan timeout = default)
+public void Exit(int exitCode)
 {
 	if(_disposed != 0)
 		return;
 
-	var host = _services.Resolve<IHost>();
-	var lifetime = _services.GetService<IHostApplicationLifetime>();
-
-	if(host != null && lifetime != null)
-	{
-		//如果应用程序正在停止或已经停止，则不再执行停止操作，否则会导致死锁
-		var exiting = lifetime.ApplicationStopping.IsCancellationRequested || lifetime.ApplicationStopped.IsCancellationRequested;
-
-		if(!exiting)
-		{
-			if(timeout > TimeSpan.Zero)
-				host.StopAsync(timeout).GetAwaiter().GetResult();
-			else
-				host.StopAsync().GetAwaiter().GetResult();
-
-			host.WaitForShutdown();
-		}
-	}
-
-	System.Environment.Exit(exitCode);
+	var lifetime = _lifetime ?? _services.GetRequiredService<IHostApplicationLifetime>();
+	System.Environment.ExitCode = exitCode;
+	lifetime.StopApplication();
 }
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs#L188) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Services/ApplicationContext.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ApplicationContext.cs) (excerpt, see the source file for context).
 
 {% code title="ApplicationContext.cs" %}
 ```csharp
@@ -181,7 +164,11 @@ public virtual bool Initialize()
 	var services = this.Services;
 
 	if(services != null)
-		_initializers.AddRange(services.ResolveAll<IApplicationInitializer>());
+	{
+		var initializers = services.ResolveAll<IApplicationInitializer>().ToArray();
+		_serviceInitializers.UnionWith(initializers);
+		_initializers.AddRange(initializers);
+	}
 
 	foreach(var initializer in _initializers)
 		initializer?.Initialize(this);
@@ -191,7 +178,7 @@ public virtual bool Initialize()
 ```
 {% endcode %}
 
-These two examples illustrate the boundaries of type resolution: `Resolve<T>()` for a single optional object, and `ResolveAll<T>()` for a collection of multiple extension points. If the caller must get the service before continuing, use `ResolveRequired<T>()` instead, which exposes the missing registration as an explicit exception.
+Resolve a single required service with a method that throws when its registration is missing. Use `ResolveAll` for collections of extensions. The container disposes the initializers it resolves. The context disposes only the initializers it owns. Reserve nullable resolution methods for optional dependencies.
 
 ### Parse by Name
 
@@ -286,9 +273,9 @@ In [`Listener.Metrics.cs`](https://github.com/Zongsoft/framework/blob/main/Zongs
 
 For static members and their Service annotations, see the real source code snippet of "Static Member Registration" above.
 
-When `ServiceCollectionExtension` scans this annotation, it will register the `Metrics` member value as a service and classify the service type into the `gRPC` tag. By [`GrpcInitializer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/GrpcInitializer.cs), the [initializer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) does not need to know which diagnostics or business gRPC services there are, it only needs to read the service type under the tag:
+When `ServiceCollectionExtension` finds this annotation, it registers the value of `Metrics` as a service and tags its type with `gRPC`. The [initializer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) in [`GrpcInitializer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs) can then read all service types under that tag without knowing each diagnostic or application gRPC service in advance.
 
-Source: [framework/Zongsoft.Web/grpc/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/GrpcInitializer.cs#L57) (excerpt; see source for context).
+Source: [framework/Zongsoft.Web/grpc/src/GrpcInitializer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Web/grpc/src/GrpcInitializer.cs) (excerpt, see the source file for context).
 
 {% code title="GrpcInitializer.cs" %}
 ```csharp
@@ -414,7 +401,7 @@ When `@模块名` is not explicitly written, the service resolver will try to us
 
 ## Plugin Host Build Order
 
-The application builder in `Zongsoft.Plugins.Hosting` orchestrates service registration and plugin loading. When using `Application.Daemon(...)` and `Application.Terminal(...)` as the entry points, the construction process is roughly as follows:
+The application builders in `Zongsoft.Plugins.Hosting` coordinate service registration and plugin loading. When you call `Application.DaemonAsync(...)` or `Application.TerminalAsync(...)`, the build proceeds in the following order.
 
 1. Create a .NET Host builder and set the container factory to `Zongsoft.Services.ServiceProviderFactory`.
 2. Load host `.option` configuration by application name.
@@ -423,10 +410,10 @@ The application builder in `Zongsoft.Plugins.Hosting` orchestrates service regis
 5. Scan the host reference assembly, host assembly and plugin manifest assembly, and perform service registration.
 6. Register the default `System.Net.Http.HttpClient` service.
 7. Register the builtin under `/Workspace/Environment/Services` as a singleton service.
-8. Build the Host and initialize [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs) through `Initialize()`.
-9. When the application starts, open the [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs) and load the [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) under `/Workbench/Startup`.
+8. Await `BuildAsync` to build the host, then call `Initialize()` to initialize [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs).
+9. At startup, the host opens the [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs), registers [workers](components/worker.md) under `/Workbench/Startup`, and awaits their startup. Shutdown and disposal also wait for workers and plugins to finish.
 
-`Daemon` and `Terminal` will first register their respective application context implementations and then map to [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs) and [`IApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationContext.cs). This means that application code typically only depends on `IApplicationContext`, while the plugin host still has access to the plugin tree and [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs) using a more specific plugin context.
+`DaemonAsync` and `TerminalAsync` register their concrete application contexts and map them to [`PluginApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/PluginApplicationContext.cs) and [`IApplicationContext`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationContext.cs). Application code can depend on `IApplicationContext` while the plugin host uses the concrete plugin context to access the plugin tree and [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs).
 
 ## Usage Suggestions
 

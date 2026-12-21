@@ -13,8 +13,8 @@ icon: person-running
 
 | Type | Description |
 | --- | --- |
-| [`IWorker`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) | Worker interface defines `Start`, `Stop`, `Pause`, `Resume` and corresponding asynchronous methods. |
-| [`WorkerBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/WorkerBase.cs) | [Worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) base class, responsible for state switching, reentry control, enablement judgment and state change events. |
+| [`IWorker`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) | Defines `StartAsync`, `StopAsync`, `PauseAsync`, and `ResumeAsync`. |
+| [`WorkerBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/WorkerBase.cs) | Provides thread-safe state transitions, an enablement check at startup, state change events, and asynchronous disposal. |
 | [`WorkerState`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/WorkerState.cs) | [Worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) status enumeration, including stopped, running, paused, etc. |
 | [`WorkerCommandBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/Commands/WorkerCommandBase.cs) | [Worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) command base class, used to expose worker lifecycle operations as commands. |
 | [`WorkerStartCommand`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/Commands/WorkerStartCommand.cs)、[`WorkerStopCommand`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/Commands/WorkerStopCommand.cs) | Start and stop [workers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs). |
@@ -25,23 +25,37 @@ icon: person-running
 
 {% stepper %}
 {% step %}
-## Start
+## StartAsync
 
 [`WorkerBase.StartAsync(...)`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/WorkerBase.cs) checks the enabled status and current status, enters `Starting`, then calls the startup logic of the derived class, and enters `Running` after success.
 {% endstep %}
 
 {% step %}
-## Pause / Resume
+## PauseAsync / ResumeAsync
 
-If the [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) supports pause and resume, calling the pause or resume command will switch the state and trigger the corresponding template method.
+`CanPauseAndContinue` indicates whether the worker supports pausing and resuming. Unsupported operations throw `System.NotSupportedException`. Pausing preserves resources and progress. Resuming continues with the same resources. A stop and restart cycle loses that continuity.
 {% endstep %}
 
 {% step %}
-## Stop
+## StopAsync
 
 The stop process enters `Stopping`, releases running resources, such as closing the event channel, stopping the scheduling server, unsubscribing or releasing external connections, and finally returns to `Stopped`.
 {% endstep %}
 {% endstepper %}
+
+## Concurrency, failures, and disposal
+
+`Enabled` controls startup only. Changing it during a run affects the next start. The worker keeps running, and pause, resume, stop, and disposal remain available.
+
+Concurrent calls to the same operation share its result. Stop waits for the active operation. Start, pause, and resume return immediately if a different operation is in progress. For example, `StartAsync` during shutdown does not queue a restart. Await `StopAsync` before starting again.
+
+If startup fails, `OnStopAsync` cleans up partially initialized resources. A cleanup failure leaves the worker in `Stopping`. Retry stop or disposal explicitly. If pause or resume fails, the derived class must undo partial work while the base class restores the previous state. Notification errors leave committed state changes intact. Canceling a stop request ends only that caller's wait. Cleanup continues.
+
+`WorkerBase` implements only `System.IAsyncDisposable`. Use `await using` or await `DisposeAsync`. Release all owned resources in `OnStopAsync`, including when startup never ran or completed only partially. You can restart after a successful stop. Once disposal begins, normal lifecycle methods are permanently disabled. Concurrent disposal calls share the current attempt. Retry `DisposeAsync` after cleanup fails. Successful cleanup sets `IsDisposed` and runs only once. Diagnostic properties and `ToString` remain available.
+
+Lifecycle callbacks and state change handlers must never await lifecycle operations or disposal of their own worker. The owner should coordinate subsequent actions outside the callback to prevent circular waits.
+
+Worker commands await the corresponding asynchronous methods. `--timeout` limits the command's wait while the operation continues. `start --force` skips only the command's `Enabled` check. `WorkerBase` still checks `Enabled` at startup.
 
 ## Hangfire Example
 

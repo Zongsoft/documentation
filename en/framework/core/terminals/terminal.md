@@ -14,9 +14,9 @@ icon: terminal
 | Type | Description |
 | --- | --- |
 | `ITerminal` | Terminal interface, inherited from `ICommandOutlet`, provides input, output, error output, style, clear screen and reset. |
-| `ITerminalExecutor` | Terminal command executor interface, inherits `ICommandExecutor`, provides `Run`/`RunAsync` and exit events. |
+| `ITerminalExecutor` | Extends `ICommandExecutor`, provides three `RunAsync` overloads, raises an exit event, and returns an exit code. |
 | `Terminal` | Static entry, providing `Default`, `Console`, output and style shortcut methods. |
-| `ConsoleTerminal` | Console terminal implementation, encapsulating `System.Console`, ANSI style and Ctrl+C interrupts. |
+| `ConsoleTerminal` | Wraps `System.Console`, shared standard input, ANSI styles, and interrupt notifications. |
 | `ConsoleExecutor` | Console command executor, reads terminal input and executes commands. |
 | `TerminalStyles` | Terminal style reset options. |
 | `Terminal.ExitException` | Special exception used by terminal commands to exit the command loop. |
@@ -54,7 +54,7 @@ The command loop will set the output encoding to UTF-8. The terminal style will 
 {% step %}
 ## Read Input
 
-After the terminal is reset, the current command node prompt is displayed, and the command text is read from `Input.ReadLine()`.
+After resetting the terminal, the executor displays the prompt for the current command node and awaits `Input.ReadLineAsync(cancellation)`. It skips blank lines and exits the loop at EOF. Command execution receives the same cancellation token.
 {% endstep %}
 
 {% step %}
@@ -70,9 +70,15 @@ After the terminal is reset, the current command node prompt is displayed, and t
 {% endstep %}
 {% endstepper %}
 
+## Input and ownership
+
+`ITerminal.Input` uses `System.IO.TextReader`. Default standard input lives for the lifetime of the process and allows one waiter at a time. Cancellation ends the current wait. The pending read and its result remain available for the next call. The executor stops without closing standard input or waiting for the underlying console read. EOF and read failures persist. Once reading begins, keep `Console.In` unchanged and avoid other ways of reading standard input.
+
+The creator disposes injected text readers. Each reader defines its cancellation behavior. `Abort` raises `Aborting` synchronously and returns whether a handler handled the interrupt. The executor and process keep running. The host manages process signals. See [Terminal host](../../../hosting/terminal.md).
+
 ## Interactive Response Mode
 
-`Terminal.ReactiveAsync(...)` puts the command into "running and waiting for interrupt" mode. It will check whether the current executor is a terminal executor, mount the `Aborting` event of the terminal, then wait for Ctrl+C to release the semaphore, and finally execute the exit callback.
+`Terminal.ReactiveAsync(...)` lets a command wait for an interrupt. It subscribes to `Aborting` and returns to the command loop after a handled interrupt. Run cancellation also ends the wait. Whether entry fails, the wait is canceled, or the command finishes normally, the method awaits the exit callback. Cleanup uses a noncancelable token and preserves both execution and cleanup failures.
 
 Source: [framework/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Commands/src/Messaging/QueueSubscribeCommand.cs#L52) (excerpt; see source for context).
 

@@ -9,7 +9,7 @@ Spooler temporarily stores continuously arriving entries and then hands them ove
 
 ## Actual Usage Location: File Log
 
-Source: [framework/Zongsoft.Core/src/Diagnostics/FileLogger.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Diagnostics/FileLogger.cs#L57) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/src/Diagnostics/FileLogger.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Diagnostics/FileLogger.cs) (excerpt, see the source file for context).
 
 {% code title="FileLogger.cs" %}
 ```csharp
@@ -18,6 +18,9 @@ protected FileLogger(TimeSpan period, int capacity, string filePath, int fileLim
 	this.FilePath = filePath?.Trim();
 	this.FileLimit = Math.Max(fileLimit, 0);
 	this.Logging = period > TimeSpan.Zero || capacity > 1 ? new(this.OnFlushAsync, period, capacity) : null;
+
+	if(this.Logging != null)
+		this.Logging.Failed += this.OnFailed;
 }
 ```
 {% endcode %}
@@ -28,7 +31,7 @@ The constructor determines whether to enable logging buffering based on period a
 
 Discussions does not use Spooler directly, so the framework is used for testing below. Flusher is a test receiver in the same file that consumes received entries and accumulates the count; TestContext provides the test cancellation token.
 
-Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs#L30) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) (excerpt, see the source file for context).
 
 {% code title="SpoolerTest.cs" %}
 ```csharp
@@ -37,7 +40,7 @@ public async Task TestFlushAsync()
 	const int COUNT = 1000;
 
 	var flusher = new Flusher<string>();
-	using var spooler = new Spooler<string>(flusher.OnFlushAsync, TimeSpan.FromHours(1));
+	await using var spooler = new Spooler<string>(flusher.OnFlushAsync, TimeSpan.FromHours(1));
 	Assert.True(spooler.IsEmpty);
 	Assert.Equal(0, flusher.Count);
 
@@ -61,18 +64,18 @@ public async Task TestFlushAsync()
 ```
 {% endcode %}
 
-PutAsync completion indicates that the entry has been received or that the write capacity triggered a flush; it does not uniformly indicate external persistence completion. FlushAsync waits for the end of this refresh callback. The callback must actually consume the received sequence before it can remove the entry from the buffer.
+When `PutAsync` completes, the spooler has accepted the item. If the buffer is full, the producer helps flush it to free up space. Acceptance alone does not guarantee a durable write. `FlushAsync` waits for the active callback and flushes one more batch. It does not establish a cutoff for incoming items. The callback must enumerate the sequence to remove items from the buffer and pass the cancellation token to any cancellable operations.
 
 ## How to Trigger Capacity and Cycle Respectively?
 
-Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs#L58) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) (excerpt, see the source file for context).
 
 {% code title="SpoolerTest.cs" %}
 ```csharp
 public async Task TestLimitAsync()
 {
 	var flusher = new Flusher<string>();
-	using var spooler = new Spooler<string>(flusher.OnFlushAsync, TimeSpan.FromHours(1), 3);
+	await using var spooler = new Spooler<string>(flusher.OnFlushAsync, TimeSpan.FromHours(1), 3);
 	Assert.True(spooler.IsEmpty);
 	Assert.Equal(0, flusher.Count);
 
@@ -94,11 +97,11 @@ public async Task TestLimitAsync()
 
 This test sets the capacity to 3. The first three items enter the buffer, and when the fourth item is put in, the refresh of the first three items is triggered, and then the fourth item remains in the buffer. Don’t understand capacity as “all orders are placed immediately after item 3 is added”. Unbounded buffering is used when the capacity is zero, and memory growth should be observed in conjunction with consumption speed.
 
-Periodic triggering is done by an internal timer calling FlushAsync. On target frameworks that support modifying Period, the existing [TestPeriodAsync](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) adjusts the one-hour period to 1 millisecond and waits for the callback to complete. The times here are for testing and are not recommended deployment parameters.
+Scheduled, capacity-triggered, and explicit flushes run one at a time. You can change `Period` at runtime. Both constructors accept an optional `System.TimeProvider`. [TestPeriodAsync](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) sets the period to one second, advances a test clock, and waits for the callback without sleeping.
 
 ## Concurrent Refresh and Callback Responsibilities
 
-Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs#L105) (excerpt; see source for context).
+Source: [framework/Zongsoft.Core/test/Caching/SpoolerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Caching/SpoolerTest.cs) (excerpt, see the source file for context).
 
 {% code title="SpoolerTest.cs" %}
 ```csharp
@@ -108,7 +111,7 @@ public async Task TestConcurrentFlushAsync()
 	const int CONCURRENCY = 16;
 
 	var flusher = new RecordingFlusher<int>(TimeSpan.FromMilliseconds(10));
-	using var spooler = new Spooler<int>(flusher.OnFlushAsync, TimeSpan.FromHours(1));
+	await using var spooler = new Spooler<int>(flusher.OnFlushAsync, TimeSpan.FromHours(1));
 
 	for(int i = 0; i < COUNT; i++)
 		await spooler.PutAsync(i, TestContext.Current.CancellationToken);
@@ -131,10 +134,14 @@ RecordingFlusher records the number of concurrencies, the number of calls, and t
 🚨 Spooler's enumeration will consume the entries in the buffer, and the sequence obtained by the refresh callback will also take out the entries as read. Don't iterate over it for "view current content", and don't count and then write a second time in the same callback. When a batch of data needs to be used multiple times, it should be materialized once in the callback and then operate on this local collection.
 {% endhint %}
 
-Throwing an exception in the callback will not automatically put the items that have been read back into the buffer. Persistent messaging or transaction mechanisms should be used when reliable delivery is required, and read [message reliability](../../messaging/reliability.md).
+If a callback throws, items it has already read stay out of the buffer. The caller receives exceptions from direct calls. A periodic failure raises `Failed` and stops the timer. Explicit flushes and writes to a full buffer remain available. `Failed` follows normal event invocation rules, and asynchronous disposal propagates handler exceptions. The spooler provides no logging or automatic retries. For reliable delivery, use persistent messaging or transactions. See [Message reliability](../../messaging/reliability.md).
 
 ## Empty, Shut Down and Release
 
-Clear removes and discards the current entry without calling the refresh callback. Dispose stops the timer and ends the channel and does not replace the final refresh required by the business. When shutting down, first stop the producer, then wait for the required refresh to complete, and finally release the owned instance; data that cannot be accepted should be persisted first.
+`Clear` discards buffered items without waiting for an active flush. `Spooler` implements only `System.IAsyncDisposable`. Use `await using` or await `DisposeAsync`. Disposal stops intake, requests timer shutdown, and waits for any active flush, timer cleanup, and failure notifications. It leaves buffered items unprocessed and cannot force cancellation of business I/O in an explicit flush. Repeated calls share the result, including periodic failures. To drain the buffer, stop and await producers, flush explicitly, then await disposal. A zero `Count` alone cannot confirm that writes have finished.
+
+Callbacks and failure handlers must never wait for `FlushAsync`, `DisposeAsync`, or a blocked `PutAsync` on the same spooler. The caller must prevent circular waits. The owner should await disposal outside the callback before releasing resources used by the callback.
+
+The `Zongsoft.Caching.Spooler` meter reports accepted items, queue depth, flush duration, waits for capacity, and failures. Configure export through `Zongsoft.Diagnostics`. Use separate acknowledgments to confirm durable writes.
 
 The period should be determined based on the allowed delay, and the limit should be determined based on the time consumption of a single batch and the memory usage. The framework [Spooler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Caching/Spooler.cs) gives specific boundaries, and the command line interaction use case is in [samples/spooler](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/samples/spooler).

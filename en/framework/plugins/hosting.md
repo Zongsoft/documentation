@@ -9,38 +9,32 @@ The goal of host integration is to connect the standard .NET Host with the Zongs
 
 ## Start the Portal
 
-The business code of Discussions is placed in the plugin, and the process is hosted by the hosting project. The following is the actual entrance to the existing guard host. The platform branch is selected by the project compilation symbols.
+Discussions keeps business logic in plugins. The host runs the process. The entry point awaits host creation and then waits for the run to finish. Project compilation symbols select the platform-specific branch.
 
-The plugin framework provides two sets of entrances: `Application.Daemon(...)` and `Application.Terminal(...)`:
+The plugin framework provides two entry points, `Application.DaemonAsync(...)` and `Application.TerminalAsync(...)`.
 
-Source: [hosting/daemon/Program.cs](https://github.com/Zongsoft/hosting/blob/main/daemon/Program.cs#L9) (excerpt; see source for context).
+This `Main` method uses `System.Threading.Tasks`, `Microsoft.Extensions.Hosting`, and the service integration package for the target platform. See [Application.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/Hosting/Application.cs) for the API.
 
 {% code title="Program.cs" %}
 ```csharp
-static void Main(string[] args)
+static async Task Main(string[] args)
 {
-	#if WINDOWS
-	Zongsoft.Plugins.Hosting.Application
-		.Daemon("zongsoft.daemon", [.. args, "host=daemon", "site=daemon"], builder =>
+	var host = await Zongsoft.Plugins.Hosting.Application.DaemonAsync(
+		"zongsoft.daemon", [.. args, "host=daemon", "site=daemon"], builder =>
 		{
+			#if WINDOWS
 			builder.Services.AddWindowsService(options => options.ServiceName = builder.Environment.ApplicationName);
-		}).Run();
-	#elif LINUX
-	Zongsoft.Plugins.Hosting.Application
-		.Daemon("zongsoft.daemon", [.. args, "host=daemon", "site=daemon"], builder =>
-		{
+			#elif LINUX
 			builder.Services.AddSystemd();
-		}).Run();
-	#else
-	Zongsoft.Plugins.Hosting.Application
-		.Daemon("zongsoft.daemon", [.. args, "host=daemon", "site=daemon"])
-		.Run();
-	#endif
+			#endif
+		});
+
+	await host.RunAsync();
 }
 ```
 {% endcode %}
 
-`Daemon` is suitable for background services and resident processes, and `Terminal` is suitable for terminal programs. Both will load the host configuration file, then build and initialize the Host.
+Use `DaemonAsync` for background services and long-running processes, and `TerminalAsync` for terminal applications. Both load host configuration, build the host, and initialize it. If initialization fails, the builder awaits asynchronous disposal of the host. The entry point awaits `RunAsync` through shutdown and disposal.
 
 ## Configure Load Order
 
@@ -87,7 +81,7 @@ This means that ordinary services can be registered with code attributes and con
 
 ## Initialization and Lifecycle
 
-After the Host is built, `ApplicationContext` will be initialized. The application context will parse all [`IApplicationInitializer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) and perform initialization; when the Host lifecycle enters Started, Stopping, or Stopped, the application context will start or stop the registered [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) and trigger the corresponding event.
+`BuildAsync` builds the host, initializes `ApplicationContext`, and resolves application initializers. The host awaits startup and shutdown of registered [workers](../core/components/worker.md), including cleanup after failed startup. `Exit` requests shutdown. Closing the workbench leaves the process running. The owner awaits `RunAsync` or explicitly stops and asynchronously disposes the host. Plugins clean up via `UnloadAsync` and `DisposeAsync`. The builder's `DestroyAsync` waits for disposal of owned instances. Borrowed instances remain the responsibility of their original owners.
 
 The recommended boundaries for plugin-based applications are:
 
@@ -113,4 +107,4 @@ The default plugin directory is composed of content root and `plugins`. The abso
 
 The assembly reference scan only processes the entry reference that has been loaded at that time, and then processes the entry assembly and the assembly declared in the loaded plugin manifest. Don't assume that every DLL you put in the directory will automatically participate in the service scan.
 
-The web application uses the matching `Zongsoft.Web.Application.Web(...)` entry and additionally completes the assembly of controllers, [initializers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs) and middleware, see [Web Fundamentals](../web.md).
+Web applications use `Zongsoft.Web.Application.WebAsync(...)`, which also configures controllers, [initializers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/IApplicationInitializer.cs), and middleware. See [Web basics](../web.md).

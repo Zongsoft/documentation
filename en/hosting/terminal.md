@@ -9,17 +9,18 @@ The terminal host is suitable for observing plugin loading, calling business com
 
 ## Start the Portal
 
-The current key calls of `hosting/terminal/Program.cs` are as follows:
+The terminal entry point awaits host creation, execution, and cleanup in order.
 
-Source: [hosting/terminal/Program.cs](https://github.com/Zongsoft/hosting/blob/main/terminal/Program.cs#L9) (excerpt; see source for context).
+Import `System.Threading.Tasks` and `Microsoft.Extensions.Hosting` for this `Main` method. See [Application.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/Hosting/Application.cs) for the API.
 
 {% code title="Program.cs" %}
 ```csharp
-static void Main(string[] args)
+static async Task Main(string[] args)
 {
-	Zongsoft.Plugins.Hosting.Application
-		.Terminal("zongsoft.terminal", [.. args, "host=terminal", "site=daemon"])
-		.Run();
+	var host = await Zongsoft.Plugins.Hosting.Application.TerminalAsync(
+		"zongsoft.terminal", [.. args, "host=terminal", "site=daemon"]);
+
+	await host.RunAsync();
 }
 ```
 {% endcode %}
@@ -45,6 +46,12 @@ dotnet ./Zongsoft.Hosting.Terminal.dll
 In the terminal, first execute `help` to view the actual command tree, `plugin.list` to view the deployed plugins, and then execute the business command. When the command does not exist, first check the builtin path, command plugin and dependencies; when the command exists but the call fails, then check the service resolution and business configuration.
 
 [The first business plugin](../get-started/first-business-plugin.md) is mounted and deployed from the Discussions module, data service and plugin; for the actual implementation of the site message command, see [command model](../framework/core/components/commands.md). The existence of the command class does not mean that it has been mounted to the current terminal. Please refer to the actual plugin tree.
+
+## Shutdown and signals
+
+The default terminal host translates Ctrl+C or SIGINT into an `Aborting` notification. A handled interrupt keeps the host running. An unhandled interrupt requests shutdown. Ctrl+Break, SIGQUIT, and SIGTERM request shutdown directly. Interrupt handlers must return promptly without waiting for their own host to stop. A custom host lifetime manages its own signals.
+
+Standard input lives for the lifetime of the process. Shutdown ends the input wait without closing standard input or waiting for the underlying console read. The host still waits for interactive commands to clean up and workers to stop. The entry point can exit once `RunAsync` returns.
 
 ## Debugging and Exiting
 

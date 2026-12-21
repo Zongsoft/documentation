@@ -13,10 +13,10 @@ The host is responsible for starting the process and establishing the running en
 
 The framework provides two types of common startup entries:
 
-- `Application.Daemon(...)`: used for background services, [workers](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) and resident processes.
-- `Application.Terminal(...)`: Used for command lines, terminal tools, and interactive programs.
+- Use `Application.DaemonAsync(...)` for background services, workers, and long-running processes.
+- Use `Application.TerminalAsync(...)` for command-line tools, terminals, and interactive applications.
 
-These entries will create the .NET Host, load the host `.option` configuration, register the plugin configuration source, load the plugin tree and initialize the application context.
+Await creation of the .NET host first. These entry points load the host's `.option` configuration and plugin tree, register services, and initialize the application context. Then await `RunAsync`. If creation fails after the host exists, the builder awaits its asynchronous disposal.
 
 ## Application Context
 
@@ -60,7 +60,7 @@ The module container first parses module services, and then falls back to apply 
 
 During host building, the plugin tree is loaded first and the service is registered, and then the application context is initialized. When the [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs) is first built, it organizes its child nodes and puts the Startup subtree behind it; the workbench is opened and closed when the host enters the startup and stop phases.
 
-Object construction, application initialization, and ongoing work are distinct phases. Components that need to maintain message subscriptions or periodic tasks should use [Workers](../core/components/worker.md) to manage startup, cancellation, and release; do not rely on the constructor to start background tasks that cannot be stopped.
+The host waits for worker startup, shutdown, and plugin disposal. `ApplicationContext.Exit` requests shutdown. Closing the workbench alone leaves the process running. Construction, application initialization, and ongoing work happen at different stages. Use a [worker](../core/components/worker.md) to manage startup, cancellation, and disposal for subscriptions or periodic tasks. Avoid starting background tasks in a constructor if you cannot stop them.
 
 {% hint style="warning" %}
 🚨 Failure to build the plugin node does not mean that all external operations that have occurred can be rolled back. Components should control construction side effects and implement clear stopping and cleanup paths.

@@ -7,14 +7,14 @@ icon: terminal
 
 `Zongsoft.Terminals` provides terminal abstraction, console terminal implementation and terminal command executor, which are used to run the `Zongsoft.Components` command model in the interactive console. It allows a program to start components like a normal background service, and can also enter commands in the console, view status, perform maintenance actions, and enter continuous monitoring mode.
 
-The core relationship of the terminal model is: `ITerminal` is responsible for input, output, style, screen clearing and Ctrl+C interrupt events; `ITerminalExecutor` inherits the command executor and is responsible for reading command text, parsing command expressions, maintaining the current command node and triggering exit events.
+`ITerminal` handles input, output, styles, screen clearing, and interrupt notifications. `ITerminalExecutor` extends the command executor to read command text, parse expressions, track the current command node, and raise the exit event.
 
 ## Main Responsibilities
 
 * Define terminal abstractions such as `ITerminal`, `ITerminalExecutor`, etc.
 * Provides `Terminal.Console` console terminal and `Terminal.Default` default terminal entrance.
 * Combine command trees, command expressions, and terminal input loops into interactive command line programs.
-* Supports color output, ANSI style, screen clear, reset and Ctrl+C interrupt handling.
+* Supports color output, ANSI styles, screen clearing, reset, and interrupt notifications.
 * Provides built-in console commands such as `Clear`, `Exit`, `Shell`, etc.
 * Support the plugin host to replace the default command executor with the terminal executor, so that plugin commands can be run in the terminal.
 
@@ -23,7 +23,7 @@ The core relationship of the terminal model is: `ITerminal` is responsible for i
 | Type | Description |
 | --- | --- |
 | `ITerminal` | Terminal interface provides input and output, error output, style, screen clear, reset and interrupt events. |
-| `ITerminalExecutor` | Terminal command executor interface, inherits the command executor and provides `Run(...)` / `RunAsync(...)`. |
+| `ITerminalExecutor` | Extends the command executor with three `RunAsync(...)` overloads. Await the command loop to get its exit code. |
 | `Terminal` | Static entry, exposing `Console`, `Default`, `Write(...)`, `WriteLine(...)`, `Clear(...)` and other shortcut methods. |
 | `TerminalStyles` | Terminal style reset options such as foreground color, background color, and font style. |
 | `Terminal.ExitException` | Special exception used to terminate the terminal command loop. |
@@ -95,7 +95,7 @@ Source: [framework/Zongsoft.Plugins/plugins/Terminal.plugin](https://github.com/
 ```
 {% endcode %}
 
-This method is suitable for turning plugin applications into interactive management consoles. After the application starts, the terminal [workbench](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/IWorkbenchBase.cs) runs the executor; when the terminal exits, the workbench closes.
+This pattern turns a plugin application into an interactive administration console. Create the host with `TerminalAsync` and await `RunAsync`. The terminal workbench runs the executor and requests host shutdown when the loop ends. Closing the workbench alone leaves the process running. The default host translates Ctrl+C into a terminal interrupt and requests shutdown if no handler handles it. SIGTERM and Ctrl+Break or SIGQUIT request shutdown directly. The Core terminal registers no process signals.
 
 ## Sub Namespace
 
