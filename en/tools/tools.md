@@ -13,6 +13,7 @@ Zongsoft toolchain is used to assist deployment, packaging, upgrade and developm
 | --- | --- | --- |
 | Zongsoft.Tools.Deployer | `dotnet deploy` | Deploy plugins and accompanying files based on `.deploy` files |
 | Zongsoft.Tools.Packager | `dotnet-pack` | Make `.tar.gz`, `.deb`, `.rpm` installation packages |
+| Zongsoft.Tools.Containerizer | `dotnet-containerize` | [Plan service package delivery](packager.md) and build a single-node Linux container bundle |
 | Zongsoft.Tools.Upgrader | `dotnet-upgrade` | Produce, verify and publish automatic upgrade packages |
 | Zongsoft.Tools.Regular | GUI | Regular expression testing tool |
 

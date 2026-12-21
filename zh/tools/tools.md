@@ -13,6 +13,7 @@ Zongsoft 工具链用于辅助部署、打包、升级和开发调试。
 | --- | --- | --- |
 | Zongsoft.Tools.Deployer | `dotnet deploy` | 根据 `.deploy` 文件部署插件和附属文件 |
 | Zongsoft.Tools.Packager | `dotnet-pack` | 制作 `.tar.gz`、`.deb`、`.rpm` 安装包 |
+| Zongsoft.Tools.Containerizer | `dotnet-containerize` | [规划服务包交付](packager.md)并制作单节点 Linux 容器包 |
 | Zongsoft.Tools.Upgrader | `dotnet-upgrade` | 制作、校验和发布自动升级包 |
 | Zongsoft.Tools.Regular | GUI | 正则表达式测试工具 |
 

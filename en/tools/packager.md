@@ -19,7 +19,7 @@ The tool uses .NET writing format, and the packaging phase does not rely on exte
 
 ## Make a Package
 
-Discussions are hosted through the host and do not serve as separate executable portals. After installing Zongsoft.Tools.Packager and deploying business plugins, use hosting/web/default/pack.cmd to make a web hosting installation package. The actual commands and variables of the script are retained below; values such as format and edition are determined by the interactive input in front of the script. The complete pack.cmd should be executed in the script directory. This fragment cannot be pasted directly into PowerShell.
+The historical Web host script below shows how the host selected files for delivery. It depends on variables and installation hooks defined elsewhere in that script. Do not run it unchanged with current versions.
 
 Source: [hosting/web/default/pack.cmd](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/default/pack.cmd#L77-L101) (excerpt from earlier revision 064f7cb4).
 
@@ -53,21 +53,37 @@ dotnet-pack %format%              ^
 ```
 {% endcode %}
 
-Here ^ is the cmd line continuation character, %name% is the cmd variable, and $(name) is replaced by the packaging tool. The script also contains nginx installation hooks and should confirm the target environment. `name` should match the actual application entry instead of just filling in the product display name.
+The excerpt uses the legacy `--daemon-bind` option and `$(name)` syntax. Current versions expand `${name}` and read listener declarations from application configuration. Use `--daemon-environments` to write selected environment variables to the service file.
 
 ## File and Installation Path
 
-Source directories are collected according to command rules when packaging items are not explicitly selected; content can be controlled using files, directories, last-level wildcards, and `source:target` aliases. `--exclude` is used to exclude logs, caches, and test configurations and cannot be assumed to support all cross-level wildcard syntax of deployer.
+Omit positional entries to include the source tree. Select files and directories with paths, wildcards or `source:target` aliases. `--exclude` matches from the source root and supports `*`, `?` and recursive `**` patterns.
 
 Root path aliases such as `/etc/nginx/conf.d/zongsoft.web.conf` represent installation to the system path. deb/rpm handles it as the corresponding root path entry, tars it into `.root/` and copies it by the installation script. Update, retention, and deletion policies for application files and machine configurations should be confirmed separately.
 
 ## Systemd Entry
 
-When not disabled, the tool uses the specified service file or generates the service. `--daemon:none`, `disable`, and `disabled` can disable service generation; omitting daemon does not mean disabling it.
+Packager includes an existing `.service` file or generates a unit from the startup command. To omit the service, pass `--daemon:none` explicitly.
 
-`--name` participates in host entry inference, `--daemon` can specify the service ID, and `--install-path` specifies the installation directory. The web host should keep the entry `Zongsoft.Hosting.Web` and the service name can be `zongsoft.web` to avoid generating services that start the `Zongsoft.Web.dll` class library.
+Starting with Packager 3.0.0, `--daemon` only selects the service. The application name determines the package name and default installation path. Review both when upgrading scripts and use `--install-path` to retain the previous location if needed. For the Web host, use `Zongsoft.Hosting.Web.dll` as the entry assembly. The service name can be `zongsoft.web`.
 
-`--daemon-bind:8080` generates native HTTP address parameters; `--daemon-environments` writes selected variables to the service file. Before secretly entering the service file, you need to clarify the permissions and maintenance methods.
+## Deliver a service package to Containerizer
+
+This example requires Packager and Containerizer 3.0.0 or later. It assumes that `publish` contains a framework-dependent .NET console application named `Shop.dll` and its runtime configuration. Run these commands from the parent directory of `publish`.
+
+{% code title="PackageShop.sh" %}
+```sh
+dotnet-pack tar --source:publish --output:../linux --name:shop --version:1.0.0 --daemon:Shop --platform:linux --architecture:x64 --runtime:dotnet "--daemon-command:dotnet ./Shop.dll"
+tar -tf linux/shop@1.0.0-x64.tar.gz
+dotnet-containerize plan linux/shop@1.0.0-x64.tar.gz --name:shop --version:1.0.0 --output:plans
+```
+{% endcode %}
+
+Check for `Shop.service`, `.application` and `.bindings` at the installation root. Use `--daemon-directory` to set the working directory of a generated service. In an existing unit, `ExecStart` must begin with an absolute path or a program name without slashes.
+
+`.application` records the main service, working directory, startup arguments and runtime requirements. Rebuild older packages that lack this file. Set `runtime=dotnet` under `[shop]` in the draft. Web applications can select `runtime=aspnet`. The package's `--runtime` constrains the manifest selection and `--libraries` declares native library requirements. Standalone native programs can omit `runtime`.
+
+For container delivery, omit `--migration` when packaging and declare each migration separately with `migration#N`. Use `dependencies` for startup dependencies. Relative targets of read-only `file!` mounts resolve against the installation root. Mounts cannot replace startup files.
 
 ## Lifecycle and Verification
 
