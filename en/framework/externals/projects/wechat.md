@@ -1,17 +1,19 @@
 ---
-description: "Wechat project's capability scope, deployment products, integration entrance and usage boundaries."
+description: >-
+  Wechat project's capability scope, deployment products, integration entrance
+  and usage boundaries.
 icon: plug
 ---
 
-# Wechat
+# Wechat (wechat)
 
 Provide WeChat accounts, public platforms, third-party platforms and payment adaptation. Application identity, user identity, platform authorization and merchant permissions need to be handled separately.
 
-| Item | value |
-| --- | --- |
-| source code directory | `externals/wechat` |
-| main bag | `Zongsoft.Externals.Wechat` |
-| Companion theme | [Cloud Services and Callbacks](../cloud.md) |
+| Item                  | value                                       |
+| --------------------- | ------------------------------------------- |
+| source code directory | `externals/wechat`                          |
+| main bag              | `Zongsoft.Externals.Wechat`                 |
+| Companion theme       | [Cloud Services and Callbacks](../cloud.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +46,4 @@ For specific configuration, calling examples and related basic concepts, see [Cl
 
 ## Further Reading
 
-[Browse extensions by project](README.md) · [Cloud Services and Callbacks](../cloud.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/wechat)
+[Browse extensions by project](./) · [Cloud Services and Callbacks](../cloud.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/wechat)

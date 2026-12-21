@@ -1,5 +1,7 @@
 ---
-description: "Use the Windows regex tester to understand matching, grouping, and repeat capture, and keep options consistent with your app."
+description: >-
+  Use the Windows regex tester to understand matching, grouping, and repeat
+  capture, and keep options consistent with your app.
 icon: magnifying-glass
 ---
 
@@ -25,7 +27,7 @@ Put the test text in the input area, fill in the regular expression in the expre
 
 Discussions There is no independent regular debugging example. You can use [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)'s TextRegular.Web.Email to define observation named groups. Here's an excerpt of the actual rules; when copied into the tool's expression box, only the contents of the C# verbatim string are taken, without @, quotes, or field declarations.
 
-Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L102-L102) (excerpt).
+Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L115) (excerpt; see source for context).
 
 {% code title="TextRegular.cs" %}
 ```csharp

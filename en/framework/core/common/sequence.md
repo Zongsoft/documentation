@@ -1,5 +1,7 @@
 ---
-description: "Responsibilities are generated with external serial numbers and site domain descriptions in the Discussions map."
+description: >-
+  Responsibilities are generated with external serial numbers and site domain
+  descriptions in the Discussions map.
 icon: arrow-up-1-9
 ---
 
@@ -9,7 +11,7 @@ The sequence generator is responsible for generating numbers by name or business
 
 ## Topics Use External Ordinal Numbers
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L293-L293) (excerpt).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L293) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -21,7 +23,7 @@ Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussio
 
 ## The Forum Is Divided Into Domains by Site
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L203-L203) (excerpt).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L203) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -35,7 +37,7 @@ The ForumId's number range is associated with the SiteId. Model relationships an
 
 ISequenceBase expresses basic increment, reset and other capabilities; the framework can also obtain number segment allocation through Variate packaging. The number segment reduces the number of remote calls, but the process exit may leave unused numbers, which cannot guarantee continuity without gaps.
 
-The Discussions listing does not have a fixed sequence generator implementation, the deployer must check the actual provider and name. The framework [SequenceTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/SequenceTest.cs) verifies the number segment growth and reset, and [Redis SequenceTest](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/SequenceTest.cs) provides specific implementation reference. Don't use fixed intervals in testing as production configurations.
+The Discussions listing does not have a fixed sequence generator implementation, the deployer must check the actual provider and name. The framework [SequenceTest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/SequenceTest.cs) verifies the number segment growth and reset, and [Redis SequenceTest](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/SequenceTest.cs) provides specific implementation reference. Don't use fixed intervals in testing as production configurations.
 
 ## Use Boundaries
 

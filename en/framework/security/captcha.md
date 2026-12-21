@@ -1,5 +1,7 @@
 ---
-description: "Use Authencode image challenges and short-lived confirmation tokens to understand two-phase verification, caching and replay boundaries."
+description: >-
+  Use Authencode image challenges and short-lived confirmation tokens to
+  understand two-phase verification, caching and replay boundaries.
 icon: fingerprint
 ---
 
@@ -42,4 +44,4 @@ Test wrong answers, challenge expiration, confirmation expiration, duplicate con
 
 The verification code is used to prevent abuse and does not prove the user's identity. Provide an alternative process for users who are unable to complete the picture challenge, and do not log answers or tokens.
 
-Implementation basis: [AuthencodeCaptcha](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Security/captcha/AuthencodeCaptcha.cs), [Captcha controller](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Security/api/Controllers/CaptchaController.cs).
+Implementation basis: [AuthencodeCaptcha](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/captcha/AuthencodeCaptcha.cs), [Captcha controller](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/api/Controllers/CaptchaController.cs).

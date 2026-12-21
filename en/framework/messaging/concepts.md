@@ -1,5 +1,7 @@
 ---
-description: "From messages, topics, consumers to acknowledgments and idempotency, understand the different delivery models behind the unified interface."
+description: >-
+  From messages, topics, consumers to acknowledgments and idempotency,
+  understand the different delivery models behind the unified interface.
 icon: envelopes-bulk
 ---
 
@@ -9,15 +11,15 @@ Messages separate "proposing work" and "doing work." The producer sends a fact o
 
 ## Identity in Message
 
-| field or concept | function | Things that should not be confused with |
-| --- | --- | --- |
-| connection name | The application selects a configured queue connection | Driver name, physical queue name |
-| Topic | Message routing or subscription scope | Wildcard characters are not universal for different Brokers |
-| Group | Driver-specific grouping parameters | Kafka consumer group, RabbitMQ exchange, ZeroMQ prefixes have different meanings |
-| Identifier | The identifier of a certain release or protocol message | It is not necessarily the key to stable business deduplication. |
-| Identity | Identity information such as producer instances | Not directly equivalent to an authenticated user |
-| Tags | Extend filtering or metadata | Some drivers do not use tags for routing |
-| Data | business payload | Requires application of agreed encoding, structure and version |
+| field or concept | function                                                | Things that should not be confused with                                          |
+| ---------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| connection name  | The application selects a configured queue connection   | Driver name, physical queue name                                                 |
+| Topic            | Message routing or subscription scope                   | Wildcard characters are not universal for different Brokers                      |
+| Group            | Driver-specific grouping parameters                     | Kafka consumer group, RabbitMQ exchange, ZeroMQ prefixes have different meanings |
+| Identifier       | The identifier of a certain release or protocol message | It is not necessarily the key to stable business deduplication.                  |
+| Identity         | Identity information such as producer instances         | Not directly equivalent to an authenticated user                                 |
+| Tags             | Extend filtering or metadata                            | Some drivers do not use tags for routing                                         |
+| Data             | business payload                                        | Requires application of agreed encoding, structure and version                   |
 
 It is recommended to include stable event identification, event type and necessary version information in the business payload. Preserve the business ID when retrying the same business event to avoid repeated side effects due to the adapter generating a new send ID each time.
 
@@ -33,7 +35,7 @@ For example, Kafka allocates partitions through consumer groups; ZeroMQ's at-mos
 
 An acknowledgment tells the messaging system that a consumer has handled a message through the agreed stage. The framework expresses this action through `Message.AcknowledgeAsync`. Depending on the implementation, it may commit an offset, send an ACK, or do nothing when the protocol has no acknowledgment mechanism. A handler returning normally does not universally count as acknowledgment.
 
-For the actual return value, confirmation conditions and background behavior of each driver, see [Message Queues](../messaging.md) and [reliable delivery](reliability.md).
+For the actual return value, confirmation conditions and background behavior of each driver, see [Message Queues](./) and [reliable delivery](reliability.md).
 
 ## Sequence and Concurrency
 

@@ -1,5 +1,7 @@
 ---
-description: "ISender, IReceiver, Listener, Channel, and IPacketizer general communication abstractions."
+description: >-
+  ISender, IReceiver, Listener, Channel, and IPacketizer general communication
+  abstractions.
 icon: satellite-dish
 ---
 
@@ -9,18 +11,18 @@ Conventional communication abstraction breaks down "how to send, how to receive,
 
 ## Type Relationship
 
-| Type | Description |
-| --- | --- |
-| `ISender` | Send bytes of data. |
-| `ISender<T>` | Send strongly typed packets. |
-| `IReceiver` | Receive [`ReadOnlySequence<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1) _[Source](https://source.dot.net/#System.Memory/ReadOnlySequence.cs)_ byte sequence. |
-| `IListener<T>` | Listens for and handles strongly typed communication packets. |
-| `ListenerBase<T>` | The listener base class implements the process of receiving, unpacking and handing over to the handler. |
-| `IChannel` | A communication channel that can be closed and released asynchronously. |
-| `ChannelBase` | The channel base class unifies the closing status, closing events and release process. |
-| `IChannelSelector<T>` | Select a channel by key. |
-| `IPacketizer<TPackage>` | Strongly typed Packaging and unpacking interface for communication packets. |
-| `IPacketizer<TRequest, TResponse>` | Request packaging and response unpacking interface in request/response mode. |
+| Type                               | Description                                                                                                                                                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ISender`                          | Send bytes of data.                                                                                                                                                                                     |
+| `ISender<T>`                       | Send strongly typed packets.                                                                                                                                                                            |
+| `IReceiver`                        | Receive [`ReadOnlySequence<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1) [_Source_](https://source.dot.net/#System.Memory/ReadOnlySequence.cs) byte sequence. |
+| `IListener<T>`                     | Listens for and handles strongly typed communication packets.                                                                                                                                           |
+| `ListenerBase<T>`                  | The listener base class implements the process of receiving, unpacking and handing over to the handler.                                                                                                 |
+| `IChannel`                         | A communication channel that can be closed and released asynchronously.                                                                                                                                 |
+| `ChannelBase`                      | The channel base class unifies the closing status, closing events and release process.                                                                                                                  |
+| `IChannelSelector<T>`              | Select a channel by key.                                                                                                                                                                                |
+| `IPacketizer<TPackage>`            | Strongly typed Packaging and unpacking interface for communication packets.                                                                                                                             |
+| `IPacketizer<TRequest, TResponse>` | Request packaging and response unpacking interface in request/response mode.                                                                                                                            |
 
 {% hint style="info" %}
 There is no independent `Listener` type in the source code; the current listener concept is carried by `IListener<T>` and `ListenerBase<T>`, with `Zongsoft.Net.TcpServer<T>` being a typical implementation.
@@ -50,7 +52,7 @@ This design allows different communication forms to share the same lifecycle voc
 
 `ListenerBase<T>` implements the template process from bytes to strongly typed packets: `IPacketizer<T>.Unpack` is called after receiving the byte sequence, and handler is called after the unpacking is successful.
 
-Source: [framework/Zongsoft.Core/src/Communication/ListenerBase.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Communication/ListenerBase.cs#L61-L74) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/src/Communication/ListenerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/ListenerBase.cs#L61) (excerpt; see source for context).
 
 {% code title="ListenerBase.cs" %}
 ```csharp
@@ -73,7 +75,7 @@ protected virtual ValueTask OnReceiveAsync(in ReadOnlySequence<byte> data, Cance
 
 `IPacketizer<T>` is suitable for handling sticky packets, half packets, length headers, compression, encryption and custom binary protocols. Its `Unpack` receives `ref ReadOnlySequence<byte>`, and the implementer can advance the sequence after unpacking a packet, letting the upper layer continue processing subsequent packets in the buffer.
 
-Source: [framework/Zongsoft.Core/src/Communication/IPacketizer.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Communication/IPacketizer.cs#L39-L51) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/src/Communication/IPacketizer.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/IPacketizer.cs#L39) (excerpt; see source for context).
 
 {% code title="IPacketizer.cs" %}
 ```csharp
@@ -102,7 +104,7 @@ public interface IPacketizer<TPackage>
 * `TcpServerChannelManager<T>` maintains the server channel collection and creates channels when the client connects.
 * `Packetizer` provides two basic unpacking implementations: headless packet and length header packet.
 
-Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Net/samples/server/Program.cs#L18-L20) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Net/samples/server/Program.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Net/samples/server/Program.cs#L18) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -119,6 +121,7 @@ The above TCP server example comes from the framework; Handler is an internal ty
 The channel model is suitable for any scenario that has an open/close lifecycle and can send or receive data. Network connections are just one of them; event buses, message queue subscriptions, device connections, and gateway sessions can also become channels.
 
 <details>
+
 <summary>When do you need to implement your own Channel?</summary>
 
 * Need to manage a closeable remote connection, such as WebSocket, TCP, serial port or device session.
@@ -131,7 +134,7 @@ The channel model is suitable for any scenario that has an open/close lifecycle 
 ## Related Resources
 
 * [ISender.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/ISender.cs)
-* [ISender&lt;T&gt;.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/ISender%601.cs)
+* [ISender\<T>.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/ISender%601.cs)
 * [IReceiver.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/IReceiver.cs)
 * [IListener.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/IListener.cs)
 * [ListenerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/ListenerBase.cs)

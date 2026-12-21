@@ -1,5 +1,7 @@
 ---
-description: "Understand the overall model of deployment, packaging, and upgrades in Zongsoft."
+description: >-
+  Understand the overall model of deployment, packaging, and upgrades in
+  Zongsoft.
 icon: truck-ramp-box
 ---
 
@@ -13,20 +15,20 @@ Deployment is performed by the `dotnet-deploy` tool and the rules are written in
 
 Typical deployment content includes:
 
-- master plugin file.
-- Plugin assembly.
-- Options configuration file.
-- data mapping file.
-- Localized resources.
-- Certificate or site configuration.
+* master plugin file.
+* Plugin assembly.
+* Options configuration file.
+* data mapping file.
+* Localized resources.
+* Certificate or site configuration.
 
 ## Pack
 
 After the deployment is completed, you can use `dotnet-pack` to make the release directory into a common Linux package format:
 
-- `.tar.gz`
-- `.deb`
-- `.rpm`
+* `.tar.gz`
+* `.deb`
+* `.rpm`
 
 The packaging phase focuses on installation paths, systemd services, lifecycle scripts, package metadata, and file permissions.
 
@@ -40,12 +42,12 @@ During the development phase, the `terminal` host is preferred for debugging plu
 
 ## Do Not Mix the Three Types of Products
 
-| stage | input | Output and acceptance |
-| --- | --- | --- |
-| deploy | Host release files, plugin packages and solution configurations | Startable runtime directory to complete a business call |
-| Install Packages | Run directory and installation metadata verified | tar/deb/rpm, check paths, services and upgrade/uninstall scripts |
-| Upgrade package | New version run file and publishing identity | ZIP/manifest, check discovery, handover and new process health |
+| stage            | input                                                           | Output and acceptance                                            |
+| ---------------- | --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| deploy           | Host release files, plugin packages and solution configurations | Startable runtime directory to complete a business call          |
+| Install Packages | Run directory and installation metadata verified                | tar/deb/rpm, check paths, services and upgrade/uninstall scripts |
+| Upgrade package  | New version run file and publishing identity                    | ZIP/manifest, check discovery, handover and new process health   |
 
 The compilation configuration in the deployment parameters, the product identity of the installation package, and the version distribution name of the upgrade package have their own purposes, and the same values should not be applied just because the options have the same name. Persistent data and environment secrets should also not be collected indiscriminately into packages.
 
-Specific operations: [Deploy a Host](../hosting/deployment.md), [Packaging Tool](../tools/packager.md), [Automatic Upgrades](../framework/upgrading.md).
+Specific operations: [Deploy a Host](../hosting/deployment.md), [Packaging Tool](../tools/packager.md), [Automatic Upgrades](../framework/upgrading/).

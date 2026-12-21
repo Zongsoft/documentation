@@ -1,5 +1,7 @@
 ---
-description: "Configure upgrade discovery and deployment handover, verify release status, and locate upgrade failures by stage."
+description: >-
+  Configure upgrade discovery and deployment handover, verify release status,
+  and locate upgrade failures by stage.
 icon: stairs
 ---
 
@@ -17,7 +19,7 @@ The deployer is a standalone Native AOT program and simply copying the in-app up
 
 Discussions has no separate upgrade-client configuration. The following example uses the options shipped with the framework upgrader. They select the Web package manager by default and also declare a File channel. Adjust the addresses for the deployment environment of the application being upgraded.
 
-Source: [framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3-L13) (excerpt).
+Source: [framework/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option](https://github.com/Zongsoft/framework/blob/main/upgrading/upgrader/Zongsoft.Upgrading.Upgrader.option#L3) (excerpt; see source for context).
 
 {% code title="Zongsoft.Upgrading.Upgrader.option" %}
 ```xml
@@ -47,7 +49,7 @@ The Web module requires the data engine, a database driver, an initialized upgra
 
 The real controller method to discover the entry is as follows. name and edition come from the route, platform, architecture and additional parameters come from the request; use the actual host publishing identity when calling, instead of treating the Discussions plugin package name as the host name:
 
-Source: [framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/upgrading/web/Controllers/UpgraderController.cs#L48-L64) (excerpt from earlier revision 590979a3).
+Source: [framework/upgrading/web/Controllers/UpgraderController.cs](https://github.com/Zongsoft/framework/blob/main/upgrading/web/Controllers/UpgraderController.cs#L48) (excerpt; see source for context).
 
 {% code title="UpgraderController.cs" %}
 ```csharp
@@ -81,24 +83,24 @@ The in-app `UpgradeAsync` is responsible for downloading, verifying by metadata,
 
 `Deploy` checks the existence of the deployer and closes the current host after starting the program. The out-of-process deployer waits for the host to exit, reads the description file exclusively, processes the file in full or incremental mode, and then executes the corresponding launcher.
 
-| Application/Platform | Current Restart Path |
-| --- | --- |
-| Windows Web | IIS application pool recycling path |
-| Windows background service | `sc start` |
-| Linux/FreeBSD Services | `systemctl start` |
-| Terminal and universal host | Start process directly |
+| Application/Platform        | Current Restart Path                |
+| --------------------------- | ----------------------------------- |
+| Windows Web                 | IIS application pool recycling path |
+| Windows background service  | `sc start`                          |
+| Linux/FreeBSD Services      | `systemctl start`                   |
+| Terminal and universal host | Start process directly              |
 
 The deployment account must have corresponding permissions, and the host type and startup parameters must be correct. Just because a platform can run .NET does not mean that every system service management method on it exists.
 
 ## 5. Check Results and Recovery
 
-| Symptom | Check First |
-| --- | --- |
-| No release found | Actual application name, distribution name, version, platform/architecture, release status, evaluator |
-| Download failed | Package URL, storage provider, credentials, timeout, file size and checksum |
-| Already have `.deployment` but do not exit | Whether `.deployer` exists, process startup log, file lock |
-| Exited with incomplete file | Clean/copy errors, disk space, file usage, executor logs |
-| File updated but service not restored | Launcher, service name, working directory, permissions and actual process logs |
+| Symptom                                    | Check First                                                                                           |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| No release found                           | Actual application name, distribution name, version, platform/architecture, release status, evaluator |
+| Download failed                            | Package URL, storage provider, credentials, timeout, file size and checksum                           |
+| Already have `.deployment` but do not exit | Whether `.deployer` exists, process startup log, file lock                                            |
+| Exited with incomplete file                | Clean/copy errors, disk space, file usage, executor logs                                              |
+| File updated but service not restored      | Launcher, service name, working directory, permissions and actual process logs                        |
 
 Full deployment will clear the in-application logs, and log output or snapshots should be saved outside the application directory during upgrade acceptance. Finally, confirm the end of `.deployment` lifecycle, `.version` content and the health status of the new process at the same time.
 

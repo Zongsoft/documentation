@@ -1,5 +1,7 @@
 ---
-description: "Collect hardware information of the current operating environment and understand the stability and usage scope of the device identification."
+description: >-
+  Collect hardware information of the current operating environment and
+  understand the stability and usage scope of the device identification.
 icon: microchip
 ---
 
@@ -24,7 +26,7 @@ nuget:Zongsoft.Hardwares
 
 Discussions There is no hardware acquisition use case. This page uses the real test of HardwareCollectorTest in the framework: reading the device through the collector, verifying that the collection and elements are not empty, and not outputting the real device identification. Plugin applications can also resolve collectors through core hardware contracts.
 
-Source: [framework/Zongsoft.Hardwares/test/HardwareCollectorTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Hardwares/test/HardwareCollectorTest.cs#L11-L17) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Hardwares/test/HardwareCollectorTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Hardwares/test/HardwareCollectorTest.cs#L11) (excerpt; see source for context).
 
 {% code title="HardwareCollectorTest.cs" %}
 ```csharp

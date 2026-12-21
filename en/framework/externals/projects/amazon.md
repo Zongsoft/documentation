@@ -1,17 +1,19 @@
 ---
-description: "The Amazon project's capability scope, deployment products, integration entry points, and usage boundaries."
+description: >-
+  The Amazon project's capability scope, deployment products, integration entry
+  points, and usage boundaries.
 icon: plug
 ---
 
-# Amazon
+# Amazon (amazon)
 
 Integrate Amazon S3 and compatible object stores through the framework file system. Suitable for applications that use Bucket and object Key to manage file resources.
 
-| Item | value |
-| --- | --- |
-| source code directory | `externals/amazon` |
-| main bag | `Zongsoft.Externals.Amazon` |
-| Companion theme | [Cloud Services and Callbacks](../cloud.md) |
+| Item                  | value                                       |
+| --------------------- | ------------------------------------------- |
+| source code directory | `externals/amazon`                          |
+| main bag              | `Zongsoft.Externals.Amazon`                 |
+| Companion theme       | [Cloud Services and Callbacks](../cloud.md) |
 
 ## Deployment and Usage Portal
 
@@ -42,4 +44,4 @@ For specific configuration, calling examples and related basic concepts, see [Cl
 
 ## Further Reading
 
-[Browse extensions by project](README.md) · [Cloud Services and Callbacks](../cloud.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/amazon)
+[Browse extensions by project](./) · [Cloud Services and Callbacks](../cloud.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/amazon)

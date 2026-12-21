@@ -1,5 +1,7 @@
 ---
-description: "Illustrating handler registration, job execution, and retry boundaries through the framework Hangfire sample."
+description: >-
+  Illustrating handler registration, job execution, and retry boundaries through
+  the framework Hangfire sample.
 icon: calendar-check
 ---
 
@@ -9,7 +11,7 @@ Discussions currently does not have scheduled cleanup, message retry or daily re
 
 ## Existing Task Handler
 
-Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/MyHandler.cs#L11-L25) (excerpt).
+Source: [framework/externals/hangfire/samples/MyHandler.cs](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/MyHandler.cs#L11) (excerpt; see source for context).
 
 {% code title="MyHandler.cs" %}
 ```csharp
@@ -35,7 +37,7 @@ The handler records parameters and execution times; it does not send emails, mod
 
 ## List Registration
 
-Source: [framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19-L21) (excerpt).
+Source: [framework/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin](https://github.com/Zongsoft/framework/blob/main/externals/hangfire/samples/Zongsoft.Externals.Hangfire.Samples.plugin#L19) (excerpt; see source for context).
 
 {% code title="Zongsoft.Externals.Hangfire.Samples.plugin" %}
 ```xml

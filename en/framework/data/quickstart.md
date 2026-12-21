@@ -1,5 +1,7 @@
 ---
-description: "Query along the Discussions forum to verify mappings, identities, connections, and results."
+description: >-
+  Query along the Discussions forum to verify mappings, identities, connections,
+  and results.
 icon: play
 ---
 
@@ -15,7 +17,7 @@ Database scripts may rebuild objects and should be reviewed first and executed o
 
 ## 2. Verify Accessor, Connection and Identity
 
-Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42) (excerpt).
+Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52) (excerpt; see source for context).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -29,7 +31,7 @@ The accessor name is Discussions. The connection configuration and driver must a
 
 The following only excerpts the request line, omitting Host and Authorization; page is the environment variable in the original request, provided by your request tool:
 
-Source: [docs/http/forum.http](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/docs/http/forum.http#L2-L2) (excerpt).
+Source: [docs/http/forum.http](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/docs/http/forum.http#L2) (excerpt; see source for context).
 
 {% code title="forum.http" %}
 ```http
@@ -41,7 +43,7 @@ This request reads the forum collection. Visibility rules are handled by the For
 
 ## 4. Follow the Service Check Results
 
-Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ForumService.cs#L83-L90) (excerpt from earlier revision 9d61ac85).
+Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L83) (excerpt; see source for context).
 
 {% code title="ForumService.cs" %}
 ```csharp

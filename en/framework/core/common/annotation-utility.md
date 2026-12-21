@@ -1,19 +1,19 @@
 ---
-description: "AnnotationUtility member annotation reading tool."
+description: AnnotationUtility member annotation reading tool.
 icon: book
 ---
 
-# AnnotationUtility
+# Annotation Utilities
 
 `AnnotationUtility` is used to read display-related comments from type members, including classification, display name, and description.
 
-| method | Description |
-| --- | --- |
-| `GetCategory` | Read [`CategoryAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.categoryattribute) _[Source](https://source.dot.net/#System.ComponentModel.Primitives/CategoryAttribute.cs)_. |
-| `GetDisplayName` | Read [`DisplayNameAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.displaynameattribute) _[Source](https://source.dot.net/#System.ComponentModel.Primitives/DisplayNameAttribute.cs)_ or `DisplayAttribute.Name`. |
-| `GetDescription` | Read [`DescriptionAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.descriptionattribute) _[Source](https://source.dot.net/#System.ComponentModel.Primitives/DescriptionAttribute.cs)_ or `DisplayAttribute.Description`. |
+| method           | Description                                                                                                                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GetCategory`    | Read [`CategoryAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.categoryattribute) [_Source_](https://source.dot.net/#System.ComponentModel.Primitives/CategoryAttribute.cs).                                            |
+| `GetDisplayName` | Read [`DisplayNameAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.displaynameattribute) [_Source_](https://source.dot.net/#System.ComponentModel.Primitives/DisplayNameAttribute.cs) or `DisplayAttribute.Name`.        |
+| `GetDescription` | Read [`DescriptionAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.descriptionattribute) [_Source_](https://source.dot.net/#System.ComponentModel.Primitives/DescriptionAttribute.cs) or `DisplayAttribute.Description`. |
 
-Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L58-L58) (excerpt).
+Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L71) (excerpt; see source for context).
 
 {% code title="PhoneTransmitter.cs" %}
 ```csharp

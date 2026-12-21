@@ -1,17 +1,19 @@
 ---
-description: "Deployment, connection, protocol mapping and reliability boundaries of MQTT messaging project."
+description: >-
+  Deployment, connection, protocol mapping and reliability boundaries of MQTT
+  messaging project.
 icon: message
 ---
 
-# MQTT
+# MQTT (mqtt)
 
-Suitable for device telemetry and lightweight message exchange via MQTTnet integration MQTT publish/subscribe. Topic filters and protocol-level QoS are the main configuration semantics. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../../messaging.md) for cross-project comparison and complete calling examples.
+Suitable for device telemetry and lightweight message exchange via MQTTnet integration MQTT publish/subscribe. Topic filters and protocol-level QoS are the main configuration semantics. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../) for cross-project comparison and complete calling examples.
 
-| Item | value |
-| --- | --- |
-| source code directory | `messaging/mqtt` |
-| NuGet package | `Zongsoft.Messaging.Mqtt` |
-| provider and connection driver name | `Mqtt` |
+| Item                                | value                     |
+| ----------------------------------- | ------------------------- |
+| source code directory               | `messaging/mqtt`          |
+| NuGet package                       | `Zongsoft.Messaging.Mqtt` |
+| provider and connection driver name | `Mqtt`                    |
 
 ## Deployment and Connection
 
@@ -24,7 +26,7 @@ nuget:Zongsoft.Messaging.Mqtt
 ```
 {% endcode %}
 
-Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/mqtt/samples/client/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
+Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/mqtt/samples/client/Program.cs#L17) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -37,7 +39,7 @@ Discussions currently does not have a business process that integrates this queu
 
 ## Subscription Entry in the Example
 
-Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/mqtt/samples/client/Program.cs#L38-L52) (excerpt from earlier revision 590979a3).
+Source: [framework/messaging/mqtt/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/mqtt/samples/client/Program.cs#L38) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -71,7 +73,7 @@ Subscriptions can use the MQTT topic filter. Publishing should specify a specifi
 2. Use Mqtt provider to subscribe to filter and publish to a specific topic from another client.
 3. Verify required QoS, disconnection recovery, explicit acknowledgments, and duplicate messages after subscription recovery.
 
-Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../../messaging.md) for a complete example.
+Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../) for a complete example.
 
 ## Reliability Boundary
 
@@ -83,4 +85,4 @@ The fault experiment needs to distinguish between publishing results, Broker acc
 
 ## Project Resources
 
-[Message item index](README.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/mqtt)
+[Message item index](./) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/mqtt)

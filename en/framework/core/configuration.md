@@ -1,5 +1,7 @@
 ---
-description: "Start by reading Discussions options and understand configuration sources, object bindings, connection settings, Profiles, Models, and Options."
+description: >-
+  Start by reading Discussions options and understand configuration sources,
+  object bindings, connection settings, Profiles, Models, and Options.
 icon: sliders
 ---
 
@@ -7,25 +9,25 @@ icon: sliders
 
 Zongsoft.Configuration adds plugin options, object binding, connection settings and Profile support on top of the standard .NET configuration system. The configuration first forms a key-value tree from different sources, and then is bound to the type required by the business; reading the configuration and executing the actions described by the configuration are two stages. If the connection string is parsed successfully, it does not mean that the database has been connected; the storage path exists in the options, nor does it mean that the corresponding file system plugin has been deployed.
 
-The standard configuration entry is [Microsoft.Extensions.Configuration.IConfiguration](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.configuration.iconfiguration) _[Source](https://source.dot.net/#Microsoft.Extensions.Configuration.Abstractions/IConfiguration.cs)_. Discussions.Configuration.IConfiguration is the option model declared by the forum itself, and the two have different uses.
+The standard configuration entry is [Microsoft.Extensions.Configuration.IConfiguration](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.configuration.iconfiguration) [_Source_](https://source.dot.net/#Microsoft.Extensions.Configuration.Abstractions/IConfiguration.cs). Discussions.Configuration.IConfiguration is the option model declared by the forum itself, and the two have different uses.
 
 ## Design Positioning
 
-| part | Problem solved | Typical sources |
-| --- | --- | --- |
+| part                 | Problem solved                                                                | Typical sources                                                 |
+| -------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | Configuration source | Where do configuration values come from and how to overwrite and update them? | Host configuration, environment parameters, plugin option files |
-| object binding | How strings and nodes become properties, collections and models | ConfigurationBinder |
-| Connection settings | How to combine name, driver and connection parameters | Data-driven and external services |
-| XML options | How to map XML structure to configuration tree | *.option |
-| Profile | Hierarchical INI entries and imports | *.deploy |
-| Models | How model records become configuration sources | Framework model configuration testing |
-| Options | How to bind options to integration dependency injection and change monitoring | security services and scheduling services |
+| object binding       | How strings and nodes become properties, collections and models               | ConfigurationBinder                                             |
+| Connection settings  | How to combine name, driver and connection parameters                         | Data-driven and external services                               |
+| XML options          | How to map XML structure to configuration tree                                | \*.option                                                       |
+| Profile              | Hierarchical INI entries and imports                                          | \*.deploy                                                       |
+| Models               | How model records become configuration sources                                | Framework model configuration testing                           |
+| Options              | How to bind options to integration dependency injection and change monitoring | security services and scheduling services                       |
 
 Multiple configuration sources can be superimposed on the same application. When judging the final value, you need to check the coverage relationship along the host loading sequence, rather than just looking at a certain file. See [Options file reference](../../references/option-files.md) for file selection, environment and site combinations.
 
 ## Actual Reading of Discussions
 
-Source: [src/Zongsoft.Discussions.option](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.option#L3-L7) (excerpt).
+Source: [src/Zongsoft.Discussions.option](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.option#L3) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.option" %}
 ```xml
@@ -41,7 +43,7 @@ General Saves the default site number and file base path. The zfs.s3 here is the
 
 Utility.GetFilePath reads the path value directly:
 
-Source: [src/Utility.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Utility.cs#L283-L286) (excerpt from earlier revision 9d61ac85).
+Source: [src/Utility.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Utility.cs#L283) (excerpt; see source for context).
 
 {% code title="Utility.cs" %}
 ```csharp
@@ -58,7 +60,7 @@ if(string.IsNullOrWhiteSpace(basePath))
 
 Reading a single value is suitable for a small number of independent settings; when there are many configuration items and they are used together, GetOption or Bind can bind a piece of configuration as a model. Zongsoft binder supports property aliases, collections, unrecognized property containers and dynamic models, and the specific conversion is still subject to the target type.
 
-Source: [src/Configuration/IConfiguration.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Configuration/IConfiguration.cs#L23-L30) (excerpt).
+Source: [src/Configuration/IConfiguration.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Configuration/IConfiguration.cs#L35) (excerpt; see source for context).
 
 {% code title="IConfiguration.cs" %}
 ```csharp
@@ -77,7 +79,7 @@ This interface gives the option shape that Discussions has defined. The actual p
 
 QueueOptions in the framework test shows unrecognized properties and collection naming:
 
-Source: [framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs#L184-L213) (excerpt).
+Source: [framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs#L186) (excerpt; see source for context).
 
 {% code title="OptionConfigurationTest.cs" %}
 ```csharp
@@ -123,7 +125,7 @@ BindNonPublicProperties of ConfigurationBinderOptions controls the binding of no
 
 Connection settings separate the connection name, driver name, and parameter values. The connection name is used for application search, the driver name determines the parameter model, and the value is parsed by the model into types such as ports, timeouts, endpoints, and collections.
 
-Source: [framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option#L30-L34) (excerpt).
+Source: [framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option#L30) (excerpt; see source for context).
 
 {% code title="OptionConfigurationTest-1.option" %}
 ```xml
@@ -135,11 +137,11 @@ Source: [framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfiguration
 ```
 {% endcode %}
 
-This is the db1 configuration in the framework XML test, using only localhost to verify the key-value binding. Discussions Request the accessor by module name, and the actual deployment also requires the corresponding name or default connection; see [Connections and data sources](../data/connections.md) for the complete process, and [Data-driven reading](../data/drivers.md) for driver differences.
+This is the db1 configuration in the framework XML test, using only localhost to verify the key-value binding. Discussions Request the accessor by module name, and the actual deployment also requires the corresponding name or default connection; see [Connections and data sources](../data/connections.md) for the complete process, and [Data-driven reading](../data/drivers/) for driver differences.
 
 ### Composite Properties
 
-Source: [framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L176-L186) (excerpt).
+Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L178) (excerpt; see source for context).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -161,7 +163,7 @@ MyDriver, ClusterSettings, and MyConnectionSettings are all fixtures in the same
 
 ## XML Options File
 
-Source: [framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest.cs#L12-L17) (excerpt).
+Source: [framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest.cs#L14) (excerpt; see source for context).
 
 {% code title="OptionConfigurationTest.cs" %}
 ```csharp
@@ -182,11 +184,11 @@ The path of option specifies the mount location; elements form child nodes, and 
 
 Profile preserves INI entries, sections, and comments, and supports hierarchical sections separated by spaces or tabs. Here are the framework’s existing Profile test inputs:
 
-Source: [framework/Zongsoft.Core/test/unit/Configuration/Profiles/Profile-1.ini](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Profiles/Profile-1.ini#L1-L2) (excerpt).
+Source: [framework/Zongsoft.Core/test/Configuration/Profiles/Profile-1.ini](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Profiles/Profile-1.ini#L1) (excerpt; see source for context).
 
 {% code title="Profile-1.ini" %}
 ```ini
-[plugins zongsoft data]
+﻿[plugins zongsoft data]
 nuget:Zongsoft.Data
 ```
 {% endcode %}
@@ -195,7 +197,7 @@ It will get the plugins/zongsoft/data three-level section, and nuget:[Zongsoft.D
 
 Discussions' in-package manifest uses relative artifact paths and Framework variables:
 
-Source: [src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Zongsoft.Discussions.deploy#L1-L4) (excerpt from earlier revision 9d61ac85).
+Source: [src/Zongsoft.Discussions.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.deploy#L1) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.deploy" %}
 ```ini
@@ -214,7 +216,7 @@ The built-in ImportDirective handles importing, and the directive appears as a c
 
 Models provides a set of keyed model records as a configuration tree. Discussions does not have a complete model configuration persistence process, so ModelConfigurationTest is used here:
 
-Source: [framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L163-L181) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L163) (excerpt; see source for context).
 
 {% code title="ModelConfigurationTest.cs" %}
 ```csharp
@@ -240,7 +242,7 @@ public static class ConfigurationEntityExtension
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L71-L81) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Models/ModelConfigurationTest.cs#L71) (excerpt; see source for context).
 
 {% code title="ModelConfigurationTest.cs" %}
 ```csharp
@@ -266,7 +268,7 @@ Configuration sources can read dynamic models, data dictionaries, and ordinary o
 
 OptionsConfigurationExtension aggregates the Zongsoft binder integration service and provides named options and configuration change tokens. There is already an actual Options property injected into the security credential provider:
 
-Source: [framework/Zongsoft.Security/src/CredentialProvider.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/CredentialProvider.cs#L52-L53) (excerpt).
+Source: [framework/Zongsoft.Security/src/CredentialProvider.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/CredentialProvider.cs#L65) (excerpt; see source for context).
 
 {% code title="CredentialProvider.cs" %}
 ```csharp
@@ -275,18 +277,18 @@ public Configuration.AuthenticationOptions Options { get; set; }
 ```
 {% endcode %}
 
-The framework scanning and injection process recognizes this attribute and obtains AuthenticationOptions from the specified configuration path. The tag attribute itself does not start the configuration source, nor does it allow any object created manually with new to be automatically injected; the object should be obtained through the service build process that supports this injection convention, see [service registration and injection](services.md).
+The framework scanning and injection process recognizes this attribute and obtains AuthenticationOptions from the specified configuration path. The tag attribute itself does not start the configuration source, nor does it allow any object created manually with new to be automatically injected; the object should be obtained through the service build process that supports this injection convention, see [service registration and injection](services/).
 
-| object | function |
-| --- | --- |
-| OptionsConfigurator | Select the configuration by option name and invoke the binder |
+| object                                | function                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| OptionsConfigurator                   | Select the configuration by option name and invoke the binder                        |
 | OptionsConfigurationChangeTokenSource | Handle configuration source change notifications to the Options monitoring mechanism |
-| OptionsFactory | Create option instances to support framework dynamic models |
+| OptionsFactory                        | Create option instances to support framework dynamic models                          |
 
-Whether configuration changes can be observed by the current consumer also depends on the consumption method and object lifecycle. Getting the value at a time, caching an option object, and using [IOptionsMonitor](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.options.ioptionsmonitor-1) _[Source](https://source.dot.net/#Microsoft.Extensions.Options/IOptionsMonitor.cs)_ to listen for updates are not the same semantics.
+Whether configuration changes can be observed by the current consumer also depends on the consumption method and object lifecycle. Getting the value at a time, caching an option object, and using [IOptionsMonitor](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.options.ioptionsmonitor-1) [_Source_](https://source.dot.net/#Microsoft.Extensions.Options/IOptionsMonitor.cs) to listen for updates are not the same semantics.
 
 ## Practical Suggestions
 
 When starting from Discussions, first confirm that the option file enters the host, then check the final key and value, driver and service registration, and finally execute the affected business. Independent parsing testing can only prove that the format and binding are correct; database connection, file writing, and message subscription still need to be verified separately.
 
-Keep configuration keys stable and place sensitive connection values in environment configuration. Unrecognized keys should report an error explicitly or enter a clear extension container. The setting should not be considered to have taken effect just because the resolver does not throw an exception. For the framework test entrance, see [Configuration test directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/test/unit/Configuration).
+Keep configuration keys stable and place sensitive connection values in environment configuration. Unrecognized keys should report an error explicitly or enter a clear extension container. The setting should not be considered to have taken effect just because the resolver does not throw an exception. For the framework test entrance, see [Configuration test directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/test/Configuration).

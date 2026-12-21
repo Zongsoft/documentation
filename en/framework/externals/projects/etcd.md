@@ -1,17 +1,19 @@
 ---
-description: "The etcd project's capability scope, deployment products, integration entry points and usage boundaries."
+description: >-
+  The etcd project's capability scope, deployment products, integration entry
+  points and usage boundaries.
 icon: plug
 ---
 
-# Etcd
+# Etcd (etcd)
 
 Provides basic key-value operations, sequence numbers and lease lock, suitable for scenarios that require atomic sequence number allocation or coordinated access to shared resources.
 
-| Item | value |
-| --- | --- |
-| source code directory | `externals/etcd` |
-| main bag | `Zongsoft.Externals.Etcd` |
-| Companion theme | [Caching and Distributed Coordination](../caching.md) |
+| Item                  | value                                                 |
+| --------------------- | ----------------------------------------------------- |
+| source code directory | `externals/etcd`                                      |
+| main bag              | `Zongsoft.Externals.Etcd`                             |
+| Companion theme       | [Caching and Distributed Coordination](../caching.md) |
 
 ## Deployment and Usage Portal
 
@@ -42,4 +44,4 @@ For specific configuration, calling examples and related basic concepts, see [Ca
 
 ## Further Reading
 
-[Browse extensions by project](README.md) · [Caching and Distributed Coordination](../caching.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/etcd)
+[Browse extensions by project](./) · [Caching and Distributed Coordination](../caching.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/etcd)

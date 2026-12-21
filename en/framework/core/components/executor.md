@@ -1,5 +1,7 @@
 ---
-description: "Zongsoft.Components Executor executor, context, Feature characteristics and execution pipeline."
+description: >-
+  Zongsoft.Components Executor executor, context, Feature characteristics and
+  execution pipeline.
 icon: bolt-lightning
 ---
 
@@ -13,31 +15,31 @@ This model is suitable for scenarios where cross-cutting strategies need to be p
 
 ## Key Types
 
-| Type | Description |
-| --- | --- |
-| `IExecutor` | Executor interface defines context-based execution entry. |
-| `IExecutor<TArgument>` | Actuator interface with parameter types. |
-| `IExecutor<TArgument, TResult>` | Executor interface with parameter and return value types. |
-| `IExecutorContext` | Execution context interface, carrying input, output, services and execution status. |
-| `Executor` | The executor static factory provides `Build(...)` and global `Features` and `Pipelines` extension points. |
-| `ExecutorContext<TArgument>`、`ExecutorContext<TArgument, TResult>` | Default execution context implementation. |
-| `ExecutorBase<TArgument>`、`ExecutorBase<TArgument, TResult>` | Executor base class, supports filter and template methods. |
-| `IFeature` | Marker interface for implementing features. |
-| `IFeatureBuilder` | Feature builder interface, used to combine multiple execution strategies in a chain. |
-| `IFeaturePipeline` | Execution feature pipeline interface. |
-| `IFeaturePipelineBuilder` | Feature pipeline builder interface. |
-| `FeatureBuilder` | The default feature is builder, which provides chained combination entry. |
-| `Features.BreakerFeature` | circuit breaking feature. |
-| `Features.FallbackFeature` | fallback feature. |
-| `Features.RetryFeature` | Retry feature. |
-| `Features.ThrottleFeature` | rate limiting feature. |
-| `Features.TimeoutFeature` | Timeout feature. |
+| Type                                                               | Description                                                                                               |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `IExecutor`                                                        | Executor interface defines context-based execution entry.                                                 |
+| `IExecutor<TArgument>`                                             | Actuator interface with parameter types.                                                                  |
+| `IExecutor<TArgument, TResult>`                                    | Executor interface with parameter and return value types.                                                 |
+| `IExecutorContext`                                                 | Execution context interface, carrying input, output, services and execution status.                       |
+| `Executor`                                                         | The executor static factory provides `Build(...)` and global `Features` and `Pipelines` extension points. |
+| `ExecutorContext<TArgument>`、`ExecutorContext<TArgument, TResult>` | Default execution context implementation.                                                                 |
+| `ExecutorBase<TArgument>`、`ExecutorBase<TArgument, TResult>`       | Executor base class, supports filter and template methods.                                                |
+| `IFeature`                                                         | Marker interface for implementing features.                                                               |
+| `IFeatureBuilder`                                                  | Feature builder interface, used to combine multiple execution strategies in a chain.                      |
+| `IFeaturePipeline`                                                 | Execution feature pipeline interface.                                                                     |
+| `IFeaturePipelineBuilder`                                          | Feature pipeline builder interface.                                                                       |
+| `FeatureBuilder`                                                   | The default feature is builder, which provides chained combination entry.                                 |
+| `Features.BreakerFeature`                                          | circuit breaking feature.                                                                                 |
+| `Features.FallbackFeature`                                         | fallback feature.                                                                                         |
+| `Features.RetryFeature`                                            | Retry feature.                                                                                            |
+| `Features.ThrottleFeature`                                         | rate limiting feature.                                                                                    |
+| `Features.TimeoutFeature`                                          | Timeout feature.                                                                                          |
 
 ## Execution Model
 
 `Executor.Build(...)` can wrap delegate, handler or context processing logic into `IExecutor`. If Feature is specified, the feature pipeline will be built through `Executor.Pipelines`, and the original execution logic will be wrapped in the pipeline for execution.
 
-Source: [framework/externals/polly/samples/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/polly/samples/Program.cs#L207-L207) (excerpt).
+Source: [framework/externals/polly/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/polly/samples/Program.cs#L207) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -45,7 +47,7 @@ var executor = _features.Build<int>(OnExecuteAsync);
 ```
 {% endcode %}
 
-This is a Polly interaction example of the framework: commands such as retry and timeout modify _features, execute the command and then build an executor for processing integer input; OnExecuteAsync is defined in the same file. For a complete sample and its policy configuration, see [Task Scheduling and Resilient Execution](../../externals/execution.md). Discussions Currently there is no automatic retry configured in the outer layer of post writing, and the writing process including file and statistics updates cannot be directly replayed.
+This is a Polly interaction example of the framework: commands such as retry and timeout modify \_features, execute the command and then build an executor for processing integer input; OnExecuteAsync is defined in the same file. For a complete sample and its policy configuration, see [Task Scheduling and Resilient Execution](../../externals/execution.md). Discussions Currently there is no automatic retry configured in the outer layer of post writing, and the writing process including file and statistics updates cannot be directly replayed.
 
 In this structure, the business code only expresses "what to execute". Strategies such as retry, fallback, circuit breaking, and rate limiting are provided by the Feature pipeline and do not need to be scattered in the business code.
 

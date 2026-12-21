@@ -1,5 +1,5 @@
 ---
-description: "SynchronizedList and SynchronizedDictionary synchronized collections."
+description: SynchronizedList and SynchronizedDictionary synchronized collections.
 icon: shield
 ---
 
@@ -9,18 +9,18 @@ A synchronized collection is used to wrap a regular list or dictionary and prote
 
 ## Type Relationship
 
-| Type | Description |
-| --- | --- |
-| `SynchronizedList<T>` | Thread security list, implementing [`IList<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ilist-1) _[Source](https://source.dot.net/#System.Private.CoreLib/IList.cs)_, [`ICollection<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1) _[Source](https://source.dot.net/#System.Private.CoreLib/ICollection.cs)_ and the non-generic [`ICollection`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.icollection) _[Source](https://source.dot.net/#System.Private.CoreLib/ICollection.cs)_. |
-| `SynchronizedDictionary<TKey, TValue>` | Thread security dictionary, implements [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) _[Source](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_, and provides a concurrent-style upsert method. |
-| `ListUtility` | Provides `IList<T>.Synchronize()` packaging method. |
-| `DictionaryExtension` | Provides `IDictionary<TKey, TValue>.Synchronize()` packaging method. |
+| Type                                   | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SynchronizedList<T>`                  | Thread security list, implementing [`IList<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ilist-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/IList.cs), [`ICollection<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/ICollection.cs) and the non-generic [`ICollection`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.icollection) [_Source_](https://source.dot.net/#System.Private.CoreLib/ICollection.cs). |
+| `SynchronizedDictionary<TKey, TValue>` | Thread security dictionary, implements [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) [_Source_](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs), and provides a concurrent-style upsert method.                                                                                                                                                                                                                                                                                                 |
+| `ListUtility`                          | Provides `IList<T>.Synchronize()` packaging method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `DictionaryExtension`                  | Provides `IDictionary<TKey, TValue>.Synchronize()` packaging method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 ## SynchronizedList
 
 `SynchronizedList<T>` uses read-write locks to protect reads and writes. Read operations enter the read lock, write operations enter the write lock, and the read lock is also maintained during enumeration.
 
-Source: [framework/Zongsoft.Core/test/unit/Collections/SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/SynchronizedListTest.cs#L11-L38) (excerpt).
+Source: [framework/Zongsoft.Core/test/Collections/SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedListTest.cs#L13) (excerpt; see source for context).
 
 {% code title="SynchronizedListTest.cs" %}
 ```csharp
@@ -67,7 +67,7 @@ A read lock is held when enumerating `SynchronizedList<T>`. Do not perform opera
 
 In addition to regular dictionary operations, `SynchronizedDictionary<TKey, TValue>` also provides `TryAdd`, `GetOrAdd`, `AddOrUpdate`, and `TryUpdate` methods similar to concurrent dictionaries.
 
-Source: [framework/Zongsoft.Core/test/unit/Collections/SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Collections/SynchronizedDictionaryTest.cs#L137-L174) (excerpt).
+Source: [framework/Zongsoft.Core/test/Collections/SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedDictionaryTest.cs#L139) (excerpt; see source for context).
 
 {% code title="SynchronizedDictionaryTest.cs" %}
 ```csharp
@@ -116,15 +116,15 @@ public void GetOrAdd()
 
 ## Select Suggestions
 
-| scene | Suggestions |
-| --- | --- |
-| Requires complete [`IList<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ilist-1) _[Source](https://source.dot.net/#System.Private.CoreLib/IList.cs)_ semantics and controls concurrent access | Use `SynchronizedList<T>`. |
-| Requires complete [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) _[Source](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs)_ semantics and conditional updates | Use `SynchronizedDictionary<TKey, TValue>`. |
-| High-throughput lock-free or fine-grained concurrent dictionary scenarios | Evaluate the .NET official concurrency collection first. |
+| scene                                                                                                                                                                                                                                              | Suggestions                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Requires complete [`IList<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ilist-1) [_Source_](https://source.dot.net/#System.Private.CoreLib/IList.cs) semantics and controls concurrent access                       | Use `SynchronizedList<T>`.                               |
+| Requires complete [`IDictionary<TKey, TValue>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.idictionary-2) [_Source_](https://source.dot.net/#System.Private.CoreLib/IDictionary.cs) semantics and conditional updates | Use `SynchronizedDictionary<TKey, TValue>`.              |
+| High-throughput lock-free or fine-grained concurrent dictionary scenarios                                                                                                                                                                          | Evaluate the .NET official concurrency collection first. |
 
 ## Related Resources
 
 * [SynchronizedList.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/SynchronizedList.cs)
 * [SynchronizedDictionary.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Collections/SynchronizedDictionary.cs)
-* [SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/SynchronizedListTest.cs)
-* [SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Collections/SynchronizedDictionaryTest.cs)
+* [SynchronizedListTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedListTest.cs)
+* [SynchronizedDictionaryTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Collections/SynchronizedDictionaryTest.cs)

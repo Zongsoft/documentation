@@ -1,5 +1,7 @@
 ---
-description: "Zongsoft.Expressions' expression evaluation abstraction, lexer, token model, and tokenizer extensions."
+description: >-
+  Zongsoft.Expressions' expression evaluation abstraction, lexer, token model,
+  and tokenizer extensions.
 icon: code
 ---
 
@@ -24,17 +26,17 @@ This namespace is more like an "expression base layer" than a complete scripting
 
 ## Core Types
 
-| Type | function | Common usage |
-| --- | --- | --- |
-| [`IExpressionEvaluator`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/IExpressionEvaluator.cs) | Expression evaluator contract. | Returns evaluation results by expression text, options, and variable collections. |
-| [`ExpressionEvaluatorBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs) | Evaluator base class. | Unified name matching, default options, global variables and release logic. |
-| [`ExpressionEvaluatorOptions`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorOptions.cs) | Evaluation run options. | Specify input, output, error output, and extended attributes. |
-| [`Lexer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Lexer.cs) | Lexical analysis entry. | Create `TokenScanner` from a string or stream. |
-| [`TokenScanner`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/TokenScanner.cs) | token scanner. | Scan tokens individually, or enumerate all tokens as a collection. |
-| [`ITokenizer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ITokenizer.cs) | Tokenizer interface. | Provide recognition logic for new literals, keywords, or domain symbols. |
-| [`Token`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Token.cs) | token object. | Carry token type and value. |
-| [`SymbolToken`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SymbolToken.cs) | symbol token. | Represents `+`, `==`, `&&`, `??`, brackets and other built-in symbols. |
-| [`SyntaxException`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SyntaxException.cs) | Syntax exception. | Thrown when illegal characters or incomplete literals are encountered during word segmentation. |
+| Type                                                                                                                                        | function                       | Common usage                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| [`IExpressionEvaluator`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/IExpressionEvaluator.cs)             | Expression evaluator contract. | Returns evaluation results by expression text, options, and variable collections.               |
+| [`ExpressionEvaluatorBase`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorBase.cs)       | Evaluator base class.          | Unified name matching, default options, global variables and release logic.                     |
+| [`ExpressionEvaluatorOptions`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ExpressionEvaluatorOptions.cs) | Evaluation run options.        | Specify input, output, error output, and extended attributes.                                   |
+| [`Lexer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Lexer.cs)                                           | Lexical analysis entry.        | Create `TokenScanner` from a string or stream.                                                  |
+| [`TokenScanner`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/TokenScanner.cs)                             | token scanner.                 | Scan tokens individually, or enumerate all tokens as a collection.                              |
+| [`ITokenizer`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/ITokenizer.cs)                                 | Tokenizer interface.           | Provide recognition logic for new literals, keywords, or domain symbols.                        |
+| [`Token`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/Token.cs)                                           | token object.                  | Carry token type and value.                                                                     |
+| [`SymbolToken`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SymbolToken.cs)                               | symbol token.                  | Represents `+`, `==`, `&&`, `??`, brackets and other built-in symbols.                          |
+| [`SyntaxException`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Expressions/SyntaxException.cs)                       | Syntax exception.              | Thrown when illegal characters or incomplete literals are encountered during word segmentation. |
 
 ## Lexical Analysis Process
 
@@ -42,16 +44,16 @@ This namespace is more like an "expression base layer" than a complete scripting
 
 The default tokenizer order of `Lexer` is as follows:
 
-| order | tokenizer | Identify content |
-| --- | --- | --- |
-| 1 | `NullTokenizer` | `null`, ignoring case. |
-| 2 | `NumberTokenizer` | Integers, decimals, and numeric suffixes `L`, `F`, `D`, `M`. |
-| 3 | `StringTokenizer` | Single or double quoted string. |
-| 4 | `BooleanTokenizer` | `true`, `false`, case is ignored. |
-| 5 | `IdentifierTokenizer` | An identifier that begins with a letter or `_` and is followed by letters, numbers, or `_`. |
-| 6 | `SymbolTokenizer` | Built-in symbol token. |
+| order | tokenizer             | Identify content                                                                            |
+| ----- | --------------------- | ------------------------------------------------------------------------------------------- |
+| 1     | `NullTokenizer`       | `null`, ignoring case.                                                                      |
+| 2     | `NumberTokenizer`     | Integers, decimals, and numeric suffixes `L`, `F`, `D`, `M`.                                |
+| 3     | `StringTokenizer`     | Single or double quoted string.                                                             |
+| 4     | `BooleanTokenizer`    | `true`, `false`, case is ignored.                                                           |
+| 5     | `IdentifierTokenizer` | An identifier that begins with a letter or `_` and is followed by letters, numbers, or `_`. |
+| 6     | `SymbolTokenizer`     | Built-in symbol token.                                                                      |
 
-Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L15-L34) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L15) (excerpt; see source for context).
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -84,12 +86,12 @@ Discussions does not construct its own lexer; the [Core](https://github.com/Zong
 
 Built-in tokens are roughly divided into four categories:
 
-| token type | Example | Description |
-| --- | --- | --- |
-| `Constant` | `null`、`true`、`30L`、`4.5`、`5.5m`、`'text'` | Literal constant, `Token.Value` will save the parsed .NET value. |
-| `Identifier` | `Name`、`_abc123`、`Field1` | Variable name, field name, parameter name, method name, or caller-defined identifier. |
-| `Symbol` | `+`、`-`、`*`、`/`、`==`、`&&`、`??`、`(`、`)`、`[`、`]` | Built-in operator or delimiter. |
-| `Keyword` | `in`、`between` | Will only appear if `KeywordTokenizer` is explicitly added by the caller. |
+| token type   | Example                                        | Description                                                                           |
+| ------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `Constant`   | `null`、`true`、`30L`、`4.5`、`5.5m`、`'text'`      | Literal constant, `Token.Value` will save the parsed .NET value.                      |
+| `Identifier` | `Name`、`_abc123`、`Field1`                      | Variable name, field name, parameter name, method name, or caller-defined identifier. |
+| `Symbol`     | `+`、`-`、`*`、`/`、`==`、`&&`、`??`、`(`、`)`、`[`、`]` | Built-in operator or delimiter.                                                       |
+| `Keyword`    | `in`、`between`                                 | Will only appear if `KeywordTokenizer` is explicitly added by the caller.             |
 
 Numeric literals start with numbers: without a decimal point, the default parsing is `int`, and with a decimal point, the default parsing is `double`; the suffix `L` represents `long`, `F` represents `float`, `D` represents `double`, and `M` represents `decimal`. Numbers cannot end with a decimal point or contain multiple decimal points.
 
@@ -97,13 +99,13 @@ Strings can be wrapped in single quotes or double quotes and support common esca
 
 Built-in symbols cover common operations and separation scenarios:
 
-| Category | symbol |
-| --- | --- |
-| Arithmetic | `+`、`-`、`*`、`/`、`%` |
-| logic and comparison | `!`、`&&`、`||`、`==`、`!=`、`<`、`<=`、`>`、`>=` |
-| Null values and conditions | `??`、`?`、`:` |
-| access and separation | `.`、`,`、`;`、`|` |
-| brackets | `(`、`)`、`[`、`]`、`{`、`}` |
+| Category                   | symbol                  |
+| -------------------------- | ----------------------- |
+| Arithmetic                 | `+`、`-`、`*`、`/`、`%`     |
+| logic and comparison       | `!`、`&&`、\`             |
+| Null values and conditions | `??`、`?`、`:`            |
+| access and separation      | `.`、`,`、`;`、\`          |
+| brackets                   | `(`、`)`、`[`、`]`、`{`、`}` |
 
 {% hint style="warning" %}
 The numeric minus sign is not part of a numeric literal. The expression `-30L` is scanned as the symbol `-` and the constant `30L`, and whether it is interpreted as a negative number is determined by subsequent syntax parsing or evaluation stages.
@@ -113,7 +115,7 @@ The numeric minus sign is not part of a numeric literal. The expression `-30L` i
 
 The default lexicalizer does not enable business keywords, so texts such as `in` and `between` will first be recognized as identifiers. When you need the domain keyword, you can create a new `Lexer` instance and put `KeywordTokenizer` before `IdentifierTokenizer`.
 
-Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Expressions/LexerTest.cs#L139-L150) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Expressions/LexerTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs#L139) (excerpt; see source for context).
 
 {% code title="LexerTest.cs" %}
 ```csharp
@@ -146,7 +148,7 @@ One principle should be followed when implementing a custom tokenizer: only retu
 
 `IExpressionEvaluator` defines the common shape for expression evaluation. The caller passes in an expression text, a collection of optional variables, and optional run options, and the evaluator returns an object result.
 
-Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L12-L30) (excerpt).
+Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L14) (excerpt; see source for context).
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -182,7 +184,7 @@ The above is the actual test of the Python plugin. Subtract is a static method i
 
 `ExpressionEvaluatorOptions` uses `Console.In`, `Console.Out` and `Console.Error` by default, and the input and output can also be replaced by static methods or extension methods.
 
-Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/python/test/PythonExpressionEvaluatorTest.cs#L96-L114) (excerpt).
+Source: [framework/externals/python/test/PythonExpressionEvaluatorTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/python/test/PythonExpressionEvaluatorTest.cs#L98) (excerpt; see source for context).
 
 {% code title="PythonExpressionEvaluatorTest.cs" %}
 ```csharp
@@ -228,14 +230,14 @@ Do not concatenate tokenization results directly into SQL, scripts, or command t
 
 ## Sub Namespace
 
-| namespace | Description |
-| --- | --- |
+| namespace                           | Description                                                                                                                |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `Zongsoft.Expressions.Tokenization` | Built-in tokenizer, literal tokenizer base class and keyword, string, number, boolean, null, identifier, symbol tokenizer. |
 
 ## Related Resources
 
 * [Expressions source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions)
 * [Tokenization source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Expressions/Tokenization)
-* [Lexer test](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Expressions/LexerTest.cs)
-* [Service Discovery](services.md#search-by-parameters)
+* [Lexer test](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Expressions/LexerTest.cs)
+* [Service Discovery](services/#search-by-parameters)
 * [data engine conditions and operand](../data/conditions-and-operands.md)

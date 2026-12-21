@@ -1,11 +1,13 @@
 ---
-description: "Understand TCP packetization, handler lifecycle, and resource ownership when working with network communication components."
+description: >-
+  Understand TCP packetization, handler lifecycle, and resource ownership when
+  working with network communication components.
 icon: network-wired
 ---
 
 # Network Communication
 
-`Zongsoft.Net` provides TCP-based clients, servers, channels and packetizers, as well as FTP file system integration. It is suitable for device communication or existing binary protocol integration; if the requirement is persistent messaging and consumer acknowledgments across services, you should read [Message Queues](messaging.md) first.
+`Zongsoft.Net` provides TCP-based clients, servers, channels and packetizers, as well as FTP file system integration. It is suitable for device communication or existing binary protocol integration; if the requirement is persistent messaging and consumer acknowledgments across services, you should read [Message Queues](messaging/) first.
 
 ## Why Does TCP Need Subcontracting?
 
@@ -13,10 +15,10 @@ TCP provides an ordered stream of bytes. What the sender writes once may be read
 
 The packetizer is responsible for reducing the byte stream into protocol packets. Both parties must agree on the same format and check length, encoding and content.
 
-| mode | behavior | Applicable premise |
-| --- | --- | --- |
-| `Headed` | Divide packets using a four-byte big-endian length header | The peer also uses the same length header protocol |
-| `Headless` | Deliver content as currently readable data | The upper layer resolves the boundary by itself, or the protocol is inherently a flow |
+| mode       | behavior                                                  | Applicable premise                                                                    |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `Headed`   | Divide packets using a four-byte big-endian length header | The peer also uses the same length header protocol                                    |
+| `Headless` | Deliver content as currently readable data                | The upper layer resolves the boundary by itself, or the protocol is inherently a flow |
 
 Don't use `Headless` as a shortcut to "omit the length header but still receive the complete message every time". For text line protocols, read across half lines, multiple lines, maximum length, and unfinished lines before disconnecting should be handled.
 

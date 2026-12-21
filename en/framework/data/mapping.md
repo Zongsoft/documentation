@@ -1,10 +1,11 @@
 ---
-description: "Explanation mapping with Forum composite key, topic body relationship and sequence number configuration of Discussions."
+description: >-
+  Explanation mapping with Forum composite key, topic body relationship and
+  sequence number configuration of Discussions.
 icon: table
 ---
 
 # Mapping Files
-
 
 .mapping maps the domain model to the database structure. It declares tables, keys, fields and navigation relationships, and can be delivered with business plugins; it does not create a database itself, nor perform migrations. The mapping for Discussions is placed in a single [Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping), and the container name is Discussions.
 
@@ -14,7 +15,7 @@ The following is the definition of the key and number attributes within the Foru
 
 The following is the definition of the key and number attributes within the Forum entity. See the source file for peripheral entity declarations and other attributes.
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L197-L203) (excerpt).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L197) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -28,11 +29,11 @@ Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussio
 ```
 {% endcode %}
 
-The Forum key consists of SiteId and ForumId. ForumId uses an external serial number divided by SiteId. Forums with the same ForumId on another site cannot be regarded as the same object. The entity qualified name is Discussions.Forum and the physical table name is Discussions_Forum.
+The Forum key consists of SiteId and ForumId. ForumId uses an external serial number divided by SiteId. Forums with the same ForumId on another site cannot be regarded as the same object. The entity qualified name is Discussions.Forum and the physical table name is Discussions\_Forum.
 
 ## How to Cite the Forum and Text in a Topic
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L278-L281) (excerpt).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L278) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -45,7 +46,7 @@ Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussio
 
 The link.port of the relationship points to the target attribute, and the anchor refers to the current entity attribute. The above relationship is located in the ForumUser entity, see the source file for the complete context; the Forum navigation with the same name also exists in the topic. The composite key relationship should connect both site and forum numbers.
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L330-L332) (excerpt).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L330) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml
@@ -59,7 +60,7 @@ The topic's Post is a required body post. ThreadService.OnInsert will include th
 
 ## Scalars, Default Values, and Immutable Fields
 
-Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.mapping#L293-L300) (excerpt).
+Source: [src/Zongsoft.Discussions.mapping](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.mapping#L293) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.mapping" %}
 ```xml

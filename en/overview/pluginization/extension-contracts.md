@@ -1,5 +1,8 @@
 ---
-description: "An extension point is composed of a composition path and behavioral agreements; give filters, validators, and events maintainable collaboration contracts."
+description: >-
+  An extension point is composed of a composition path and behavioral
+  agreements; give filters, validators, and events maintainable collaboration
+  contracts.
 icon: diagram-project
 ---
 
@@ -15,8 +18,8 @@ The forum's [Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussion
 
 This composition carries two responsibilities:
 
-- The module side provides an **extensible collection**: `expose` brings the accessor's `Filters` collection into the plugin tree as a stable mount target.
-- The filter side provides **objects that meet its requirements**: `type` on an `object` describes the builtin type to construct, and the builtin name is a tree node name.
+* The module side provides an **extensible collection**: `expose` brings the accessor's `Filters` collection into the plugin tree as a stable mount target.
+* The filter side provides **objects that meet its requirements**: `type` on an `object` describes the builtin type to construct, and the builtin name is a tree node name.
 
 The path is only part of the contract. Existing filters also match models: `PostFilter` handles posts, while `ThreadFilter` handles threads and their content. A successful mount does not mean every query runs that filter. An external plugin contributing to this collection must understand matching conditions, processing stages, and object lifetimes — not merely copy the path string.
 
@@ -28,12 +31,12 @@ _The left side shows where the filters attach in the plugin tree; the right side
 
 Modules do not have to collaborate through one mechanism. Ask first what the collaboration must accomplish, then choose:
 
-| Collaboration need | Mechanism to use | Agreement to write down |
-| --- | --- | --- |
-| The caller must get this operation's result | Call a service through an explicit contract | Input, result, permissions, timeout, and failure semantics |
-| The owner lets others join a processing step | Contribute a filter, handler, or driver at an extension point | Applicability, order, shared state, and exception handling |
-| Several interested parties learn that a fact happened | Define an event and its handling | Timing, payload, and the impact of a failing subscriber |
-| Work must cross processes or survive delivery failures | Use messaging with a persistence strategy | Acknowledgment, retry, duplicate handling, and recovery ownership |
+| Collaboration need                                     | Mechanism to use                                              | Agreement to write down                                           |
+| ------------------------------------------------------ | ------------------------------------------------------------- | ----------------------------------------------------------------- |
+| The caller must get this operation's result            | Call a service through an explicit contract                   | Input, result, permissions, timeout, and failure semantics        |
+| The owner lets others join a processing step           | Contribute a filter, handler, or driver at an extension point | Applicability, order, shared state, and exception handling        |
+| Several interested parties learn that a fact happened  | Define an event and its handling                              | Timing, payload, and the impact of a failing subscriber           |
+| Work must cross processes or survive delivery failures | Use messaging with a persistence strategy                     | Acknowledgment, retry, duplicate handling, and recovery ownership |
 
 The mechanisms can be combined; for example, a service completes an operation and schedules an external index update after commit. But a step that must succeed before a transaction can be confirmed should not become an unacknowledged notification just to feel “decoupled.” Events reduce references to concrete subscribers, but they also move part of the dependency into event semantics and operational diagnostics.
 
@@ -45,17 +48,17 @@ The forum's current [Module](https://github.com/Zongsoft/discussions/blob/main/s
 
 Suppose the product wants third parties to add post-approval handlers. At review time you should at least produce the following statement. This is an extension design suggestion, not an API the forum already offers:
 
-- **Owner and entry**: who maintains the extension point, which plugin contributors must depend on, and which contract the target collection accepts.
-- **Input and applicability**: whether input is committed business identifiers or mutable objects, how a site is identified, and which operations trigger processing.
-- **Order and concurrency**: whether multiple handlers have an order, run concurrently, or may be invoked repeatedly. File order is not a business-order guarantee.
-- **Failure and lifecycle**: whether an exception affects the main operation, who records and retries, and whether shutdown waits for in-flight work.
-- **Compatibility and validation**: how new fields are handled, whether old plugins keep working, and whether the business still works with no contributed handler.
+* **Owner and entry**: who maintains the extension point, which plugin contributors must depend on, and which contract the target collection accepts.
+* **Input and applicability**: whether input is committed business identifiers or mutable objects, how a site is identified, and which operations trigger processing.
+* **Order and concurrency**: whether multiple handlers have an order, run concurrently, or may be invoked repeatedly. File order is not a business-order guarantee.
+* **Failure and lifecycle**: whether an exception affects the main operation, who records and retries, and whether shutdown waits for in-flight work.
+* **Compatibility and validation**: how new fields are handled, whether old plugins keep working, and whether the business still works with no contributed handler.
 
 The more mutable objects an extension point exposes, the more easily external plugins depend on internals. For an extension meant to be compatible over time, provide input and output proportional to the operation's purpose. Do not turn the whole service container, data accessor, and internal object graph into a public protocol.
 
 ## Review Plugin Dependencies and Project References Together
 
-The forum's [Web manifest](https://github.com/Zongsoft/discussions/blob/main/api/Zongsoft.Discussions.Web.plugin) depends on the domain plugin. Assembly references make types compilable, manifest dependencies describe runtime composition order, and deployment carries the files to the target environment. All three should match the actual call relationships; declaring a name in a manifest does not download a NuGet package.
+The forum's [Web manifest](https://github.com/Zongsoft/discussions/blob/main/src/api/Zongsoft.Discussions.Web.plugin) depends on the domain plugin. Assembly references make types compilable, manifest dependencies describe runtime composition order, and deployment carries the files to the target environment. All three should match the actual call relationships; declaring a name in a manifest does not download a NuGet package.
 
 If two business plugins must reference each other's internal services and wait for each other's objects at startup, first ask whether the collaboration responsibility can be reassigned: extract a stable public contract, or let one higher-level component own the complete flow. Dependencies that need an immediate result should stay explicit; replacing them with string service names does not make the dependency disappear. For module service fallback, see the [Plugin Application Model](../../framework/plugins/application-model.md).
 
@@ -63,10 +66,10 @@ If two business plugins must reference each other's internal services and wait f
 
 A failure record containing only `Discussions` may leave the reader unsure whether it means a module, a plugin, or a configuration section. The forum shows the distinction clearly:
 
-- Plugin name: `Zongsoft.Discussions.Web` (used for manifest dependencies and composition order).
-- Module name: `Discussions` (the resolution domain for module services).
-- Builtin name: `PostFilter` (a node under the accessor's filter collection).
-- Configuration name: option sections starting with `/Discussions`.
+* Plugin name: `Zongsoft.Discussions.Web` (used for manifest dependencies and composition order).
+* Module name: `Discussions` (the resolution domain for module services).
+* Builtin name: `PostFilter` (a node under the accessor's filter collection).
+* Configuration name: option sections starting with `/Discussions`.
 
 Each participates in plugin dependencies, module lookup, tree-node location, or configuration reading respectively, and they are not interchangeable. When adding a public path, service alias, or configuration key, state its owner and scope, and keep the names existing consumers already use.
 
@@ -80,6 +83,6 @@ Once the contract is clear, maintainers can judge whether a new plugin is compat
 
 ## Further Reading
 
-- Elux's [micro-module design](https://github.com/hiisea/elux/blob/main/docs/designed/micro-module.md) discusses module autonomy and inter-module collaboration (including its evented Action mechanism); this article is about Zongsoft's plugin tree, service resolution, and failure handling, whose runtime behavior follows the linked Zongsoft implementation.
-- Extension paths and service syntax: [Plugin Manifests and Loading](../../framework/plugins/plugin-file.md).
-- Module services and builtin collaboration: [Builtins and Services](../../framework/plugins/builtins-and-services.md).
+* Elux's [micro-module design](https://github.com/hiisea/elux/blob/main/docs/designed/micro-module.md) discusses module autonomy and inter-module collaboration (including its evented Action mechanism); this article is about Zongsoft's plugin tree, service resolution, and failure handling, whose runtime behavior follows the linked Zongsoft implementation.
+* Extension paths and service syntax: [Plugin Manifests and Loading](../../framework/plugins/plugin-file.md).
+* Module services and builtin collaboration: [Builtins and Services](../../framework/plugins/builtins-and-services.md).

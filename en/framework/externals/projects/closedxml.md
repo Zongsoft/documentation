@@ -1,17 +1,19 @@
 ---
-description: "ClosedXml project's capability scope, deployment products, integration entry and usage boundaries."
+description: >-
+  ClosedXml project's capability scope, deployment products, integration entry
+  and usage boundaries.
 icon: plug
 ---
 
-# ClosedXml
+# ClosedXml (closedxml)
 
 Business model integration Excel data archiving, extraction and template services are suitable for processes such as exporting business records, manually filling them in and then importing them.
 
-| Item | value |
-| --- | --- |
-| source code directory | `externals/closedxml` |
-| main bag | `Zongsoft.Externals.ClosedXml` |
-| Companion theme | [Spreadsheet and Template Extensions](../documents.md) |
+| Item                  | value                                                  |
+| --------------------- | ------------------------------------------------------ |
+| source code directory | `externals/closedxml`                                  |
+| main bag              | `Zongsoft.Externals.ClosedXml`                         |
+| Companion theme       | [Spreadsheet and Template Extensions](../documents.md) |
 
 ## Deployment and Usage Portal
 
@@ -42,4 +44,4 @@ For specific configuration, calling examples and related basic concepts, see [Sp
 
 ## Further Reading
 
-[Browse extensions by project](README.md) · [Spreadsheet and Template Extensions](../documents.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/closedxml)
+[Browse extensions by project](./) · [Spreadsheet and Template Extensions](../documents.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/closedxml)

@@ -1,5 +1,7 @@
 ---
-description: "Understand meters, gauges, labels and exports from real authentication metrics from the framework security module."
+description: >-
+  Understand meters, gauges, labels and exports from real authentication metrics
+  from the framework security module.
 icon: chart-line
 ---
 
@@ -9,7 +11,7 @@ Telemetry metrics summarize multiple operations into an observable quantity or d
 
 ## Create Module Meter
 
-Source: [framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Meter.cs#L48-L57) (excerpt).
+Source: [framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Meter.cs#L61) (excerpt; see source for context).
 
 {% code title="Module.Meter.cs" %}
 ```csharp
@@ -30,7 +32,7 @@ internal Diagnostor()
 
 ## Define Certification Instrument
 
-Source: [framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Meter.cs#L61-L72) (excerpt).
+Source: [framework/Zongsoft.Security/src/Module.Meter.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Meter.cs#L74) (excerpt; see source for context).
 
 {% code title="Module.Meter.cs" %}
 ```csharp
@@ -53,7 +55,7 @@ Authenticated and Authenticating are two Counters, used at different stages. Fil
 
 ## Record Measurements During Real Events
 
-Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Module.Events.cs#L102-L109) (excerpt).
+Source: [framework/Zongsoft.Security/src/Module.Events.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Module.Events.cs#L114) (excerpt; see source for context).
 
 {% code title="Module.Events.cs" %}
 ```csharp
@@ -72,13 +74,13 @@ The measurement is an authentication attempt and the label distinguishes Scheme 
 
 ## Acquisition and Export Are Subsequent Steps
 
-Creating a Meter and recording a Counter does not mean that the external backend has received the data. You also need to select sources, configure exporters and transport endpoints, and actually produce measurements. See [diagnostics extension](../../diagnostics.md) for the actual configuration.
+Creating a Meter and recording a Counter does not mean that the external backend has received the data. You also need to select sources, configure exporters and transport endpoints, and actually produce measurements. See [diagnostics extension](../../diagnostics/) for the actual configuration.
 
-| signal | Questions suitable to be answered |
-| --- | --- |
-| Log | What happened in a certain operation and what is the exception call chain? |
+| signal    | Questions suitable to be answered                                                                  |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Log       | What happened in a certain operation and what is the exception call chain?                         |
 | indicator | How many times in a period of time, what is the distribution, and whether there is abnormal growth |
-| Track | Which components does a request go through and how long does each period take? |
+| Track     | Which components does a request go through and how long does each period take?                     |
 
 The three can be related, but the complete business process cannot be deduced from just one indicator count. To monitor posts or file storage, if you want to join Discussions, you should first determine the business success point, failure classification, and transaction boundaries. You cannot directly rename the security module's counts to forum statistics.
 

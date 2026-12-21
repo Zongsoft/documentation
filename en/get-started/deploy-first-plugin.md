@@ -1,5 +1,7 @@
 ---
-description: "Deploy the Discussions field and web plugin along with the existing hosting solution."
+description: >-
+  Deploy the Discussions field and web plugin along with the existing hosting
+  solution.
 icon: rocket
 ---
 
@@ -9,7 +11,7 @@ This article uses the real web host of the hosting repository and the Discussion
 
 ## 1. Confirm That the Existing Solution Already Contains Business Plugins
 
-Source: [hosting/web/web.deploy](https://github.com/Zongsoft/hosting/blob/064f7cb4c05e3d0b7182b350655126e5e658b8f9/web/web.deploy#L29-L31) (excerpt from earlier revision 064f7cb4).
+Source: [hosting/web/web.deploy](https://github.com/Zongsoft/hosting/blob/main/web/web.deploy#L29) (excerpt; see source for context).
 
 {% code title="web.deploy" %}
 ```ini

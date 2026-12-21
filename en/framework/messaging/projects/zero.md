@@ -1,17 +1,19 @@
 ---
-description: "Deployment, connections, protocol mapping and reliability boundaries of the ZeroMQ messaging project."
+description: >-
+  Deployment, connections, protocol mapping and reliability boundaries of the
+  ZeroMQ messaging project.
 icon: message
 ---
 
-# ZeroMQ
+# ZeroMQ (zero)
 
-Based on NetMQ, it provides queues, built-in Broker and event/request response adaptation, which is suitable for internal message communication where the application controls the protocol and deployment boundaries. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../../messaging.md) for cross-project comparison and complete calling examples.
+Based on NetMQ, it provides queues, built-in Broker and event/request response adaptation, which is suitable for internal message communication where the application controls the protocol and deployment boundaries. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../) for cross-project comparison and complete calling examples.
 
-| Item | value |
-| --- | --- |
-| source code directory | `messaging/zero` |
-| NuGet package | `Zongsoft.Messaging.ZeroMQ` |
-| provider and connection driver name | `ZeroMQ` |
+| Item                                | value                       |
+| ----------------------------------- | --------------------------- |
+| source code directory               | `messaging/zero`            |
+| NuGet package                       | `Zongsoft.Messaging.ZeroMQ` |
+| provider and connection driver name | `ZeroMQ`                    |
 
 ## Deployment and Connection
 
@@ -24,7 +26,7 @@ nuget:Zongsoft.Messaging.ZeroMQ
 ```
 {% endcode %}
 
-Source: [framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/samples/client/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
+Source: [framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/samples/client/Program.cs#L17) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -37,7 +39,7 @@ Discussions currently does not have a business process that integrates this queu
 
 ## Subscription Entry in the Example
 
-Source: [framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/samples/client/Program.cs#L41-L55) (excerpt from earlier revision 590979a3).
+Source: [framework/messaging/zero/samples/client/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/samples/client/Program.cs#L41) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -71,7 +73,7 @@ The same logical topic can be mapped to an online topic with Group prefix, and s
 2. Verify at-most-once publishing and subscribing with independent test groups and topics.
 3. When reliability is required, press the storage topic to inject the factory and verify it at least once, confirm and restart the Broker for recovery.
 
-Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../../messaging.md) for a complete example.
+Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../) for a complete example.
 
 ## Reliability Boundary
 
@@ -83,4 +85,4 @@ The fault experiment needs to distinguish between publishing results, Broker acc
 
 ## Project Resources
 
-[Message item index](README.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/zero)
+[Message item index](./) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/zero)

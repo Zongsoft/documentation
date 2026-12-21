@@ -1,16 +1,16 @@
 ---
-description: "BitVector32 and BitVector64 bit tag structures."
+description: BitVector32 and BitVector64 bit tag structures.
 icon: code
 ---
 
-# BitVector
+# Bit Vector
 
 `BitVector32` and `BitVector64` are used to compress multiple Boolean states into an integer value, suitable for saving low-cost tags such as flag bits, status bits and permission bits.
 
 ## Type Relationship
 
-| Type | Description |
-| --- | --- |
+| Type          | Description                                     |
+| ------------- | ----------------------------------------------- |
 | `BitVector32` | Saves a set of bit tags using a 32-bit integer. |
 | `BitVector64` | Saves a set of bit tags using a 64-bit integer. |
 
@@ -18,7 +18,7 @@ icon: code
 
 A bit vector can compress multiple Boolean states into a single integer. The `bit` parameter in the indexer represents a bit mask, not a zero-based sequence number.
 
-Source: [framework/Zongsoft.Core/test/unit/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ConvertTest.cs#L92-L110) (excerpt).
+Source: [framework/Zongsoft.Core/test/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ConvertTest.cs#L94) (excerpt; see source for context).
 
 {% code title="ConvertTest.cs" %}
 ```csharp

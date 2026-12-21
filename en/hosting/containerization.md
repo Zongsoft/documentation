@@ -1,5 +1,7 @@
 ---
-description: "Prepare development dependencies using repository Podman manifests, identifying ports, mounts, and persistence boundaries."
+description: >-
+  Prepare development dependencies using repository Podman manifests,
+  identifying ports, mounts, and persistence boundaries.
 icon: boxes-stacked
 ---
 
@@ -9,14 +11,14 @@ The hosting repository's Podman manifest is primarily used to prepare developmen
 
 ## Existing List
 
-| Checklist | Pod name | Purpose |
-| --- | --- | --- |
-| `zongsoft.pod-host.yaml` | `zongsoft` | Development/build host environment and workspace mounting |
-| `zongsoft.pod-redis.yaml` | `zongsoft.caching` | Redis |
-| `zongsoft.pod-etcd.yaml` | `zongsoft.distributed` | etcd, map 2379 |
-| `zongsoft.pod-mysql.yaml` | `zongsoft.data` | MySQL, mapping 3306 |
-| `zongsoft.pod-postgres.yaml` | `zongsoft.data` | PostgreSQL, mapping 5432 |
-| `zongsoft.pod-rustfs.yaml` | `zongsoft.io` | S3 compatible storage |
+| Checklist                    | Pod name               | Purpose                                                   |
+| ---------------------------- | ---------------------- | --------------------------------------------------------- |
+| `zongsoft.pod-host.yaml`     | `zongsoft`             | Development/build host environment and workspace mounting |
+| `zongsoft.pod-redis.yaml`    | `zongsoft.caching`     | Redis                                                     |
+| `zongsoft.pod-etcd.yaml`     | `zongsoft.distributed` | etcd, map 2379                                            |
+| `zongsoft.pod-mysql.yaml`    | `zongsoft.data`        | MySQL, mapping 3306                                       |
+| `zongsoft.pod-postgres.yaml` | `zongsoft.data`        | PostgreSQL, mapping 5432                                  |
+| `zongsoft.pod-rustfs.yaml`   | `zongsoft.io`          | S3 compatible storage                                     |
 
 The MySQL and PostgreSQL manifests use the same Pod name and should not be treated as two environments that can be started independently at the same time without checking. When coexistence is required, resource naming and network organization should be specified by the environment scheme.
 

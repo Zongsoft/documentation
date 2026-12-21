@@ -1,5 +1,7 @@
 ---
-description: "Prepare SDK, tooling, and source build output based on selected tutorials, distinguishing package usage from framework source code development."
+description: >-
+  Prepare SDK, tooling, and source build output based on selected tutorials,
+  distinguishing package usage from framework source code development.
 icon: list-check
 ---
 
@@ -11,18 +13,18 @@ Learning plugin usage allows you to get the framework directly from NuGet withou
 
 ## Choose a Path
 
-| target | Required content | starting point |
-| --- | --- | --- |
-| Create a minimal plugin application | Match SDK, deployment tools, available package sources | [first plugin](deploy-first-plugin.md) |
-| Debugging frameworks and existing hosts | Git, framework/hosting source code, matching compilation output | [Host Overview](../hosting/hosting.md) |
-| Connect to a database or messaging system | Previous content and selected external services | Corresponding driver and connection topics |
+| target                                    | Required content                                                | starting point                             |
+| ----------------------------------------- | --------------------------------------------------------------- | ------------------------------------------ |
+| Create a minimal plugin application       | Match SDK, deployment tools, available package sources          | [first plugin](deploy-first-plugin.md)     |
+| Debugging frameworks and existing hosts   | Git, framework/hosting source code, matching compilation output | [Host Overview](../hosting/hosting.md)     |
+| Connect to a database or messaging system | Previous content and selected external services                 | Corresponding driver and connection topics |
 
 ## Development Guidelines
 
 Before writing business plugins or Web APIs, developers should read and follow these guidelines:
 
-- [C# Coding Guidelines](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.csharp.guidelines.md) (in Chinese): follow consistent naming, formatting, and coding conventions when writing and reviewing C# code.
-- [REST API Design Guidelines](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.rest-api.guidelines.md) (in Chinese): follow the conventions for resource names, HTTP methods, status codes, and parameters when designing and implementing HTTP APIs.
+* [C# Coding Guidelines](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.csharp.guidelines.md) (in Chinese): follow consistent naming, formatting, and coding conventions when writing and reviewing C# code.
+* [REST API Design Guidelines](https://github.com/Zongsoft/Guidelines/blob/main/zongsoft.rest-api.guidelines.md) (in Chinese): follow the conventions for resource names, HTTP methods, status codes, and parameters when designing and implementing HTTP APIs.
 
 Use the latest versions at these links. Read examples alongside the guidelines, and check compliance during development and code review.
 
@@ -45,15 +47,13 @@ SDK is used for compilation and runtime is used for execution. Installing a newe
 When the source code path is required, it is recommended to put the repository in the same parent directory:
 
 {% code title="Workspace.layout" %}
-```text
+```
 Zongsoft/
 	framework/
 	discussions/
 	hosting/
 	tools/
-	documentation/
-		zh/
-		en/
+	documentation.en/
 ```
 {% endcode %}
 

@@ -1,16 +1,17 @@
 ---
-description: "Template data assembly is explained with the Discussions user archive provider and user-list.xlsx."
+description: >-
+  Template data assembly is explained with the Discussions user archive provider
+  and user-list.xlsx.
 icon: table
 ---
 
 # Spreadsheet and Template Extensions
 
-
 Discussions provides the real user list template docs/templates/user-list.xlsx, as well as the UserDataTemplateModelProvider. This case illustrates how the business prepares archived data, and how the spreadsheet engine consumes templates is determined by the implementation of the host deployment.
 
 ## Template Model Provider
 
-Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Features/Archiving/UserDataTemplateModelProvider.cs#L33-L37) (excerpt).
+Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L41) (excerpt; see source for context).
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -26,7 +27,7 @@ The provider name is User-List. It participates in template model matching throu
 
 ## From Filters to Users
 
-Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54-L69) (excerpt from earlier revision 9d61ac85).
+Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Features/Archiving/UserDataTemplateModelProvider.cs#L54) (excerpt; see source for context).
 
 {% code title="UserDataTemplateModelProvider.cs" %}
 ```csharp
@@ -53,7 +54,7 @@ When the input is a stream, it is first deserialized into UserProfileCriteria; t
 
 ## Templates Are Delivered with the Web Package
 
-Source: [api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/api/Zongsoft.Discussions.Web.deploy#L4-L5) (excerpt).
+Source: [src/api/Zongsoft.Discussions.Web.deploy](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/api/Zongsoft.Discussions.Web.deploy#L4) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.Web.deploy" %}
 ```ini

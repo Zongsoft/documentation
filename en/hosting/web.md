@@ -1,31 +1,33 @@
 ---
-description: "Start the plugin architecture HTTP host, organize the site configuration, and verify the controller and runtime environment."
+description: >-
+  Start the plugin architecture HTTP host, organize the site configuration, and
+  verify the controller and runtime environment.
 icon: globe
 ---
 
 # Web Host
 
-Web hosting hosts controllers, authentication and authorization, and HTTP protocol extensions. The business interface is provided by the plugin, and the host entrance is responsible for establishing the running pipeline and site context. See [Web Fundamentals](../framework/web.md) for frame capabilities.
+Web hosting hosts controllers, authentication and authorization, and HTTP protocol extensions. The business interface is provided by the plugin, and the host entrance is responsible for establishing the running pipeline and site context. See [Web Fundamentals](../framework/web/) for frame capabilities.
 
 ## Default Site
 
 The current repository actually provides `web/default`. The management end, merchant end, client end, callback gateway, etc. are examples of site divisions that can be established based on business, and are not complete products that already exist.
 
-The sample passes `host=web`, `site=default`, and `daemon=zongsoft.web`, redirects the root path to `/Application`, and runs the application.
+The current entry is passed in `host=web`, `site=default`, `daemon=zongsoft.web`, redirect the root path to `/Application` and then run the application:
 
-Import `System.Threading.Tasks`, `Microsoft.AspNetCore.Builder`, and `Microsoft.AspNetCore.Http` for this `Main` method. Await `WebAsync` for initialization, then await `RunAsync` through execution and disposal. See [Application.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins.Web/src/Application.cs) for the API.
+Source: [hosting/web/default/Program.cs](https://github.com/Zongsoft/hosting/blob/main/web/default/Program.cs#L12) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
-static async Task Main(string[] args)
+static void Main(string[] args)
 {
-	var app = await Zongsoft.Web.Application.WebAsync([..args, "host=web", "site=default", "daemon=zongsoft.web"]);
+	var app = Zongsoft.Web.Application.Web([..args, "host=web", "site=default", "daemon=zongsoft.web"]);
 
 	//如果要启用私有部署模式则打开下行代码注释
 	//app.Configuration["Deployment"] = "private";
 
 	app.Map("/", ctx => { ctx.Response.Redirect("/Application"); return Task.CompletedTask; });
-	await app.RunAsync();
+	app.Run();
 }
 ```
 {% endcode %}

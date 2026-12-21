@@ -1,16 +1,17 @@
 ---
-description: "Understanding plugin builtin and container services from Discussions module instances, validators and command dependencies."
+description: >-
+  Understanding plugin builtin and container services from Discussions module
+  instances, validators and command dependencies.
 icon: book-open
 ---
 
 # Builtins and Services
 
-
 Builtins are objects in the plugin tree and their assembly descriptions, and services are capabilities resolved through the container. A module instance can be referenced by the plugin tree at the same time and organize business objects through its own service container.
 
 ## Reuse Existing Objects
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L20-L29) (excerpt).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L20) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -31,7 +32,7 @@ Use value here to refer to the existing Module.Current to avoid creating a secon
 
 ## Services Are Discovered from Assembly
 
-Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/ForumService.cs#L31-L36) (excerpt).
+Source: [src/Services/ForumService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ForumService.cs#L41) (excerpt; see source for context).
 
 {% code title="ForumService.cs" %}
 ```csharp
@@ -48,7 +49,7 @@ After the assembly is loaded and scanned, the Service attribute description is r
 
 ## Commands Depend on Business Services
 
-Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Services/Commands/MessageSendCommand.cs#L48-L49) (excerpt).
+Source: [src/Services/Commands/MessageSendCommand.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/Commands/MessageSendCommand.cs#L58) (excerpt; see source for context).
 
 {% code title="MessageSendCommand.cs" %}
 ```csharp

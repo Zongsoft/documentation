@@ -1,5 +1,7 @@
 ---
-description: "Understand lock contention, leases, renewals, fencing tokens, and handling after loss of ownership through the Redis multi-process paradigm."
+description: >-
+  Understand lock contention, leases, renewals, fencing tokens, and handling
+  after loss of ownership through the Redis multi-process paradigm.
 icon: lock
 ---
 
@@ -17,23 +19,23 @@ Zongsoft.Services.Distributing is used to coordinate short-term access to the sa
 
 ## Core Types
 
-| Type | What you care about when using |
-| --- | --- |
-| [IDistributedLockManager](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockManager.cs) | AcquireAsync gets the handle, GetExpiryAsync queries the remaining lease, and ReleaseAsync releases by ownership token. |
-| [IDistributedLock](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLock.cs) | EnterAsync waits for entry, RenewAsync manually renews, and releases the handle to end use. |
-| [DistributedLockOptions](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockOptions.cs) | Expiry must be positive; RenewalInterval specifies the auto-renewal interval. |
-| [DistributedLockBase](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockBase.cs) | Encapsulates waiting, holding time, renewal and release; specific atomic operations are the responsibility of the implementation. |
-| [IDistributedLockTokenizer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockTokenizer.cs) | Generate a byte ownership token Token; this random token has a different purpose than the incremented FencingToken. |
+| Type                                                                                                                                              | What you care about when using                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [IDistributedLockManager](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockManager.cs)     | AcquireAsync gets the handle, GetExpiryAsync queries the remaining lease, and ReleaseAsync releases by ownership token.           |
+| [IDistributedLock](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLock.cs)                   | EnterAsync waits for entry, RenewAsync manually renews, and releases the handle to end use.                                       |
+| [DistributedLockOptions](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockOptions.cs)       | Expiry must be positive; RenewalInterval specifies the auto-renewal interval.                                                     |
+| [DistributedLockBase](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/DistributedLockBase.cs)             | Encapsulates waiting, holding time, renewal and release; specific atomic operations are the responsibility of the implementation. |
+| [IDistributedLockTokenizer](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/Distributing/IDistributedLockTokenizer.cs) | Generate a byte ownership token Token; this random token has a different purpose than the incremented FencingToken.               |
 
 ## Lock Object Status
 
-| Properties | meaning |
-| --- | --- |
-| Key / Token | The protected resource key, and the ownership token obtained this time. |
-| IsHeld / IsUnheld | Whether the handle is recorded as held; IsHeld itself does not check whether the lease is exceeded. |
-| IsExpired | Determine whether it has expired based on the holding time of the local record. |
-| IsLocked / IsUnlocked | Whether held and unexpired, and the opposite status. |
-| FencingToken | The fencing token successfully obtained this time; if Redis fails to obtain it, it will be zero. Other implementations that do not support this capability can also return zero. |
+| Properties            | meaning                                                                                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Key / Token           | The protected resource key, and the ownership token obtained this time.                                                                                                          |
+| IsHeld / IsUnheld     | Whether the handle is recorded as held; IsHeld itself does not check whether the lease is exceeded.                                                                              |
+| IsExpired             | Determine whether it has expired based on the holding time of the local record.                                                                                                  |
+| IsLocked / IsUnlocked | Whether held and unexpired, and the opposite status.                                                                                                                             |
+| FencingToken          | The fencing token successfully obtained this time; if Redis fails to obtain it, it will be zero. Other implementations that do not support this capability can also return zero. |
 
 These states are not a real-time, strongly consistent lookup of server-side ownership. After process suspension, network delay, or server state changes, local judgment cannot replace the verification of protected storage.
 
@@ -41,7 +43,7 @@ These states are not a real-time, strongly consistent lookup of server-side owne
 
 The Redis slave example competes for the same lock in a loop, selects normal lease or automatic renewal according to configuration, and combines command cancellation with the total timeout. Here is the original snippet of the loop acquiring the lock and waiting for entry:
 
-Source: [framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L25-L28) (excerpt).
+Source: [framework/externals/redis/samples/distributedlock/slaver/RunCommand.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedlock/slaver/RunCommand.cs#L24) (excerpt; see source for context).
 
 {% code title="RunCommand.cs" %}
 ```csharp
@@ -56,7 +58,7 @@ settings, redis and linked are established by the same OnExecuteAsync method. Th
 
 If you are not ready to wait, you should check whether the handle you just obtained is IsLocked, and then decide whether to start working. Redis' current acquisition failure will return an unheld handle; just checking that it is not empty is not enough to prove that the lock has been grabbed. The framework tests clearly verify this difference:
 
-Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L38-L44) (excerpt).
+Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L38) (excerpt; see source for context).
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -70,13 +72,13 @@ Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://git
 ```
 {% endcode %}
 
-The snippet comes from SuccessfulAcquisitions_ReturnStrictlyIncreasingFencingTokens. The complete test also releases the first lock, reacquires it, and verifies that the fencing token increases. cache and KEY are from the test, not Discussions configuration.
+The snippet comes from SuccessfulAcquisitions\_ReturnStrictlyIncreasingFencingTokens. The complete test also releases the first lock, reacquires it, and verifies that the fencing token increases. cache and KEY are from the test, not Discussions configuration.
 
 ## Renewal and Loss of Ownership
 
 Redis does not automatically renew by default. When enabled, RenewalInterval must be greater than zero and less than Expiry; a null or zero value indicates off, and negative values are rejected. Actual test demonstrates renewal with 300ms lease, 75ms interval:
 
-Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/test/RedisDistributedLockTest.cs#L109-L113) (excerpt).
+Source: [framework/externals/redis/test/RedisDistributedLockTest.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/test/RedisDistributedLockTest.cs#L109) (excerpt; see source for context).
 
 {% code title="RedisDistributedLockTest.cs" %}
 ```csharp
@@ -110,11 +112,11 @@ Release and renewal respectively execute Lua scripts that compare Token and then
 
 The multi-process example submits FencingToken once each after entering the critical section and after the simulation work is completed. The expiry scenario is deliberately made to work longer than the lease, allowing the reader to observe late writes from the old holder; mutex and renew are used for comparison.
 
-| Example scenario | Observation target |
-| --- | --- |
-| mutex | The critical section is shorter than the lease, see if overlapping entries occur. |
-| expiry | Critical section exceeds lease, observe Violations and Stale counts. |
-| renew | The longer critical section cooperates with automatic renewal and observes whether the holding status is maintained during renewal. |
+| Example scenario | Observation target                                                                                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| mutex            | The critical section is shorter than the lease, see if overlapping entries occur.                                                   |
+| expiry           | Critical section exceeds lease, observe Violations and Stale counts.                                                                |
+| renew            | The longer critical section cooperates with automatic renewal and observes whether the holding status is maintained during renewal. |
 
 See [Redis distributed lock example](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedlock/README.zh-Hans.md) for complete operation. It contains two real projects, master and slave, use independent running identities, and support dedicated Redis connections.
 
@@ -124,7 +126,7 @@ The example WriteFenceAsync demonstrates token comparison using a read followed 
 
 The plugin registers a named lock manager provider through RedisServiceProvider. The real caller is WeChat CredentialManager, which parses the provider from the application service and obtains the service according to the cache configuration name:
 
-Source: [framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/wechat/src/CredentialManager.cs#L76-L80) (excerpt from earlier revision 590979a3).
+Source: [framework/externals/wechat/src/CredentialManager.cs](https://github.com/Zongsoft/framework/blob/main/externals/wechat/src/CredentialManager.cs#L76) (excerpt; see source for context).
 
 {% code title="CredentialManager.cs" %}
 ```csharp

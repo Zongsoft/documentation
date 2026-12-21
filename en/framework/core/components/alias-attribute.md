@@ -1,9 +1,9 @@
 ---
-description: "Zongsoft.Components AliasAttribute alias declaration and reading."
+description: Zongsoft.Components AliasAttribute alias declaration and reading.
 icon: tag
 ---
 
-# AliasAttribute
+# Aliases
 
 `AliasAttribute` is used to declare one or more aliases for an assembly, module, type, member, or parameter. It is commonly used to map external inputs, configuration names, command names, or plugin names to internal members.
 
@@ -11,13 +11,13 @@ The design focus of aliases is "stable matching", not display text. A component 
 
 ## Key Capabilities
 
-| Ability | Description |
-| --- | --- |
-| Multiple declarations | `AllowMultiple = true`, the same target can have multiple aliases. |
-| Inherited reading | Inherited reading is supported by default. |
-| static reading method | `GetAliases(...)` can be obtained from [`MemberInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.memberinfo) _ [Source](https://source.dot.net/#System.Private.CoreLib/MemberInfo.cs) _, [`Assembly`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.assembly) _ [Source](https://source.dot.net/#System.Private.CoreLib/Assembly.cs) _, [`Module`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.module) _ [Source](https://source.dot.net/#System.Private.CoreLib/Module.cs) _, [`ParameterInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.parameterinfo) _ [Source](https://source.dot.net/#System.Private.CoreLib/ParameterInfo.cs) _ or object read alias. |
+| Ability               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Multiple declarations | `AllowMultiple = true`, the same target can have multiple aliases.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Inherited reading     | Inherited reading is supported by default.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| static reading method | `GetAliases(...)` can be obtained from [`MemberInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.memberinfo) \_ [Source](https://source.dot.net/#System.Private.CoreLib/MemberInfo.cs) \_, [`Assembly`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.assembly) \_ [Source](https://source.dot.net/#System.Private.CoreLib/Assembly.cs) \_, [`Module`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.module) \_ [Source](https://source.dot.net/#System.Private.CoreLib/Module.cs) \_, [`ParameterInfo`](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.parameterinfo) \_ [Source](https://source.dot.net/#System.Private.CoreLib/ParameterInfo.cs) \_ or object read alias. |
 
-Source: [framework/Zongsoft.Core/test/unit/Models.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Models.cs#L247-L256) (excerpt).
+Source: [framework/Zongsoft.Core/test/Models.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Models.cs#L247) (excerpt; see source for context).
 
 {% code title="Models.cs" %}
 ```csharp

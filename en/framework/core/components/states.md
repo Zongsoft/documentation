@@ -1,9 +1,11 @@
 ---
-description: "Combine Discussions' state actions with the framework's state machine to understand migration, handler, and completion phases."
+description: >-
+  Combine Discussions' state actions with the framework's state machine to
+  understand migration, handler, and completion phases.
 icon: code-branch
 ---
 
-# Zongsoft.Components.States
+# State Machine
 
 `Zongsoft.Components.States` provides lightweight state machine and state diagram models for expressing states, state vectors, state contexts, state handlers and state flows. It focuses on "whether an object can be migrated from the current state to the target state, and what processing needs to be triggered during the migration process." It is suitable for separate management of state judgment, side effects and persistence actions on business objects.
 
@@ -27,22 +29,21 @@ This layering allows state rules to be kept in the state diagram, side effects t
 
 ## Type Relationship
 
-| Type | Description |
-| --- | --- |
-| `State<TKey, TValue>` | Represents the state value corresponding to an object key, holding the associated state diagram, object key and value. |
-| `StateVector<T>` | Represents the migration vector from the source state to the target state. |
-| `IStateMachine` / `StateMachine` | The state machine entry is responsible for running state migration and scheduling handlers. |
-| `IStateDiagram<TKey, TValue>` / `StateDiagramBase<TKey, TValue>` | The state chart is responsible for determining whether the state can be migrated and providing the ability to read and write the current state. |
-| `IStateContext<TKey, TValue>` / `StateContext<TKey, TValue>` | State migration context, holds object keys, migration vectors, descriptions and parameters. |
+| Type                                                             | Description                                                                                                                                                          |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `State<TKey, TValue>`                                            | Represents the state value corresponding to an object key, holding the associated state diagram, object key and value.                                               |
+| `StateVector<T>`                                                 | Represents the migration vector from the source state to the target state.                                                                                           |
+| `IStateMachine` / `StateMachine`                                 | The state machine entry is responsible for running state migration and scheduling handlers.                                                                          |
+| `IStateDiagram<TKey, TValue>` / `StateDiagramBase<TKey, TValue>` | The state chart is responsible for determining whether the state can be migrated and providing the ability to read and write the current state.                      |
+| `IStateContext<TKey, TValue>` / `StateContext<TKey, TValue>`     | State migration context, holds object keys, migration vectors, descriptions and parameters.                                                                          |
 | `IStateHandler<TKey, TValue>` / `StateHandlerBase<TKey, TValue>` | The state migration handler is responsible for handling the side effects of migration; the default completion phase will call the context to write the target state. |
-| `IStateHandlerProvider` | State handler provider, usually obtains handler collection from dependency injection container. |
-
+| `IStateHandlerProvider`                                          | State handler provider, usually obtains handler collection from dependency injection container.                                                                      |
 
 ## Discussions How to Handle Status Currently
 
 Discussions defines ThreadStatus, but operations such as topic review, locking, and pinning are mainly expressed by independent Boolean fields and service methods. There is currently no StateDiagramBase derived class implemented, and the forum cannot be described as having integrated this set of state machines.
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L103-L109) (excerpt from earlier revision 9d61ac85).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Services/ThreadService.cs#L103) (excerpt; see source for context).
 
 {% code title="ThreadService.cs" %}
 ```csharp
@@ -62,7 +63,7 @@ This action depends on the topic number and moderator qualifications. For such s
 
 The following comes from the framework state machine itself and is an implementation reference, not a newly created business example:
 
-Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L87-L111) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L87) (excerpt; see source for context).
 
 {% code title="StateMachine.cs" %}
 ```csharp
@@ -98,7 +99,7 @@ Run obtains the migration context, combines the parameters into the context, fin
 
 ## Completion Stages and Transactions
 
-Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Components/States/StateMachine.cs#L115-L132) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/src/Components/States/StateMachine.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/States/StateMachine.cs#L115) (excerpt; see source for context).
 
 {% code title="StateMachine.cs" %}
 ```csharp
@@ -127,10 +128,10 @@ The completion phase traverses the saved context, calls the handler in the ambie
 
 ## Questions to Answer Before Choosing
 
-- Are states mutually exclusive enumerations, or are they independent properties? Locking and pinning can be established at the same time, but may not be suitable for forcing the same item.
-- Which migrations are allowed to occur, who has the authority to initiate them, and how to check for concurrent database changes?
-- Does the side effect occur in the migration phase or the completion phase, and how to roll back or compensate in case of failure?
-- Who controls the lifecycle of a state machine instance, and does it need to be persisted across requests?
+* Are states mutually exclusive enumerations, or are they independent properties? Locking and pinning can be established at the same time, but may not be suitable for forcing the same item.
+* Which migrations are allowed to occur, who has the authority to initiate them, and how to check for concurrent database changes?
+* Does the side effect occur in the migration phase or the completion phase, and how to roll back or compensate in case of failure?
+* Who controls the lifecycle of a state machine instance, and does it need to be persisted across requests?
 
 This state machine is not a persistent workflow engine and does not automatically provide distributed transactions, approval history, or permission verification for all resources. See [Discussions Posting Transactions](../../data/transactions.md) for business matters.
 

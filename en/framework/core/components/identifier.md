@@ -1,14 +1,15 @@
 ---
-description: "From Discussions User Identity understands the type and value that together form the identity."
+description: >-
+  From Discussions User Identity understands the type and value that together
+  form the identity.
 icon: fingerprint
 ---
 
 # Identifiers
 
-
 Identifier puts the identification class together with the identification value, so that the general security component does not have to rely on a specific forum user class. Discussions' UserIdentity implements the user contract, converting a UserId into a universal identity.
 
-Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Security/UserIdentity.cs#L102-L107) (excerpt from earlier revision 9d61ac85).
+Source: [src/Security/UserIdentity.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Security/UserIdentity.cs#L102) (excerpt; see source for context).
 
 {% code title="UserIdentity.cs" %}
 ```csharp
@@ -25,11 +26,11 @@ The type here is IUser, not UserIdentity. When setting the identifier, first ver
 
 ## Related Contracts
 
-| Type | responsibility |
-| --- | --- |
-| IIdentifiable | Provide unified identification attributes |
-| Identifier | Save type, value and optional label, description |
-| Identifier&lt;T&gt; | Identification of a determined value type |
+| Type           | responsibility                                   |
+| -------------- | ------------------------------------------------ |
+| IIdentifiable  | Provide unified identification attributes        |
+| Identifier     | Save type, value and optional label, description |
+| Identifier\<T> | Identification of a determined value type        |
 
 UserIdentity also contains SiteId. The user number and site scope bear different responsibilities. After passing the Identifier across modules, business operations still need to restore or verify the current site and resource permissions. See [Authentication and Authorization](../../security/authentication.md).
 

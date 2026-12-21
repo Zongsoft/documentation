@@ -1,9 +1,11 @@
 ---
-description: "Permission model, authenticator, authorizer and default implementation of Zongsoft.Security.Privileges in Zongsoft.Core."
+description: >-
+  Permission model, authenticator, authorizer and default implementation of
+  Zongsoft.Security.Privileges in Zongsoft.Core.
 icon: user-shield
 ---
 
-# Zongsoft.Security.Privileges
+# Privileges
 
 `Zongsoft.Security.Privileges` is the identity authentication and permission model namespace in the core library. It defines users, roles, memberships, permission definitions, authenticators, authorizers, permission services and permission calculation rules; the default database implementation is located at [Zongsoft.Security Project](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Security), and business systems can inherit these base classes and replace the storage model.
 
@@ -11,13 +13,13 @@ icon: user-shield
 
 The design of Privileges is not to hard-code permissions on interfaces, controllers or pages, but to separate "permission definitions" and "authorization results":
 
-| concept | Type | Description |
-| --- | --- | --- |
-| Permission definition | [`Privilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Privilege.cs)、`Privilege.Permission` | The permission tree declared by the plugin explains the authorizable capabilities of the system. |
-| Authorization record | [`IPrivilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilege.cs)、[`IPrivilegable`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilegable.cs) | The database stores "what permissions a user or role has been granted/denied". |
-| Authorization target | `Privilege.Permission.Target` | Business resources or function points are declared by specific modules and cannot be inferred solely from the data table name. |
-| Authorization operation | `Privilege.Permission.Action` | For target actions, such as `Get`, `Query`, `Create`, `Update`, `Delete`, no-operations are handled as `*`. |
-| Authorization subject | [`IUser`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IUser.cs)、[`IRole`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IRole.cs)、[`Member`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Member.cs) | Users, roles, and membership relationships after the user or role joins the role. |
+| concept                 | Type                                                                                                                                                                                                                                                                                                                            | Description                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Permission definition   | [`Privilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Privilege.cs)、`Privilege.Permission`                                                                                                                                                                                        | The permission tree declared by the plugin explains the authorizable capabilities of the system.                               |
+| Authorization record    | [`IPrivilege`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilege.cs)、[`IPrivilegable`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IPrivilegable.cs)                                                                                   | The database stores "what permissions a user or role has been granted/denied".                                                 |
+| Authorization target    | `Privilege.Permission.Target`                                                                                                                                                                                                                                                                                                   | Business resources or function points are declared by specific modules and cannot be inferred solely from the data table name. |
+| Authorization operation | `Privilege.Permission.Action`                                                                                                                                                                                                                                                                                                   | For target actions, such as `Get`, `Query`, `Create`, `Update`, `Delete`, no-operations are handled as `*`.                    |
+| Authorization subject   | [`IUser`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IUser.cs)、[`IRole`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/IRole.cs)、[`Member`](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Member.cs) | Users, roles, and membership relationships after the user or role joins the role.                                              |
 
 In one sentence: the plugin is responsible for declaring "what permissions the system has", the database is responsible for recording "who is granted or denied what", and the runtime is responsible for calculating the final result based on role inheritance and denial rules.
 
@@ -39,9 +41,9 @@ Both `IUser` and `IRole` inherit Zongsoft's identifiable model. The core attribu
 
 `Member` represents role members. Members can be users or roles:
 
-| member type | meaning |
-| --- | --- |
-| `MemberType.User` | User joins role. |
+| member type       | meaning                                    |
+| ----------------- | ------------------------------------------ |
+| `MemberType.User` | User joins role.                           |
 | `MemberType.Role` | Roles join roles to form role inheritance. |
 
 The `Member` table in the default database uses `RoleId + MemberId + MemberType` to store membership relationships. The UserIdentity of Discussions implements IUser and adds discussion business information such as SiteId. Its forum membership relationships are still maintained by the module's own model.
@@ -52,7 +54,7 @@ The authentication entry is `Authentication.AuthenticateAsync(...)`:
 
 1. Trigger the Authenticating event and find `IAuthenticator` from `Authentication.Authenticators` according to the scheme.
 2. Call `VerifyAsync(...)` to verify the input credentials and return the ticket.
-3. Call `IssueAsync(...)` to issue the ticket as [`ClaimsIdentity`](https://learn.microsoft.com/en-us/dotnet/api/system.security.claims.claimsidentity) _[Source](https://source.dot.net/#System.Security.Claims/ClaimsIdentity.cs)_.
+3. Call `IssueAsync(...)` to issue the ticket as [`ClaimsIdentity`](https://learn.microsoft.com/en-us/dotnet/api/system.security.claims.claimsidentity) [_Source_](https://source.dot.net/#System.Security.Claims/ClaimsIdentity.cs).
 4. Create `CredentialPrincipal`, carrying `CredentialId`, `RenewalToken`, `Scenario` and `Validity`.
 5. Execute `Authentication.Challengers` in sequence.
 6. Register the credential via `Authentication.Authority`.
@@ -60,14 +62,14 @@ The authentication entry is `Authentication.AuthenticateAsync(...)`:
 
 The core library provides two authenticator base classes:
 
-| base class | Default scheme | input | Applicable scenarios |
-| --- | --- | --- | --- |
-| `Authentication.IdentityAuthenticatorBase` | empty string | namespace, identity, password | Log in with username, email, mobile phone number and password. |
-| `Authentication.SecretorAuthenticatorBase` | `Secret` | Verification code or one-time secret | Log in with SMS verification code, log in with email verification code, and confirm password retrieval. |
+| base class                                 | Default scheme | input                                | Applicable scenarios                                                                                    |
+| ------------------------------------------ | -------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `Authentication.IdentityAuthenticatorBase` | empty string   | namespace, identity, password        | Log in with username, email, mobile phone number and password.                                          |
+| `Authentication.SecretorAuthenticatorBase` | `Secret`       | Verification code or one-time secret | Log in with SMS verification code, log in with email verification code, and confirm password retrieval. |
 
 The default security plugin mounts the implementation to `/Workbench/Security/Authentication`:
 
-Source: [framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Security/src/Zongsoft.Security.plugin#L55-L59) (excerpt).
+Source: [framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Security/src/Zongsoft.Security.plugin#L55) (excerpt; see source for context).
 
 {% code title="Zongsoft.Security.plugin" %}
 ```xml
@@ -83,7 +85,7 @@ Source: [framework/Zongsoft.Security/src/Zongsoft.Security.plugin](https://githu
 
 `IChallenger` is executed after the authenticator issues the identity, and is suitable for business access rules and claims enhancement. The business system places site differences in `UserChallenger` of each site and mounts them to `Authentication.Challengers` through plugins:
 
-Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Zongsoft.Discussions.plugin#L40-L48) (excerpt).
+Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Zongsoft.Discussions.plugin#L40) (excerpt; see source for context).
 
 {% code title="Zongsoft.Discussions.plugin" %}
 ```xml
@@ -99,23 +101,23 @@ Source: [src/Zongsoft.Discussions.plugin](https://github.com/Zongsoft/discussion
 ```
 {% endcode %}
 
-Discussions' UserChallenger appends the site identity and writes claims such as SiteId, avatar, rating, and post statistics. UserIdentity.Transformer only recognizes the [Zongsoft.Discussions](https://github.com/Zongsoft/discussions/tree/main/src) authentication scheme and converts these claims into business identities; business code reads them through UserIdentity.Current. For the complete source code and field meanings, see [security basics](../security.md).
+Discussions' UserChallenger appends the site identity and writes claims such as SiteId, avatar, rating, and post statistics. UserIdentity.Transformer only recognizes the [Zongsoft.Discussions](https://github.com/Zongsoft/discussions/tree/main/src) authentication scheme and converts these claims into business identities; business code reads them through UserIdentity.Current. For the complete source code and field meanings, see [security basics](./).
 
 ## Authorization Record
 
 Authorization records are read and written by `IPrivilegeService`. The default database has two authorization tables:
 
-| table | function |
-| --- | --- |
-| `Privilege` | Save the authorization method of a user or role for a certain permission name. |
-| `PrivilegeFiltering` | Save fields or data filtering expressions under a certain permission. |
+| table                | function                                                                       |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `Privilege`          | Save the authorization method of a user or role for a certain permission name. |
+| `PrivilegeFiltering` | Save fields or data filtering expressions under a certain permission.          |
 
 The authorization method is represented by `PrivilegeMode`:
 
-| value | meaning |
-| --- | --- |
-| `Granted` | Expressly granted. |
-| `Denied` | If explicitly rejected, the calculation will be higher than the grant at the same level. |
+| value     | meaning                                                                                                    |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| `Granted` | Expressly granted.                                                                                         |
+| `Denied`  | If explicitly rejected, the calculation will be higher than the grant at the same level.                   |
 | `Revoked` | Withdrawn or empty status, default implementations usually treat it as if there is no valid authorization. |
 
 The default security plugin provides generic permission storage. Discussions does not add permission table overrides in the form of TenantId and BranchId; its site query boundary is implemented through DataValidator, and the two mechanisms cannot be confused.
@@ -140,7 +142,7 @@ The folding rule is "nearest priority, peer rejection priority":
 * In the same level, `Denied` will remove the permission with the same name and prevent `Granted` at the same level from rejoining.
 * If the next level `Granted` again, it can override the rejection of the further level; this is "nearest priority".
 
-Source: [framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L54-L77) (excerpt).
+Source: [framework/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/AuthorizerBase.cs#L67) (excerpt; see source for context).
 
 {% code title="AuthorizerBase.cs" %}
 ```csharp
@@ -194,7 +196,7 @@ When extending the default implementation, the model, authorization record stora
 
 ## Related Pages
 
-* [Zongsoft.Security](../security.md)
+* [Zongsoft.Security](./)
 * [Plugin Manifests and Loading](../../plugins/plugin-file.md)
 * [Data Access Interfaces](../../data/data-access.md)
 * [Categories](../collections/category.md)

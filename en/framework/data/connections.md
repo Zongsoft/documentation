@@ -1,5 +1,5 @@
 ---
-description: "Configure data connections, drivers and read/write separation."
+description: Configure data connections, drivers and read/write separation.
 icon: plug
 ---
 
@@ -11,7 +11,7 @@ The data connection configuration item name matches the accessor name (see [Data
 
 The connection configuration is located under the `/Data/ConnectionSettings` options path. `DataAccessProvider` When getting the accessor, the collection is read from the current application configuration:
 
-```text
+```
 /Data/ConnectionSettings
 ```
 
@@ -29,7 +29,7 @@ Discussions The accessor name passed in comes from Module.NAME. When no name is 
 
 Module.Accessor of Discussions gets the accessor by module name:
 
-Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42) (excerpt).
+Source: [src/Module.cs](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Module.cs#L52) (excerpt; see source for context).
 
 {% code title="Module.cs" %}
 ```csharp
@@ -39,7 +39,7 @@ public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IData
 
 The following db1 configuration is from the framework's XML parsing test, which explains the option structure; it is not a ready-made database connection for Discussions. When deploying Discussions, you should configure the corresponding accessor name or clear the default connection, and check the driver with the actual database environment.
 
-Source: [framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfigurationTest-1.option#L30-L34) (excerpt).
+Source: [framework/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/Xml/OptionConfigurationTest-1.option#L30) (excerpt; see source for context).
 
 {% code title="OptionConfigurationTest-1.option" %}
 ```xml
@@ -57,7 +57,7 @@ Source: [framework/Zongsoft.Core/test/unit/Configuration/Xml/OptionConfiguration
 
 `value` is the connection string passed to the corresponding driver, usually consisting of key-value items separated by semicolons. The connection settings object maps these key-value items to driver-defined properties and converts them by property type, such as port, boolean, interval, network endpoint, or collection.
 
-Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L16-L17) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L16) (excerpt; see source for context).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -72,7 +72,7 @@ The above DATE and ConnectionString come from ConnectionSettingsTest, and its My
 
 Driver settings objects can also assemble multiple flat keys into a composite property. The following skeleton test does not require the full cluster value to be present in the connection string, but instead populates the child members of the `Cluster` attribute with the `cluster.` prefix:
 
-Source: [framework/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Configuration/ConnectionSettingsTest.cs#L176-L186) (excerpt).
+Source: [framework/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Configuration/ConnectionSettingsTest.cs#L178) (excerpt; see source for context).
 
 {% code title="ConnectionSettingsTest.cs" %}
 ```csharp
@@ -104,13 +104,13 @@ The data source of `mode="WriteOnly"` is used for writing, and the data source o
 
 The `driver` attribute must match the name of the deployed driver registration. For example, the MySQL driver plugin will register:
 
-- `/Workbench/Configuration/ConnectionSettings/Drivers/MySql`
-- `/Workbench/Data/Drivers/MySql`
+* `/Workbench/Configuration/ConnectionSettings/Drivers/MySql`
+* `/Workbench/Data/Drivers/MySql`
 
 If the corresponding driver is not deployed in the plugin directory, the connection string cannot be parsed and executed even if it is correct.
 
-{% content-ref url="drivers.md" %}
-[drivers.md](drivers.md)
+{% content-ref url="drivers/" %}
+[drivers](drivers/)
 {% endcontent-ref %}
 
 ## Things to Note

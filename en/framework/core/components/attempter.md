@@ -1,9 +1,9 @@
 ---
-description: "Zongsoft.Components Attempter Failed attempt statistics and lock window."
+description: Zongsoft.Components Attempter Failed attempt statistics and lock window.
 icon: shield-halved
 ---
 
-# Attempter
+# Attempt Tracking
 
 `Attempter` is used to count the number of failed attempts for a certain key and enter the locking period after reaching the limit. It is often used in security scenarios such as login, verification code, and secondary confirmation of sensitive operations.
 
@@ -11,12 +11,12 @@ The attempt tracker maintains the "number of failures" and "lock window" in the 
 
 ## Key Types
 
-| Type | Description |
-| --- | --- |
-| `IAttempter` | The attempt tracker interface defines checking, successful completion and failure registration. |
-| `Attempter` | The default implementation is based on distributed cache and `ISequence` incremental counting of failures. |
-| `IAttempterOptions` | Try limiting the options interface. |
-| `AttempterOptions` | Default attempts to restrict options. |
+| Type                | Description                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `IAttempter`        | The attempt tracker interface defines checking, successful completion and failure registration.            |
+| `Attempter`         | The default implementation is based on distributed cache and `ISequence` incremental counting of failures. |
+| `IAttempterOptions` | Try limiting the options interface.                                                                        |
+| `AttempterOptions`  | Default attempts to restrict options.                                                                      |
 
 ## Working Mechanism
 
@@ -46,7 +46,7 @@ After success, call `DoneAsync(key)` to clear the cache key to avoid the number 
 {% endstep %}
 {% endstepper %}
 
-Source: [framework/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs#L73-L110) (excerpt).
+Source: [framework/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Privileges/Authenticators.Identity.cs#L86) (excerpt; see source for context).
 
 {% code title="Authenticators.Identity.cs" %}
 ```csharp

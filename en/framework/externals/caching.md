@@ -1,5 +1,7 @@
 ---
-description: "Configure Redis cache, etcd sequence number and lease lock, and understand Garnet server and reliable message storage."
+description: >-
+  Configure Redis cache, etcd sequence number and lease lock, and understand
+  Garnet server and reliable message storage.
 icon: database
 ---
 
@@ -9,11 +11,11 @@ Caching, sequence numbers, and locks may all use key-value stores, but for diffe
 
 ## Component Selection
 
-| Expand | Current responsibilities | Use the entrance |
-| --- | --- | --- |
-| Redis | Caching, sequence numbers, locks, message flow, configuration and message storage | Registered `Redis` provider and related plugin tree nodes |
-| etcd | Basic KV, serial number, lease lock | Serial number/lock provider; not a public distributed cache implementation |
-| Garnet | Redis protocol server started with the host | [Worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) and server settings; clients still need corresponding adapters |
+| Expand | Current responsibilities                                                          | Use the entrance                                                                                                                                                 |
+| ------ | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Redis  | Caching, sequence numbers, locks, message flow, configuration and message storage | Registered `Redis` provider and related plugin tree nodes                                                                                                        |
+| etcd   | Basic KV, serial number, lease lock                                               | Serial number/lock provider; not a public distributed cache implementation                                                                                       |
+| Garnet | Redis protocol server started with the host                                       | [Worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) and server settings; clients still need corresponding adapters |
 
 ## Redis Cache Closed Loop
 
@@ -21,7 +23,7 @@ Discussions has no business use case that directly calls the Redis cache; the fr
 
 The set command reads the key, value, expiration time and write conditions from user input, and finally calls:
 
-Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L40-L42) (excerpt).
+Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L40) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -33,7 +35,7 @@ var succeeded = expiry.HasValue ?
 
 The get command retrieves both the value and the remaining validity period:
 
-Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/redis/samples/distributedcache/Program.cs#L65-L65) (excerpt).
+Source: [framework/externals/redis/samples/distributedcache/Program.cs](https://github.com/Zongsoft/framework/blob/main/externals/redis/samples/distributedcache/Program.cs#L65) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp

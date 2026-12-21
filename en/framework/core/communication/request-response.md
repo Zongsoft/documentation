@@ -1,5 +1,5 @@
 ---
-description: "IRequest, IRequester and IResponse, IResponder request response abstractions."
+description: IRequest, IRequester and IResponse, IResponder request response abstractions.
 icon: right-left
 ---
 
@@ -9,13 +9,13 @@ The request response abstraction is used in message-based communication to "init
 
 ## Type Relationship
 
-| Type | Description |
-| --- | --- |
-| `IRequest` | Request object, including `Url`, `Identifier` and request data. |
+| Type            | Description                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| `IRequest`      | Request object, including `Url`, `Identifier` and request data.                                |
 | `IRequestToken` | Request token, responsible for enumerating the responses corresponding to the current request. |
-| `IRequester` | The request initiator is responsible for sending requests and receiving response callbacks. |
-| `IResponder` | The request handler is responsible for receiving requests and sending responses. |
-| `IResponse` | Response object, including response address, response data and associated requests. |
+| `IRequester`    | The request initiator is responsible for sending requests and receiving response callbacks.    |
+| `IResponder`    | The request handler is responsible for receiving requests and sending responses.               |
+| `IResponse`     | Response object, including response address, response data and associated requests.            |
 
 ## What Problem Does It Solve
 
@@ -44,7 +44,7 @@ Discussions' HTTP controller does not use this set of request-response abstracti
 
 The requester will get `IRequestToken` after calling `RequestAsync`. This token is not the response itself, but the response collector; the caller can enumerate the arriving responses immediately, or give it a wait time.
 
-Source: [framework/messaging/zero/test/ZeroRequesterTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/zero/test/ZeroRequesterTest.cs#L14-L47) (excerpt).
+Source: [framework/messaging/zero/test/ZeroRequesterTest.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/test/ZeroRequesterTest.cs#L14) (excerpt; see source for context).
 
 {% code title="ZeroRequesterTest.cs" %}
 ```csharp
@@ -91,7 +91,7 @@ If the business only allows one response, just take the first one when traversin
 
 The responder usually injects `IResponder` into the parameters of the request handler. After getting the request, the handler calls `request.Response(...)` to create an associated response, and then calls `RespondAsync` to send it back.
 
-Source: [framework/messaging/zero/test/ZeroTestUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/zero/test/ZeroTestUtility.cs#L397-L406) (excerpt).
+Source: [framework/messaging/zero/test/ZeroTestUtility.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/test/ZeroTestUtility.cs#L357) (excerpt; see source for context).
 
 {% code title="ZeroTestUtility.cs" %}
 ```csharp
@@ -120,7 +120,7 @@ The implementation in `messaging/zero` can help understand this set of interface
 * `ZeroResponder` subscribes to the request topic according to the handler URL and calls the handler after receiving the request.
 * After receiving the response, `ZeroRequester.Adapter` unpacks the identifier, finds the corresponding token, and puts the response into the token.
 
-Source: [framework/messaging/zero/src/ZeroRequester.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/zero/src/ZeroRequester.cs#L97-L123) (excerpt from earlier revision 590979a3).
+Source: [framework/messaging/zero/src/ZeroRequester.cs](https://github.com/Zongsoft/framework/blob/main/messaging/zero/src/ZeroRequester.cs#L97) (excerpt; see source for context).
 
 {% code title="ZeroRequester.cs" %}
 ```csharp

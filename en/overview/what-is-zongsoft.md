@@ -1,5 +1,7 @@
 ---
-description: "Understand the composition, positioning and applicable scenarios of the Zongsoft open source framework series."
+description: >-
+  Understand the composition, positioning and applicable scenarios of the
+  Zongsoft open source framework series.
 icon: circle-info
 ---
 
@@ -25,10 +27,10 @@ Zongsoft is a set of open source frameworks, hosts and toolchains for .NET appli
 
 Zongsoft is more suitable for business systems that require long-term evolution, clear module boundaries, and diverse deployment forms. For example:
 
-- Backend services combined with multiple business modules.
-- Large applications whose capabilities need to be composed by site, environment, customer, or deployment configuration.
-- A system that integrates common capabilities into plugins and reuse them across projects is needed.
-- .NET applications that require deployment, installation packages, and automated upgrade processes.
+* Backend services combined with multiple business modules.
+* Large applications whose capabilities need to be composed by site, environment, customer, or deployment configuration.
+* A system that integrates common capabilities into plugins and reuse them across projects is needed.
+* .NET applications that require deployment, installation packages, and automated upgrade processes.
 
 ## Relationship to Common Frameworks
 

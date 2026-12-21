@@ -1,5 +1,7 @@
 ---
-description: "Zongsoft.Messaging's message queue abstraction, acknowledgment model, configuration discovery and daemon subscription mechanism."
+description: >-
+  Zongsoft.Messaging's message queue abstraction, acknowledgment model,
+  configuration discovery and daemon subscription mechanism.
 icon: message
 ---
 
@@ -7,7 +9,7 @@ icon: message
 
 `Zongsoft.Messaging` is the message queue abstraction layer in the core library. It does not bind a certain protocol of Kafka, RabbitMQ, MQTT or ZeroMQ, but extracts the concepts that the application side really needs stable dependencies: producing messages, subscribing to topics, processing messages, confirming consumption, creating queues according to configuration, and guarding a set of subscriptions in the host.
 
-The specific message queue is provided by [Message queue plugin](../messaging.md). Business modules should rely on core abstractions first, and only reference specific implementation packages when they need to configure driver-specific parameters, directly construct driver queues, or use ZeroMQ additional communication capabilities.
+The specific message queue is provided by [Message queue plugin](../messaging/). Business modules should rely on core abstractions first, and only reference specific implementation packages when they need to configure driver-specific parameters, directly construct driver queues, or use ZeroMQ additional communication capabilities.
 
 ## Design Positioning
 
@@ -32,17 +34,17 @@ flowchart LR
 
 ## Main Types
 
-| Type | Description |
-| --- | --- |
-| `Message` | Message structure, carrying topic, tags, data, identifier, identity, timestamp and confirmation callback. |
-| `IMessageProducer` | Producer interface, providing methods to send byte or text messages by default topic, specified topic and specified label. |
-| `IMessageQueue` | Queue interface, inherits `IMessageProducer`, adds queue name, release status and subscription capabilities. |
-| `IMessageConsumer` | The consumer interface represents a subscription; it inherits the shutdown model of [communication channel](communication/general.md) and can cancel the subscription. |
-| `IMessageQueueFactory` | Queue factory that creates queue instances based on connection settings or connection strings. |
-| `IMessageQueueProvider` | A queue provider that discovers and reuses queue instances by name from the application configuration. |
-| `MessageQueueBase<TSubscriber>` | Queue base class, which implements send and subscription overloads, default topic resolution, subscription collection and release processes. |
-| `MessageConsumerBase<TQueue>` | The consumer base class incorporates the subscription lifecycle into the [Channel](communication/general.md) shutdown model. |
-| `MessageQueueGuarder` | Host [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs), starts a set of subscriptions according to configuration, and cancels subscriptions when stopped. |
+| Type                            | Description                                                                                                                                                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Message`                       | Message structure, carrying topic, tags, data, identifier, identity, timestamp and confirmation callback.                                                                                                 |
+| `IMessageProducer`              | Producer interface, providing methods to send byte or text messages by default topic, specified topic and specified label.                                                                                |
+| `IMessageQueue`                 | Queue interface, inherits `IMessageProducer`, adds queue name, release status and subscription capabilities.                                                                                              |
+| `IMessageConsumer`              | The consumer interface represents a subscription; it inherits the shutdown model of [communication channel](communication/general.md) and can cancel the subscription.                                    |
+| `IMessageQueueFactory`          | Queue factory that creates queue instances based on connection settings or connection strings.                                                                                                            |
+| `IMessageQueueProvider`         | A queue provider that discovers and reuses queue instances by name from the application configuration.                                                                                                    |
+| `MessageQueueBase<TSubscriber>` | Queue base class, which implements send and subscription overloads, default topic resolution, subscription collection and release processes.                                                              |
+| `MessageConsumerBase<TQueue>`   | The consumer base class incorporates the subscription lifecycle into the [Channel](communication/general.md) shutdown model.                                                                              |
+| `MessageQueueGuarder`           | Host [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs), starts a set of subscriptions according to configuration, and cancels subscriptions when stopped. |
 
 The handler uses [`IHandler<T>`](components/handler.md) to undertake the message processing logic. In this way, the subscription callback can be a simple delegate or a reusable, injectable, and composable handler object.
 
@@ -50,15 +52,15 @@ The handler uses [`IHandler<T>`](components/handler.md) to undertake the message
 
 `Message` is a lightweight structure. The focus is not on describing all middleware fields, but on providing the smallest message unit that can be expressed across implementations:
 
-| Properties | Description |
-| --- | --- |
-| `Topic` | Topic name. The implementation may convert the topic. For example, RabbitMQ converts `/` into `.`, and ZeroMQ puts the grouping prefix in front of the topic. |
-| `Tags` | Label text. The core layer supports passing tags, but whether the specific implementation is used for filtering depends on the driver. |
-| `Data` | Message body byte array. The text sending overload will use the specified encoding, which defaults to UTF-8. |
-| `Identifier` | Message identifier, usually returned or populated by the underlying implementation. |
-| `Identity` | Message sender or client identity, only some implementations set this. |
-| `Timestamp` | Message timestamp; new messages use UTC time by default, and some implementations will use the underlying message time. |
-| `IsEmpty` | True when the data is empty; used by the poller to indicate that no valid message was received. |
+| Properties   | Description                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Topic`      | Topic name. The implementation may convert the topic. For example, RabbitMQ converts `/` into `.`, and ZeroMQ puts the grouping prefix in front of the topic. |
+| `Tags`       | Label text. The core layer supports passing tags, but whether the specific implementation is used for filtering depends on the driver.                        |
+| `Data`       | Message body byte array. The text sending overload will use the specified encoding, which defaults to UTF-8.                                                  |
+| `Identifier` | Message identifier, usually returned or populated by the underlying implementation.                                                                           |
+| `Identity`   | Message sender or client identity, only some implementations set this.                                                                                        |
+| `Timestamp`  | Message timestamp; new messages use UTC time by default, and some implementations will use the underlying message time.                                       |
+| `IsEmpty`    | True when the data is empty; used by the poller to indicate that no valid message was received.                                                               |
 
 `Message.Acknowledge()` and `Message.AcknowledgeAsync()` call the confirmation callback carried in the message. The specific effect of the confirmation is determined by the implementation: Kafka submits offset, RabbitMQ sends `BasicAck`, MQTT calls the confirmation method of MQTTnet, ZeroMQ's `LeastOnce` is confirmed through the Control channel, and `MostOnce` has no reliable confirmation. Kafka's current configuration does not turn off automatic client submission, and explicit Commit does not guarantee that unconfirmed messages will be re-submitted.
 
@@ -72,7 +74,7 @@ The production interface provides two sets of overloads for bytes and text. The 
 
 Discussions' site messages are stored in the database and do not use middleware queues directly. This section uses the framework's existing capability boundary testing; TestQueue is a memory fixture in the same test file and will not connect to the Broker. See [Kafka project](../messaging/projects/kafka.md) for the complete client for sending messages.
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59-L69) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L59) (excerpt; see source for context).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -94,14 +96,14 @@ The test requests a one-second delay, but the queue does not declare a Delay cap
 
 `MessageEnqueueOptions` expresses release intention:
 
-| Options | Description |
-| --- | --- |
-| `Delay` | Delay delivery. Positive values require the queue to declare the Delay capability, otherwise it will be rejected before entering the driver. |
-| `Expiration` | Message validity period. RabbitMQ, MQTT 5, ZeroMQ reliable channel, etc. implement their own expiration semantics respectively. |
-| `Priority` | priority. RabbitMQ writes message priorities. |
-| `Reliability` | Must not exceed the upper limit declared by the driver; MQTT maps to QoS, and ZeroMQ distinguishes between broadcast and reliable channels. |
-| Properties | Extended attributes. RabbitMQ writes headers and MQTT 5 writes user properties. |
-| Compression | Algorithms and byte thresholds; non-null settings require the queue to declare the Compression capability. |
+| Options       | Description                                                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Delay`       | Delay delivery. Positive values require the queue to declare the Delay capability, otherwise it will be rejected before entering the driver. |
+| `Expiration`  | Message validity period. RabbitMQ, MQTT 5, ZeroMQ reliable channel, etc. implement their own expiration semantics respectively.              |
+| `Priority`    | priority. RabbitMQ writes message priorities.                                                                                                |
+| `Reliability` | Must not exceed the upper limit declared by the driver; MQTT maps to QoS, and ZeroMQ distinguishes between broadcast and reliable channels.  |
+| Properties    | Extended attributes. RabbitMQ writes headers and MQTT 5 writes user properties.                                                              |
+| Compression   | Algorithms and byte thresholds; non-null settings require the queue to declare the Compression capability.                                   |
 
 ## Subscribe to News
 
@@ -111,7 +113,7 @@ The test requests a one-second delay, but the queue does not declare a Delay cap
 * Specified topic: Subscribe to an explicit topic or schema.
 * Specify topic and tag: Input tag filtering intent, whether it takes effect depends on the implementation.
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283-L296) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L283) (excerpt; see source for context).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -132,11 +134,11 @@ public async Task ConflictingSubscriptionDoesNotReplaceExistingConsumer()
 ```
 {% endcode %}
 
-The above test fixes the topic tests/conflict, and then changes the handler, label and reliability respectively; these changes will be regarded as incompatible subscriptions. See [Message handler example](../messaging.md) for the actual asynchronous handler. Asynchronous processing must use `IHandler<Message>`, and do not pass asynchronous lambda to the synchronous delegate overload.
+The above test fixes the topic tests/conflict, and then changes the handler, label and reliability respectively; these changes will be regarded as incompatible subscriptions. See [Message handler example](../messaging/) for the actual asynchronous handler. Asynchronous processing must use `IHandler<Message>`, and do not pass asynchronous lambda to the synchronous delegate overload.
 
 `IMessageConsumer` is the handle of a subscription. The following test releases the first consumer and then resubscribes, confirms that the old item is removed, and creates a new subscriber:
 
-Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260-L280) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Messaging/MessageQueueBaseTest.cs#L260) (excerpt; see source for context).
 
 {% code title="MessageQueueBaseTest.cs" %}
 ```csharp
@@ -170,10 +172,10 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 `MessageReliability` has three values:
 
-| value | meaning |
-| --- | --- |
-| `MostOnce` | At most once. Tends to reduce duplication and allow for message loss. |
-| `LeastOnce` | At least once. Prefer no message loss, but may duplicate delivery. |
+| value         | meaning                                                                                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MostOnce`    | At most once. Tends to reduce duplication and allow for message loss.                                                                                           |
+| `LeastOnce`   | At least once. Prefer no message loss, but may duplicate delivery.                                                                                              |
 | `ExactlyOnce` | Accurate once. Expresses the strongest semantics, but whether it is reachable depends on the underlying product, configuration, and business idempotent design. |
 
 `MessageFallbackBehavior` is used to describe the back-off strategy after the subscription callback fails. Currently, the core layer only saves the intention in `MessageSubscribeOptions`, and the specific implementation has not uniformly implemented the retry process. When writing handlers, idempotent, exception logging, dead letter or compensation logic should still be placed on the business side or underlying middleware configuration.
@@ -186,7 +188,7 @@ public async Task ActiveConsumerCloseRemovesEntryAndAllowsResubscribe()
 
 The Message Queuing connection configuration is located at `/Messaging/ConnectionSettings`. Each connection item selects the implementation via `driver` and `connectionSetting.name` as the queue name.
 
-Source: [framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3-L10) (excerpt).
+Source: [framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://github.com/Zongsoft/framework/blob/main/messaging/kafka/src/Zongsoft.Messaging.Kafka.option#L3) (excerpt; see source for context).
 
 {% code title="Zongsoft.Messaging.Kafka.option" %}
 ```xml
@@ -203,7 +205,7 @@ Source: [framework/messaging/kafka/src/Zongsoft.Messaging.Kafka.option](https://
 
 The above configuration is a local example provided with the Kafka plugin. xxxxxx is a placeholder password, which should be modified according to the test Broker before running. `IMessageQueueProvider` is responsible for reading this path. The provider matches connection items by driver name, and the created queue is cached with weak references; when the queue is released or recycled, it will be re-created next time it is accessed.
 
-Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L27-L39) (excerpt).
+Source: [framework/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Messaging/MessageQueueUtility.cs#L40) (excerpt; see source for context).
 
 {% code title="MessageQueueUtility.cs" %}
 ```csharp
@@ -231,11 +233,11 @@ The conversion syntax is "queue name@provider name". The queue name must come fr
 
 `MessageQueueGuarder` is a [Workers](components/worker.md) suitable for automatically subscribing to a set of topics when the host starts. It has three key properties:
 
-| Properties | Description |
-| --- | --- |
-| `Queue` | The message queue to be guarded, parsed by queue name and provider name via a string converter. |
-| `Handler` | message handler. |
-| `Options` | Queue subscription configuration; read from `Messaging/Queues` when empty. |
+| Properties | Description                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| `Queue`    | The message queue to be guarded, parsed by queue name and provider name via a string converter. |
+| `Handler`  | message handler.                                                                                |
+| `Options`  | Queue subscription configuration; read from `Messaging/Queues` when empty.                      |
 
 The subscription configuration is located at `Messaging/Queues` and is used to declare the queue name, subscription reliability, failure backoff, and topic filter:
 
@@ -259,7 +261,7 @@ Implementers should explicitly write out which `MessageEnqueueOptions`, `Message
 ## Related Resources
 
 * [event channel](components/events.md)
-* [Message queue plugin](../messaging.md)
+* [Message queue plugin](../messaging/)
 * [Connection Configuration](../data/connections.md)
 * [Plugin Manifests and Loading](../plugins/plugin-file.md)
 * [Messaging source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core/src/Messaging)

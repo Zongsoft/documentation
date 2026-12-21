@@ -1,13 +1,13 @@
 ---
-description: "AggregateExceptionUtility Aggregate exception handling tool."
+description: AggregateExceptionUtility Aggregate exception handling tool.
 icon: circle-info
 ---
 
-# AggregateExceptionUtility
+# Aggregate Exceptions
 
-`AggregateExceptionUtility` provides the `Handle<TException>` extension method, which is used to find the specified exception type from [`AggregateException`](https://learn.microsoft.com/en-us/dotnet/api/system.aggregateexception) _[Source](https://source.dot.net/#System.Private.CoreLib/AggregateException.cs)_ and call the handler function.
+`AggregateExceptionUtility` provides the `Handle<TException>` extension method, which is used to find the specified exception type from [`AggregateException`](https://learn.microsoft.com/en-us/dotnet/api/system.aggregateexception) [_Source_](https://source.dot.net/#System.Private.CoreLib/AggregateException.cs) and call the handler function.
 
-Source: [framework/externals/wechat/gateway/Controllers/FallbackController.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/wechat/gateway/Controllers/FallbackController.cs#L72-L79) (excerpt from earlier revision 590979a3).
+Source: [framework/externals/wechat/gateway/Controllers/FallbackController.cs](https://github.com/Zongsoft/framework/blob/main/externals/wechat/gateway/Controllers/FallbackController.cs#L72) (excerpt; see source for context).
 
 {% code title="FallbackController.cs" %}
 ```csharp

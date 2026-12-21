@@ -1,17 +1,17 @@
 ---
-description: "DuckDB data driver deployment, connection configuration and ad hoc validation."
+description: DuckDB data driver deployment, connection configuration and ad hoc validation.
 icon: database
 ---
 
-# DuckDB
+# DuckDB (duckdb)
 
 Analytical queries and imports are performed within the application process through DuckDB .NET, suitable for organizing analysis tasks around local data. The application uses it through [Data Access Interfaces](../data-access.md) or [Data Services](../services.md), and the public mapping, conditions and data schema still follow the organization of the data engine.
 
-| Item | value |
-| --- | --- |
-| source code directory | `Zongsoft.Data/drivers/duckdb` |
-| NuGet package | `Zongsoft.Data.DuckDB` |
-| Connection and Script Driver Key | `DuckDB` |
+| Item                             | value                          |
+| -------------------------------- | ------------------------------ |
+| source code directory            | `Zongsoft.Data/drivers/duckdb` |
+| NuGet package                    | `Zongsoft.Data.DuckDB`         |
+| Connection and Script Driver Key | `DuckDB`                       |
 
 ## Deployment and Connection
 
@@ -31,7 +31,7 @@ nuget:Zongsoft.Data.DuckDB
 
 Discussions There is currently no database script for this driver. The integration example uses the test project of the framework driver. Test models, mapping and initialization scripts should be used as a set, and Discussions table building scripts in other dialects cannot be directly considered compatible.
 
-Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L12-L13) (excerpt).
+Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L13) (excerpt; see source for context).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -40,7 +40,7 @@ private static readonly string CONNECTION_STRING = $"DataSource={DATABASE_FILE}"
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L33-L34) (excerpt).
+Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L34) (excerpt; see source for context).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -49,7 +49,7 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 ```
 {% endcode %}
 
-Here Test is the test accessor name, CONNECTION_STRING and DATABASE_FILE are from the same fixture. This fixture deletes the test files and executes the init script, which can only be run in the test output directory. SQLite's WAL parameters and DuckDB's file paths are both part of existing tests, which does not mean that Discussions has been adapted to both databases.
+Here Test is the test accessor name, CONNECTION\_STRING and DATABASE\_FILE are from the same fixture. This fixture deletes the test files and executes the init script, which can only be run in the test output directory. SQLite's WAL parameters and DuckDB's file paths are both part of existing tests, which does not mean that Discussions has been adapted to both databases.
 
 The plugin host's connection items are still placed in /Data/ConnectionSettings, and the driver keys use the canonical names in the index of this page. The accessor name obtained by the business must correspond to the deployment configuration; Discussions obtains the accessor by module name, and the test fixture explicitly passes in the connection settings in the code. The difference between the two entrances is shown in [Connections and data sources](../connections.md). The named SQL is still determined by its script's driver, and switching connections will not translate handwritten SQL.
 
@@ -63,7 +63,7 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 First check the native runtime and file paths, then verify the actual field subset, default values, ignore conflicts and rollback failed batches. The concurrency and access methods of the file library need to be designed according to the application process model, and it cannot be directly used as an independent transaction database server.
 
-Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](../drivers.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
+Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](./), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 
 ## Project Resources
 

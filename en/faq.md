@@ -1,5 +1,7 @@
 ---
-description: "Locate common issues in plugins, configuration, data, messaging, and delivery by observable phenomena."
+description: >-
+  Locate common issues in plugins, configuration, data, messaging, and delivery
+  by observable phenomena.
 icon: circle-question
 ---
 
@@ -39,7 +41,7 @@ The return value may represent a local send, a protocol publish result, or a Bro
 
 ## Why Is the Asynchronous Message Handler Not Awaited?
 
-The current synchronous delegate subscription overload receives `System.Action<Message>`. Passing in the asynchronous lambda will form `async void`. You should implement `IHandler<Message>` instead or inherit the asynchronous handler base class, refer to [Message example](framework/messaging.md).
+The current synchronous delegate subscription overload receives `System.Action<Message>`. Passing in the asynchronous lambda will form `async void`. You should implement `IHandler<Message>` instead or inherit the asynchronous handler base class, refer to [Message example](framework/messaging/).
 
 ## The Excel Worksheet Exists, Why Can’t the Import Find the Table?
 
@@ -51,8 +53,8 @@ Distinguish between display name, service name, assembly name and running applic
 
 ## Does the Existence of `.deployment` Mean the Upgrade Is Successful?
 
-It indicates that a deployment handover is pending. It is also necessary to confirm the exit of old processes, replacement of files, startup of new processes and business health. Full deployment may clear the data and logs in the application directory, and data storage and recovery must be arranged before deployment. See [Automatic Upgrades](framework/upgrading.md).
+It indicates that a deployment handover is pending. It is also necessary to confirm the exit of old processes, replacement of files, startup of new processes and business health. Full deployment may clear the data and logs in the application directory, and data storage and recovery must be arranged before deployment. See [Automatic Upgrades](framework/upgrading/).
 
 ## Which Path Should Be Read First?
 
-The first contact starts with [Architecture](overview/architecture.md) and [basic concepts](overview/concepts.md), and then completes [Business plugin](get-started/first-business-plugin.md). If you have existing business needs, go to [Reading navigation](README.md) on the homepage to enter the corresponding data, message, Web or external extension topics.
+The first contact starts with [Architecture](overview/architecture.md) and [basic concepts](overview/concepts.md), and then completes [Business plugin](get-started/first-business-plugin.md). If you have existing business needs, go to [Reading navigation](./) on the homepage to enter the corresponding data, message, Web or external extension topics.

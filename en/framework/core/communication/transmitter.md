@@ -1,5 +1,7 @@
 ---
-description: "ITransmitter, TransmitterDescriptor, TransmitterHandler and template notification sending."
+description: >-
+  ITransmitter, TransmitterDescriptor, TransmitterHandler and template
+  notification sending.
 icon: paper-plane
 ---
 
@@ -9,16 +11,16 @@ icon: paper-plane
 
 ## Type Relationship
 
-| Type | Description |
-| --- | --- |
-| `ITransmitter` | Template message sender interface. |
-| `ITransmitterArgumenter` | Convert the handler parameter set to a template parameter object. |
-| `TransmitterDescriptor` | Sender metadata describing name, title, channel, and template. |
-| `TransmitterDescriptor.Channel` | Sending channels, such as SMS, voice, and WeChat template messages. |
-| `TransmitterDescriptor.Template` | Template definition. |
-| `TransmitterDescriptor.Template.Parameter` | Template parameter definition. |
-| `TransmitterHandler` | handler entry, find the sender according to parameters and call sending. |
-| `TransmitterUtility` | Chained extension methods for building descriptors. |
+| Type                                       | Description                                                              |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| `ITransmitter`                             | Template message sender interface.                                       |
+| `ITransmitterArgumenter`                   | Convert the handler parameter set to a template parameter object.        |
+| `TransmitterDescriptor`                    | Sender metadata describing name, title, channel, and template.           |
+| `TransmitterDescriptor.Channel`            | Sending channels, such as SMS, voice, and WeChat template messages.      |
+| `TransmitterDescriptor.Template`           | Template definition.                                                     |
+| `TransmitterDescriptor.Template.Parameter` | Template parameter definition.                                           |
+| `TransmitterHandler`                       | handler entry, find the sender according to parameters and call sending. |
+| `TransmitterUtility`                       | Chained extension methods for building descriptors.                      |
 
 ## Why Do You Need Descriptor?
 
@@ -35,7 +37,7 @@ This is critical for users to define notification rules on the interface. After 
 
 Discussions There are currently no template SMS or voice sending use cases. The Aliyun PhoneTransmitter of the framework reads text messages and voice templates from the real option set and creates descriptors. The template identifier and parameters come from the configured service, and no additional recipients or alarm templates are created in the document.
 
-Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L52-L81) (excerpt).
+Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L65) (excerpt; see source for context).
 
 {% code title="PhoneTransmitter.cs" %}
 ```csharp
@@ -78,7 +80,7 @@ public TransmitterDescriptor Descriptor
 
 The core method of `ITransmitter` is `TransmitAsync`. `destination` is the destination, such as mobile phone number, OpenId, email or custom address; `channel` is the channel; `template` is the template identifier; `data` is the template parameter object. The following is the actual call fragment of the framework Secretor to generate the confirmation code and delegate sender delivery after completing the scheme and verification code verification; its variables come from the outer TransmitAsync method and cannot be directly exposed as a public sending interface without the verification step.
 
-Source: [framework/Zongsoft.Core/src/Security/Secretor.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Security/Secretor.cs#L342-L346) (excerpt).
+Source: [framework/Zongsoft.Core/src/Security/Secretor.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Security/Secretor.cs#L355) (excerpt; see source for context).
 
 {% code title="Secretor.cs" %}
 ```csharp
@@ -92,7 +94,7 @@ await transmitter.TransmitAsync(destination, channel, template, new SecretTempla
 
 `TransmitterHandler` wraps the sending action into a general handler. It will search for `ITransmitter` by `Argument.Name`, then send by `Argument.Channel`, `Argument.Template` and `Argument.Destination`.
 
-Source: [framework/Zongsoft.Core/src/Communication/TransmitterHandler.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Communication/TransmitterHandler.cs#L36-L62) (excerpt).
+Source: [framework/Zongsoft.Core/src/Communication/TransmitterHandler.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Communication/TransmitterHandler.cs#L49) (excerpt; see source for context).
 
 {% code title="TransmitterHandler.cs" %}
 ```csharp
@@ -137,7 +139,7 @@ If `Argument.Parameter` is empty, `TransmitterHandler` will try to find `ITransm
 * `Descriptor` generates `voice` channels based on `Phone.Options.Voice.Templates`.
 * In `TransmitAsync`, the `message` channel calls `Phone.SendAsync`, and the `voice` channel calls `Phone.CallAsync`.
 
-Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L98-L109) (excerpt from earlier revision 590979a3).
+Source: [framework/externals/aliyun/src/Telecom/PhoneTransmitter.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/PhoneTransmitter.cs#L98) (excerpt; see source for context).
 
 {% code title="PhoneTransmitter.cs" %}
 ```csharp

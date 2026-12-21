@@ -1,5 +1,7 @@
 ---
-description: "Zongsoft.Text text template interface, regular validator and common text matching usage."
+description: >-
+  Zongsoft.Text text template interface, regular validator and common text
+  matching usage.
 icon: font
 ---
 
@@ -19,21 +21,21 @@ The current core types are concentrated in two directions: one is `ITemplate` / 
 
 ## Key Types
 
-| Type | Description |
-| --- | --- |
-| `ITemplate` | Text template interface, providing template name and `Evaluate(...)` evaluation entry. |
-| `ITemplateFormatter` | Template data formatter interface returns formatted template data based on template name, data and additional parameters. |
-| `ITextRegular` | Text matching interface, inherits the matchable object convention, and supports outputting matching results. |
-| `TextRegular` | Regular text matcher, providing `Match(...)` and `IsMatch(...)`. |
-| `TextRegular.Web` | A commonly used validator on the Web, currently providing an email validator. |
-| `TextRegular.Uri` | URL validators including any protocol, HTTP, FTP and create-by-protocol validators. |
-| `TextRegular.Chinese` | China mobile number, landline number, ID number and postal code validator. |
+| Type                  | Description                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `ITemplate`           | Text template interface, providing template name and `Evaluate(...)` evaluation entry.                                    |
+| `ITemplateFormatter`  | Template data formatter interface returns formatted template data based on template name, data and additional parameters. |
+| `ITextRegular`        | Text matching interface, inherits the matchable object convention, and supports outputting matching results.              |
+| `TextRegular`         | Regular text matcher, providing `Match(...)` and `IsMatch(...)`.                                                          |
+| `TextRegular.Web`     | A commonly used validator on the Web, currently providing an email validator.                                             |
+| `TextRegular.Uri`     | URL validators including any protocol, HTTP, FTP and create-by-protocol validators.                                       |
+| `TextRegular.Chinese` | China mobile number, landline number, ID number and postal code validator.                                                |
 
 ## Regular Validator
 
 `TextRegular` Constructs a reusable text validator using a regular expression. It internally enables compilation, ignores case, ignores pattern whitespace and explicit capture, and sets a match timeout. Calling `Match(...)` will only return whether there is a match, while calling `IsMatch(...)` will return the result text if the match is successful.
 
-Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L102-L102) (excerpt).
+Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L115) (excerpt; see source for context).
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -43,7 +45,7 @@ public static readonly TextRegular Email = new(@"^\s*(?<value>[A-Za-z0-9]([-_\.]
 
 There is an important convention for result extraction of `IsMatch(...)`: if the regular expression contains a capture group named `value`, all captured values of the group will be concatenated into the result; when using result extraction, the value group should be explicitly defined; the current implementation's handling of the lack of this group cannot be used as a guarantee to return a complete matching text. This convention is suitable for removing non-core content such as spaces, delimiters, and country codes in user input, and returns a standardized value that is more suitable for saving or subsequent processing.
 
-Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L170-L170) (excerpt).
+Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L183) (excerpt; see source for context).
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -53,7 +55,7 @@ public static readonly TextRegular Cellphone = new(@"^\s*((\+|00)86\s*[-\.]?)?\s
 
 If you only need to determine whether a certain string is a URL, you can use `Match(...)`:
 
-Source: [framework/Zongsoft.Core/src/IO/FileSystem.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/IO/FileSystem.cs#L65-L75) (excerpt).
+Source: [framework/Zongsoft.Core/src/IO/FileSystem.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/IO/FileSystem.cs#L78) (excerpt; see source for context).
 
 {% code title="FileSystem.cs" %}
 ```csharp
@@ -75,17 +77,17 @@ The file system tool in the framework uses `TextRegular.Uri.Url.Match(...)` to d
 
 ## Preset Validator
 
-| Validator | Purpose |
-| --- | --- |
-| `TextRegular.Web.Email` | Verify and extract email addresses. |
-| `TextRegular.Uri.Url` | Verify any protocol URL. |
-| `TextRegular.Uri.Http` | Verify the `http` or `https` URL. |
-| `TextRegular.Uri.Ftp` | Verify the `ftp` or `ftps` URL. |
+| Validator                            | Purpose                                                        |
+| ------------------------------------ | -------------------------------------------------------------- |
+| `TextRegular.Web.Email`              | Verify and extract email addresses.                            |
+| `TextRegular.Uri.Url`                | Verify any protocol URL.                                       |
+| `TextRegular.Uri.Http`               | Verify the `http` or `https` URL.                              |
+| `TextRegular.Uri.Ftp`                | Verify the `ftp` or `ftps` URL.                                |
 | `TextRegular.Uri.GetRegular(scheme)` | Creates and caches a URL validator for the specified protocol. |
-| `TextRegular.Chinese.Cellphone` | Verify and normalize Chinese mobile phone numbers. |
-| `TextRegular.Chinese.Telephone` | Validation and standardization of China's landlines. |
-| `TextRegular.Chinese.IdentityNo` | Verify and normalize Chinese ID numbers. |
-| `TextRegular.Chinese.PostalCode` | Verify and extract Chinese postal codes. |
+| `TextRegular.Chinese.Cellphone`      | Verify and normalize Chinese mobile phone numbers.             |
+| `TextRegular.Chinese.Telephone`      | Validation and standardization of China's landlines.           |
+| `TextRegular.Chinese.IdentityNo`     | Verify and normalize Chinese ID numbers.                       |
+| `TextRegular.Chinese.PostalCode`     | Verify and extract Chinese postal codes.                       |
 
 These validators are more suitable for input format confirmation and basic normalization, and should not be regarded as complete business verification. For example, whether the ID number actually exists, whether the mobile phone number is real-name, and whether the email domain name can be delivered, all need to be confirmed by more specific business processes or external services.
 
@@ -93,7 +95,7 @@ These validators are more suitable for input format confirmation and basic norma
 
 Below is the actual construction entry of the framework. Business modules can create TextRegular with their own regularity. As long as `(?<value>...)` is used in the regular expression to capture the really needed fragments, the caller can get the normalized result.
 
-Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Text/TextRegular.cs#L30-L36) (excerpt).
+Source: [framework/Zongsoft.Core/src/Text/TextRegular.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/TextRegular.cs#L43) (excerpt; see source for context).
 
 {% code title="TextRegular.cs" %}
 ```csharp
@@ -115,7 +117,7 @@ If the matching of `TextRegular` fails, `false` will be returned, including empt
 
 Currently, there is no ready-made ITemplate evaluation implementation in the repository. The real interface contract is retained below, and unimplemented notification classes are not used as runnable examples. ITemplate represents an evaluable text template. It only specifies the template name and evaluation entry, but does not limit the template syntax, so the implementation can come from string templates, script templates, resource files, external service templates or custom template engines.
 
-Source: [framework/Zongsoft.Core/src/Text/ITemplate.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Core/src/Text/ITemplate.cs#L37-L47) (excerpt from earlier revision 590979a3).
+Source: [framework/Zongsoft.Core/src/Text/ITemplate.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Text/ITemplate.cs#L37) (excerpt; see source for context).
 
 {% code title="ITemplate.cs" %}
 ```csharp
@@ -135,7 +137,7 @@ public interface ITemplate
 
 `ITemplateFormatter` prefers "format before sending". It receives the template name, original data and additional parameters, and returns the formatted data object. This return value can then be serialized into JSON, a query string, or a parameter structure required by the provider API.
 
-Source: [framework/externals/aliyun/src/Telecom/Phone.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/externals/aliyun/src/Telecom/Phone.cs#L126-L129) (excerpt from earlier revision 590979a3).
+Source: [framework/externals/aliyun/src/Telecom/Phone.cs](https://github.com/Zongsoft/framework/blob/main/externals/aliyun/src/Telecom/Phone.cs#L126) (excerpt; see source for context).
 
 {% code title="Phone.cs" %}
 ```csharp

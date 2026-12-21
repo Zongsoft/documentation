@@ -1,5 +1,8 @@
 ---
-description: "Explore the maintenance cost of a tightly coupled SaaS system through payments, orders, and devices, and see how layers, business modules, and plugin composition help."
+description: >-
+  Explore the maintenance cost of a tightly coupled SaaS system through
+  payments, orders, and devices, and see how layers, business modules, and
+  plugin composition help.
 icon: puzzle-piece
 ---
 
@@ -75,9 +78,9 @@ In Zongsoft, plugins make this division explicit in runtime composition. A `.plu
 
 Automao's payment module has three recognizable groups of collaborating artifacts:
 
-- **Foundation**: payment and refund models, service base classes, module definitions, events, and related mappings and settings.
-- **Site implementations**: services and Web adapters for administration, merchant, and customer entry points, with their authorization, validation, and mutability requirements.
-- **Payment providers**: implementations for WeChat Pay, Alipay, cash, and stored-value cards. The WeChat provider depends on the payment foundation and WeChat integration; a gateway manifest additionally contributes payment and refund callback handlers.
+* **Foundation**: payment and refund models, service base classes, module definitions, events, and related mappings and settings.
+* **Site implementations**: services and Web adapters for administration, merchant, and customer entry points, with their authorization, validation, and mutability requirements.
+* **Payment providers**: implementations for WeChat Pay, Alipay, cash, and stored-value cards. The WeChat provider depends on the payment foundation and WeChat integration; a gateway manifest additionally contributes payment and refund callback handlers.
 
 ![Trading, payment, and IoT modules each own their models, services, site adapters, manifests, mappings, settings, and resources, plus relevant extensions, providers, or protocols.](../../.gitbook/assets/why-pluginization-anatomy.svg)
 
@@ -103,13 +106,13 @@ A single payment capability raises several different questions: which business m
 
 Automao's organization offers another way to examine these dimensions:
 
-| Dimension | Existing organization or scenario | Main question |
-| --- | --- | --- |
-| Business | Trading, payments, membership, IoT, ticketing, and other modules | Who owns the rules, data, and behavior? |
-| Domain and site | Site implementations under `domain/default`, alongside sites in common and product directories | Which rules are shared, and which authorization and entry behaviors differ? |
-| Provider and protocol | Payment providers, device protocols, and external integrations | How are external-system differences adapted? |
-| Product | Vending common, payment, trading, IoT, and cross-module extensions | Which capabilities are composed, and which workflows belong to the product? |
-| Deployment | Hosts, environments, and public or private deployment requirements | Which artifacts, settings, and infrastructure are actually delivered? |
+| Dimension             | Existing organization or scenario                                                              | Main question                                                               |
+| --------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Business              | Trading, payments, membership, IoT, ticketing, and other modules                               | Who owns the rules, data, and behavior?                                     |
+| Domain and site       | Site implementations under `domain/default`, alongside sites in common and product directories | Which rules are shared, and which authorization and entry behaviors differ? |
+| Provider and protocol | Payment providers, device protocols, and external integrations                                 | How are external-system differences adapted?                                |
+| Product               | Vending common, payment, trading, IoT, and cross-module extensions                             | Which capabilities are composed, and which workflows belong to the product? |
+| Deployment            | Hosts, environments, and public or private deployment requirements                             | Which artifacts, settings, and infrastructure are actually delivered?       |
 
 These dimensions can be organized separately, but **every combination must satisfy its dependencies**. Arbitrary combinations are not guaranteed to work, nor does this structure imply that every module implements every domain and site variant.
 
@@ -134,7 +137,7 @@ _Figure 5: The same types of basic blocks form different combinations. This is a
 When business ownership is the first organizing principle, directories should help developers find the business responsibility before its technical implementation. These examples omit unrelated files. The second is simplified from the case's current structure, not a complete deployment template.
 
 {% code title="Illustrative organization by technical role" %}
-```text
+```
 src/
 	Models/       # Models from every business area
 	Services/     # Services from every business area
@@ -144,7 +147,7 @@ src/
 {% endcode %}
 
 {% code title="Illustrative organization by business ownership" %}
-```text
+```
 modules/
 	trading/
 		abstraction/src/         # Models, service bases, events, mappings, plugins
@@ -175,14 +178,14 @@ Moving files only makes an intended boundary visible. **If trading still modifie
 
 The most useful measure is the next business change: can the team find its owner faster, assess its effects more accurately, and deliver it with greater confidence?
 
-| Change | Without clear boundaries | With module and composition boundaries |
-| --- | --- | --- |
-| Diagnosing problems | Trace payment failures across a global call chain | Distinguish provider, payment state, and order integration, then locate the responsible artifacts |
-| Incremental refactoring | Internal details have many consumers that must change together | Preserve the public contract and replace one provider or module implementation first |
-| Product composition | Hidden menus still bring the entire dependency set | Select capabilities with their dependencies and record delivered versions and settings |
-| Reuse across entry points | Merchant and customer implementations duplicate shared rules | Share foundational rules while retaining site-specific permissions and behavior |
-| Delivery verification | Code compiles, but mappings, settings, or handlers are missing | Verify code and related metadata as one delivery combination |
-| Team collaboration | Many teams are involved but none owns acceptance | Modules have owners, and cross-module changes have explicit contract participants |
+| Change                    | Without clear boundaries                                       | With module and composition boundaries                                                            |
+| ------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Diagnosing problems       | Trace payment failures across a global call chain              | Distinguish provider, payment state, and order integration, then locate the responsible artifacts |
+| Incremental refactoring   | Internal details have many consumers that must change together | Preserve the public contract and replace one provider or module implementation first              |
+| Product composition       | Hidden menus still bring the entire dependency set             | Select capabilities with their dependencies and record delivered versions and settings            |
+| Reuse across entry points | Merchant and customer implementations duplicate shared rules   | Share foundational rules while retaining site-specific permissions and behavior                   |
+| Delivery verification     | Code compiles, but mappings, settings, or handlers are missing | Verify code and related metadata as one delivery combination                                      |
+| Team collaboration        | Many teams are involved but none owns acceptance               | Modules have owners, and cross-module changes have explicit contract participants                 |
 
 With an unchanged provider contract, for instance, a team can refactor one payment channel and then verify its integration with payment services, the gateway, and trading. Necessary collaborators remain in scope, without requiring a membership or reporting rewrite. **Being able to improve the system piece by piece while business development continues** matters more than predicting every requirement at the start.
 
@@ -194,10 +197,10 @@ Plugins can be developed and packaged separately without being independently rel
 
 Pluginization reduces interference between unrelated changes while introducing explicit composition and collaboration work:
 
-- **Maintain contracts**: service interfaces, event meanings, extension paths, and configuration keys need compatibility and migration planning once others use them.
-- **Keep metadata synchronized**: code, manifests, settings, mappings, and deployment entries must evolve together. A manifest's existence does not mean its referenced files remain valid.
-- **Verify combinations**: passing foundational module tests is insufficient; the actual product combination must start, resolve services, and complete critical workflows.
-- **Control granularity**: splitting rules that must change together and remain consistent can add coordination costs. More modules are not a measure of better design.
+* **Maintain contracts**: service interfaces, event meanings, extension paths, and configuration keys need compatibility and migration planning once others use them.
+* **Keep metadata synchronized**: code, manifests, settings, mappings, and deployment entries must evolve together. A manifest's existence does not mean its referenced files remain valid.
+* **Verify combinations**: passing foundational module tests is insufficient; the actual product combination must start, resolve services, and complete critical workflows.
+* **Control granularity**: splitting rules that must change together and remain consistent can add coordination costs. More modules are not a measure of better design.
 
 Simple layering may be sufficient for an application with few rules, focused changes, and a short maintenance horizon. Repeated needs to reuse a capability across entry points, deliver only selected features, or evolve one provider separately provide concrete reasons to introduce the corresponding plugin boundaries.
 
@@ -205,7 +208,7 @@ For a complex system such as Automao, the value is in making developers able to 
 
 ## Further Reading
 
-- Find useful boundaries: [Finding Module Boundaries Through Business Changes](business-boundaries.md).
-- Reuse capabilities across entry points: [Reusing Business Capabilities Across Hosts](host-independent-business.md).
-- Define collaboration: [Designing Extension Points as Collaboration Contracts](extension-contracts.md).
-- Translate organization into a running application: [Plugin Application Model](../../framework/plugins/application-model.md) and [Plugin Manifests and Loading](../../framework/plugins/plugin-file.md).
+* Find useful boundaries: [Finding Module Boundaries Through Business Changes](business-boundaries.md).
+* Reuse capabilities across entry points: [Reusing Business Capabilities Across Hosts](host-independent-business.md).
+* Define collaboration: [Designing Extension Points as Collaboration Contracts](extension-contracts.md).
+* Translate organization into a running application: [Plugin Application Model](../../framework/plugins/application-model.md) and [Plugin Manifests and Loading](../../framework/plugins/plugin-file.md).

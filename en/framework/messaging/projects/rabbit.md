@@ -1,17 +1,19 @@
 ---
-description: "Deployment, connections, protocol mappings and reliability boundaries for the RabbitMQ messaging project."
+description: >-
+  Deployment, connections, protocol mappings and reliability boundaries for the
+  RabbitMQ messaging project.
 icon: message
 ---
 
-# RabbitMQ
+# RabbitMQ (rabbit)
 
-RabbitMQ.Client integrates topic switches and message queues, suitable for applications that use routing and work queues to distribute tasks. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../../messaging.md) for cross-project comparison and complete calling examples.
+RabbitMQ.Client integrates topic switches and message queues, suitable for applications that use routing and work queues to distribute tasks. See [publish/subscribe and delivery](../concepts.md) for public concepts, and see [Message Queues](../) for cross-project comparison and complete calling examples.
 
-| Item | value |
-| --- | --- |
-| source code directory | `messaging/rabbit` |
-| NuGet package | `Zongsoft.Messaging.RabbitMQ` |
-| provider and connection driver name | `RabbitMQ` |
+| Item                                | value                         |
+| ----------------------------------- | ----------------------------- |
+| source code directory               | `messaging/rabbit`            |
+| NuGet package                       | `Zongsoft.Messaging.RabbitMQ` |
+| provider and connection driver name | `RabbitMQ`                    |
 
 ## Deployment and Connection
 
@@ -24,7 +26,7 @@ nuget:Zongsoft.Messaging.RabbitMQ
 ```
 {% endcode %}
 
-Source: [framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/rabbit/samples/Program.cs#L17-L18) (excerpt from earlier revision 590979a3).
+Source: [framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/rabbit/samples/Program.cs#L17) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -37,7 +39,7 @@ Discussions currently does not have a business process that integrates this queu
 
 ## Subscription Entry in the Example
 
-Source: [framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/messaging/rabbit/samples/Program.cs#L38-L52) (excerpt from earlier revision 590979a3).
+Source: [framework/messaging/rabbit/samples/Program.cs](https://github.com/Zongsoft/framework/blob/main/messaging/rabbit/samples/Program.cs#L38) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
@@ -71,7 +73,7 @@ This implementation uses topic exchange; Group configures the switch, and Queue 
 2. Use the RabbitMQ provider to create named queues and verify topic routing and message arrival.
 3. Confirm after the business is submitted, and then check for processing failures, disconnections, reconnections and duplicate messages.
 
-Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../../messaging.md) for a complete example.
+Asynchronous business processing uses a public handler contract, and the asynchronous lambda cannot be handed over to the synchronous delegate subscription overload. The queue obtained by the provider may be shared, and the consumer only releases the subscription resources it owns; see [Message Queues](../) for a complete example.
 
 ## Reliability Boundary
 
@@ -83,4 +85,4 @@ The fault experiment needs to distinguish between publishing results, Broker acc
 
 ## Project Resources
 
-[Message item index](README.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/rabbit)
+[Message item index](./) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/messaging/rabbit)

@@ -1,5 +1,7 @@
 ---
-description: "Host long-term background tasks, correctly distinguishing between host lifecycle integration, service installation and business readiness."
+description: >-
+  Host long-term background tasks, correctly distinguishing between host
+  lifecycle integration, service installation and business readiness.
 icon: gears
 ---
 
@@ -9,25 +11,31 @@ The background service host is used for long-term work such as message consumpti
 
 ## Platform Lifecycle
 
-The background entry point calls `Application.DaemonAsync("zongsoft.daemon", ...)` with `host=daemon` and `site=daemon`. The target platform determines whether to integrate with Windows Service or systemd.
+The current entry uses `Application.Daemon("zongsoft.daemon", ...)` and passes in `host=daemon` and `site=daemon`. Integrate Windows Service or systemd depending on the build platform.
 
-This `Main` method uses `System.Threading.Tasks`, `Microsoft.Extensions.Hosting`, and the service integration package for the target platform. See [Application.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Plugins/src/Hosting/Application.cs) for the API.
+Source: [hosting/daemon/Program.cs](https://github.com/Zongsoft/hosting/blob/main/daemon/Program.cs#L9) (excerpt; see source for context).
 
 {% code title="Program.cs" %}
 ```csharp
-static async Task Main(string[] args)
+static void Main(string[] args)
 {
-	var host = await Zongsoft.Plugins.Hosting.Application.DaemonAsync(
-		"zongsoft.daemon", [.. args, "host=daemon", "site=daemon"], builder =>
+	#if WINDOWS
+	Zongsoft.Plugins.Hosting.Application
+		.Daemon("zongsoft.daemon", [.. args, "host=daemon", "site=daemon"], builder =>
 		{
-			#if WINDOWS
 			builder.Services.AddWindowsService(options => options.ServiceName = builder.Environment.ApplicationName);
-			#elif LINUX
+		}).Run();
+	#elif LINUX
+	Zongsoft.Plugins.Hosting.Application
+		.Daemon("zongsoft.daemon", [.. args, "host=daemon", "site=daemon"], builder =>
+		{
 			builder.Services.AddSystemd();
-			#endif
-		});
-
-	await host.RunAsync();
+		}).Run();
+	#else
+	Zongsoft.Plugins.Hosting.Application
+		.Daemon("zongsoft.daemon", [.. args, "host=daemon", "site=daemon"])
+		.Run();
+	#endif
 }
 ```
 {% endcode %}
@@ -60,6 +68,6 @@ The Windows directory provides `install.cmd` and `uninstall.cmd`; the Linux inst
 
 When starting and exiting, check entry, runtime, assembly and configuration loading errors. When the process is alive but not working, check whether the [worker](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/IWorker.cs) is mounted, whether the startup fails, and whether the message subscription or job storage is normal. Only when there is an error in the service environment, focus on comparing the working directory, account and environment configuration.
 
-Logs and persistent data should have independent paths and permissions. Especially when using [Full upgrade](../framework/upgrading.md), in-application data cannot be regarded as retained content by default.
+Logs and persistent data should have independent paths and permissions. Especially when using [Full upgrade](../framework/upgrading/), in-application data cannot be regarded as retained content by default.
 
 Source references: [Backend host](https://github.com/Zongsoft/hosting/tree/main/daemon).

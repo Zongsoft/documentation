@@ -1,17 +1,17 @@
 ---
-description: "Convert type conversion and hexadecimal conversion tool."
+description: Convert type conversion and hexadecimal conversion tool.
 icon: code
 ---
 
-# Convert
+# Type Conversion
 
-`Zongsoft.Common.Convert` is an enhanced conversion tool within the framework covering regular type conversions, nullable types, enum aliases, [`TimeSpan`](https://learn.microsoft.com/en-us/dotnet/api/system.timespan) _[Source](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs)_ abbreviation format, hex literals and custom converters.
+`Zongsoft.Common.Convert` is an enhanced conversion tool within the framework covering regular type conversions, nullable types, enum aliases, [`TimeSpan`](https://learn.microsoft.com/en-us/dotnet/api/system.timespan) [_Source_](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs) abbreviation format, hex literals and custom converters.
 
 ## Conversion Value
 
-`ConvertValue` supports regular type conversion, enumeration alias conversion, [`TimeSpan`](https://learn.microsoft.com/en-us/dotnet/api/system.timespan) _[Source](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs)_ abbreviation format conversion, and custom [`TypeConverter`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter) _[Source](https://source.dot.net/#System.ComponentModel.TypeConverter/TypeConverter.cs)_.
+`ConvertValue` supports regular type conversion, enumeration alias conversion, [`TimeSpan`](https://learn.microsoft.com/en-us/dotnet/api/system.timespan) [_Source_](https://source.dot.net/#System.Private.CoreLib/TimeSpan.cs) abbreviation format conversion, and custom [`TypeConverter`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.typeconverter) [_Source_](https://source.dot.net/#System.ComponentModel.TypeConverter/TypeConverter.cs).
 
-Source: [framework/Zongsoft.Core/test/unit/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ConvertTest.cs#L13-L24) (excerpt).
+Source: [framework/Zongsoft.Core/test/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ConvertTest.cs#L15) (excerpt; see source for context).
 
 {% code title="ConvertTest.cs" %}
 ```csharp
@@ -32,7 +32,7 @@ Assert.Equal(123, Zongsoft.Common.Convert.ConvertValue<int>(value));
 
 `TryConvertValue` is suitable for scenarios where you do not want an exception to be thrown if the conversion fails. The following framework test also demonstrates the cooperation of the time span abbreviation format and type conversion.
 
-Source: [framework/Zongsoft.Core/test/unit/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ConvertTest.cs#L31-L40) (excerpt).
+Source: [framework/Zongsoft.Core/test/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ConvertTest.cs#L33) (excerpt; see source for context).
 
 {% code title="ConvertTest.cs" %}
 ```csharp
@@ -51,7 +51,7 @@ Assert.Equal(duration, Zongsoft.Common.Convert.ConvertValue<TimeSpan>("40d"));
 
 Binary and hexadecimal text can be converted to and from each other.
 
-Source: [framework/Zongsoft.Core/test/unit/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/test/unit/Common/ConvertTest.cs#L68-L89) (excerpt).
+Source: [framework/Zongsoft.Core/test/Common/ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ConvertTest.cs#L70) (excerpt; see source for context).
 
 {% code title="ConvertTest.cs" %}
 ```csharp
@@ -84,9 +84,9 @@ public void TestToHexString()
 [enum-utility.md](enum-utility.md)
 {% endcontent-ref %}
 
-These snippets come from the framework ConvertTest. BinaryCompare in the hex test is a helper method of the test class; the first two snippets are excerpts from inside the method. Discussions The actual implementation of custom tag conversion can be found at [TagsConverter](https://github.com/Zongsoft/discussions/blob/main/src/Models/TagsConverter.cs).
+These snippets come from the framework ConvertTest. BinaryCompare in the hex test is a helper method of the test class; the first two snippets are excerpts from inside the method. Discussions The actual implementation of custom tag conversion can be found at [TagsConverter](https://github.com/Zongsoft/Zongsoft.Discussions/blob/main/src/Models/TagsConverter.cs).
 
 ## Related Resources
 
 * [Convert.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Common/Convert.cs)
-* [ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/unit/Common/ConvertTest.cs)
+* [ConvertTest.cs](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/test/Common/ConvertTest.cs)

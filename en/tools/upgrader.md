@@ -1,11 +1,13 @@
 ---
-description: "Create ZIP upgrade packages and manifests, and understand file selection, verification and update, and release sequence."
+description: >-
+  Create ZIP upgrade packages and manifests, and understand file selection,
+  verification and update, and release sequence.
 icon: arrows-rotate
 ---
 
 # Upgrade Tool
 
-`Zongsoft.Tools.Upgrader` is located in `upgrading/tool` of the framework and generates ZIP and manifest for consumption by [Automatic Upgrades](../framework/upgrading.md). It is a different tool than `dotnet-pack` which makes deb/rpm.
+`Zongsoft.Tools.Upgrader` is located in `upgrading/tool` of the framework and generates ZIP and manifest for consumption by [Automatic Upgrades](../framework/upgrading/). It is a different tool than `dotnet-pack` which makes deb/rpm.
 
 ## Installation and Input Directories
 
@@ -21,7 +23,7 @@ Build, publish, and deploy the complete application to a standalone directory be
 
 Discussions There is no independent upgrade packaging script. Please refer to the existing daemon host hosting/daemon/upgrade.pack.cmd. The following is its actual command. The variables are set at the front of the script, using cmd's line continuation and variable syntax. To execute the complete script, first check the source code root path and output directory.
 
-Source: [hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/4f68307f4f1a6a88f6c43f33c8e8e370588260f2/daemon/upgrade.pack.cmd#L56-L67) (excerpt).
+Source: [hosting/daemon/upgrade.pack.cmd](https://github.com/Zongsoft/hosting/blob/main/daemon/upgrade.pack.cmd#L56) (excerpt; see source for context).
 
 {% code title="upgrade.pack.cmd" %}
 ```bat
@@ -52,11 +54,11 @@ When there is no positional parameter, the entire source directory is collected.
 
 Exclusion rules are separated by semicolons and support for `**` globstar should not be assumed. Variables support `$(name)` and `%name%`, use command options first, then use environment variables; PowerShell should pass literal variables that require tool expansion in single quotes.
 
-`Delta` is just an overlay incremental file package and does not automatically generate binary differences. Before choosing full or incremental, read [Release types and cleanup boundaries](../framework/upgrading.md).
+`Delta` is just an overlay incremental file package and does not automatically generate binary differences. Before choosing full or incremental, read [Release types and cleanup boundaries](../framework/upgrading/).
 
 ## Checksum Will Modify the List
 
-Source: [framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/upgrading/tool/README.zh-Hans.md#L293-L293) (excerpt).
+Source: [framework/upgrading/tool/README.zh-Hans.md](https://github.com/Zongsoft/framework/blob/main/upgrading/tool/README.zh-Hans.md#L289) (excerpt; see source for context).
 
 {% code title="README.zh-Hans.md" %}
 ```shell

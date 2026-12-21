@@ -1,5 +1,5 @@
 ---
-description: "Install Zongsoft related NuGet packages and global tools."
+description: Install Zongsoft related NuGet packages and global tools.
 icon: download
 ---
 

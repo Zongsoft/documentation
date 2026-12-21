@@ -1,17 +1,19 @@
 ---
-description: "The capability scope, deployment products, integration entry points and usage boundaries of the OpenXml project."
+description: >-
+  The capability scope, deployment products, integration entry points and usage
+  boundaries of the OpenXml project.
 icon: plug
 ---
 
-# OpenXml
+# OpenXml (openxml)
 
 Provides explicit workbook and cell operations, suitable for programs that require direct control of the spreadsheet structure. The archiving process of model records can also refer to the ClosedXml project.
 
-| Item | value |
-| --- | --- |
-| source code directory | `externals/openxml` |
-| main bag | `Zongsoft.Externals.OpenXml` |
-| Companion theme | [Spreadsheet and Template Extensions](../documents.md) |
+| Item                  | value                                                  |
+| --------------------- | ------------------------------------------------------ |
+| source code directory | `externals/openxml`                                    |
+| main bag              | `Zongsoft.Externals.OpenXml`                           |
+| Companion theme       | [Spreadsheet and Template Extensions](../documents.md) |
 
 ## Deployment and Usage Portal
 
@@ -42,4 +44,4 @@ For specific configuration, calling examples and related basic concepts, see [Sp
 
 ## Further Reading
 
-[Browse extensions by project](README.md) · [Spreadsheet and Template Extensions](../documents.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/openxml)
+[Browse extensions by project](./) · [Spreadsheet and Template Extensions](../documents.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/openxml)

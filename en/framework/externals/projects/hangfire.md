@@ -1,17 +1,19 @@
 ---
-description: "The Hangfire project's capability scope, deployment products, integration entrance and usage boundaries."
+description: >-
+  The Hangfire project's capability scope, deployment products, integration
+  entrance and usage boundaries.
 icon: plug
 ---
 
-# Hangfire
+# Hangfire (hangfire)
 
 Connect persistent background jobs with framework scheduling contracts, suitable for delayed execution and periodic tasks. Job storage, execution process, and management interface respectively assume different responsibilities.
 
-| Item | value |
-| --- | --- |
-| source code directory | `externals/hangfire` |
-| main bag | `Zongsoft.Externals.Hangfire` |
-| Companion theme | [Task Scheduling and Resilient Execution](../execution.md) |
+| Item                  | value                                                      |
+| --------------------- | ---------------------------------------------------------- |
+| source code directory | `externals/hangfire`                                       |
+| main bag              | `Zongsoft.Externals.Hangfire`                              |
+| Companion theme       | [Task Scheduling and Resilient Execution](../execution.md) |
 
 ## Deployment and Usage Portal
 
@@ -44,4 +46,4 @@ For specific configuration, calling examples and related basic concepts, see [Ta
 
 ## Further Reading
 
-[Browse extensions by project](README.md) · [Task Scheduling and Resilient Execution](../execution.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/hangfire)
+[Browse extensions by project](./) · [Task Scheduling and Resilient Execution](../execution.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/hangfire)

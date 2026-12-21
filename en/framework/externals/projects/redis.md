@@ -1,17 +1,19 @@
 ---
-description: "Redis project's capability scope, deployment products, integration entrance and usage boundaries."
+description: >-
+  Redis project's capability scope, deployment products, integration entrance
+  and usage boundaries.
 icon: plug
 ---
 
-# Redis
+# Redis (redis)
 
 Integrate Redis cache, sequence number, distributed lock, message flow, configuration and reliable message storage. Each capability shares the same infrastructure, but has different contract and consistency boundaries.
 
-| Item | value |
-| --- | --- |
-| source code directory | `externals/redis` |
-| main bag | `Zongsoft.Externals.Redis` |
-| Companion theme | [Caching and Distributed Coordination](../caching.md) |
+| Item                  | value                                                 |
+| --------------------- | ----------------------------------------------------- |
+| source code directory | `externals/redis`                                     |
+| main bag              | `Zongsoft.Externals.Redis`                            |
+| Companion theme       | [Caching and Distributed Coordination](../caching.md) |
 
 ## Deployment and Usage Portal
 
@@ -42,4 +44,4 @@ For specific configuration, calling examples and related basic concepts, see [Ca
 
 ## Further Reading
 
-[Browse extensions by project](README.md) · [Caching and Distributed Coordination](../caching.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/redis)
+[Browse extensions by project](./) · [Caching and Distributed Coordination](../caching.md) · [source code and project description](https://github.com/Zongsoft/framework/tree/main/externals/redis)
