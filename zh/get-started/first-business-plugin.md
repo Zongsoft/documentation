@@ -10,14 +10,14 @@ icon: puzzle-piece
 
 ## 1. 构建现有业务库
 
-项目支持 .NET 8、9、10；NuGet 版本来自根目录 Directory.Packages.props。源码目录和 SDK 的准备见[准备环境](prerequisites.md)。下面演示本地引用方式：从 discussions 根目录先构建相邻 framework 的[核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)和 Web，再以本地引用构建 Discussions；统一使用默认 Debug 配置和 .NET 10，并关闭构建时打包：
+Discussions 支持 .NET 10 和 11。默认从 NuGet 还原 `Directory.Packages.props` 指定的依赖。按[准备环境](prerequisites.md)配置 .NET 11 SDK 后，可从 discussions 根目录构建相邻 framework 的[核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)和 Web，再构建两个业务项目。以下命令使用 Debug 与 `net10.0`。用于 .NET 11 宿主时，将四条命令的目标统一改为 `net11.0`。
 
 {% code title="构建 Discussions" %}
 ```powershell
 dotnet build ../framework/Zongsoft.Core/src/Zongsoft.Core.csproj -f net10.0 -p:GeneratePackageOnBuild=false
 dotnet build ../framework/Zongsoft.Web/src/Zongsoft.Web.csproj -f net10.0 -p:GeneratePackageOnBuild=false
 dotnet build src/Zongsoft.Discussions.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
-dotnet build src/api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
+dotnet build api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
 ```
 {% endcode %}
 

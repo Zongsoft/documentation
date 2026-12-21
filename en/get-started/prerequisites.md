@@ -28,7 +28,7 @@ Use the latest versions at these links. Read examples alongside the guidelines, 
 
 ## SDK Version
 
-The current root configuration of the hosting repository targets .NET 10; this documentation’s minimal tutorial also uses `net10.0`. Multiple framework class libraries support .NET 8, 9, and 10, but specific projects, examples, and tools need to be based on their own `.csproj`, `Directory.Build.props`, and package dependencies.
+Use the .NET 11 SDK to build from source. Hosting and the minimal plugin tutorial use `net11.0`. Shared Framework libraries and Discussions support `net10.0` and `net11.0`. Install the corresponding runtimes to test both targets. Check each project’s `.csproj`, `Directory.Build.props` and package dependencies for additional requirements.
 
 {% code title="CheckDotnet.ps1" %}
 ```powershell

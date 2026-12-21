@@ -10,14 +10,14 @@ This article directly reads and builds the Discussions business plugin. First un
 
 ## 1. Build an Existing Business Library
 
-The project supports .NET 8, 9, and 10; NuGet versions are defined in the root Directory.Packages.props. See [Prerequisites](prerequisites.md) to prepare the SDK and source directories. The following example uses local references: from the discussions root, first build [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) and Web in the sibling framework repository, then build Discussions. All commands below use the default Debug configuration, target .NET 10, and disable package generation:
+Discussions targets .NET 10 and 11. By default, NuGet restores dependencies from `Directory.Packages.props`. Follow [Prerequisites](prerequisites.md) to set up the .NET 11 SDK. From the discussions root, build [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) and Web in the adjacent framework checkout, then build both business projects. These commands target `net10.0` in Debug. For a .NET 11 host, use `net11.0` in all four commands.
 
 {% code title="Build Discussions" %}
 ```powershell
 dotnet build ../framework/Zongsoft.Core/src/Zongsoft.Core.csproj -f net10.0 -p:GeneratePackageOnBuild=false
 dotnet build ../framework/Zongsoft.Web/src/Zongsoft.Web.csproj -f net10.0 -p:GeneratePackageOnBuild=false
 dotnet build src/Zongsoft.Discussions.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
-dotnet build src/api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
+dotnet build api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
 ```
 {% endcode %}
 

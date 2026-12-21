@@ -6,7 +6,7 @@ icon: book-open
 # 事务与一致性
 
 
-发表主题不是一次孤立插入：主题、正文帖和关联统计必须协同。Discussions 在 ThreadService.OnInsert 中组织这一工作单元。
+Discussions 1.1.0 在 `ThreadService.OnInsertAsync` 中插入主题，关联正文帖并更新统计。下面的历史摘录仅用于说明业务边界。使用 Core 8.8.0 时，采用 `await using` 并等待 `CommitAsync` 或 `RollbackAsync`。
 
 来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L200-L234)（历史版本 9d61ac85 节选）。
 
@@ -54,7 +54,7 @@ protected override int OnInsert(IDataDictionary<Models.Thread> data, ISchema sch
 
 方法先确认主题正文存在，并把 Post 导航包含进数据模式。随后插入主题与正文关系，再更新所属论坛和作者的统计，最后提交。插入没有成功时直接返回，不会执行 Commit。
 
-这段业务代码使用 Zongsoft.Data.Transaction 的环境事务机制；它不是直接创建某一种数据库连接事务。底层资源怎样加入、嵌套范围怎样投票，见[核心事务](../core/data/transactions.md)。
+服务通过环境事务协调资源。参与者登记、嵌套范围与最终状态见[核心事务](../core/data/transactions.md)。
 
 ## 统计也属于业务状态
 
@@ -62,8 +62,14 @@ SetMostRecentThread 更新论坛的最后发帖信息、作者累计主题数和
 
 ## 事务覆盖范围
 
-同一个服务调用可能还触发正文文件写入。数据库事务不能自动回滚文件存储；外部文件需要补偿、重试或事后清理。跨驱动、跨连接的原子性也必须以实际参与资源为准，不能仅凭 using 作用域作保证。
+Data 8.3.0 的环境会话由根事务终结。可写命名命令在提交前执行并处理后续结果集。流式读取期间，先结束枚举并归还读取器和租约，再等待事务终结。跨连接操作应按各参与者的实际结果判断。
+
+Discussions 1.1.0 候选版由业务服务控制提交顺序。发布主题时，`ThreadService` 先准备正文并插入主题，再关联正文帖、更新统计，最后提交。发布普通回帖时由 `PostService` 更新统计。无论正文是否内嵌，发布都在一个事务范围内完成。
+
+帖子更新、反馈写入和消息写入通过 `SaveContentAsync` 处理。只有外置正文需要额外的事务范围。在嵌套范围内写文件失败会使根事务只能回滚。写完文件并关闭后，服务登记回滚清理。若此时根事务已开始终结，服务清理新文件并停止写入。否则，待数据操作及后置回调成功且影响行数为正后再提交。
+
+发送消息时，`MessageService.SendAsync` 将消息及收件人记录写入同一 MySQL 数据库。收件人写入抛错或返回零行时不提交消息。子范围完成后仍以根事务结果为准。根事务确认回滚后，服务尝试删除新文件。若结果为 `Undetermined` 或 `Partial`，保留文件并先核对数据库中的正文路径。
 
 ## 验证这条路径
 
-使用隔离站点与临时数据库，检查成功发表后主题、正文、论坛摘要和作者统计；再模拟插入或统计阶段失败，核对回滚结果及文件残留。检查授权失败时不产生副作用。
+使用隔离站点与临时数据库，检查发表后的主题、正文、论坛摘要和作者统计。模拟插入、统计或 `Executed` 回调失败，再单独测试外层回滚。核对原记录、新文件与根事务状态，并检查授权失败时没有写入。

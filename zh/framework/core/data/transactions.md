@@ -11,15 +11,28 @@ icon: rotate
 
 * 通过 `Transaction.Current` 维护当前异步上下文中的环境事务。
 * 支持以 `ReadCommitted()`、`RepeatableRead()`、`Serializable()` 等工厂方法创建常用隔离级别的事务。
-* 提供同步与异步提交/回滚，并在释放未提交事务时回滚。
+* 通过 `CommitAsync` 或 `RollbackAsync` 显式终结事务。`await using` 在退出时对未终结的范围发起回滚。
 * 通过 `IEnlistment`、`EnlistmentContext` 和 `EnlistmentPhase` 支持事务参与者登记与阶段通知。
 * 为数据服务、批处理和跨组件操作提供统一事务抽象。
 
 ## 典型用法
 
-Discussions 创建主题时把主记录、主题内容贴和作者统计放入事务。同步与异步完整用例见[事务与一致性](../../data/transactions.md)。
+下文说明 Core 8.8.0 的事务契约。使用候选包时请先确认包源包含匹配版本。Discussions 创建主题时如何处理主记录、正文和统计，见[事务与一致性](../../data/transactions.md)。
 
-如果需要让组件感知事务提交或回滚，可实现 `Zongsoft.Data.Transactions.IEnlistment` 并登记到当前事务。登记对象会在事务完成时收到 `Commit` 或 `Rollback` 阶段通知。
+参与者实现 `Zongsoft.Data.Transactions.IEnlistment`，在决议开始前通过 `transaction.Context.Enlist(participant)` 登记。根事务按登记顺序调用 `OnEnlistAsync`。每个参与者用 `EnlistmentResult` 报告实际结果。
+
+## 如何判断写入结果
+
+等待 `CommitAsync` 或 `RollbackAsync` 得到 `TransactionCompletion`。显式终结抛错时，可在终结完成后从 `transaction.Context.Completion` 核实结果。请求在接受前被拒绝时，事务仍可处于活动状态。先检查 `IsRoot`，子范围完成不代表数据库已提交。
+
+| 根事务的 `Status` | 含义和处理 |
+| --- | --- |
+| `Committed` | 已确认提交。即使清理或 `Completed` 回调失败，提交条件依然成立。检查 `Failures`，避免重复写入。 |
+| `Aborted` | 已确认回滚。核对 `RequestedPhase`、`EffectivePhase` 和回滚原因 `Exception`。 |
+| `Undetermined` | 无法确认最终结果。按操作标识查证持久化记录。 |
+| `Partial` | 已确认提交和已确认回滚同时存在。逐项检查 `Enlistments`，再对受影响的资源执行补偿。 |
+
+根提交前须结束所有子范围。子范围回滚会使尚未决议的根只能回滚。需要保留业务异常时调用 `RollbackAsync(error)`，回滚成功后按业务约定处理原异常。回滚也失败时，传播的异常已经包含业务原因。隐式回滚的故障由日志报告，避免覆盖退出时的业务异常。
 
 ## 相关资源
 
@@ -30,54 +43,34 @@ Discussions 创建主题时把主记录、主题内容贴和作者统计放入�
 
 ## 异步完成与环境作用域
 
-下面是 Discussions 的真实异步插入钩子；Posting、Utility 和统计方法都来自模块本身。正文文件由 MutateContentAsync 在数据库操作失败时清理，它不是数据库事务自动回滚的资源。
+以下摘录展示指定版本的 Discussions 如何使用 `await using` 和 `CommitAsync`。示例依赖模块提供的发帖服务、正文处理和统计更新方法。
 
-异步数据操作可用 `await using` 管理事务，再等待 `CommitAsync`，让调用方观察真实完成或失败：
+在 Discussions 1.1.0 候选版中，`ThreadService.OnInsertAsync` 显式创建事务，随后调用 `SetContentAsync` 准备正文。插入零行时直接返回，由 `await using` 触发回滚。成功时完成正文帖关联和统计更新，再等待 `CommitAsync`。下方历史摘录仅展示事务范围和提交顺序。
 
-来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L336-L371)（历史版本 9d61ac85 节选）。
+来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L354-L369)（历史版本 9d61ac85 节选）。
 
 {% code title="ThreadService.cs" %}
 ```csharp
-protected override async ValueTask<int> OnInsertAsync(IDataDictionary<Models.Thread> data, ISchema schema, DataInsertOptions options, CancellationToken cancellation)
+await using(var transaction = new Transaction())
 {
-	cancellation.ThrowIfCancellationRequested();
-	if(!data.TryGetValue(p => p.Post, out var post) || post == null || string.IsNullOrEmpty(post.Content))
-		throw new InvalidOperationException("Missing content of the thread.");
+	//调用基类同名方法，插入主题数据
+	var count = await base.OnInsertAsync(data, schema, options, cancellation);
 
-	//确保数据模式含有“主题内容贴”复合属性
-	schema.Include("Post{*}");
+	if(count < 1)
+		return count;
 
-	//更新主题内容贴的相关属性
-	post.Visible = false;
-	post.Approved = await this.ServiceProvider.ResolveRequired<ForumService>().CanPublishAsync(data, cancellation);
-	data.SetValue(p => p.Approved, post.Approved);
-	schema.Include(nameof(Models.Thread.Approved));
+	//更新发帖人关联的主题统计信息
+	await this.SetMostRecentThreadAsync(data, cancellation: cancellation);
 
-	var content = DataDictionary.GetDictionary<Post>(post);
-	return await Utility.MutateContentAsync(content, () => this.Posting.GetContentFilePath(content), async () =>
-	{
-		await using(var transaction = new Transaction())
-		{
-			//调用基类同名方法，插入主题数据
-			var count = await base.OnInsertAsync(data, schema, options, cancellation);
+	//提交事务
+	await transaction.CommitAsync(cancellation);
 
-			if(count < 1)
-				return count;
-
-			//更新发帖人关联的主题统计信息
-			await this.SetMostRecentThreadAsync(data, cancellation: cancellation);
-
-			//提交事务
-			await transaction.CommitAsync(cancellation);
-
-			return count;
-		}
-	}, cancellation);
+	return count;
 }
 ```
 {% endcode %}
 
-异步参与者通过 `IEnlistment.OnEnlistAsync` 接收完成通知。事务开始终结后，后续取消不会中止已经进行的提交/回滚；取消请求不能作为数据库未提交的证明。
+提交请求只在被接受前检查取消。请求被接受后，提交或回滚、资源清理和完成通知会继续执行。取消不能证明数据库已回滚。
 
 `DisposeAsync` 会先退出当前环境事务作用域，再异步回滚未完成事务，防止旧作用域影响后续代码。它不会自动将任意 HTTP 请求、消息确认或外部系统操作纳入原子事务。
 

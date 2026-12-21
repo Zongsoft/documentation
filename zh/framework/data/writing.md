@@ -51,7 +51,7 @@ public bool Upvote(ulong postId, byte value = 1)
 ```
 {% endcode %}
 
-实际流程先删除当前用户对该帖的旧投票，再通过 Model.Build 创建新记录，最后重算正负票数。只有统计更新成功才提交事务。Value 被限制在 1 到 100，统计的是记录数而非权重总和。
+Discussions 1.1.0 的 `UpvoteAsync` 在事务中删除旧投票并写入新记录。`SetPostVotesAsync` 成功后才等待 `CommitAsync`。投票值限定在 1 到 100，统计按记录数计算。
 
 ## 删除也需要业务范围
 
@@ -99,6 +99,6 @@ Upsert 围绕浏览记录键执行新增或更新，同时递增 ViewedCount。�
 
 ## 内容文件与数据库不是同一事务
 
-长正文可能先保存到文件，再将路径写入数据库。数据库回滚不会自动删除对象存储文件，因此相关服务使用失败补偿。生产接入还需检查异常、取消、重试和旧文件清理。详见[文件系统](../core/io.md)与[事务](transactions.md)。
+外置正文先写文件，再将路径写入数据库。事务写入确认回滚后清理新文件。提交结果未知或部分成功时，保留文件并核对路径。详见[文件系统](../core/io.md)与[事务](transactions.md)。
 
 Discussions 没有直接调用 IDataAccess.Import 的业务流程；批量导入能力仍需独立验证站点字段、权限和重复数据策略。

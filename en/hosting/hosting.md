@@ -19,9 +19,9 @@ The terminal can simulate background business, but the web controller and middle
 
 ## How the Current Source Code Is Built
 
-`Directory.Build.props` of the hosting root currently sets `net10.0`, and enables `ZongsoftFrameworkPathReferenced`, referencing the class library from the corresponding output of the adjacent framework. Before building the host, you need to prepare a framework product that matches the target framework and compilation configuration.
+Hosting targets `net11.0` with `ZongsoftFrameworkPathReferenced` enabled by default. When framework is checked out alongside it, build the shared libraries for the same target and configuration first. For NuGet, pass `-p:ZongsoftFrameworkPathReferenced=false` to both restore and build.
 
-The framework library itself may support .NET 8, 9, 10, this does not mean that every host project and all dependencies use the same target. When switching versions, you must also check the project, central package version and release script, see [Environmental preparation](../get-started/prerequisites.md).
+For the Core 8.8.0 transaction contract, the host supplies Core 8.8.0, Web 8.3.0, Plugins 8.2.0 and Plugins.Web 8.2.0. When deploying Data 8.3.0 and its matching drivers, check plugin directories for duplicate shared assemblies. See [Prerequisites](../get-started/prerequisites.md).
 
 ## Running Directory and Identity
 

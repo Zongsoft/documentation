@@ -82,7 +82,7 @@ public int Send(Message message, IEnumerable<uint> users)
 ```
 {% endcode %}
 
-Send 接收消息对象及用户编号集合，在事务中写入消息和 UserMessage。读取状态由 MessageService 的查询钩子更新。若需要理解通用模板短信的真实发送过程，请继续阅读 [Transmitter](transmitter.md)。
+Discussions 1.1.0 使用 `MessageService.SendAsync` 在同一事务中保存消息和接收者关系，等待 `CommitAsync` 后返回。外部消息发送另见 [Transmitter](transmitter.md)。
 
 ## 相关资源
 

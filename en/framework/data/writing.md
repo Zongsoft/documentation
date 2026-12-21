@@ -51,7 +51,7 @@ public bool Upvote(ulong postId, byte value = 1)
 ```
 {% endcode %}
 
-The actual process first deletes the current user's old votes for this post, then creates a new record through Model.Build, and finally recalculates the number of positive and negative votes. The transaction is committed only if the statistics update is successful. Value is limited to 1 to 100 and counts the number of records rather than the sum of weights.
+In Discussions 1.1.0, `UpvoteAsync` replaces the previous vote in a transaction. It awaits `CommitAsync` only if `SetPostVotesAsync` succeeds. The vote value is limited to 1 through 100. Statistics count records.
 
 ## Deletion Also Requires Business Scope
 
@@ -99,6 +99,6 @@ Upsert performs a new or update around the view record key, while incrementing V
 
 ## Content File and Database Are Not in the Same Transaction
 
-Long text may be saved to a file first, and then the path is written to the database. Database rollback does not automatically delete object storage files, so related services use failure compensation. Production integration also requires exception checking, cancellation, retries, and old file cleanup. See [file system](../core/io.md) and [affairs](transactions.md) for details.
+External content is saved before its path is written to the database. A confirmed rollback triggers cleanup of the new file. For an uncertain or partial commit, keep the file and check the stored path. See [File System](../core/io.md) and [Transactions](transactions.md).
 
 Discussions does not have a business process that directly calls IDataAccess.Import; bulk import capabilities still require independent verification of site fields, permissions, and duplicate data policies.

@@ -23,7 +23,7 @@ icon: cloud
 
 Amazon 插件注册 `zfs.s3`，Discussions.option 的 basePath 为 zfs.s3:/zongsoft-discussions/，其中 zongsoft-discussions 是该模块配置的 Bucket。Aliyun OSS 使用 `zfs.oss`。Bucket 选择和 Key 前缀应受业务权限约束，不要把用户提供的完整路径直接用于跨租户访问。
 
-Discussions 的长正文按 ContentType 保存为外部文件，Utility.WriteTextFile 通过统一文件系统写入。path 由模块路径规则生成，不是任意外部输入；该方法会创建或覆盖目标，运行前必须准备应用自己的测试 Bucket 和凭据。
+Discussions 1.1.0 候选版将长度达到 500 的正文原样写入文件，包括纯空白文本。模块生成存储路径，`WriteTextFileAsync` 通过 `FileSystem.File.OpenAsync` 打开文件，等待写入和关闭完成后才将路径交给数据库。下面的历史摘录仅展示如何通过统一文件系统创建或覆盖目标。试验时请使用专用 Bucket 和凭据。
 
 来源：[src/Utility.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Utility.cs#L241-L258)（历史版本 9d61ac85 节选）。
 
@@ -50,7 +50,7 @@ public static bool WriteTextFile(string path, string content)
 ```
 {% endcode %}
 
-Amazon 连接驱动为 `amazon.s3`，支持区域、端点和凭据配置；自定义端点会采用路径式寻址。服务账号是否具有所需操作权限，应在专用资源上验证。上面的 using 确保写入器和流释放。模块的 MutateContentAsync 在数据库写入失败时清理新文件，详见[事务与一致性](../data/transactions.md)；这类文件操作仍是同步调用，不能因为外层数据服务是异步方法就认为底层存储操作全部非阻塞。
+Amazon 连接驱动 `amazon.s3` 支持区域、端点和凭据配置。自定义端点采用路径式寻址。请在专用资源上验证服务账号的读写和删除权限。文件存储独立于数据库事务。外置正文的清理取决于数据源能否参与事务和根事务的最终结果，详见[事务与一致性](../data/transactions.md)。
 
 ## Aliyun 的服务配置
 

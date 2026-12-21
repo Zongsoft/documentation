@@ -28,7 +28,7 @@ icon: list-check
 
 ## SDK 版本
 
-当前 hosting 根配置为 .NET 10；本库最小教程也以 `net10.0` 编写。framework 多个类库支持 .NET 8、9、10，但具体项目、示例和工具需以自己的 `.csproj`、`Directory.Build.props` 及包依赖为准。
+使用 .NET 11 SDK 构建源码。Hosting 和最小插件教程使用 `net11.0`，Framework 公共库与 Discussions 支持 `net10.0` 和 `net11.0`。运行两个目标的测试时，准备对应的运行时。项目特定要求见各自的 `.csproj`、`Directory.Build.props` 和包依赖。
 
 {% code title="CheckDotnet.ps1" %}
 ```powershell

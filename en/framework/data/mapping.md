@@ -78,7 +78,7 @@ String length, nullability and database type should be checked with the model an
 
 ## Four SQL Scripts Are Not Automatically Compatible with Promises
 
-The database directory of Discussions contains MySQL, SQL Server, PostgreSQL, and ClickHouse scripts. The Message in the current mapping also explicitly specifies the ClickHouse driver, so when selecting a different database you must also check the entity driver tags, data source selection, and SQL structure. You cannot just change the connection string and declare the switch complete.
+The Discussions 1.1.0 candidate uses the [MySQL setup script](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-mysql.sql). `Message` and `UserMessage` share the module connection. `Discussions_UserMessage` references the message by `MessageId` and the user by `UserId`. Create these tables in the same MySQL database.
 
 ## Expansion and Verification
 

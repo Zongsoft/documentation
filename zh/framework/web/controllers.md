@@ -14,7 +14,7 @@ Discussions 的 API 项目是 Web 类库，OutputType 为 Library。它包含控
 
 {% code title="从 discussions 根目录构建 API" %}
 ```powershell
-dotnet build src/api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
+dotnet build api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
 ```
 {% endcode %}
 

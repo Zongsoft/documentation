@@ -82,7 +82,7 @@ public int Send(Message message, IEnumerable<uint> users)
 ```
 {% endcode %}
 
-Send receives the message object and user number collection, and writes the message and UserMessage in the transaction. The read status is updated by the MessageService's query hook. If you need to understand the actual sending process of universal template SMS, please continue reading [Transmitter](transmitter.md).
+Discussions 1.1.0 uses `MessageService.SendAsync` to save the message and its recipients in one transaction and awaits `CommitAsync` before returning. See [Transmitter](transmitter.md) for external delivery.
 
 ## Related Resources
 

@@ -29,7 +29,7 @@ nuget:Zongsoft.Data.ClickHouse
 
 ## Traceable Integration Example
 
-Discussions provides the corresponding [database script](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql). Follow the real Feedback, Forum, Thread, Post and other models and [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping). For query and writing, see [Data Services](../services.md). The existence of the script does not mean that end-to-end verification has been completed for all tables and all driver combinations; in particular, model members, column lengths, default values, relationships, and tables used by the current business must be checked.
+The example below comes from the driver test fixture. Use an isolated test database to verify the connection settings and target tables before checking queries and writes through [Data Services](../services.md).
 
 Source: [framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23-L24) (excerpt from earlier revision 590979a3).
 
@@ -57,7 +57,7 @@ public void UnknownPropertiesArePreserved()
 ```
 {% endcode %}
 
-The plugin host's connection items are still placed in /Data/ConnectionSettings, and the driver keys use the canonical names in the index of this page. The accessor name obtained by the business must correspond to the deployment configuration; Discussions obtains the accessor by module name, and the test fixture explicitly passes in the connection settings in the code. The difference between the two entrances is shown in [Connections and data sources](../connections.md). The named SQL is still determined by its script's driver, and switching connections will not translate handwritten SQL.
+Configure the host connection under `/Data/ConnectionSettings` with the `ClickHouse` driver key. The test fixture passes the settings directly. The host resolves the configured connection as described in [Connections and Data Sources](../connections.md). The script’s `driver` determines the SQL dialect for named commands. Switching connections does not translate handwritten SQL.
 
 ## What Should You Pay Attention to with This Driver?
 

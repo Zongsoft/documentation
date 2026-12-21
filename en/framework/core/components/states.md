@@ -123,7 +123,7 @@ private void Stop()
 ```
 {% endcode %}
 
-The completion phase traverses the saved context, calls the handler in the ambient transaction to complete the logic and submits. The state chart is responsible for expressing allowed migrations and status reading and writing, and the handler is responsible for the business actions in migration. The caller must manage the state machine lifecycle and cannot just call Run and discard the instance.
+In Core 8.8.0, manage the state machine with `await using` and await `RunAsync`. During asynchronous disposal, the machine completes saved contexts in order within an ambient transaction and awaits `CommitAsync`. If a handler throws, `RollbackAsync(exception)` preserves the original exception.
 
 ## Questions to Answer Before Choosing
 

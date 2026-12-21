@@ -78,7 +78,7 @@ Forum 的键由 SiteId 与 ForumId 组成。ForumId 使用按 SiteId 分域的�
 
 ## 四种 SQL 脚本不是自动兼容承诺
 
-Discussions 的 database 目录包含 MySQL、SQL Server、PostgreSQL、ClickHouse 脚本。当前映射中的 Message 还显式指定 ClickHouse 驱动，因此选择其他数据库时必须同时核对实体驱动标记、数据源选择和 SQL 结构。不能仅换连接字符串就宣布切换完成。
+Discussions 1.1.0 候选版使用 [MySQL 建库脚本](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-mysql.sql)。`Message` 和 `UserMessage` 都使用模块的连接。`Discussions_UserMessage` 通过 `MessageId` 引用消息，通过 `UserId` 引用用户。请将这些表建在同一 MySQL 数据库中。
 
 ## 扩展与校验
 

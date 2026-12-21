@@ -106,7 +106,7 @@
 	{"page": "framework/core/configuration.md", "repo": "discussions", "file": "src/Utility.cs", "commit": "9d61ac85f1eba68d33d25211e33f7ae920590e0b", "start": 283, "end": 286},
 	{"page": "framework/core/configuration.md", "repo": "discussions", "file": "src/Zongsoft.Discussions.deploy", "commit": "9d61ac85f1eba68d33d25211e33f7ae920590e0b", "start": 1, "end": 4},
 	{"page": "framework/core/configuration.md", "repo": "discussions", "file": "src/Zongsoft.Discussions.option", "commit": "529debb92d0f9f58665bab7a01a1711bfb818ae8", "start": 3, "end": 7},
-	{"page": "framework/core/data/transactions.md", "repo": "discussions", "file": "src/Services/ThreadService.cs", "commit": "9d61ac85f1eba68d33d25211e33f7ae920590e0b", "start": 336, "end": 371},
+	{"page": "framework/core/data/transactions.md", "repo": "discussions", "file": "src/Services/ThreadService.cs", "commit": "9d61ac85f1eba68d33d25211e33f7ae920590e0b", "start": 354, "end": 369},
 	{"page": "framework/core/diagnostics/README.md", "repo": "framework", "file": "Zongsoft.Core/test/Diagnostics/TextFileLoggerTest.cs", "commit": "590979a3dc0e2d18d5d82831ce44d13cc852da9c", "start": 13, "end": 29},
 	{"page": "framework/core/diagnostics/README.md", "repo": "framework", "file": "externals/hangfire/samples/MyHandler.cs", "commit": "a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa", "start": 11, "end": 25},
 	{"page": "framework/core/diagnostics/telemetry.md", "repo": "framework", "file": "Zongsoft.Security/src/Module.Events.cs", "commit": "a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa", "start": 102, "end": 109},

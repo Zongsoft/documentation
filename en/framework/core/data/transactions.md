@@ -11,15 +11,28 @@ icon: rotate
 
 * Maintain the ambient transaction in the current asynchronous context via `Transaction.Current`.
 * Supports the creation of transactions with common isolation levels using factory methods such as `ReadCommitted()`, `RepeatableRead()`, and `Serializable()`.
-* Provides synchronous and asynchronous commit/rollback, and rollback when uncommitted transactions are released.
+* End a transaction explicitly with `CommitAsync` or `RollbackAsync`. Leaving an `await using` scope rolls back a transaction that has no decision yet.
 * Support transaction participant registration and stage notification through `IEnlistment`, `EnlistmentContext` and `EnlistmentPhase`.
 * Provides a unified transaction abstraction for data services, batch processing, and cross-component operations.
 
 ## Typical Usage
 
-Discussions puts the master record, topic content posts, and author statistics into transactions when creating a topic. For complete use cases of synchronous and asynchronous, see [Transactions and Consistency](../../data/transactions.md).
+This page describes the Core 8.8.0 transaction contract. When using candidates, check that the package source contains the matching versions. See [Transactions and Consistency](../../data/transactions.md) for a Discussions example involving a topic, its content and statistics.
 
-If you need to make the component aware of transaction commit or rollback, you can implement `Zongsoft.Data.Transactions.IEnlistment` and register it to the current transaction. Registered objects receive phase `Commit` or `Rollback` notifications when the transaction completes.
+Implement `Zongsoft.Data.Transactions.IEnlistment` and register the participant with `transaction.Context.Enlist(participant)` before the decision starts. The root calls `OnEnlistAsync` in registration order. Each participant reports its actual result in an `EnlistmentResult`.
+
+## Checking a write
+
+Await `CommitAsync` or `RollbackAsync` to obtain a `TransactionCompletion`. If explicit completion throws, check `transaction.Context.Completion` after the transaction finishes. A request rejected before acceptance can leave the transaction active. Check `IsRoot` first. Completing a child scope does not confirm a database commit.
+
+| Root `Status` | Meaning and action |
+| --- | --- |
+| `Committed` | Commit confirmed. Cleanup or `Completed` callback failures leave the commit condition true. Check `Failures` and avoid repeating the write. |
+| `Aborted` | Rollback confirmed. Check `RequestedPhase`, `EffectivePhase` and the rollback cause in `Exception`. |
+| `Undetermined` | The final result is uncertain. Look up the stored record by operation ID. |
+| `Partial` | Some participants confirmed commit and others confirmed rollback. Inspect `Enlistments` before compensating affected resources. |
+
+Finish all child scopes before committing the root. A child rollback makes an undecided root rollback-only. Use `RollbackAsync(error)` to preserve a business exception. Handle the original exception according to your application policy after a successful rollback. If rollback also fails, the propagated exception already includes the business cause. Implicit rollback failures are logged to preserve the exception that caused scope exit.
 
 ## Related Resources
 
@@ -30,54 +43,34 @@ If you need to make the component aware of transaction commit or rollback, you c
 
 ## Asynchronous Completion and Environment Scope
 
-Below are the actual asynchronous insertion hooks for Discussions; the Posting, Utility, and Statistics methods all come from the module itself. The body file is cleaned up by MutateContentAsync when the database operation fails, it is not a resource that the database transaction automatically rolls back.
+This excerpt shows how the cited Discussions revision uses `await using` and `CommitAsync`. It depends on the module’s posting service, content handling and statistics methods.
 
-Asynchronous data operations can use `await using` to manage the transaction, and then wait for `CommitAsync` to let the caller observe the actual completion or failure:
+In the Discussions 1.1.0 candidate, `ThreadService.OnInsertAsync` opens a transaction and calls `SetContentAsync` to prepare the content. When the insert affects zero rows, returning from the `await using` scope triggers rollback. Otherwise the service links the first post and updates statistics before awaiting `CommitAsync`. The historical excerpt below illustrates the transaction scope and commit order.
 
-Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L336-L371) (excerpt from earlier revision 9d61ac85).
+Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L354-L369) (excerpt from earlier revision 9d61ac85).
 
 {% code title="ThreadService.cs" %}
 ```csharp
-protected override async ValueTask<int> OnInsertAsync(IDataDictionary<Models.Thread> data, ISchema schema, DataInsertOptions options, CancellationToken cancellation)
+await using(var transaction = new Transaction())
 {
-	cancellation.ThrowIfCancellationRequested();
-	if(!data.TryGetValue(p => p.Post, out var post) || post == null || string.IsNullOrEmpty(post.Content))
-		throw new InvalidOperationException("Missing content of the thread.");
+	//调用基类同名方法，插入主题数据
+	var count = await base.OnInsertAsync(data, schema, options, cancellation);
 
-	//确保数据模式含有“主题内容贴”复合属性
-	schema.Include("Post{*}");
+	if(count < 1)
+		return count;
 
-	//更新主题内容贴的相关属性
-	post.Visible = false;
-	post.Approved = await this.ServiceProvider.ResolveRequired<ForumService>().CanPublishAsync(data, cancellation);
-	data.SetValue(p => p.Approved, post.Approved);
-	schema.Include(nameof(Models.Thread.Approved));
+	//更新发帖人关联的主题统计信息
+	await this.SetMostRecentThreadAsync(data, cancellation: cancellation);
 
-	var content = DataDictionary.GetDictionary<Post>(post);
-	return await Utility.MutateContentAsync(content, () => this.Posting.GetContentFilePath(content), async () =>
-	{
-		await using(var transaction = new Transaction())
-		{
-			//调用基类同名方法，插入主题数据
-			var count = await base.OnInsertAsync(data, schema, options, cancellation);
+	//提交事务
+	await transaction.CommitAsync(cancellation);
 
-			if(count < 1)
-				return count;
-
-			//更新发帖人关联的主题统计信息
-			await this.SetMostRecentThreadAsync(data, cancellation: cancellation);
-
-			//提交事务
-			await transaction.CommitAsync(cancellation);
-
-			return count;
-		}
-	}, cancellation);
+	return count;
 }
 ```
 {% endcode %}
 
-Asynchronous participants receive completion notifications via `IEnlistment.OnEnlistAsync`. After the transaction begins to terminate, subsequent cancellation will not abort the commit/rollback that has already been performed; the cancellation request cannot be used as proof that the database is not committed.
+Cancellation is checked before the commit request is accepted. Once accepted, completion continues through commit or rollback, cleanup and notification. Cancellation alone cannot confirm a rollback.
 
 `DisposeAsync` will first exit the current ambient transaction scope, and then asynchronously roll back the unfinished transaction to prevent the old scope from affecting subsequent code. It does not automatically include arbitrary HTTP requests, message acknowledgments, or external system operations into atomic transactions.
 

@@ -6,6 +6,8 @@
 	{ "zh": "插件树", "en": "plugin tree", "api": "PluginTree" },
 	{ "zh": "数据服务", "en": "data service", "api": "IDataService" },
 	{ "zh": "数据访问", "en": "data access", "api": "IDataAccess" },
+	{ "zh": "环境事务", "en": "ambient transaction", "api": "Transaction.Current" },
+	{ "zh": "事务终结结果", "en": "transaction completion", "api": "TransactionCompletion" },
 	{ "zh": "终端", "en": "terminal", "api": "ITerminal" },
 	{ "zh": "命令执行器", "en": "command executor", "api": "ICommandExecutor" },
 	{ "zh": "计时器", "en": "timer", "api": "Zongsoft.Common.Timer" }

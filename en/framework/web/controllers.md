@@ -14,7 +14,7 @@ First build [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core
 
 {% code title="Build the API from the discussions root directory" %}
 ```powershell
-dotnet build src/api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
+dotnet build api/Zongsoft.Discussions.Web.csproj -f net10.0 -p:ZongsoftFrameworkPathReferenced=true -p:GeneratePackageOnBuild=false
 ```
 {% endcode %}
 

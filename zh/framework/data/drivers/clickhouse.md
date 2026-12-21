@@ -29,7 +29,7 @@ nuget:Zongsoft.Data.ClickHouse
 
 ## 可追溯的接入范例
 
-Discussions 提供了对应的 [数据库脚本](https://github.com/Zongsoft/discussions/blob/main/database/Zongsoft.Discussions-clickhouse.sql)。沿用真实的 Feedback、Forum、Thread、Post 等模型和 [Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping)，查询与写入见[数据服务](../services.md)。脚本存在并不表示所有表和所有驱动组合都已完成端到端验证；尤其要核对模型成员、列长度、默认值、关系与当前业务使用的表。
+下面的例子取自驱动测试夹具。使用独立的测试库验证连接设置和目标表，再通过[数据服务](../services.md)检查查询及写入行为。
 
 来源：[framework/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/590979a3dc0e2d18d5d82831ce44d13cc852da9c/Zongsoft.Data/drivers/clickhouse/test/DatabaseFixture.cs#L23-L24)（历史版本 590979a3 节选）。
 
@@ -57,7 +57,7 @@ public void UnknownPropertiesArePreserved()
 ```
 {% endcode %}
 
-插件宿主的连接项仍放在 /Data/ConnectionSettings，驱动键使用本页索引中的规范名称。业务取得的访问器名称必须与部署配置对应；Discussions 按模块名取得访问器，测试夹具则在代码中显式传入连接设置。两条入口的区别见[连接与数据源](../connections.md)。命名 SQL 仍由其 script 的 driver 决定，切换连接不会翻译手写 SQL。
+在宿主的 `/Data/ConnectionSettings` 中配置连接，驱动键为 `ClickHouse`。测试夹具直接传入连接设置，宿主按配置查找连接，详见[连接与数据源](../connections.md)。命名 SQL 的方言取决于脚本的 `driver`，切换连接不会翻译手写 SQL。
 
 ## 此驱动需要注意什么
 

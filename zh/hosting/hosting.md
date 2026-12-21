@@ -19,9 +19,9 @@ icon: server
 
 ## 当前源码构建方式
 
-hosting 根目录的 `Directory.Build.props` 当前设置 `net10.0`，并启用 `ZongsoftFrameworkPathReferenced`，从相邻 framework 的对应输出引用类库。构建宿主之前，需要准备匹配目标框架和编译配置的框架产物。
+Hosting 面向 `net11.0`，默认启用 `ZongsoftFrameworkPathReferenced`。存在相邻的 framework 仓库时，先构建目标框架与配置匹配的基础库。使用 NuGet 时，给还原和构建命令都传入 `-p:ZongsoftFrameworkPathReferenced=false`。
 
-框架库本身可能支持 .NET 8、9、10，这不代表每个宿主项目和所有依赖均使用相同目标。切换版本时还要核对项目、中央包版本和发布脚本，参见[环境准备](../get-started/prerequisites.md)。
+采用 Core 8.8.0 事务契约时，宿主统一提供 Core 8.8.0、Web 8.3.0、Plugins 8.2.0 和 Plugins.Web 8.2.0。部署 Data 8.3.0 和对应驱动时，检查插件目录是否有共享程序集的重复副本。详见[环境准备](../get-started/prerequisites.md)。
 
 ## 运行目录与身份
 

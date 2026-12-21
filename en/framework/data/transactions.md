@@ -6,7 +6,7 @@ icon: book-open
 # Transactions and Consistency
 
 
-Posting a topic is not an isolated insertion: the topic, body post, and associated statistics must work together. Discussions organize this unit of work in ThreadService.OnInsert.
+Discussions 1.1.0 inserts the topic, links its content post and updates statistics in `ThreadService.OnInsertAsync`. The historical excerpt below illustrates the business boundary. With Core 8.8.0, use `await using` and await `CommitAsync` or `RollbackAsync`.
 
 Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L200-L234) (excerpt from earlier revision 9d61ac85).
 
@@ -54,7 +54,7 @@ protected override int OnInsert(IDataDictionary<Models.Thread> data, ISchema sch
 
 The method first confirms that the topic body exists and includes the Post navigation into the data schema. Then insert the relationship between the topic and the text, then update the statistics of the forum and author to which it belongs, and finally submit it. If the insertion is unsuccessful, it will return directly and Commit will not be executed.
 
-This business code uses the ambient transaction mechanism of Zongsoft.Data.Transaction; it does not directly create a database connection transaction. How to add underlying resources and how to vote for nested scopes, see [Core Transactions](../core/data/transactions.md).
+The service coordinates resources through an ambient transaction. See [Core Transactions](../core/data/transactions.md) for participant registration, nested scopes and final status.
 
 ## Statistics Also Belong to Business Status
 
@@ -62,8 +62,14 @@ SetMostRecentThread updates the forum's last post information, author's cumulati
 
 ## Transaction Coverage
 
-The same service call may also trigger a body file write. Database transactions cannot automatically roll back file storage; external files need to be compensated, retried, or cleaned up afterwards. Atomicity across drivers and connections must also be based on the actual participating resources and cannot be guaranteed solely by the using scope.
+The root transaction completes ambient sessions in Data 8.3.0. Writable named commands execute and process later result sets before commit. Finish streaming, dispose readers and return leases before awaiting completion. For multiple connections, check each participant’s result.
+
+In the Discussions 1.1.0 candidate, the service controls when to commit. To publish a topic, `ThreadService` prepares the content, inserts the topic, links the first post, updates statistics and then commits. For a regular reply, `PostService` updates statistics. Publishing uses one transaction scope even when the text is stored inline.
+
+For post updates, feedback writes and message writes, `SaveContentAsync` opens an additional transaction scope only for external content. A failed file write in a nested scope marks the root transaction as rollback-only. Once the file is closed, the service registers rollback cleanup. If the root transaction has already started completing, the service attempts to delete the new file and stops before writing to the database. Otherwise it commits after the data operation and its callbacks succeed and at least one row is affected.
+
+`MessageService.SendAsync` writes the message and its recipient records to the same MySQL database. It does not commit the message if the recipient write throws or affects zero rows. The root transaction determines the final outcome even after a child scope ends. The service attempts to delete the new file after a confirmed root rollback. For `Undetermined` or `Partial` results, keep the file and check the stored path first.
 
 ## Verify This Path
 
-Use the isolation site and temporary database to check the topic, text, forum summary and author statistics after successful publication; then simulate the insertion or statistics phase failure and check the rollback results and file residues. Also verify that authorization failures leave no side effects.
+Use an isolated site and a temporary database to check the topic, content, forum summary and author statistics after publication. Simulate failures during insertion, statistics updates and the `Executed` callback. Test outer rollback separately. Check the original record, new file and root transaction status. Verify that authorization failures cause no writes.
