@@ -27,6 +27,18 @@ nuget:Zongsoft.Data.SQLite
 ```
 {% endcode %}
 
+## Open an existing local database
+
+With `Zongsoft.Data.SQLite` 4.2.0, the following settings require an existing database file. Replace the sample path with an absolute path on the host. The installer creates the tables. The application needs read and write access to the file and its directory.
+
+{% code title="Local file connection settings" %}
+```text
+Database=/srv/example/catalog.db;Mode=ReadWrite;ForeignKeys=true;Timeout=1s
+```
+{% endcode %}
+
+Choose one of the equivalent names `Database`, `DataSource`, `Data Source` or `Filename`. Setting `ReadWrite` explicitly prevents a path typo from creating an empty database. The example uses a one-second timeout to reproduce write contention. Choose a timeout that fits the deployed workload.
+
 ## Traceable Integration Example
 
 Discussions There is currently no database script for this driver. The integration example uses the test project of the framework driver. Test models, mapping and initialization scripts should be used as a set, and Discussions table building scripts in other dialects cannot be directly considered compatible.
@@ -61,7 +73,15 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## How to Verify After Integration
 
-You can first complete the first query without a table, and then prepare the business table in an independent file library. Then verify the results of foreign keys, concurrent writes, lock waits, and reopening after closing. When checking backup and replacement files, you must consider log files and connections that are still occupied by the database.
+Use two connections to an isolated test database.
+
+1. Update a versioned row on the first connection and leave the transaction open. Try to update it on the second connection until the lock wait times out. Test both commit and rollback on the first connection.
+2. Once the lock is released, check the original operation ID and current version through a new connection. Reuse the result of a committed operation. After a confirmed rollback, keep the original version condition on any retry.
+3. With WAL enabled, take an online backup from a separate connection while a write is pending. Restore to a new file. Expect only `ok` from `PRAGMA integrity_check` and no rows from `PRAGMA foreign_key_check`. Check the related committed records and verify that the pending changes are absent.
+
+{% hint style="warning" %}
+When using [WAL](https://sqlite.org/wal.html), keep all processes that access the file on the same host. Use the [SQLite backup API](https://sqlite.org/backup.html) for online backups. Copying only the main file of a live database can omit committed changes.
+{% endhint %}
 
 Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](README.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 

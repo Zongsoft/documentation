@@ -98,7 +98,7 @@ public void TestConnectionSettingsCompositeProperty()
 
 当前 Discussions 没有配置读写副本的完整用例。部署者可以通过同一访问器名称下的数据源设置 Mode；实际筛选逻辑见 [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) 与 [DataSourceSelector](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceSelector.cs)。数据库复制、故障切换和读后写一致性仍由基础设施及业务约定保证。
 
-`mode="WriteOnly"` 的数据源用于写入，`mode="ReadOnly"` 的数据源用于读取。驱动和数据源提供器会根据操作类型选择合适的数据源。
+Data 8.4.0 中，`DataAccessMode` 的 `Read`、`Write` 和 `All` 表示路由职责。`Read` 接受 `r`、`read`、`readonly`，`Write` 接受 `w`、`write`，`All` 接受 `*`、`all`、`both`、`read+write`、`write+read`。事务内的读取也走可写来源。
 
 ## 驱动名称
 

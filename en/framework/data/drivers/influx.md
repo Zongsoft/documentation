@@ -71,6 +71,8 @@ First check the server version, database and token permissions, and then verify 
 
 Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](README.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 
+For [container tests](README.md) in the development source tree, use `Zongsoft.Data.Influx-pod.start.cmd`. The default local port is `8181`. Set `ZONGSOFT_INFLUX_TEST_CONNECTION_STRING` to use a separate test database.
+
 ## Project Resources
 
 [source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/influx) · [Plugin Manifest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/src/Zongsoft.Data.Influx.plugin) · [Chinese project description](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/influx/README.zh-Hans.md)

@@ -5,34 +5,32 @@ icon: rotate
 
 # Zongsoft.Data.Transaction
 
-`Zongsoft.Data.Transaction` provides lightweight ambient transaction objects in the core class library. Transaction status, transaction information, transaction stages and transaction participation registration types are located in the `Zongsoft.Data.Transactions` namespace. It is used to express a commit or rollback application layer transaction in a data service, batch or cross-component operation.
+`Zongsoft.Data.Transaction` provides lightweight ambient transaction objects in the core class library. Transaction status, session registration and completion result types are located in the `Zongsoft.Data.Transactions` namespace. It is used to express a commit or rollback application layer transaction in a data service, batch or cross-component operation.
 
 ## Main Responsibilities
 
 * Maintain the ambient transaction in the current asynchronous context via `Transaction.Current`.
 * Supports the creation of transactions with common isolation levels using factory methods such as `ReadCommitted()`, `RepeatableRead()`, and `Serializable()`.
 * End a transaction explicitly with `CommitAsync` or `RollbackAsync`. Leaving an `await using` scope rolls back a transaction that has no decision yet.
-* Support transaction participant registration and stage notification through `IEnlistment`, `EnlistmentContext` and `EnlistmentPhase`.
+* Enlist one database session through `IEnlistment` and report its actual outcome to the root.
 * Provides a unified transaction abstraction for data services, batch processing, and cross-component operations.
 
 ## Typical Usage
 
-This page describes the Core 8.8.0 transaction contract. When using candidates, check that the package source contains the matching versions. See [Transactions and Consistency](../../data/transactions.md) for a Discussions example involving a topic, its content and statistics.
+This page describes the transaction contract in Core 8.9.0. See [Transactions and Consistency](../../data/transactions.md) for a Discussions example involving a topic, its content and statistics.
 
-Implement `Zongsoft.Data.Transactions.IEnlistment` and register the participant with `transaction.Context.Enlist(participant)` before the decision starts. The root calls `OnEnlistAsync` in registration order. Each participant reports its actual result in an `EnlistmentResult`.
+Use `await using` with `Zongsoft.Data.Transaction`. Nested scopes share the root isolation level and database session. A root can enlist at most one session and cannot span data sources.
 
-## Checking a write
+- Await `CommitAsync` or `RollbackAsync`. Both return `Task`. Finish child scopes, dispose enumerators and return shared leases first. An open child blocks its parent and an active session blocks its root. An explicit attempt throws `InvalidOperationException` and can be retried after release.
+- Commit checks cancellation before accepting the decision. Acceptance immediately restores the parent in the calling flow. Rejection keeps the current scope. Repeating a decision does not repeat the database operation. Avoid concurrent completion requests.
+- A child commit ends its own scope. Rolling back or disposing an unfinished child sets `IsRollbackOnly` on the root. A subsequent root commit rolls back and reports failure. A caught business exception alone does not change the outcome.
+- Disposal invalidates descendants and rolls back an unfinished scope. Await an explicit rollback to observe failure. If a cause is supplied, a failed rollback preserves both errors.
 
-Await `CommitAsync` or `RollbackAsync` to obtain a `TransactionCompletion`. If explicit completion throws, check `transaction.Context.Completion` after the transaction finishes. A request rejected before acceptance can leave the transaction active. Check `IsRoot` first. Completing a child scope does not confirm a database commit.
+## Checking write outcomes
 
-| Root `Status` | Meaning and action |
-| --- | --- |
-| `Committed` | Commit confirmed. Cleanup or `Completed` callback failures leave the commit condition true. Check `Failures` and avoid repeating the write. |
-| `Aborted` | Rollback confirmed. Check `RequestedPhase`, `EffectivePhase` and the rollback cause in `Exception`. |
-| `Undetermined` | The final result is uncertain. Look up the stored record by operation ID. |
-| `Partial` | Some participants confirmed commit and others confirmed rollback. Inspect `Enlistments` before compensating affected resources. |
+Read the root's `Context.Status` for `Active`, `Committed`, `Aborted` or `Undetermined`. `IsCompletionRequested` means a decision was accepted, `IsCompleted` includes notification completion and `IsEnlisted` records whether a database session joined.
 
-Finish all child scopes before committing the root. A child rollback makes an undecided root rollback-only. Use `RollbackAsync(error)` to preserve a business exception. Handle the original exception according to your application policy after a successful rollback. If rollback also fails, the propagated exception already includes the business cause. Implicit rollback failures are logged to preserve the exception that caused scope exit.
+Any active scope can register root callbacks returning `ValueTask`. Confirmed commits run `OnCommitted` in registration order. Confirmed rollbacks run `OnRollbacked` in reverse order. Then `OnCompleted(status => ...)` runs in registration order, including when the outcome is unknown. Notifications run outside the original transaction and can access data, start a transaction or raise events. Cleanup and callback errors are logged separately and leave confirmed outcomes intact.
 
 ## Related Resources
 
@@ -45,7 +43,7 @@ Finish all child scopes before committing the root. A child rollback makes an un
 
 This excerpt shows how the cited Discussions revision uses `await using` and `CommitAsync`. It depends on the module’s posting service, content handling and statistics methods.
 
-In the Discussions 1.1.0 candidate, `ThreadService.OnInsertAsync` opens a transaction and calls `SetContentAsync` to prepare the content. When the insert affects zero rows, returning from the `await using` scope triggers rollback. Otherwise the service links the first post and updates statistics before awaiting `CommitAsync`. The historical excerpt below illustrates the transaction scope and commit order.
+In Discussions 1.2.0, `ThreadService.OnInsertAsync` opens a transaction and calls `SetContentAsync` to prepare the content. When the insert affects zero rows, returning from the `await using` scope triggers rollback. Otherwise the service links the first post and updates statistics before awaiting `CommitAsync`. The historical excerpt below illustrates the transaction scope and commit order.
 
 Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L354-L369) (excerpt from earlier revision 9d61ac85).
 

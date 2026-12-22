@@ -71,6 +71,8 @@ Verify aggregation, pagination, time and numeric types with real query shapes, a
 
 Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](README.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 
+For [container tests](README.md) in the development source tree, use `Zongsoft.Data.ClickHouse-pod.start.cmd`. The default local port is `8123`. Set `ZONGSOFT_CLICKHOUSE_TEST_CONNECTION_STRING` to use a separate test database.
+
 ## Project Resources
 
 [source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/clickhouse) · [Plugin Manifest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/src/Zongsoft.Data.ClickHouse.plugin) · [Chinese project description](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/clickhouse/README.zh-Hans.md)

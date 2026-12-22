@@ -96,6 +96,12 @@ Currently [Influx driver](https://github.com/Zongsoft/framework/blob/main/Zongso
 🚨 Businesses that rely on "multiple writes all succeed or all are revoked" must confirm this capability before selecting a driver. The unified interface facilitates code reuse but does not automatically complete transactions, constraints, or data model semantics that are missing from the target database.
 {% endhint %}
 
+## Container tests in the development source tree
+
+MySQL, PostgreSQL, SQL Server, ClickHouse, InfluxDB and TDengine include Podman scripts for Windows. In the driver's `test` directory, check that the local ports are available and run `*-pod.start.cmd` to initialize the database. Startup preserves any existing pod with the same name. Tests read temporary credentials from the container.
+
+Set `ZONGSOFT_DATA_TESTS=1`, run `dotnet test -f net10.0` and `dotnet test -f net11.0` in order, then use `*-pod.stop.cmd` to remove the pod you created and its data. The connection variable on each driver page overrides the local container. Only use an initialized, disposable database.
+
 ## Related Resources
 
 | drive | Source | README | NuGet |

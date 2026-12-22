@@ -96,6 +96,12 @@ icon: hard-drive
 🚨 依赖“多次写入全部成功或全部撤销”的业务，在选择驱动前必须确认该能力。统一接口有助于复用代码，但不会自动补齐目标数据库缺少的事务、约束或数据模型语义。
 {% endhint %}
 
+## 开发版源码的容器测试
+
+MySQL、PostgreSQL、SQL Server、ClickHouse、InfluxDB 和 TDengine 都提供 Windows 下的 Podman 脚本。进入对应驱动的 `test` 目录，确认本机端口空闲，运行 `*-pod.start.cmd` 完成建库。启动不会覆盖同名 Pod。测试自动读取容器内的临时凭据。
+
+设置 `ZONGSOFT_DATA_TESTS=1` 后，依次运行 `dotnet test -f net10.0` 和 `dotnet test -f net11.0`，最后用 `*-pod.stop.cmd` 删除本次创建的 Pod 及其数据。驱动页面列出的连接变量优先于本地容器，只能指向已初始化的可丢弃数据库。
+
 ## 相关资源
 
 | 驱动 | 源码 | README | NuGet |

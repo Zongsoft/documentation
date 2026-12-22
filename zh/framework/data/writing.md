@@ -75,6 +75,12 @@ public bool SetLocked(ulong threadId, bool value)
 
 锁定是一个明确的业务动作，版主条件和主题编号一起控制更新。字段的意义、回复入口是否检查锁定，以及界面反馈，需要按完整调用链核对；仅设置 IsLocked 不等于所有自定义写入入口都会自动阻止回复。
 
+## 选择更新条件
+
+多行记录要改成同一个值时，可以用一次 `UpdateAsync` 指定更新内容和匹配条件。每项的条件或新值都不同时，由业务服务逐项调用 `UpdateAsync`。这些更新必须一起成功时，将它们放在同一事务中，并在提交前按业务规则检查受影响的行数。
+
+更新同一父记录下的多条子记录时，可以调用子服务的 `UpdateManyAsync(key, items, ...)`。`key` 指定父键，每项提供定位子记录所需的其余键值和要修改的字段。子服务在同一事务内逐项更新，返回受影响的总行数。
+
 ## 新增或更新浏览记录
 
 来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L283-L293)（历史版本 9d61ac85 节选）。
@@ -99,6 +105,6 @@ Upsert 围绕浏览记录键执行新增或更新，同时递增 ViewedCount。�
 
 ## 内容文件与数据库不是同一事务
 
-外置正文先写文件，再将路径写入数据库。事务写入确认回滚后清理新文件。提交结果未知或部分成功时，保留文件并核对路径。详见[文件系统](../core/io.md)与[事务](transactions.md)。
+外置正文先写文件，再将路径写入数据库。事务写入确认回滚后清理新文件。提交结果未知时，保留文件并核对路径。详见[文件系统](../core/io.md)与[事务](transactions.md)。
 
 Discussions 没有直接调用 IDataAccess.Import 的业务流程；批量导入能力仍需独立验证站点字段、权限和重复数据策略。

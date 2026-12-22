@@ -98,7 +98,7 @@ The connection name uses `#` appended with the data source identifier. The under
 
 Discussions currently do not have a complete use case for configuring read-write replicas. Deployers can set the Mode through the data source under the same accessor name; see [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) and [DataSourceSelector](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceSelector.cs) for the actual filtering logic. Database replication, failover, and read-after-write consistency are still guaranteed by infrastructure and business agreements.
 
-The data source of `mode="WriteOnly"` is used for writing, and the data source of `mode="ReadOnly"` is used for reading. Drivers and data source providers select the appropriate data source based on the type of operation.
+In Data 8.4.0, `DataAccessMode` describes routing. Use `r`, `read` or `readonly` for `Read`, `w` or `write` for `Write`, and `*`, `all`, `both`, `read+write` or `write+read` for `All`. Reads in a transaction use the writable route.
 
 ## Driver Name
 

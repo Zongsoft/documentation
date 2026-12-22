@@ -8,6 +8,8 @@ icon: brackets-curly
 
 数据模式是传给数据访问或数据服务的 schema 文本，描述本次操作包含哪些成员。关系定义来自[映射](mapping.md)，模式只选择这次使用的形状；它不是另一份数据库结构。
 
+按调用方的返回契约确定预期字段。同一份映射可以支持多种投影，不能从映射文件名推断本次查询的实体和字段。没有测试数据库时，可以解析模式并核对成员。要验证查询结果，还需在隔离数据库中核对实际执行的 SQL 和返回数据。
+
 ## 用户归档需要站点信息
 
 来源：[src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Features/Archiving/UserDataTemplateModelProvider.cs#L48-L48)（节选）。

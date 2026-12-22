@@ -5,34 +5,32 @@ icon: rotate
 
 # Zongsoft.Data.Transaction
 
-`Zongsoft.Data.Transaction` 提供[核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)中的轻量环境事务对象，事务状态、事务信息、事务阶段和事务参与登记类型位于 `Zongsoft.Data.Transactions` 命名空间。它用于在数据服务、批处理或跨组件操作中表达一段可提交或回滚的应用层事务。
+`Zongsoft.Data.Transaction` 提供[核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core)中的轻量环境事务对象，事务状态、数据库会话登记和终结结果类型位于 `Zongsoft.Data.Transactions` 命名空间。它用于在数据服务、批处理或跨组件操作中表达一段可提交或回滚的应用层事务。
 
 ## 主要职责
 
 * 通过 `Transaction.Current` 维护当前异步上下文中的环境事务。
 * 支持以 `ReadCommitted()`、`RepeatableRead()`、`Serializable()` 等工厂方法创建常用隔离级别的事务。
 * 通过 `CommitAsync` 或 `RollbackAsync` 显式终结事务。`await using` 在退出时对未终结的范围发起回滚。
-* 通过 `IEnlistment`、`EnlistmentContext` 和 `EnlistmentPhase` 支持事务参与者登记与阶段通知。
+* 通过 `IEnlistment` 登记唯一的数据库会话，向根事务报告实际结果。
 * 为数据服务、批处理和跨组件操作提供统一事务抽象。
 
 ## 典型用法
 
-下文说明 Core 8.8.0 的事务契约。使用候选包时请先确认包源包含匹配版本。Discussions 创建主题时如何处理主记录、正文和统计，见[事务与一致性](../../data/transactions.md)。
+下文说明 Core 8.9.0 的事务契约。Discussions 创建主题时如何处理主记录、正文和统计，见[事务与一致性](../../data/transactions.md)。
 
-参与者实现 `Zongsoft.Data.Transactions.IEnlistment`，在决议开始前通过 `transaction.Context.Enlist(participant)` 登记。根事务按登记顺序调用 `OnEnlistAsync`。每个参与者用 `EnlistmentResult` 报告实际结果。
+使用 `await using` 创建 `Zongsoft.Data.Transaction`。同一异步调用链中的子范围共享根事务的隔离级别和数据库会话。一个根事务最多登记一个会话，不能跨数据源。
+
+- 显式等待返回 `Task` 的 `CommitAsync` 或 `RollbackAsync`。先结束子范围、释放查询枚举器并归还共享租约。存在未结束的子范围或根会话仍在使用时，显式终结抛出 `InvalidOperationException`，可以释放资源后重试。
+- 提交只在接受决议前检查取消。接受后立即恢复调用方的父事务环境，拒绝时保留当前范围。重复相同决议不会再次操作数据库。不要并发终结同一范围。
+- 子范围提交只结束本范围。子范围回滚或未提交即处置会将根事务标记为 `IsRollbackOnly`。此时请求根提交会执行回滚并报告失败。已捕获的业务异常本身不会改变事务状态。
+- 未显式终结的范围在处置时使后代失效并回滚。需要确认回滚结果时请显式等待 `RollbackAsync`。传入原始异常时，回滚失败会同时保留两项故障。
 
 ## 如何判断写入结果
 
-等待 `CommitAsync` 或 `RollbackAsync` 得到 `TransactionCompletion`。显式终结抛错时，可在终结完成后从 `transaction.Context.Completion` 核实结果。请求在接受前被拒绝时，事务仍可处于活动状态。先检查 `IsRoot`，子范围完成不代表数据库已提交。
+通过根事务的 `Context.Status` 区分 `Active`、`Committed`、`Aborted` 和 `Undetermined`。`IsCompletionRequested` 表示已接受决议，`IsCompleted` 表示终结及通知已完成，`IsEnlisted` 表示曾登记数据库会话。
 
-| 根事务的 `Status` | 含义和处理 |
-| --- | --- |
-| `Committed` | 已确认提交。即使清理或 `Completed` 回调失败，提交条件依然成立。检查 `Failures`，避免重复写入。 |
-| `Aborted` | 已确认回滚。核对 `RequestedPhase`、`EffectivePhase` 和回滚原因 `Exception`。 |
-| `Undetermined` | 无法确认最终结果。按操作标识查证持久化记录。 |
-| `Partial` | 已确认提交和已确认回滚同时存在。逐项检查 `Enlistments`，再对受影响的资源执行补偿。 |
-
-根提交前须结束所有子范围。子范围回滚会使尚未决议的根只能回滚。需要保留业务异常时调用 `RollbackAsync(error)`，回滚成功后按业务约定处理原异常。回滚也失败时，传播的异常已经包含业务原因。隐式回滚的故障由日志报告，避免覆盖退出时的业务异常。
+任一活动范围都可登记根事务通知。确认提交时按登记顺序等待 `OnCommitted`，确认回滚时按相反顺序等待 `OnRollbacked`，随后按登记顺序等待 `OnCompleted(status => ...)`。结果未知时只执行最后一类。通知使用返回 `ValueTask` 的委托，在原事务之外运行，可访问数据库、开启新事务和派发事件。通知或清理失败单独记录，不改变已确认的结果。
 
 ## 相关资源
 
@@ -45,7 +43,7 @@ icon: rotate
 
 以下摘录展示指定版本的 Discussions 如何使用 `await using` 和 `CommitAsync`。示例依赖模块提供的发帖服务、正文处理和统计更新方法。
 
-在 Discussions 1.1.0 候选版中，`ThreadService.OnInsertAsync` 显式创建事务，随后调用 `SetContentAsync` 准备正文。插入零行时直接返回，由 `await using` 触发回滚。成功时完成正文帖关联和统计更新，再等待 `CommitAsync`。下方历史摘录仅展示事务范围和提交顺序。
+在 Discussions 1.2.0中，`ThreadService.OnInsertAsync` 显式创建事务，随后调用 `SetContentAsync` 准备正文。插入零行时直接返回，由 `await using` 触发回滚。成功时完成正文帖关联和统计更新，再等待 `CommitAsync`。下方历史摘录仅展示事务范围和提交顺序。
 
 来源：[src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L354-L369)（历史版本 9d61ac85 节选）。
 

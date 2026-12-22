@@ -27,6 +27,18 @@ nuget:Zongsoft.Data.SQLite
 ```
 {% endcode %}
 
+## 打开已安装的本地数据库
+
+使用 `Zongsoft.Data.SQLite` 4.2.0 时，下面的连接设置要求数据库文件已存在。先将示例路径换成本机文件的绝对路径。安装程序负责创建表，运行进程需要读写文件和所在目录的权限。
+
+{% code title="本地文件连接设置" %}
+```text
+Database=/srv/example/catalog.db;Mode=ReadWrite;ForeignKeys=true;Timeout=1s
+```
+{% endcode %}
+
+`Database`、`DataSource`、`Data Source` 和 `Filename` 指向同一设置。选用其中一个名称即可。显式指定 `ReadWrite` 可避免路径错误时创建空库。示例用一秒的等待时间复现写锁竞争，部署时按实际负载设置。
+
 ## 可追溯的接入范例
 
 Discussions 当前没有此驱动的数据库脚本，接入范例采用框架本驱动的测试项目。测试模型、映射和初始化脚本应作为一组使用，不能直接把其它方言的 Discussions 建表脚本视为兼容。
@@ -61,7 +73,15 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 
 ## 接入后如何验证
 
-可以先完成无表的首次查询，再在独立文件库中准备业务表。随后验证外键、并发写入、锁等待与关闭后重新打开的结果。检查备份和替换文件时，必须考虑日志文件及仍占用数据库的连接。
+在独立测试库中用两条连接验证以下行为。
+
+1. 让第一条连接更新带版本号的记录，暂不提交。第二条连接写入同一条记录并等到锁超时。分别测试第一条连接提交和回滚两种结果。
+2. 释放写锁后，从新连接核对原操作标识和当前版本。若操作已提交，复用原结果。若已确认回滚，重试仍须携带原版本条件。
+3. 启用 WAL 后，在一笔写入尚未提交时从独立连接做在线备份。恢复到新文件，运行 `PRAGMA integrity_check` 和 `PRAGMA foreign_key_check`。前者应只返回 `ok`，后者应返回零行。核对已提交的关联记录，并确认未提交的更改没有混入。
+
+{% hint style="warning" %}
+使用 [WAL](https://sqlite.org/wal.html) 时，让访问同一文件的进程运行在同一台主机上。在线备份应使用 [SQLite 备份接口](https://sqlite.org/backup.html)。只复制活动库的主文件可能遗漏已提交的更改。
+{% endhint %}
 
 验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](README.md)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
 

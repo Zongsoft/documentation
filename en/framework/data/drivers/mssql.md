@@ -61,6 +61,8 @@ First authenticate the connection with the running authentication of the deploym
 
 Validation should cover a query, a set of actual written data, failure recovery, and then scale to production workloads. Common constraints can be checked against [Driver selection and acceptance](README.md), [Connection Configuration](../connections.md), and [Transactions and Consistency](../transactions.md).
 
+For [container tests](README.md) in the development source tree, use `Zongsoft.Data.MsSql-pod.start.cmd`. The default local port is `1433`. The pod enables read committed snapshot isolation for `zongsoft`. Set `ZONGSOFT_MSSQL_TEST_CONNECTION_STRING` to use a separate test database.
+
 ## Project Resources
 
 [source code directory](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/mssql) · [Plugin Manifest](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/src/Zongsoft.Data.MsSql.plugin) · [Chinese project description](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/mssql/README.zh-Hans.md)

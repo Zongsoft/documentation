@@ -8,6 +8,8 @@ icon: brackets-curly
 
 Data schema is the schema text passed to data access or data service, describing which members are included in this operation. The relationship definition comes from [mapping](mapping.md), and the schema only selects the shape used this time; it is not another database structure.
 
+Use the caller’s return contract to determine which fields to expect. One mapping can support several projections. Its filename alone cannot identify the entity or fields for a query. You can parse the schema and check its members without a database. To verify query results, check the executed SQL and returned data against an isolated test database.
+
 ## User Archive Requires Site Information
 
 Source: [src/Features/Archiving/UserDataTemplateModelProvider.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Features/Archiving/UserDataTemplateModelProvider.cs#L48-L48) (excerpt).

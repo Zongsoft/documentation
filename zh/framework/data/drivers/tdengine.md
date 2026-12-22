@@ -72,6 +72,8 @@ public void UnknownPropertiesArePreserved()
 
 验证应覆盖一条查询、一组实际写入数据及失败恢复，再扩展到生产负载。可对照[驱动选择与验收](README.md)、[连接配置](../connections.md)和[事务与一致性](../transactions.md)检查共同约束。
 
+开发版源码的[容器测试](README.md)使用 `Zongsoft.Data.TDengine-pod.start.cmd`，默认连接本机 `6041` 端口。可用 `ZONGSOFT_TDENGINE_TEST_CONNECTION_STRING` 指定独立测试库。
+
 ## 项目资源
 
 [源码目录](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Data/drivers/tdengine) · [插件清单](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/src/Zongsoft.Data.TDengine.plugin) · [中文项目说明](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/drivers/tdengine/README.zh-Hans.md)

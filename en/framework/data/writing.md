@@ -75,6 +75,12 @@ public bool SetLocked(ulong threadId, bool value)
 
 Locking is an explicit business action, and moderator conditions along with topic numbers control updates. The meaning of the fields, whether the reply entry checks for locking, and interface feedback need to be checked according to the complete call chain; just setting IsLocked does not mean that all custom write entries will automatically block replies.
 
+## Choose Update Conditions
+
+To apply the same changes to several rows, call `UpdateAsync` once with a condition that selects those rows. When each item has its own condition or values, call `UpdateAsync` for each item in the business service. If all updates must succeed together, use one transaction and check the affected row counts against your business rules before committing.
+
+To update several child records under one parent, call `UpdateManyAsync(key, items, ...)` on the subservice. Pass the parent key as `key`. Each item supplies the remaining key values that identify the child and the fields to change. The subservice updates the items individually in one transaction and returns the total number of affected rows.
+
 ## Add or Update Browsing History
 
 Source: [src/Services/ThreadService.cs](https://github.com/Zongsoft/discussions/blob/9d61ac85f1eba68d33d25211e33f7ae920590e0b/src/Services/ThreadService.cs#L283-L293) (excerpt from earlier revision 9d61ac85).
@@ -99,6 +105,6 @@ Upsert performs a new or update around the view record key, while incrementing V
 
 ## Content File and Database Are Not in the Same Transaction
 
-External content is saved before its path is written to the database. A confirmed rollback triggers cleanup of the new file. For an uncertain or partial commit, keep the file and check the stored path. See [File System](../core/io.md) and [Transactions](transactions.md).
+External content is saved before its path is written to the database. A confirmed rollback triggers cleanup of the new file. For an uncertain commit, keep the file and check the stored path. See [File System](../core/io.md) and [Transactions](transactions.md).
 
 Discussions does not have a business process that directly calls IDataAccess.Import; bulk import capabilities still require independent verification of site fields, permissions, and duplicate data policies.
