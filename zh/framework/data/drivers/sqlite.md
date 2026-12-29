@@ -67,6 +67,8 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 
 ## 此驱动需要注意什么
 
+配合开发版 Data 8.5.0 使用时，布尔字段上的 `&`、`|` 遵循 SQL 的三值逻辑，整数字段上的 `&`、`|` 执行按位运算。SQLite 驱动不支持 `^`，生成 SQL 时会抛出 `NotSupportedException`。
+
 {% hint style="info" %}
 💡 相对数据库路径受运行环境影响，应确认最终打开的文件位置。不同连接的内存库不一定共享数据；创建数据库文件也不代表业务表已经建立。
 {% endhint %}

@@ -94,7 +94,7 @@ This type of writing is suitable for describing structured settings such as clus
 
 ## Read/write Separation
 
-The connection name uses `#` appended with the data source identifier. The underlying connection with the same name as the accessor should be preserved because the default accessor factory checks the exact connection name first; configuring only suffix entries may fallback or fail when retrieving the accessor:
+In Zongsoft.Core 8.10.0 and Zongsoft.Data 8.5.0 (in development), `Orders#A` and `Orders#B` alone form the `Orders` group. Use `Mode` to assign read and write roles. Falling back to the default connection group preserves the requested module name and [mapping selection](mapping.md). For separate databases, use `TryGetAccessor` to require a matching group. If it is missing, the call returns `false` even when a default mapping exists.
 
 Discussions currently do not have a complete use case for configuring read-write replicas. Deployers can set the Mode through the data source under the same accessor name; see [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) and [DataSourceSelector](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceSelector.cs) for the actual filtering logic. Database replication, failover, and read-after-write consistency are still guaranteed by infrastructure and business agreements.
 

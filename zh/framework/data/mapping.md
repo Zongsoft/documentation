@@ -8,6 +8,22 @@ icon: table
 
 .mapping 把领域模型映射到数据库结构。它声明表、键、字段与导航关系，可以随业务插件交付；它本身不创建数据库，也不执行迁移。Discussions 的映射放在单个 [Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping) 中，容器名是 Discussions。
 
+## 选择映射
+
+以下用法适用于开发版 Zongsoft.Core 8.10.0 和 Zongsoft.Data 8.5.0。
+
+根元素的 `schema.name` 指定映射名，省略或空白表示默认映射。加载器将同名来源归并，名称去除首尾空白后忽略大小写完整匹配。`container.name` 独立指定实体和命令的命名空间。例如，在 `Retail.Orders` 映射的 `Shop` 容器中，订单实体的限定名是 `Shop.Order`。
+
+访问器先使用显式传入的 `DataAccessOptions.Mapping`，否则查找与访问器同名的映射。只有查无此名才使用该集合的默认映射。选中映射后，缺少实体、命令或关联目标会报错。独立读取时，`Mapping.Get(name)` 和 `LoaderCollection.GetMapping(name)` 对未知的非空名称返回 `null`，需要指定某套映射时先检查返回值。
+
+独立程序可以用 `new Mapping.LoaderCollection(new MetadataFileLoader(directory))` 读取指定目录。首次查找会装配并校验全部来源，失败后可重试。成功后，同名查找得到同一实例。向它登记的完整定义对使用它的访问器可见。重新读取文件时创建新集合。
+
+不同映射应分别创建实体属性。`port` 可以指定实体（含命名空间）或 `实体:属性`。冒号后只能指定该实体直接声明的一个属性。连续跳跃时，每一级分别声明自己的 `port`。到达单值属性后不能继续展开。
+
+导航属性的 `Foreign` 指向直接关联的实体，`GetTarget()` 返回沿跳跃关联到达的最终实体。关联锚点的后续字段、模型和字典的导航字段均按最终实体解析。普通查询为单值导航补齐最终实体的主键，分组查询不自动补键。关联约束必须引用对应主表或从表的单值属性，否则整批映射加载失败。
+
+关联锚点相对于当前实体解析。复合关联的每个锚点各自从该实体出发，例如 `Owner.Id` 和 `Id` 可以分别关联不同的外键。锚点之间不能循环依赖。单表更新和关联集合更新不支持跨跳跃关联写入。多表更新和关联删除要求路径上的每一级导航都可写。
+
 ## 论坛编号属于站点
 
 下面是 Forum 实体内部的键与编号属性定义，外围 entity 声明及其他属性见源文件。

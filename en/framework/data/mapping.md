@@ -8,6 +8,22 @@ icon: table
 
 .mapping maps the domain model to the database structure. It declares tables, keys, fields and navigation relationships, and can be delivered with business plugins; it does not create a database itself, nor perform migrations. The mapping for Discussions is placed in a single [Zongsoft.Discussions.mapping](https://github.com/Zongsoft/discussions/blob/main/src/Zongsoft.Discussions.mapping), and the container name is Discussions.
 
+## Choosing a mapping
+
+This section applies to Zongsoft.Core 8.10.0 and Zongsoft.Data 8.5.0, both in development.
+
+The root attribute `schema.name` selects the mapping. Missing or blank names select the default mapping. Sources with the same trimmed name are combined using a case-insensitive full match. The `container.name` attribute independently specifies the namespace of entities and commands. For example, the order entity in container `Shop` of mapping `Retail.Orders` is named `Shop.Order`.
+
+An accessor uses an explicit `DataAccessOptions.Mapping` first, then a mapping with the accessor name. Only an unknown name selects the default mapping from the same collection. Missing entities, commands or navigation targets in the selected mapping cause errors. Both `Mapping.Get(name)` and `LoaderCollection.GetMapping(name)` return `null` for unknown nonempty names. Check the result before passing a required mapping to an accessor.
+
+Standalone programs can use `new Mapping.LoaderCollection(new MetadataFileLoader(directory))` to read a directory. The first lookup assembles and validates all sources. Failed loads can be retried. Successful lookups return a stable instance per name. Accessors using that instance see complete definitions registered on it. Create a new collection to reread files.
+
+Create separate entity properties for each mapping. A `port` accepts an entity name, optionally qualified by a namespace, or `Entity:Property`. The property must be declared directly on that entity. Each hop declares its own `port`. A scalar property ends the path.
+
+ A navigation property's `Foreign` identifies its immediate entity. `GetTarget()` follows indirect associations to the final entity. Anchor paths, model properties and dictionary fields resolve subsequent members against that entity. Ordinary queries include its primary key for single-valued navigations. Grouped queries omit automatic key selection. Each constraint must reference a scalar property on the specified principal or foreign entity. An invalid reference prevents the whole collection from loading.
+
+Each anchor in a composite association starts from the same parent entity. For example, `Owner.Id` and `Id` can link to different foreign keys. Anchors cannot depend on one another in a cycle. Single-table updates and updates to related collections cannot write through indirect associations. Multi-table updates and related deletes require each navigation along the path to be writable.
+
 ## The Forum Number Belongs to the Site
 
 The following is the definition of the key and number attributes within the Forum entity. See the source file for peripheral entity declarations and other attributes.

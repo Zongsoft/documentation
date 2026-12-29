@@ -51,6 +51,8 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## What Should You Pay Attention to with This Driver?
 
+With Data 8.5.0 (in development), the integer expression `Flags ^ 3` means bitwise XOR and maps to PostgreSQL’s `Flags # 3`.
+
 {% hint style="info" %}
 💡 The source code directory is named postgres, the package name is Zongsoft.Data.PostgreSql, and the driver key registered by the plugin is PostgreSQL. Configuration and mapping scripts should use the driver key and not infer it from the directory name.
 {% endhint %}

@@ -61,6 +61,8 @@ public void UnknownPropertiesArePreserved()
 
 ## 此驱动需要注意什么
 
+开发版 ClickHouse 驱动 3.4.0 使用 `bitNot`、`bitAnd`、`bitOr`、`bitXor` 计算按位表达式。例如，`(~Flags & 7) = 3` 对取反后的低三位进行比较。
+
 {% hint style="info" %}
 💡 示例使用 HTTP 连接端口，应与服务端启用的协议对应。分析型存储的更新、删除及事务预期需要单独确认，不能把传统事务数据服务的全部假设直接迁移过来。
 {% endhint %}

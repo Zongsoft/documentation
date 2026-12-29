@@ -55,6 +55,8 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## What Should You Pay Attention to with This Driver?
 
+With Data 8.5.0 (in development), the integer expression `Flags ^ 3` maps to `xor(Flags, 3)` in DuckDB.
+
 {% hint style="info" %}
 💡 Regular import first writes to the temporary table in the connection, and then writes to the target table through INSERT... SELECT to support field subsets and target column default values. Custom types may be converted to parameterized row-by-row insertion, and the same performance cannot be assumed for all imports.
 {% endhint %}

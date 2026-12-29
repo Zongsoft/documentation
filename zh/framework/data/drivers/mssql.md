@@ -51,6 +51,8 @@ public void MaximumPoolSizeMatchesProviderDefault()
 
 ## 此驱动需要注意什么
 
+开发版 SQL Server 驱动 8.4.0 支持 `!Enabled`、`~Flags` 和布尔字段间的 `&`、`|`。比较或写入可空 `bit` 字段时，`false & null` 得到 `false`，`true | null` 得到 `true`，`true & null` 与 `false | null` 均得到 `null`。
+
 {% hint style="info" %}
 💡 本例使用集成身份验证，数据库看到的是实际运行宿主的身份。交互终端、Windows 服务和 Web 应用池可能使用不同账户；本机调试成功不代表服务账户也有数据库权限。
 {% endhint %}

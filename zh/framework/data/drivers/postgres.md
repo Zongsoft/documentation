@@ -51,6 +51,8 @@ public void MaximumPoolSizeMatchesProviderDefault()
 
 ## 此驱动需要注意什么
 
+配合开发版 Data 8.5.0 使用时，整数表达式 `Flags ^ 3` 表示按位异或，对应 PostgreSQL 的 `Flags # 3`。
+
 {% hint style="info" %}
 💡 源码目录名为 postgres，包名为 Zongsoft.Data.PostgreSql，插件注册的驱动键为 PostgreSQL。配置和映射脚本应使用驱动键，不要从目录名推导它。
 {% endhint %}

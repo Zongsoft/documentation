@@ -94,7 +94,7 @@ public void TestConnectionSettingsCompositeProperty()
 
 ## 读写分离
 
-连接名称使用 `#` 追加数据源标识。应保留与访问器同名的基础连接，因为默认访问器工厂先检查精确连接名；仅配置后缀项可能在取得访问器时回退或失败：
+在开发版 Zongsoft.Core 8.10.0 和 Zongsoft.Data 8.5.0 中，仅配置 `Orders#A`、`Orders#B` 即可按 `Orders` 获取整组，读写角色由 `Mode` 决定。默认连接组回退保留请求的模块名和[映射选择](mapping.md)。分库时使用 `TryGetAccessor` 严格匹配连接组。缺少该组将返回 `false`，即使有默认映射也不会改用默认数据库。
 
 当前 Discussions 没有配置读写副本的完整用例。部署者可以通过同一访问器名称下的数据源设置 Mode；实际筛选逻辑见 [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) 与 [DataSourceSelector](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceSelector.cs)。数据库复制、故障切换和读后写一致性仍由基础设施及业务约定保证。
 

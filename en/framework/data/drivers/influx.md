@@ -61,6 +61,8 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## What Should You Pay Attention to with This Driver?
 
+The Influx 1.4.0 driver (in development) supports logical `!`. In InfluxDB 3 SQL, `~` matches a regular expression. The driver throws `NotSupportedException` when translating the bitwise complement `~Operand` to SQL.
+
 {% hint style="info" %}
 💡 The current driver declares TransactionSuppressed and cannot be a participant in the local transaction of the relational database. The connection options and query language of older versions of InfluxDB also cannot be directly rolled into the current implementation.
 {% endhint %}

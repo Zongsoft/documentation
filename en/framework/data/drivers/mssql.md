@@ -51,6 +51,8 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## What Should You Pay Attention to with This Driver?
 
+The SQL Server 8.4.0 driver (in development) supports `!Enabled`, `~Flags` and the `&` and `|` operators on Boolean fields. For nullable `bit` values, `false & null` yields `false` and `true | null` yields `true`. Both `true & null` and `false | null` yield `null`.
+
 {% hint style="info" %}
 💡 This example uses integrated authentication, and the database sees the identity of the actual running host. The interactive terminal, Windows service and Web application pool may use different accounts; successful local debugging does not mean that the service account also has database permissions.
 {% endhint %}

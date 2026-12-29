@@ -62,6 +62,8 @@ public void UnknownPropertiesArePreserved()
 
 ## 此驱动需要注意什么
 
+开发版 TDengine 驱动 3.4.0 使用测试镜像 `tdengine/tsdb:3.4.4.2`。整数支持 `&` 和 `|`。[按位取反 `~` 和异或 `^`](https://docs.taosdata.com/tdengine-sql/data-query/operators/) 要求 TDengine 服务端 3.4.5.0 或更高版本。驱动对布尔标量上的 `!`、`&`、`|` 抛出 `NotSupportedException`。筛选布尔字段时请组合谓词，例如 `Enabled = true AND Approved = false`。
+
 {% hint style="info" %}
 💡 本例选择 Native 协议。改用 WebSocket 时，应同时核对连接器支持的设置、服务端适配服务与端口，不能只替换地址。原生客户端及服务器版本也需要匹配。
 {% endhint %}

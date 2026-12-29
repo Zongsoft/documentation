@@ -61,6 +61,8 @@ Configure the host connection under `/Data/ConnectionSettings` with the `ClickHo
 
 ## What Should You Pay Attention to with This Driver?
 
+The ClickHouse 3.4.0 driver (in development) uses `bitNot`, `bitAnd`, `bitOr` and `bitXor` for bitwise operations. For example, `(~Flags & 7) = 3` compares the three low bits after inversion.
+
 {% hint style="info" %}
 💡 The example uses HTTP connection port, which should correspond to the protocol enabled on the server. Updates, deletions, and transaction expectations of analytical storage need to be confirmed separately, and all assumptions of traditional transactional data services cannot be directly migrated.
 {% endhint %}

@@ -61,6 +61,8 @@ public void UnknownPropertiesArePreserved()
 
 ## 此驱动需要注意什么
 
+开发版 Influx 驱动 1.4.0 支持逻辑非 `!`。在 InfluxDB 3 SQL 中，`~` 表示正则匹配。驱动遇到按位取反 `~Operand` 时会在生成 SQL 时抛出 `NotSupportedException`。
+
 {% hint style="info" %}
 💡 当前驱动声明 TransactionSuppressed，不能作为关系数据库本地事务的参与者。旧版 InfluxDB 的连接选项和查询语言也不能直接套入当前实现。
 {% endhint %}

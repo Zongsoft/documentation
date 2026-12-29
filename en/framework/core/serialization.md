@@ -53,6 +53,10 @@ public IEnumerable<PostVoting> Downvotes => this.Votes == null ? Array.Empty<Pos
 
 The ignored member attribute controls serialization visibility and does not mean that these members do not exist in the database, nor does it replace schema or authorization. Before the model returns the text, it will also go through audit filtering and external content reading.
 
+## Query conditions
+
+In Core 8.10.0 (in development), `Serializer.Json` writes `ICondition`, `Condition` and `ConditionCollection` as [X-format condition strings](../data/conditions-and-operands.md) such as `"Amount >= 100M"`. An empty root collection becomes JSON `null`. Objects, arrays, empty strings and expressions with unbound parameters are rejected on read. Deserializing to `Condition` requires a single condition. Deserializing a single condition to `ConditionCollection` wraps it in an AND group.
+
 ## Framework Options Reference
 
 | Options | Purpose |

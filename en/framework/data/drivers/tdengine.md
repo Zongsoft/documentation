@@ -62,6 +62,8 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## What Should You Pay Attention to with This Driver?
 
+The TDengine 3.4.0 driver (in development) uses `tdengine/tsdb:3.4.4.2` for tests. Integers support `&` and `|`. [Bitwise complement `~` and XOR `^`](https://docs.taosdata.com/tdengine-sql/data-query/operators/) require TDengine server 3.4.5.0 or later. The driver throws `NotSupportedException` for the Boolean scalar operators `!`, `&` and `|`. Combine predicates to filter Boolean fields, as in `Enabled = true AND Approved = false`.
+
 {% hint style="info" %}
 💡 In this example, the Native protocol is selected. When switching to WebSocket, you should also check the settings supported by the connector, the server adaptation service and the port, and cannot just replace the address. Native client and server versions also need to match.
 {% endhint %}
