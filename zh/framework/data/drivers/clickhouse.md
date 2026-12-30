@@ -5,7 +5,7 @@ icon: database
 
 # ClickHouse
 
-通过 ClickHouse.Client 访问 ClickHouse，连接列式分析数据库并适配数据引擎的表达式与导入操作。应用通过[数据访问接口](../data-access.md)或[数据服务](../services.md)使用它，公共的映射、条件和数据模式仍沿用数据引擎的组织方式。
+通过 ClickHouse.Driver 访问 ClickHouse，连接列式分析数据库并适配数据引擎的表达式与导入操作。应用通过[数据访问接口](../data-access.md)或[数据服务](../services.md)使用它，公共的映射、条件和数据模式仍沿用数据引擎的组织方式。
 
 | 项目项 | 值 |
 | --- | --- |
@@ -58,6 +58,29 @@ public void UnknownPropertiesArePreserved()
 {% endcode %}
 
 在宿主的 `/Data/ConnectionSettings` 中配置连接，驱动键为 `ClickHouse`。测试夹具直接传入连接设置，宿主按配置查找连接，详见[连接与数据源](../connections.md)。命名 SQL 的方言取决于脚本的 `driver`，切换连接不会翻译手写 SQL。
+
+## 报表查询
+
+开发版 `Zongsoft.Data.ClickHouse` 3.4.0 配套使用 `Zongsoft.Data` 8.5.0 和 `ClickHouse.Driver` 1.7.0。建议以 ClickHouse 26.9 为基线。使用关联筛选时，服务器需要支持相关子查询。
+
+实体查询支持投影、可选关联、集合导航、条件筛选、排序、去重、分组、`HAVING` 和分页。未匹配的可选关联保留空值，关联计数为零。没有有效值的求和、平均值和极值返回空值。样本方差和样本标准差需要至少两个有效值。中位数按精确分位数计算，内存用量随组内数据量增加。
+
+`Paging.Page` 分两次读取总数和当页数据。分组查询按组计数，去重查询按完整投影计数。并发写入可能让两次读取看到不同的数据。建议按包含唯一键的字段组合排序，只取一段数据时使用 `Paging.Limit`。
+
+在 `.mapping` 的只读命令中为 `script` 指定 `driver="ClickHouse"`，使用单条原生 SQL 表达窗口函数和数组过滤。假设 `Sales` 包含 `City String` 和 `Amount Decimal(18,4)`，声明输入参数 `cities` 为 `string[]`、`minimum` 为 `decimal`，脚本可写成以下形式。
+
+{% code title="Sales.sql" %}
+```sql
+SELECT City, count() AS Quantity, sum(Amount) AS Revenue,
+	row_number() OVER (ORDER BY sum(Amount) DESC, City) AS Ranking
+FROM Sales
+WHERE City IN {cities:Array(String)} AND Amount >= {minimum:Decimal(18,4)}
+GROUP BY City
+ORDER BY Ranking
+```
+{% endcode %}
+
+占位符使用 `{名称:类型}`，参数名不带 `@`。通过 `ExecuteAsync<T>` 传入参数并按列别名接收结果。每条命令返回一个结果集，不支持存储过程和输出参数。默认 `UseFormDataParameters=true`，通过 HTTP 表单发送参数，适合较长的筛选列表。若代理只接受 URL 参数，可设为 `false` 并核对请求地址长度限制。
 
 ## 此驱动需要注意什么
 

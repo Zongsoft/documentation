@@ -5,7 +5,7 @@ icon: database
 
 # ClickHouse
 
-Access ClickHouse through ClickHouse.Client, connect to the columnar analysis database and adapt the expressions and import operations of the data engine. The application uses it through [Data Access Interfaces](../data-access.md) or [Data Services](../services.md), and the public mapping, conditions and data schema still follow the organization of the data engine.
+Access ClickHouse through ClickHouse.Driver, connect to the columnar analysis database and adapt the expressions and import operations of the data engine. The application uses it through [Data Access Interfaces](../data-access.md) or [Data Services](../services.md), and the public mapping, conditions and data schema still follow the organization of the data engine.
 
 | Item | value |
 | --- | --- |
@@ -58,6 +58,29 @@ public void UnknownPropertiesArePreserved()
 {% endcode %}
 
 Configure the host connection under `/Data/ConnectionSettings` with the `ClickHouse` driver key. The test fixture passes the settings directly. The host resolves the configured connection as described in [Connections and Data Sources](../connections.md). The script’s `driver` determines the SQL dialect for named commands. Switching connections does not translate handwritten SQL.
+
+## Report Queries
+
+The development version of `Zongsoft.Data.ClickHouse` 3.4.0 uses `Zongsoft.Data` 8.5.0 and `ClickHouse.Driver` 1.7.0. Target ClickHouse 26.9 as a baseline. Filters on related records require server support for correlated subqueries.
+
+Entity queries support projections, optional joins, collection navigation, filters, ordering, distinct results, grouping, `HAVING` and paging. An unmatched optional relationship stays null and its related row count is zero. Sum, average, minimum and maximum return null without valid values. Sample variance and sample standard deviation require at least two valid values. The exact median uses memory proportional to the number of values in the group.
+
+`Paging.Page` issues separate queries for the total and the page. Totals count groups or distinct projected rows as appropriate. Concurrent writes can change the data between queries. Include a unique key in the sort order for stable paging. Use `Paging.Limit` to fetch a slice without a total.
+
+Use `driver="ClickHouse"` on the `script` element of a read-only `.mapping` command to express window functions and array filters in a single SQL statement. For a `Sales` table with `City String` and `Amount Decimal(18,4)`, declare `cities` as `string[]` and `minimum` as `decimal` and use the following script.
+
+{% code title="Sales.sql" %}
+```sql
+SELECT City, count() AS Quantity, sum(Amount) AS Revenue,
+	row_number() OVER (ORDER BY sum(Amount) DESC, City) AS Ranking
+FROM Sales
+WHERE City IN {cities:Array(String)} AND Amount >= {minimum:Decimal(18,4)}
+GROUP BY City
+ORDER BY Ranking
+```
+{% endcode %}
+
+Use `{name:Type}` placeholders and parameter names without `@`. Supply values through `ExecuteAsync<T>` and match result properties to column aliases. Each query returns one result set. Stored procedures and output parameters are unsupported. The default `UseFormDataParameters=true` sends parameters as HTTP form data for long filter lists. If a proxy only accepts URL parameters, set it to `false` and check the request URL length limit.
 
 ## What Should You Pay Attention to with This Driver?
 
