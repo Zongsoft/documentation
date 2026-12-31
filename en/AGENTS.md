@@ -58,9 +58,9 @@ When prose uses an inline-code .NET class, namespace, interface, struct, enum, o
 - Cover the Zongsoft framework, plugin framework, data engine, hosts, tools, and reference formats. Add content to existing sections instead of creating a competing classification.
 - Overview pages explain design goals and boundaries; getting-started pages provide executable paths; framework guides explain abstractions and typical usage; reference pages provide formats, package indexes, and terminology.
 - For complex types, component models, extension mechanisms, and design patterns, explain design principles and intent as well as scenarios, prerequisites, scope, and limitations.
-- .NET SDK 8, 9, and 10 may all occur. Verify requirements against the relevant project files, package documentation, or source; do not state unverified version requirements.
+- Check the SDK and target framework for each example against the project files, published packages and source. Identify the versions used by historical examples.
 - Connect deployment, plugins, mappings, options, and drivers to existing pages under `framework/plugins/`, `framework/data/`, `hosting/`, `tools/`, and `references/`.
-- Keep examples short and focused on the API shape. Use tabs for nesting in C#, XML, YAML, and text directory examples.
+- Keep examples short and show how to use the API. Indent C# and XML with tabs. Use spaces for YAML and navigation.
 - Use meaningful example titles, such as `SelectUsers.cs`, `Zongsoft.Data.plugin`, and `samples.option`.
 - Use GitBook hints for boundaries: `info` for notes, `warning` for risks and limitations, and `danger` only for destructive or irreversible operations.
 - Use tables for type relationships, package indexes, and configuration matrices; cards for navigation; tabs for alternatives; and steppers for ordered tutorials.
