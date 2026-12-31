@@ -74,7 +74,7 @@ icon: cubes
 			<td><a href="filter.md">filter.md</a></td>
 		</tr>
 		<tr>
-			<td>Superviser：面向可监管对象的观察、失效和恢复模型。</td>
+			<td>Superviser 监测进程内的采集器，按活动报告和连续错误判断失活与故障。</td>
 			<td><a href="superviser.md">superviser.md</a></td>
 		</tr>
 		<tr>

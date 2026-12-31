@@ -74,7 +74,7 @@ This mode is particularly suitable for cross-domain calls. The caller only needs
 			<td><a href="filter.md">filter.md</a></td>
 		</tr>
 		<tr>
-			<td>Superviser: An observation, failure, and recovery model for supervisory objects.</td>
+			<td>Superviser monitors in-process collectors for inactivity and consecutive errors.</td>
 			<td><a href="superviser.md">superviser.md</a></td>
 		</tr>
 		<tr>
