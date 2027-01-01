@@ -61,7 +61,7 @@ Configure the host connection under `/Data/ConnectionSettings` with the `ClickHo
 
 ## Report Queries
 
-The development version of `Zongsoft.Data.ClickHouse` 3.4.0 uses `Zongsoft.Data` 8.5.0 and `ClickHouse.Driver` 1.7.0. Target ClickHouse 26.9 as a baseline. Filters on related records require server support for correlated subqueries.
+The development version of `Zongsoft.Data.ClickHouse` 3.4.0 uses `Zongsoft.Data` 9.0.0 and `ClickHouse.Driver` 1.7.0. Target ClickHouse 26.9 as a baseline. Filters on related records require server support for correlated subqueries.
 
 Entity queries support projections, optional joins, collection navigation, filters, ordering, distinct results, grouping, `HAVING` and paging. An unmatched optional relationship stays null and its related row count is zero. Sum, average, minimum and maximum return null without valid values. Sample variance and sample standard deviation require at least two valid values. The exact median uses memory proportional to the number of values in the group.
 

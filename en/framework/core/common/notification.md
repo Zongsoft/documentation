@@ -13,7 +13,7 @@ icon: message
 | `GetToken(CancellationToken)` | Wrap a cancelable token as a change token. |
 | `GetToken(CancellationTokenSource)` | Creates a change token from the cancellation source; returns `Notified` when `null` is passed in. |
 
-Source: [framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Data/DataAccessBase.cs#L109-L109) (excerpt).
+Source: [framework/Zongsoft.Core/src/Data/DataAccessBase.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Core/src/Data/DataAccessBase.cs#L109-L109) (excerpt from earlier revision a6432f2d).
 
 {% code title="DataAccessBase.cs" %}
 ```csharp

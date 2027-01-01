@@ -10,7 +10,7 @@ icon: table
 
 ## 选择映射
 
-以下用法适用于开发版 Zongsoft.Core 8.10.0 和 Zongsoft.Data 8.5.0。
+以下用法适用于开发版 Zongsoft.Core 9.0.0 和 Zongsoft.Data 9.0.0。
 
 根元素的 `schema.name` 指定映射名，省略或空白表示默认映射。加载器将同名来源归并，名称去除首尾空白后忽略大小写完整匹配。`container.name` 独立指定实体和命令的命名空间。例如，在 `Retail.Orders` 映射的 `Shop` 容器中，订单实体的限定名是 `Shop.Order`。
 

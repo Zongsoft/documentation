@@ -10,7 +10,7 @@ Conditions determine which records are operable, and operand determines how fiel
 
 ## Reuse a filter
 
-This example targets the development versions of Core 8.10.0 and Data 8.5.0. Parse a filter once for a list query and a background export. Pass each query’s parameters to `Bind`. The example uses the `Zongsoft.Data` namespace.
+This example targets the development versions of Core 9.0.0 and Data 9.0.0. Parse a filter once for a list query and a background export. Pass each query’s parameters to `Bind`. The example uses the `Zongsoft.Data` namespace.
 
 {% code title="Filter.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ The result is `StoreId IN [1, 3] AND Amount >= 100M`. Keep the template for the 
 - `IN @Stores` accepts a collection. `IN [@A, @B]` accepts separate scalars. If filtering removes all elements, the term is omitted. `BETWEEN @Period` accepts a `Range<T>`. Direct comparison and range parameters can be skipped. Parameters inside functions and calculations retain their values.
 - With `IgnoreNull` disabled and `@Value` null, both `@Value = Approved` and `Approved = @Value` bind to `Approved = null`. The same rule applies to `!=`. Direct parameters on either side of `<`, `<=`, `>` or `>=` must have non-null values.
 - `AND` binds more tightly than `OR`. Single-item groups use `AND(Id = 17)` or `OR(Id = 17)`. `TryGetValue` extracts unambiguous equalities only from individual conditions and AND chains. `LIKE` uses the supplied pattern.
-- `!Enabled` is logical NOT. `~Flags` is the bitwise complement. When upgrading to Core 8.10.0, change any C# use of `~Operand` for logical NOT to `!Operand`. In `BETWEEN (100~500)`, `~` separates the bounds. The X format writes `==` as `=` and `*=` as `LIKE`. For example, `(~Flags & 7) = 3` matches `Flags = 4`.
+- `!Enabled` is logical NOT. `~Flags` is the bitwise complement. When upgrading to Core 9.0.0, change any C# use of `~Operand` for logical NOT to `!Operand`. In `BETWEEN (100~500)`, `~` separates the bounds. The X format writes `==` as `=` and `*=` as `LIKE`. For example, `(~Flags & 7) = 3` matches `Flags = 4`.
 - In `WHERE`, `HAVING` and update assignments, `&` and `|` apply logic to Booleans and bitwise operations to integers. The engine uses mapped fields, constants and `CAST` results to determine types. Mixing Booleans and integers raises `DataException`. For example, `Enabled & Approved = false` compares a Boolean result, while `Flags & 7 = 3` checks the three low bits of an integer. Only `+` concatenates strings.
 - `Operand.Count()` and `Operand.Count("*")` both correspond to `#COUNT(*)`. In an ordinary filter, it counts all rows in the current entity independently of the outer filter. Use `#COUNT(* WHERE Enabled = true)` to limit the count. In `HAVING`, `#COUNT(*)` counts rows in the current group and takes no internal filter. Row counts ignore `DISTINCT`. After binding, `#COUNT(DISTINCT *)` formats as `#COUNT(*)`. A distinct count requires a field, as in `#COUNT(DISTINCT Id)`.
 - `Operand.Count("Details.*")` corresponds to `#COUNT(Details.*)` and counts related rows for each parent. `#COUNT(Details.* WHERE Canceled = @Canceled)` filters the detail rows. Rows with a null `Price` still count. `#COUNT(Details.Price)` counts only rows with a non-null `Price`. `Operand.AggregateOperand.HasWildcard` is `true` for row counts and `false` for aggregates over a field. Related counts support one relationship level and are unavailable in `HAVING`.

@@ -107,4 +107,4 @@ Upsert performs a new or update around the view record key, while incrementing V
 
 External content is saved before its path is written to the database. A confirmed rollback triggers cleanup of the new file. For an uncertain commit, keep the file and check the stored path. See [File System](../core/io.md) and [Transactions](transactions.md).
 
-Discussions does not have a business process that directly calls IDataAccess.Import; bulk import capabilities still require independent verification of site fields, permissions, and duplicate data policies.
+Discussions does not have a business process that directly calls IDataAccessor.Import; bulk import capabilities still require independent verification of site fields, permissions, and duplicate data policies.

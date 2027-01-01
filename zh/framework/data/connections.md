@@ -5,11 +5,11 @@ icon: plug
 
 # 连接配置
 
-数据连接配置项名称与访问器名称匹配（取得方式见[数据访问接口](data-access.md)）。一个 `DataAccess` 可以拥有多个数据源，用于读写分离等场景。
+数据连接配置项名称与访问器名称匹配（取得方式见[数据访问接口](data-access.md)）。一个 `DataAccessor` 可以拥有多个数据源，用于读写分离等场景。
 
 ## 配置位置
 
-连接配置位于 `/Data/ConnectionSettings` 选项路径下。`DataAccessProvider` 获取访问器时会从当前应用配置读取该集合：
+连接配置位于 `/Data/ConnectionSettings` 选项路径下。`DataAccessorProvider` 获取访问器时会从当前应用配置读取该集合：
 
 ```text
 /Data/ConnectionSettings
@@ -29,13 +29,12 @@ Discussions 传入的访问器名来自 Module.NAME。没有传入名称或指�
 
 Discussions 的 Module.Accessor 按模块名取得访问器：
 
-来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42)（节选）。
+以下示例适用于开发版 `Zongsoft.Core` 9.0.0 和 `Zongsoft.Data` 9.0.0。在 Discussions 模块中，通过服务容器按模块名取得共享访问器。
 
-{% code title="Module.cs" %}
 ```csharp
-public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessProvider>().GetAccessor(this.Name);
+private IDataAccessor _accessor;
+public IDataAccessor Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessorProvider>().GetAccessor(this.Name);
 ```
-{% endcode %}
 
 下列 db1 配置来自 framework 的 XML 解析测试，用于解释 option 结构；它不是 Discussions 的现成数据库连接。部署 Discussions 时应配置对应访问器名称或明确默认连接，驱动与实际数据库环境一起核对。
 
@@ -94,7 +93,7 @@ public void TestConnectionSettingsCompositeProperty()
 
 ## 读写分离
 
-在开发版 Zongsoft.Core 8.10.0 和 Zongsoft.Data 8.5.0 中，仅配置 `Orders#A`、`Orders#B` 即可按 `Orders` 获取整组，读写角色由 `Mode` 决定。默认连接组回退保留请求的模块名和[映射选择](mapping.md)。分库时使用 `TryGetAccessor` 严格匹配连接组。缺少该组将返回 `false`，即使有默认映射也不会改用默认数据库。
+在开发版 Zongsoft.Core 9.0.0 和 Zongsoft.Data 9.0.0 中，仅配置 `Orders#A`、`Orders#B` 即可按 `Orders` 获取整组，读写角色由 `Mode` 决定。默认连接组回退保留请求的模块名和[映射选择](mapping.md)。分库时使用 `TryGetAccessor` 严格匹配连接组。缺少该组将返回 `false`，即使有默认映射也不会改用默认数据库。
 
 当前 Discussions 没有配置读写副本的完整用例。部署者可以通过同一访问器名称下的数据源设置 Mode；实际筛选逻辑见 [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) 与 [DataSourceSelector](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceSelector.cs)。数据库复制、故障切换和读后写一致性仍由基础设施及业务约定保证。
 
@@ -139,4 +138,4 @@ Data 8.4.0 中，`DataAccessMode` 的 `Read`、`Write` 和 `All` 表示路由职
 
 首次物理连接失败通常保留数据库提供程序的原始异常；熔断期间快速拒绝使用 DataConnectionException，可读取 RetryAt、RetryAfter 等信息。恢复数据库后仍应考虑重试等待时间，不要把每次快速拒绝都当成新的网络故障。
 
-实现定位：[连接名筛选](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs)、[分隔符和访问模式](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSource.cs)、[访问器名称](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessProviderBase.cs)、[连接保护](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataConnector.cs)。
+实现定位：[连接名筛选](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs)、[分隔符和访问模式](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSource.cs)、[访问器名称](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessorProviderBase.cs)、[连接保护](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataConnector.cs)。

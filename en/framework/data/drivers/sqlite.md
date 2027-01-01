@@ -52,7 +52,7 @@ private static readonly string CONNECTION_STRING = $"DataSource={DATABASE_FILE};
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L34-L35) (excerpt).
+Source: [framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L34-L35) (excerpt from earlier revision a6432f2d).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -67,7 +67,7 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## What Should You Pay Attention to with This Driver?
 
-With Data 8.5.0 (in development), `&` and `|` use SQL three-valued logic for Boolean fields and bitwise operations for integers. The SQLite driver throws `NotSupportedException` when translating `^` to SQL.
+With Data 9.0.0 (in development), `&` and `|` use SQL three-valued logic for Boolean fields and bitwise operations for integers. The SQLite driver throws `NotSupportedException` when translating `^` to SQL.
 
 {% hint style="info" %}
 💡 The relative database path is affected by the operating environment, so you should confirm the location of the final opened file. Memory libraries with different connections may not necessarily share data; creating a database file does not mean that the business table has been created.

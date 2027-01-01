@@ -40,7 +40,7 @@ private static readonly string CONNECTION_STRING = $"DataSource={DATABASE_FILE}"
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L33-L34)（节选）。
+来源：[framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L33-L34)（历史版本 a6432f2d 节选）。
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -55,7 +55,7 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 
 ## 此驱动需要注意什么
 
-配合开发版 Data 8.5.0 使用时，整数表达式 `Flags ^ 3` 对应 DuckDB 的 `xor(Flags, 3)`。
+配合开发版 Data 9.0.0 使用时，整数表达式 `Flags ^ 3` 对应 DuckDB 的 `xor(Flags, 3)`。
 
 {% hint style="info" %}
 💡 常规导入先写入连接内临时表，再通过 INSERT ... SELECT 写入目标表，以支持字段子集及目标列默认值。自定义类型可能转为参数化逐行插入，不能假定所有导入具有相同性能。

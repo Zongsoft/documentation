@@ -6,18 +6,16 @@ icon: book-open
 # Data Access Interfaces
 
 
-IDataAccess is a data engine public contract. Discussions Obtain named accessors in modules so that models, maps, validators and filters use consistent business module scope.
+`IDataAccessor` is the public data access interface. The Discussions module uses a named accessor so its models, mappings, validators and filters share the same module scope.
 
 ## Get Accessor from Module
 
-Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L43) (excerpt).
+This example targets the development versions of `Zongsoft.Core` 9.0.0 and `Zongsoft.Data` 9.0.0. In the Discussions module, resolve the shared accessor by module name.
 
-{% code title="Module.cs" %}
 ```csharp
-public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessProvider>().GetAccessor(this.Name);
-#endregion
+private IDataAccessor _accessor;
+public IDataAccessor Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessorProvider>().GetAccessor(this.Name);
 ```
-{% endcode %}
 
 The name here is Discussions. The provider manages the accessor, and the business method should not release the shared accessor after each query. The assembly only references the [Core](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) contract; the data engine and driver are deployed by the host, see [First query](quickstart.md).
 

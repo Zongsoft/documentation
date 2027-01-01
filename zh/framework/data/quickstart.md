@@ -15,13 +15,12 @@ icon: play
 
 ## 2. 核对访问器、连接与身份
 
-来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42)（节选）。
+以下示例适用于开发版 `Zongsoft.Core` 9.0.0 和 `Zongsoft.Data` 9.0.0。在 Discussions 模块中，通过服务容器按模块名取得共享访问器。
 
-{% code title="Module.cs" %}
 ```csharp
-public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessProvider>().GetAccessor(this.Name);
+private IDataAccessor _accessor;
+public IDataAccessor Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessorProvider>().GetAccessor(this.Name);
 ```
-{% endcode %}
 
 访问器名是 Discussions。连接配置与驱动必须允许该访问器选到正确数据源；身份需要包含 Discussions 方案及 SiteId，参见[连接配置](connections.md)和[认证](../security/authentication.md)。
 

@@ -5,11 +5,11 @@ icon: plug
 
 # Connection Configuration
 
-The data connection configuration item name matches the accessor name (see [Data Access Interfaces](data-access.md) for how to obtain it). A `DataAccess` can have multiple data sources for read/write separation and other scenarios.
+The data connection configuration item name matches the accessor name (see [Data Access Interfaces](data-access.md) for how to obtain it). A `DataAccessor` can have multiple data sources for read/write separation and other scenarios.
 
 ## Configuration Location
 
-The connection configuration is located under the `/Data/ConnectionSettings` options path. `DataAccessProvider` When getting the accessor, the collection is read from the current application configuration:
+The connection configuration is located under the `/Data/ConnectionSettings` options path. `DataAccessorProvider` When getting the accessor, the collection is read from the current application configuration:
 
 ```text
 /Data/ConnectionSettings
@@ -29,13 +29,12 @@ Discussions The accessor name passed in comes from Module.NAME. When no name is 
 
 Module.Accessor of Discussions gets the accessor by module name:
 
-Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42) (excerpt).
+This example targets the development versions of `Zongsoft.Core` 9.0.0 and `Zongsoft.Data` 9.0.0. In the Discussions module, resolve the shared accessor by module name.
 
-{% code title="Module.cs" %}
 ```csharp
-public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessProvider>().GetAccessor(this.Name);
+private IDataAccessor _accessor;
+public IDataAccessor Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessorProvider>().GetAccessor(this.Name);
 ```
-{% endcode %}
 
 The following db1 configuration is from the framework's XML parsing test, which explains the option structure; it is not a ready-made database connection for Discussions. When deploying Discussions, you should configure the corresponding accessor name or clear the default connection, and check the driver with the actual database environment.
 
@@ -94,7 +93,7 @@ This type of writing is suitable for describing structured settings such as clus
 
 ## Read/write Separation
 
-In Zongsoft.Core 8.10.0 and Zongsoft.Data 8.5.0 (in development), `Orders#A` and `Orders#B` alone form the `Orders` group. Use `Mode` to assign read and write roles. Falling back to the default connection group preserves the requested module name and [mapping selection](mapping.md). For separate databases, use `TryGetAccessor` to require a matching group. If it is missing, the call returns `false` even when a default mapping exists.
+In Zongsoft.Core 9.0.0 and Zongsoft.Data 9.0.0 (in development), `Orders#A` and `Orders#B` alone form the `Orders` group. Use `Mode` to assign read and write roles. Falling back to the default connection group preserves the requested module name and [mapping selection](mapping.md). For separate databases, use `TryGetAccessor` to require a matching group. If it is missing, the call returns `false` even when a default mapping exists.
 
 Discussions currently do not have a complete use case for configuring read-write replicas. Deployers can set the Mode through the data source under the same accessor name; see [DataSourceProvider](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs) and [DataSourceSelector](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceSelector.cs) for the actual filtering logic. Database replication, failover, and read-after-write consistency are still guaranteed by infrastructure and business agreements.
 
@@ -139,4 +138,4 @@ The current engine manages physical connection establishment via a DataConnector
 
 The first physical connection failure usually retains the original exception from the database provider; DataConnectionException is quickly rejected during circuit breaking, which can read RetryAt, RetryAfter, etc. Retry wait times should still be considered after restoring the database, and do not treat each fast rejection as a new network failure.
 
-Achieve positioning: [Connection name filter](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs), [Delimiters and access modes](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSource.cs), [accessor name](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessProviderBase.cs), [connection protection](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataConnector.cs).
+Achieve positioning: [Connection name filter](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSourceProvider.cs), [Delimiters and access modes](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataSource.cs), [accessor name](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessorProviderBase.cs), [connection protection](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/Common/DataConnector.cs).

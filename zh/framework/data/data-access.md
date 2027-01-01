@@ -6,18 +6,16 @@ icon: book-open
 # 数据访问接口
 
 
-IDataAccess 是数据引擎公共契约。Discussions 在模块中取得具名访问器，让模型、映射、验证器和过滤器使用一致的业务模块范围。
+`IDataAccessor` 是数据引擎公共契约。Discussions 在模块中取得具名访问器，让模型、映射、验证器和过滤器使用一致的业务模块范围。
 
 ## 从模块取得访问器
 
-来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L43)（节选）。
+以下示例适用于开发版 `Zongsoft.Core` 9.0.0 和 `Zongsoft.Data` 9.0.0。在 Discussions 模块中，通过服务容器按模块名取得共享访问器。
 
-{% code title="Module.cs" %}
 ```csharp
-public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessProvider>().GetAccessor(this.Name);
-#endregion
+private IDataAccessor _accessor;
+public IDataAccessor Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessorProvider>().GetAccessor(this.Name);
 ```
-{% endcode %}
 
 这里的名称是 Discussions。提供者管理访问器，业务方法不应在每次查询后将共享访问器释放。程序集只引用 [核心类库](https://github.com/Zongsoft/framework/tree/main/Zongsoft.Core) 契约；数据引擎和驱动由宿主部署，见[首次查询](quickstart.md)。
 

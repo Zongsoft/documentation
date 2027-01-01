@@ -10,7 +10,7 @@ icon: table
 
 ## Choosing a mapping
 
-This section applies to Zongsoft.Core 8.10.0 and Zongsoft.Data 8.5.0, both in development.
+This section applies to Zongsoft.Core 9.0.0 and Zongsoft.Data 9.0.0, both in development.
 
 The root attribute `schema.name` selects the mapping. Missing or blank names select the default mapping. Sources with the same trimmed name are combined using a case-insensitive full match. The `container.name` attribute independently specifies the namespace of entities and commands. For example, the order entity in container `Shop` of mapping `Retail.Orders` is named `Shop.Order`.
 

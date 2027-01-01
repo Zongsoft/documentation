@@ -61,7 +61,7 @@ public void UnknownPropertiesArePreserved()
 
 ## 报表查询
 
-开发版 `Zongsoft.Data.ClickHouse` 3.4.0 配套使用 `Zongsoft.Data` 8.5.0 和 `ClickHouse.Driver` 1.7.0。建议以 ClickHouse 26.9 为基线。使用关联筛选时，服务器需要支持相关子查询。
+开发版 `Zongsoft.Data.ClickHouse` 3.4.0 配套使用 `Zongsoft.Data` 9.0.0 和 `ClickHouse.Driver` 1.7.0。建议以 ClickHouse 26.9 为基线。使用关联筛选时，服务器需要支持相关子查询。
 
 实体查询支持投影、可选关联、集合导航、条件筛选、排序、去重、分组、`HAVING` 和分页。未匹配的可选关联保留空值，关联计数为零。没有有效值的求和、平均值和极值返回空值。样本方差和样本标准差需要至少两个有效值。中位数按精确分位数计算，内存用量随组内数据量增加。
 

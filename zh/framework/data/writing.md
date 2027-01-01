@@ -107,4 +107,4 @@ Upsert 围绕浏览记录键执行新增或更新，同时递增 ViewedCount。�
 
 外置正文先写文件，再将路径写入数据库。事务写入确认回滚后清理新文件。提交结果未知时，保留文件并核对路径。详见[文件系统](../core/io.md)与[事务](transactions.md)。
 
-Discussions 没有直接调用 IDataAccess.Import 的业务流程；批量导入能力仍需独立验证站点字段、权限和重复数据策略。
+Discussions 没有直接调用 IDataAccessor.Import 的业务流程；批量导入能力仍需独立验证站点字段、权限和重复数据策略。

@@ -9,7 +9,7 @@ icon: database
 
 ## Main Responsibilities
 
-* Define data access and data service abstractions such as `IDataAccess`, `IDataService`, `IDataSearcher`, etc.
+* Define data access and data service abstractions such as `IDataAccessor`, `IDataService`, `IDataSearcher`, etc.
 * Express query conditions, operand, paging, sorting, return values, data schema and data types.
 * Provides [`Transaction`](transactions.md) ambient transaction objects and transaction participation registration models.
 * Provides data service events, data manipulation options, model descriptions, and data dictionaries.

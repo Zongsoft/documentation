@@ -55,7 +55,7 @@ public IEnumerable<PostVoting> Downvotes => this.Votes == null ? Array.Empty<Pos
 
 ## 查询条件
 
-开发版 Core 8.10.0 的 `Serializer.Json` 将 `ICondition`、`Condition` 和 `ConditionCollection` 写为 [X 格式条件表达式](../data/conditions-and-operands.md) 字符串，例如 `"Amount >= 100M"`。空的根条件集合写为 JSON `null`。读取时拒绝对象、数组、空字符串和含未绑定参数的表达式。读取为 `Condition` 时只接受单个条件，读取为 `ConditionCollection` 时单个条件会包装为 AND 集合。
+开发版 Core 9.0.0 的 `Serializer.Json` 将 `ICondition`、`Condition` 和 `ConditionCollection` 写为 [X 格式条件表达式](../data/conditions-and-operands.md) 字符串，例如 `"Amount >= 100M"`。空的根条件集合写为 JSON `null`。读取时拒绝对象、数组、空字符串和含未绑定参数的表达式。读取为 `Condition` 时只接受单个条件，读取为 `ConditionCollection` 时单个条件会包装为 AND 集合。
 
 ## 框架选项参考
 

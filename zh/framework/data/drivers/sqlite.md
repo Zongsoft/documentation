@@ -52,7 +52,7 @@ private static readonly string CONNECTION_STRING = $"DataSource={DATABASE_FILE};
 ```
 {% endcode %}
 
-来源：[framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L34-L35)（节选）。
+来源：[framework/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/sqlite/test/DatabaseFixture.cs#L34-L35)（历史版本 a6432f2d 节选）。
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -67,7 +67,7 @@ this.Accessor = DataAccessProvider.Instance.GetAccessor("Test", new DataAccessOp
 
 ## 此驱动需要注意什么
 
-配合开发版 Data 8.5.0 使用时，布尔字段上的 `&`、`|` 遵循 SQL 的三值逻辑，整数字段上的 `&`、`|` 执行按位运算。SQLite 驱动不支持 `^`，生成 SQL 时会抛出 `NotSupportedException`。
+配合开发版 Data 9.0.0 使用时，布尔字段上的 `&`、`|` 遵循 SQL 的三值逻辑，整数字段上的 `&`、`|` 执行按位运算。SQLite 驱动不支持 `^`，生成 SQL 时会抛出 `NotSupportedException`。
 
 {% hint style="info" %}
 💡 相对数据库路径受运行环境影响，应确认最终打开的文件位置。不同连接的内存库不一定共享数据；创建数据库文件也不代表业务表已经建立。

@@ -13,7 +13,7 @@ Its design separates data access into four stable layers instead of replacing SQ
 
 * Model layer: Business code uses POCO types or anonymous objects.
 * Metadata layer: `.mapping` file describes entities, fields, inheritance and navigation relationships.
-* Access layer: `IDataAccess` exposes unified query, write, aggregation, import and execution interfaces.
+* Access layer: `IDataAccessor` exposes unified query, write, aggregation, import and execution interfaces.
 * Driver layer: Each database driver converts unified expressions into corresponding database syntax and executes them.
 
 Start with [Object Relationships and Data Access](concepts.md), then follow [Your First Query](quickstart.md) through the Discussions table setup, connection configuration, and forum query. For organizing business rules, see [Data Services](services.md).
@@ -111,18 +111,17 @@ See [Package and Module Index](../../references/packages.md) for the complete pa
 
 ## Typical Usage
 
-Source: [src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42) (excerpt).
+This example targets the development versions of `Zongsoft.Core` 9.0.0 and `Zongsoft.Data` 9.0.0. In the Discussions module, resolve the shared accessor by module name.
 
-{% code title="Module.cs" %}
 ```csharp
-public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessProvider>().GetAccessor(this.Name);
+private IDataAccessor _accessor;
+public IDataAccessor Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessorProvider>().GetAccessor(this.Name);
 ```
-{% endcode %}
 
 In this call:
 
-* `this.Services.ResolveRequired<IDataAccessProvider>()` resolves the data-access provider from the module’s services.
-* `GetAccessor(this.Name)` obtains the accessor for the current module name; the shown source belongs to the Discussions module.
+* `this.Services.ResolveRequired<IDataAccessorProvider>()` resolves the data-access provider from the module’s services.
+* `GetAccessor(this.Name)` obtains the accessor for the current module name; this example uses the Discussions module.
 * `??=` caches the accessor for subsequent calls.
 
 For query conditions, selected fields, navigation, sorting, and paging, continue with [Data Access Interfaces](data-access.md) and [Queries and Navigation](querying.md).

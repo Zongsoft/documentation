@@ -13,7 +13,7 @@ icon: database
 
 * 模型层：业务代码使用 POCO 类型或匿名对象。
 * 元数据层：`.mapping` 文件描述实体、字段、继承和导航关系。
-* 访问层：`IDataAccess` 暴露统一的查询、写入、聚合、导入和执行接口。
+* 访问层：`IDataAccessor` 暴露统一的查询、写入、聚合、导入和执行接口。
 * 驱动层：各数据库驱动把统一表达式转换为对应数据库语法并执行。
 
 先理解[对象关系与数据访问](concepts.md)，再按[首次查询](quickstart.md)按 Discussions 的建表、连接和论坛查询用例验证。业务规则组织见[数据服务](services.md)。
@@ -111,18 +111,17 @@ icon: database
 
 ## 典型调用
 
-来源：[src/Module.cs](https://github.com/Zongsoft/discussions/blob/529debb92d0f9f58665bab7a01a1711bfb818ae8/src/Module.cs#L42-L42)（节选）。
+以下示例适用于开发版 `Zongsoft.Core` 9.0.0 和 `Zongsoft.Data` 9.0.0。在 Discussions 模块中，通过服务容器按模块名取得共享访问器。
 
-{% code title="Module.cs" %}
 ```csharp
-public IDataAccess Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessProvider>().GetAccessor(this.Name);
+private IDataAccessor _accessor;
+public IDataAccessor Accessor => _accessor ??= this.Services.ResolveRequired<IDataAccessorProvider>().GetAccessor(this.Name);
 ```
-{% endcode %}
 
 在这个调用中：
 
-* `this.Services.ResolveRequired<IDataAccessProvider>()` 从模块服务中解析数据访问提供者。
-* `GetAccessor(this.Name)` 按当前模块名称获取访问器；所示源码属于 Discussions 模块。
+* `this.Services.ResolveRequired<IDataAccessorProvider>()` 从模块服务中解析数据访问提供者。
+* `GetAccessor(this.Name)` 按当前模块名称获取访问器；本例使用 Discussions 模块。
 * `??=` 缓存访问器，供后续调用复用。
 
 查询条件、返回字段、导航、排序和分页的用法，见[数据访问接口](data-access.md)和[查询与导航](querying.md)。

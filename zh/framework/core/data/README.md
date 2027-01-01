@@ -9,7 +9,7 @@ icon: database
 
 ## 主要职责
 
-* 定义 `IDataAccess`、`IDataService`、`IDataSearcher` 等数据访问和数据服务抽象。
+* 定义 `IDataAccessor`、`IDataService`、`IDataSearcher` 等数据访问和数据服务抽象。
 * 表达查询条件、操作元、分页、排序、返回值、数据模式和数据类型。
 * 提供 [`Transaction`](transactions.md) 环境事务对象和事务参与登记模型。
 * 提供数据服务事件、数据操作选项、模型描述和数据字典。

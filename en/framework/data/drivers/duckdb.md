@@ -40,7 +40,7 @@ private static readonly string CONNECTION_STRING = $"DataSource={DATABASE_FILE}"
 ```
 {% endcode %}
 
-Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L33-L34) (excerpt).
+Source: [framework/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs](https://github.com/Zongsoft/framework/blob/a6432f2d69ac3d80f625eaf0405b19eaa07e1cfa/Zongsoft.Data/drivers/duckdb/test/DatabaseFixture.cs#L33-L34) (excerpt from earlier revision a6432f2d).
 
 {% code title="DatabaseFixture.cs" %}
 ```csharp
@@ -55,7 +55,7 @@ The plugin host's connection items are still placed in /Data/ConnectionSettings,
 
 ## What Should You Pay Attention to with This Driver?
 
-With Data 8.5.0 (in development), the integer expression `Flags ^ 3` maps to `xor(Flags, 3)` in DuckDB.
+With Data 9.0.0 (in development), the integer expression `Flags ^ 3` maps to `xor(Flags, 3)` in DuckDB.
 
 {% hint style="info" %}
 💡 Regular import first writes to the temporary table in the connection, and then writes to the target table through INSERT... SELECT to support field subsets and target column default values. Custom types may be converted to parameterized row-by-row insertion, and the same performance cannot be assumed for all imports.

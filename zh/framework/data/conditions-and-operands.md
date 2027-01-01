@@ -10,7 +10,7 @@ icon: book-open
 
 ## 复用筛选条件
 
-以下用法适用于开发版 Core 8.10.0 和 Data 8.5.0。列表查询和后台导出可以共用一次解析的结果，每次调用 `Bind` 传入本次参数。示例使用 `Zongsoft.Data` 命名空间。
+以下用法适用于开发版 Core 9.0.0 和 Data 9.0.0。列表查询和后台导出可以共用一次解析的结果，每次调用 `Bind` 传入本次参数。示例使用 `Zongsoft.Data` 命名空间。
 
 {% code title="Filter.cs" %}
 ```csharp
@@ -37,7 +37,7 @@ var restored = Condition.Expression.Parse(text).Bind();
 - `IN @Stores` 接受集合，`IN [@A, @B]` 接受独立的标量。过滤后没有元素时忽略该项。`BETWEEN @Period` 接受 `Range<T>`。比较或范围中的直接参数可忽略，函数和运算内部的参数保留原值。
 - 未启用 `IgnoreNull` 时，若 `@Value` 为空，`@Value = Approved` 与 `Approved = @Value` 均绑定为 `Approved = null`，`!=` 同理。`<`、`<=`、`>`、`>=` 两侧的直接参数都不能绑定空值。
 - `AND` 优先于 `OR`。单项集合写成 `AND(Id = 17)` 或 `OR(Id = 17)`，`TryGetValue` 只从独立条件和 AND 链提取确定的等值。`LIKE` 使用传入的匹配模式。
-- `!Enabled` 表示逻辑非，`~Flags` 表示按位取反。升级到 Core 8.10.0 时，若原有 C# 代码用 `~Operand` 表示逻辑非，请改用 `!Operand`。`BETWEEN (100~500)` 中的 `~` 分隔范围边界。`==` 和 `*=` 在 X 格式中分别写为 `=` 和 `LIKE`。例如 `(~Flags & 7) = 3` 可匹配 `Flags = 4` 的记录。
+- `!Enabled` 表示逻辑非，`~Flags` 表示按位取反。升级到 Core 9.0.0 时，若原有 C# 代码用 `~Operand` 表示逻辑非，请改用 `!Operand`。`BETWEEN (100~500)` 中的 `~` 分隔范围边界。`==` 和 `*=` 在 X 格式中分别写为 `=` 和 `LIKE`。例如 `(~Flags & 7) = 3` 可匹配 `Flags = 4` 的记录。
 - 在 `WHERE`、`HAVING` 和更新赋值中，`&` 和 `|` 对布尔值执行逻辑运算，对整数执行按位运算。字段映射、常量和 `CAST` 的结果参与类型判断。布尔值和整数混用会引发 `DataException`。例如 `Enabled & Approved = false` 比较两个布尔字段的运算结果，`Flags & 7 = 3` 检查整数的低三位。字符串拼接仅使用 `+`。
 - `Operand.Count()` 和 `Operand.Count("*")` 均对应 `#COUNT(*)`。在普通筛选中，它独立统计当前实体的全部行，可用 `#COUNT(* WHERE Enabled = true)` 限定计数范围。在 `HAVING` 中，`#COUNT(*)` 统计当前组的行数，不接受内部筛选。行计数忽略 `DISTINCT`。`#COUNT(DISTINCT *)` 绑定后写为 `#COUNT(*)`。去重计数须指定字段，如 `#COUNT(DISTINCT Id)`。
 - `Operand.Count("Details.*")` 对应 `#COUNT(Details.*)`，统计每条主记录的关联行数。`#COUNT(Details.* WHERE Canceled = @Canceled)` 在明细上筛选。即使 `Price` 为空，该行也参与行计数。`#COUNT(Details.Price)` 只统计 `Price` 非空的行。`Operand.AggregateOperand.HasWildcard` 在按行计数时为 `true`，按字段聚合时为 `false`。关联计数限一层，不用于 `HAVING`。
